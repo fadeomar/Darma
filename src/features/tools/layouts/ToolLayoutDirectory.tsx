@@ -310,6 +310,7 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const mobilePanelRef = useRef<HTMLDialogElement | null>(null);
   const mobileFiltersButtonRef = useRef<HTMLButtonElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const categories = useMemo(() => {
     return Array.from(new Set(tools.flatMap((tool) => tool.secondaryCategory ?? []))).sort();
@@ -368,6 +369,8 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
   useLayoutEffect(() => {
     const panel = mobilePanelRef.current;
     const trigger = mobileFiltersButtonRef.current;
+    const searchInput = searchInputRef.current;
+    const sentinel = sentinelRef.current;
     if (!mobileFiltersOpen || !panel) return;
 
     const desktop = window.matchMedia("(min-width: 48rem)");
@@ -387,8 +390,13 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
     return () => {
       panel.close();
       document.body.style.overflow = previousOverflow;
-      trigger?.focus({ preventScroll: true });
       desktop.removeEventListener("change", onViewportChange);
+      if (trigger?.getClientRects().length && sentinel && sentinel.getBoundingClientRect().top < 0 &&
+          !trigger.closest('[aria-hidden="true"]')) {
+        trigger.focus({ preventScroll: true });
+      } else {
+        searchInput?.focus();
+      }
     };
   }, [mobileFiltersOpen]);
 
@@ -428,6 +436,7 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
               <span className="sr-only">Search tools</span>
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-tertiary)]" aria-hidden />
               <Input
+                ref={searchInputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search tools, tags, workflows, or use cases"

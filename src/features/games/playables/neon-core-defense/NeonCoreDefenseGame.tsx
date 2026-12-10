@@ -106,6 +106,7 @@ import {
 } from "./neonCoreStorage";
 import { attachHoldFire, type AimPoint } from "./neonCoreInput";
 import { getNeonAudio, vibrate, type SfxId } from "./neonCoreAudio";
+import { shotSfx } from "./neonCoreAudioCues";
 import { NeonCoreSettingsPanel } from "./NeonCoreSettingsPanel";
 import { NeonCoreProgressionScreen } from "./NeonCoreProgressionScreen";
 import type {
@@ -554,10 +555,13 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
 
     // Feedback: game-over cue, a heavier achievement sting if any unlocked, a long
     // haptic buzz, and one notice per reward class (each deduped by key).
+    audioRef.current.stopMusic();
     playSfx("gameOver");
     haptic([40, 60, 120]);
     if (runRewards.achievementsUnlocked.length > 0) {
-      window.setTimeout(() => playSfx("achievement"), 380);
+      window.setTimeout(() => {
+        if (phaseRef.current === "over") playSfx("achievement");
+      }, 1700);
       for (const a of runRewards.achievementsUnlocked) notify("reward", `ach:${a.id}`, `Achievement: ${a.label}`, 3200);
     }
     for (const daily of runRewards.dailiesCompleted) notify("reward", `daily:${daily.key}`, "Daily challenge complete!", 3200);
@@ -602,7 +606,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
     // Starting is a trusted gesture: unlock audio, resume the context, start music.
     audioRef.current.unlock();
     audioRef.current.resume();
-    if (settingsRef.current.music) audioRef.current.startMusic();
+    audioRef.current.startMusic();
     // Drop the stale timestamp so the first frame of a new run gets dt = 0
     // instead of a huge jump that would teleport enemies into the core.
     lastTimeRef.current = null;
@@ -653,7 +657,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
       // button, so neither a click nor a number-key press can equip an unowned one.
       if (!unlockedWeapons(progressRef.current).has(weapon)) return;
       if (setWeapon(modelRef.current, weapon)) {
-        playSfx("powerUp");
+        playSfx("equip");
         haptic(12);
         syncHud();
       }
@@ -774,7 +778,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
       // so cooldown, the upgrade park, multi-shot, and the stats all still apply.
       // Only a shot that actually left the core plays a cue.
       if (beginHoldFire(modelRef.current, point.x, point.y)) {
-        playSfx("shoot");
+        playSfx(shotSfx(modelRef.current.weapon));
         haptic(8);
       }
       return true;
@@ -947,7 +951,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
         // Sustained fire: one cue per frame however many rounds left the core, so a
         // held trigger sounds like a stream instead of stacking oscillators.
         if (events.shots > 0) {
-          playSfx("shoot");
+          playSfx(shotSfx(model.weapon));
           haptic(8);
         }
 

@@ -1,58 +1,21 @@
 /**
- * Neon Core Defense — audio & haptics.
- *
- * A single self-contained Web Audio engine: no assets, no dependency, SSR-safe
- * (nothing touches `window` until a method runs on the client). All cues are
- * synthesized, so they are original and licence-free.
- *
- * The graph is `master → { musicGain, sfxGain } → destination`, which is what lets
- * music and sound effects carry independent volume and mute. Browser autoplay
- * policy is respected: the context starts suspended and only resumes inside
- * `unlock()`, called from a trusted gesture.
- *
- * Lifecycle guarantees the caller relies on:
- *   - `startMusic()` is idempotent — a second call never layers a second loop.
- *   - `suspend()`/`resume()` freeze and restore the context (pause, hidden tab)
- *     and pause the music scheduler so notes never pile up while inaudible.
- *   - `teardown()` stops everything and closes the context on unmount, leaving no
- *     timer or oscillator running.
+ * Neon Core Defense — locally hosted community CC0 audio and haptics.
+ * No third-party runtime requests or new dependencies. Source credits live in public/audio.
+ * Audio is lazy-loaded on the first trusted interaction; missing/unsupported audio
+ * remains silent rather than blocking gameplay or replaying unwanted legacy beeps.
  */
-
-export type SfxId =
-  | "shoot"
-  | "hit"
-  | "kill"
-  | "coreDamage"
-  | "powerUp"
-  | "upgrade"
-  | "wave"
-  | "achievement"
-  | "gameOver";
+import { AUDIO_ROOT, MAX_VOICES, MUSIC_FILE, SFX_CUES, selectVoiceToReplace } from "./neonCoreAudioCues";
+import type { SfxId } from "./neonCoreAudioCues";
+export type { SfxId } from "./neonCoreAudioCues";
 
 export type AudioSettings = {
   music: boolean;
   sfx: boolean;
-  /** 0–1. */
   musicVolume: number;
-  /** 0–1. */
   sfxVolume: number;
 };
 
-/** Per-cue relative gain, so no single effect is jarring against the others. */
-const SFX_GAIN: Record<SfxId, number> = {
-  shoot: 0.16,
-  hit: 0.22,
-  kill: 0.3,
-  coreDamage: 0.5,
-  powerUp: 0.34,
-  upgrade: 0.36,
-  wave: 0.34,
-  achievement: 0.42,
-  gameOver: 0.42,
-};
-
 type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext };
-
 export type NeonAudio = {
   unlock: () => void;
   applySettings: (settings: AudioSettings) => void;
@@ -64,20 +27,78 @@ export type NeonAudio = {
   teardown: () => void;
 };
 
+type Voice = { source: AudioBufferSourceNode; gain: GainNode; priority: number; id: SfxId };
+const clamp01 = (n: number) => Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0;
+
 function createEngine(): NeonAudio {
   let ctx: AudioContext | null = null;
-  let master: GainNode | null = null;
   let musicGain: GainNode | null = null;
   let sfxGain: GainNode | null = null;
-  let reverb: ConvolverNode | null = null;
-
+  let music: AudioBufferSourceNode | null = null;
+  let abort: AbortController | null = null;
+  let musicWanted = false;
+  let suspended = false;
+  const buffers = new Map<string, AudioBuffer>();
+  const loading = new Set<string>();
+  const voices: Voice[] = [];
+  const lastPlayed = new Map<SfxId, number>();
+  const lastVariant = new Map<SfxId, number>();
   let settings: AudioSettings = { music: true, sfx: true, musicVolume: 0.5, sfxVolume: 0.7 };
 
-  // "should be playing" intent, independent of whether the context is currently
-  // running — so resume() knows whether to restart the scheduler.
-  let musicWanted = false;
-  let musicTimer: ReturnType<typeof setTimeout> | null = null;
-  let suspended = false;
+  const applyGains = () => {
+    if (!ctx || !musicGain || !sfxGain) return;
+    const t = ctx.currentTime;
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setTargetAtTime(settings.music ? clamp01(settings.musicVolume) * 0.30 : 0, t, 0.02);
+    sfxGain.gain.cancelScheduledValues(t);
+    sfxGain.gain.setTargetAtTime(settings.sfx ? clamp01(settings.sfxVolume) : 0, t, 0.01);
+  };
+
+  const stopMusic = () => {
+    if (!music) return;
+    const source = music;
+    music = null;
+    try { source.stop(); } catch { /* already stopped */ }
+    source.disconnect();
+  };
+
+  const reconcileMusic = () => {
+    if (!musicWanted || !settings.music) { stopMusic(); return; }
+    if (!ctx || !musicGain || music || suspended || ctx.state !== "running") return;
+    const buffer = buffers.get(MUSIC_FILE);
+    if (!buffer) return;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(musicGain);
+    source.onended = () => { if (music === source) music = null; source.disconnect(); };
+    music = source;
+    try { source.start(); } catch { music = null; source.disconnect(); }
+  };
+
+  const load = (context: AudioContext, file: string) => {
+    if (buffers.has(file) || loading.has(file) || !abort) return;
+    const signal = abort.signal;
+    loading.add(file);
+    void fetch(AUDIO_ROOT + file, { signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Audio unavailable");
+        return response.arrayBuffer();
+      })
+      .then((data) => context.decodeAudioData(data))
+      .then((buffer) => {
+        if (ctx !== context || signal.aborted) return;
+        buffers.set(file, buffer);
+        if (file === MUSIC_FILE) reconcileMusic();
+      })
+      .catch(() => { /* Unsupported codec or missing asset: gameplay stays usable. */ })
+      .finally(() => { if (ctx === context) loading.delete(file); });
+  };
+
+  const preload = (context: AudioContext) => {
+    if (settings.sfx) for (const cue of Object.values(SFX_CUES)) for (const file of cue.files) load(context, file);
+    if (settings.music && musicWanted) load(context, MUSIC_FILE);
+  };
 
   const ensure = (): AudioContext | null => {
     if (typeof window === "undefined") return null;
@@ -85,266 +106,148 @@ function createEngine(): NeonAudio {
     const Ctor = window.AudioContext ?? (window as AudioWindow).webkitAudioContext;
     if (!Ctor) return null;
     try {
-      ctx = new Ctor();
-      master = ctx.createGain();
-      master.gain.value = 0.9;
-      master.connect(ctx.destination);
-
-      musicGain = ctx.createGain();
-      musicGain.connect(master);
-
-      sfxGain = ctx.createGain();
-      sfxGain.connect(master);
-
-      reverb = ctx.createConvolver();
-      reverb.buffer = createReverbImpulse(ctx);
-      const reverbGain = ctx.createGain();
-      reverbGain.gain.value = 0.55;
-      reverb.connect(reverbGain);
-      reverbGain.connect(musicGain);
-
-      applyGains();
-      return ctx;
-    } catch {
-      ctx = null;
-      return null;
-    }
+      const context = new Ctor();
+      ctx = context;
+      abort = new AbortController();
+      const compressor = context.createDynamicsCompressor();
+      compressor.threshold.value = -12;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 4;
+      const master = context.createGain();
+      master.gain.value = 0.85;
+      compressor.connect(master);
+      master.connect(context.destination);
+      musicGain = context.createGain();
+      musicGain.gain.value = settings.music ? clamp01(settings.musicVolume) * 0.30 : 0;
+      musicGain.connect(compressor);
+      sfxGain = context.createGain();
+      sfxGain.gain.value = settings.sfx ? clamp01(settings.sfxVolume) : 0;
+      sfxGain.connect(compressor);
+      return context;
+    } catch { ctx = null; return null; }
   };
 
-  const applyGains = () => {
-    if (!musicGain || !sfxGain) return;
-    musicGain.gain.value = settings.music ? clamp01(settings.musicVolume) : 0;
-    sfxGain.gain.value = settings.sfx ? clamp01(settings.sfxVolume) : 0;
+  const activate = (context: AudioContext) => {
+    preload(context);
+    if (context.state === "suspended") {
+      void context.resume().then(() => {
+        if (ctx === context && !suspended) reconcileMusic();
+      }).catch(() => undefined);
+    } else reconcileMusic();
   };
 
-  /* Music: sparse major-pentatonic phrases on a bell envelope through reverb.
-     One scheduler timer at a time — the `musicTimer` guard makes startMusic()
-     idempotent so loops never overlap. */
-  const MELODY = [261.63, 329.63, 392.0, 440.0, 523.25, 587.33];
-  const BASS = [98.0, 130.81];
-
-  const playNote = (context: AudioContext, freq: number, when: number, duration: number, level: number) => {
-    if (!musicGain || !reverb) return;
-    const osc = context.createOscillator();
-    const env = context.createGain();
-    osc.type = "sine";
-    osc.frequency.value = freq;
-    osc.detune.value = (Math.random() - 0.5) * 4;
-    env.gain.setValueAtTime(0.0001, when);
-    env.gain.exponentialRampToValueAtTime(level, when + 0.35);
-    env.gain.exponentialRampToValueAtTime(0.0001, when + duration);
-    osc.connect(env);
-    env.connect(musicGain);
-    env.connect(reverb);
-    osc.start(when);
-    osc.stop(when + duration + 0.05);
+  const release = (voice: Voice) => {
+    const index = voices.indexOf(voice);
+    if (index !== -1) voices.splice(index, 1);
+    voice.source.disconnect();
+    voice.gain.disconnect();
   };
-
-  const scheduleMusic = () => {
-    if (!musicWanted || suspended) return;
-    const context = ensure();
-    if (!context || context.state !== "running") {
-      musicTimer = setTimeout(scheduleMusic, 1500);
-      return;
-    }
-    const now = context.currentTime + 0.03;
-    playNote(context, MELODY[Math.floor(Math.random() * MELODY.length)], now, 3.0, 0.05);
-    if (Math.random() < 0.4) playNote(context, MELODY[Math.floor(Math.random() * MELODY.length)], now + 0.3, 2.6, 0.03);
-    if (Math.random() < 0.25) playNote(context, BASS[Math.floor(Math.random() * BASS.length)], now, 3.8, 0.04);
-    musicTimer = setTimeout(scheduleMusic, 1900 + Math.random() * 1600);
-  };
-
-  const clearMusicTimer = () => {
-    if (musicTimer) {
-      clearTimeout(musicTimer);
-      musicTimer = null;
-    }
+  const stopVoice = (voice: Voice) => {
+    try { voice.source.stop(); } catch { /* already stopped */ }
+    release(voice);
   };
 
   return {
     unlock() {
       const context = ensure();
-      if (context && context.state === "suspended") void context.resume().catch(() => undefined);
       suspended = false;
+      if (context) activate(context);
     },
-
     applySettings(next) {
       settings = next;
       applyGains();
-      // React to the music toggle: start or stop the loop to match intent.
-      if (next.music && !musicWanted) this.startMusic();
-      else if (!next.music && musicWanted) this.stopMusic();
+      if (ctx) preload(ctx);
+      reconcileMusic();
+      if (!settings.sfx) for (const voice of [...voices]) stopVoice(voice);
     },
-
     playSfx(id) {
-      if (!settings.sfx || typeof window === "undefined") return;
-      const context = ensure();
-      if (!context || !sfxGain) return;
-      if (context.state === "suspended") void context.resume().catch(() => undefined);
-      if (context.state !== "running") return;
-      try {
-        const cue = context.createGain();
-        cue.gain.value = SFX_GAIN[id];
-        cue.connect(sfxGain);
-        synthSfx(context, cue, id);
-      } catch {
-        // Ignore transient audio failures — they must never affect gameplay.
+      if (!settings.sfx || suspended || !ctx || ctx.state !== "running" || !sfxGain) return;
+      const cue = SFX_CUES[id];
+      const now = ctx.currentTime;
+      if (now - (lastPlayed.get(id) ?? -Infinity) < cue.cooldown) return;
+      // One sound per cue at a time. No asynchronous playback of stale events.
+      if (voices.some((voice) => voice.id === id)) return;
+      const available = cue.files.filter((file) => buffers.has(file));
+      if (!available.length) return;
+      let variant = Math.floor(Math.random() * available.length);
+      if (available.length > 1 && variant === lastVariant.get(id)) variant = (variant + 1) % available.length;
+      const buffer = buffers.get(available[variant]);
+      if (!buffer) return;
+      if (voices.length >= MAX_VOICES) {
+        const index = selectVoiceToReplace(voices.map((voice) => voice.priority), cue.priority);
+        if (index < 0) return;
+        stopVoice(voices[index]);
       }
+      try {
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = buffer;
+        const rate = cue.priority <= 3 ? 0.97 + Math.random() * 0.06 : 1;
+        source.playbackRate.value = rate;
+        const length = Math.min(cue.duration, buffer.duration / rate);
+        if (length <= 0) return;
+        const fade = Math.min(0.025, length / 3);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(cue.gain, now + Math.min(0.003, length / 4));
+        gain.gain.setValueAtTime(cue.gain, now + length - fade);
+        gain.gain.linearRampToValueAtTime(0, now + length);
+        source.connect(gain);
+        gain.connect(sfxGain);
+        const voice = { source, gain, priority: cue.priority, id };
+        source.onended = () => release(voice);
+        source.start(now);
+        source.stop(now + length);
+        voices.push(voice);
+        lastPlayed.set(id, now);
+        lastVariant.set(id, variant);
+        if (cue.priority >= 4 && musicGain && settings.music) {
+          const level = clamp01(settings.musicVolume) * 0.30;
+          musicGain.gain.cancelScheduledValues(now);
+          musicGain.gain.setTargetAtTime(level * 0.4, now, 0.02);
+          musicGain.gain.setTargetAtTime(level, now + length, 0.08);
+        }
+      } catch { /* Audio failures never affect gameplay. */ }
     },
-
     startMusic() {
       musicWanted = true;
-      if (musicTimer || suspended) return; // already scheduling, or frozen
-      scheduleMusic();
+      if (ctx) preload(ctx);
+      reconcileMusic();
     },
-
     stopMusic() {
       musicWanted = false;
-      clearMusicTimer();
+      stopMusic();
     },
-
     suspend() {
       suspended = true;
-      clearMusicTimer();
-      const context = ctx;
-      if (context && context.state === "running") void context.suspend().catch(() => undefined);
+      for (const voice of [...voices]) stopVoice(voice);
+      if (ctx?.state === "running") void ctx.suspend().catch(() => undefined);
     },
-
     resume() {
       suspended = false;
-      const context = ensure();
-      if (context && context.state === "suspended") void context.resume().catch(() => undefined);
-      if (musicWanted && !musicTimer) scheduleMusic();
+      // Do not construct a context merely on a visibility event.
+      if (ctx) activate(ctx);
     },
-
     teardown() {
       musicWanted = false;
-      clearMusicTimer();
+      suspended = false;
+      abort?.abort();
+      abort = null;
+      stopMusic();
+      for (const voice of [...voices]) stopVoice(voice);
+      buffers.clear();
+      loading.clear();
+      lastPlayed.clear();
+      lastVariant.clear();
       const context = ctx;
       ctx = null;
-      master = null;
       musicGain = null;
       sfxGain = null;
-      reverb = null;
-      if (context) {
-        try {
-          void context.close();
-        } catch {
-          // Already closing.
-        }
-      }
+      if (context) void context.close().catch(() => undefined);
     },
   };
 }
 
-/* ------------------------------------------------------------------------- */
-/* SFX synthesis                                                              */
-/* ------------------------------------------------------------------------- */
-
-type ToneOptions = {
-  type?: OscillatorType;
-  startAt: number;
-  duration: number;
-  frequency: number;
-  endFrequency?: number;
-  peak: number;
-};
-
-function tone(ctx: AudioContext, destination: AudioNode, o: ToneOptions): void {
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = o.type ?? "sine";
-  osc.frequency.setValueAtTime(o.frequency, o.startAt);
-  if (o.endFrequency) osc.frequency.exponentialRampToValueAtTime(Math.max(1, o.endFrequency), o.startAt + o.duration);
-  gain.gain.setValueAtTime(0.0001, o.startAt);
-  gain.gain.exponentialRampToValueAtTime(o.peak, o.startAt + 0.008);
-  gain.gain.exponentialRampToValueAtTime(0.0001, o.startAt + o.duration);
-  osc.connect(gain);
-  gain.connect(destination);
-  osc.start(o.startAt);
-  osc.stop(o.startAt + o.duration + 0.02);
-}
-
-function noise(ctx: AudioContext, destination: AudioNode, startAt: number, peak: number, duration: number, cutoff: number): void {
-  const frames = Math.max(1, Math.floor(ctx.sampleRate * duration));
-  const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < frames; i += 1) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / frames, 2.2);
-  const src = ctx.createBufferSource();
-  src.buffer = buffer;
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.value = cutoff;
-  const gain = ctx.createGain();
-  gain.gain.setValueAtTime(peak, startAt);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-  src.connect(filter);
-  filter.connect(gain);
-  gain.connect(destination);
-  src.start(startAt);
-  src.stop(startAt + duration + 0.02);
-}
-
-function synthSfx(ctx: AudioContext, out: AudioNode, id: SfxId): void {
-  const t = ctx.currentTime;
-  switch (id) {
-    case "shoot":
-      tone(ctx, out, { type: "square", startAt: t, duration: 0.08, frequency: 640, endFrequency: 900, peak: 0.5 });
-      break;
-    case "hit":
-      noise(ctx, out, t, 0.5, 0.05, 2600);
-      tone(ctx, out, { type: "triangle", startAt: t, duration: 0.06, frequency: 420, endFrequency: 300, peak: 0.3 });
-      break;
-    case "kill":
-      noise(ctx, out, t, 0.5, 0.12, 1400);
-      tone(ctx, out, { type: "square", startAt: t, duration: 0.14, frequency: 220, endFrequency: 90, peak: 0.4 });
-      break;
-    case "coreDamage":
-      noise(ctx, out, t, 0.8, 0.2, 700);
-      tone(ctx, out, { type: "sawtooth", startAt: t, duration: 0.24, frequency: 150, endFrequency: 60, peak: 0.4 });
-      break;
-    case "powerUp":
-      [523.25, 659.25, 783.99].forEach((f, i) => tone(ctx, out, { type: "sine", startAt: t + i * 0.06, duration: 0.16, frequency: f, peak: 0.5 }));
-      break;
-    case "upgrade":
-      [392, 523.25, 659.25, 880].forEach((f, i) => tone(ctx, out, { type: "triangle", startAt: t + i * 0.07, duration: 0.2, frequency: f, peak: 0.45 }));
-      break;
-    case "wave":
-      tone(ctx, out, { type: "sawtooth", startAt: t, duration: 0.3, frequency: 180, endFrequency: 420, peak: 0.4 });
-      tone(ctx, out, { type: "sine", startAt: t + 0.06, duration: 0.28, frequency: 440, peak: 0.3 });
-      break;
-    case "achievement":
-      [659.25, 830.61, 987.77, 1318.51].forEach((f, i) => tone(ctx, out, { type: "triangle", startAt: t + i * 0.09, duration: 0.24, frequency: f, peak: 0.4 }));
-      break;
-    case "gameOver":
-      [392, 330, 262, 196].forEach((f, i) => tone(ctx, out, { type: "triangle", startAt: t + i * 0.13, duration: 0.26, frequency: f, peak: 0.4 }));
-      break;
-    default:
-      break;
-  }
-}
-
-function createReverbImpulse(ctx: AudioContext, seconds = 2.2, decay = 2.6): AudioBuffer {
-  const length = Math.max(1, Math.floor(ctx.sampleRate * seconds));
-  const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
-  for (let channel = 0; channel < 2; channel += 1) {
-    const data = impulse.getChannelData(channel);
-    for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-  }
-  return impulse;
-}
-
-function clamp01(value: number): number {
-  return Math.max(0, Math.min(1, value));
-}
-
-/* ------------------------------------------------------------------------- */
-/* Singleton + haptics                                                        */
-/* ------------------------------------------------------------------------- */
-
 let engine: NeonAudio | null = null;
-
-/** The process-wide audio engine. One graph is shared across mounts. */
 export function getNeonAudio(): NeonAudio {
   if (!engine) engine = createEngine();
   return engine;

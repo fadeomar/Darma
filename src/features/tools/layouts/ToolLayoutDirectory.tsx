@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
 import type { IconType } from "react-icons";
 import {
@@ -308,7 +308,8 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
   const [panelPassed, setPanelPassed] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const mobilePanelRef = useRef<HTMLDivElement | null>(null);
+  const mobilePanelRef = useRef<HTMLDialogElement | null>(null);
+  const mobileFiltersButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const categories = useMemo(() => {
     return Array.from(new Set(tools.flatMap((tool) => tool.secondaryCategory ?? []))).sort();
@@ -364,14 +365,31 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!mobileFiltersOpen) return;
-    mobilePanelRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileFiltersOpen(false);
+  useLayoutEffect(() => {
+    const panel = mobilePanelRef.current;
+    const trigger = mobileFiltersButtonRef.current;
+    if (!mobileFiltersOpen || !panel) return;
+
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const onViewportChange = () => {
+      if (desktop.matches) setMobileFiltersOpen(false);
     };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    if (desktop.matches) {
+      onViewportChange();
+      return;
+    }
+
+    panel.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    desktop.addEventListener("change", onViewportChange);
+
+    return () => {
+      panel.close();
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus({ preventScroll: true });
+      desktop.removeEventListener("change", onViewportChange);
+    };
   }, [mobileFiltersOpen]);
 
   const visibleTools = filtered.slice(0, visibleCount);
@@ -503,7 +521,10 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
 
           <button
             type="button"
+            ref={mobileFiltersButtonRef}
             onClick={() => setMobileFiltersOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={mobileFiltersOpen}
             tabIndex={panelPassed ? undefined : -1}
             className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-control-bg)] px-3 text-sm font-bold text-[var(--color-text-primary)] transition hover:border-[var(--color-border-strong)] focus:outline-none focus-visible:shadow-[var(--focus-ring)] md:hidden"
           >
@@ -530,18 +551,21 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
       </div>
 
       {mobileFiltersOpen ? (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <button type="button" aria-label="Close filters" onClick={() => setMobileFiltersOpen(false)} className="absolute inset-0 bg-[rgba(0,0,0,.45)]" />
-          <div
-            ref={mobilePanelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Tool filters"
-            tabIndex={-1}
-            className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[var(--radius-lg)] border-t border-[var(--color-border-default)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-lg)] focus:outline-none"
-          >
+        <dialog
+          ref={mobilePanelRef}
+          aria-labelledby="mobile-tool-filters-title"
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-inherit backdrop:bg-black/45"
+          onCancel={(event) => {
+            event.preventDefault();
+            setMobileFiltersOpen(false);
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setMobileFiltersOpen(false);
+          }}
+        >
+          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-lg)]">
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-base font-black text-[var(--color-text-primary)]">Filter tools</h2>
+              <h2 id="mobile-tool-filters-title" className="text-base font-black text-[var(--color-text-primary)]">Filter tools</h2>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
@@ -564,7 +588,7 @@ export function ToolLayoutDirectory({ tools }: { tools: ToolDefinition[] }) {
               />
             </div>
           </div>
-        </div>
+        </dialog>
       ) : null}
 
 

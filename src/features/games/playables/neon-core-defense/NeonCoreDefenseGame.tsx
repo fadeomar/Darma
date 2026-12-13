@@ -1440,7 +1440,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
       ) : null}
 
       {showSettings ? (
-        <div className="dncd-prog-scrim">
+        <div className="dncd-prog-scrim dncd-settings-scrim">
           <NeonCoreSettingsPanel settings={displayProgress.settings} onChange={handleSettingsChange} onClose={closeSettings} />
         </div>
       ) : null}

@@ -86,6 +86,7 @@ export type GameDefinition = {
   devices: GameDevice[];
   controls: string;
   tips?: string[];
+  bestExperience?: { title: string; description: string }[];
   privacyNote: string;
   seoTitle: string;
   seoDescription: string;

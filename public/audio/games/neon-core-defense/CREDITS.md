@@ -8,9 +8,9 @@ Original sources:
 - Kenney Digital Audio: https://kenney.nl/assets/digital-audio
 - Kenney Interface Sounds: https://kenney.nl/assets/interface-sounds
 - wobbleboxx, Level up, power up, Coin get: https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
-- ElectronicFreaker, SpacyLoop: https://opengameart.org/content/spacyloop
+- SRG774, Pulse, Dark Sci-Fi Audio Pack: https://opengameart.org/content/dark-sci-fi-audio-pack (author's own page: https://www.srg774.com/cc0-assets)
 
-Retrieval mirrors: https://github.com/Mcamento8/open-game-sfx-index and https://github.com/S3M1TR4SH/asset-library (music MP3). All imported binary blob hashes were matched against the mirror source. Darma renames assets and adjusts playback envelopes, gain and duration; no original sound bytes edited. Music MP3 was transcoded by the mirror. No external runtime requests.
+Retrieval mirrors: https://github.com/Mcamento8/open-game-sfx-index (effects) and https://github.com/PerpetualBeta/Citadel/blob/main/Resources/Audio/bed_pulse.m4a (music; see that project's CREDITS.md). All imported binary blob hashes were matched against the retrieved mirror source. Darma renames assets and adjusts playback envelopes, gain, filtering and duration; no imported sound bytes edited. The music mirror uses an M4A version of Pulse. No external runtime requests. SpacyLoop by ElectronicFreaker (CC0) was used in the previous version and is removed from this version.
 
 | Local file | Source file / collection | Git blob SHA |
 | --- | --- | --- |
@@ -30,4 +30,4 @@ Retrieval mirrors: https://github.com/Mcamento8/open-game-sfx-index and https://
 | wave.ogg | Kenney Digital Audio / lowThreeTone.ogg | `c257518e105de565b42f986c86c1cbebc28915aa` |
 | achievement.wav | wobbleboxx / Rise01.wav | `8ac6c494e1bfa1aaab4e4213404a4da70afa0ddf` |
 | game-over.wav | wobbleboxx / Downer01.wav | `67baa7d6954f24a72ca9122117eed5d75f99f567` |
-| music.mp3 | ElectronicFreaker / SpacyLoop (MP3 mirror) | `2507259393ea296269152d29e0f2d18cfa856290` |
+| ambient-pulse.m4a | SRG774 / Pulse (Citadel bed_pulse.m4a) | `37abeed4d1b543f76277a2bc860c72114d045f3d` |

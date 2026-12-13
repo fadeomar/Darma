@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
@@ -9,6 +10,7 @@ import LoaderCategoryChips from "./components/LoaderCategoryChips";
 import LoaderDetailModal from "./components/LoaderDetailModal";
 import LoaderEmptyState from "./components/LoaderEmptyState";
 import LoaderGallery from "./components/LoaderGallery";
+import LoaderStaticGrid from "./components/LoaderStaticGrid";
 import LoaderToolbar from "./components/LoaderToolbar";
 import { copyTextToClipboard } from "./copy-utils";
 import { filterLoaders, hasActiveLoaderFilters, type LoaderFilterState } from "./filter-utils";
@@ -240,7 +242,21 @@ function QuickLoaderCollections({ onApply }: { onApply: (collection: QuickCollec
  * applied, so `/tools/css-loaders/skeletons` opens on skeletons instead of
  * asking the reader to re-pick the category they just clicked.
  */
-export default function CssLoadersClient({ initialFilters }: { initialFilters?: Partial<LoaderFilterState> } = {}) {
+type FeaturedLoaders = {
+  loaders: LoaderPreviewItem[];
+  anchorPrefix: string;
+  title: string;
+  titleId: string;
+  showSkeletonLink?: boolean;
+};
+
+export default function CssLoadersClient({
+  initialFilters,
+  featured,
+}: {
+  initialFilters?: Partial<LoaderFilterState>;
+  featured?: FeaturedLoaders;
+} = {}) {
   const [filters, setFilters] = useState<LoaderFilterState>({ ...DEFAULT_LOADER_FILTERS, ...initialFilters });
   const deferredFilters = useDeferredValue(filters);
   const [currentPage, setCurrentPage] = useState(1);
@@ -438,6 +454,19 @@ export default function CssLoadersClient({ initialFilters }: { initialFilters?: 
 
   return (
     <div className={cn("css-loaders-shell space-y-6", isPaused && "css-loaders-paused")}> 
+      {featured ? (
+        <section className="css-loaders-featured" aria-labelledby={featured.titleId}>
+          <div className="css-loaders-featured-head">
+            <h2 id={featured.titleId}>{featured.title}</h2>
+            {featured.showSkeletonLink ? (
+              <Link href="/tools/css-loaders/skeletons" className="css-loaders-hub-link">
+                Skeleton screens
+              </Link>
+            ) : null}
+          </div>
+          <LoaderStaticGrid loaders={featured.loaders} anchorPrefix={featured.anchorPrefix} onOpenLoader={openLoader} />
+        </section>
+      ) : null}
       <section className="css-loaders-gallery-hero">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

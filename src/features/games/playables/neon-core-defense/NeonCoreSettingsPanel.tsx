@@ -41,7 +41,7 @@ export function NeonCoreSettingsPanel({
   onClose: () => void;
 }) {
   return (
-    <div className="dncd-settings" role="dialog" aria-modal="true" aria-label="Settings">
+    <div className="dncd-settings">
       <div className="dncd-settings-head">
         <h3 className="dncd-settings-title">Settings</h3>
         <Button variant="ghost" size="sm" onClick={onClose} leftIcon={<X className="h-4 w-4" aria-hidden />}>

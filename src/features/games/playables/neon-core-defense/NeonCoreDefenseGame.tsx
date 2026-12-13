@@ -1,5 +1,8 @@
 "use client";
 
+import { ModalDialog } from "@/components/ui/ModalDialog";
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Neon Core Defense — the production player for `/games/neon-core-defense`.
  *
@@ -799,8 +802,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
   // Keyboard controls (window-level so the game responds without focusing the canvas).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (showSettings || showProgress || !ownsGameKey(event)) return;
 
       switch (event.code) {
         case "Digit1":
@@ -835,7 +837,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [togglePause, startGame, chooseWeapon, chooseUpgrade]);
+  }, [showSettings, showProgress, togglePause, startGame, chooseWeapon, chooseUpgrade]);
 
   // Auto-pause when the tab is hidden so enemies don't close in unseen, and freeze
   // audio too. `togglePause` already resets `lastTime`, so nothing jumps on return.
@@ -1421,7 +1423,7 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
       </div>
 
       {showProgress ? (
-        <div className="dncd-prog-scrim">
+        <ModalDialog className="dncd-prog-scrim" aria-label="Progression" onDismiss={() => setShowProgress(false)}>
           <NeonCoreProgressionScreen
             progress={displayProgress}
             handlers={{
@@ -1436,13 +1438,13 @@ export function NeonCoreDefenseGame({ game }: { game: GameDefinition }) {
               exportText: exportProgress(displayProgress),
             }}
           />
-        </div>
+        </ModalDialog>
       ) : null}
 
       {showSettings ? (
-        <div className="dncd-prog-scrim dncd-settings-scrim">
+        <ModalDialog className="dncd-prog-scrim dncd-settings-scrim" aria-label="Settings" onDismiss={closeSettings}>
           <NeonCoreSettingsPanel settings={displayProgress.settings} onChange={handleSettingsChange} onClose={closeSettings} />
-        </div>
+        </ModalDialog>
       ) : null}
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Math Sprint — the production player for `/games/math-sprint`.
  *
@@ -364,6 +366,7 @@ export function MathSprintGame({ game }: { game: GameDefinition }) {
   useEffect(() => {
     if (phase !== "playing" || paused) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (event.key === "Enter") {
         event.preventDefault();
         submitAnswer();

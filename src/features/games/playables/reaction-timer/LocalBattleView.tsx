@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Copy, Crosshair, RotateCcw, Swords, Timer, UserRound, Zap } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
@@ -306,6 +308,7 @@ function ClassicBattleTurn({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (phase === "interrupted") return;
       if (event.code === "Space" || event.code === "Enter") {
         event.preventDefault();
@@ -342,6 +345,7 @@ function ClassicBattleTurn({
         press();
       }}
       role="button"
+      data-arena-key-target
       tabIndex={0}
       aria-label={`${playerName} classic battle turn`}
     >
@@ -436,6 +440,7 @@ function PrecisionBattleTurn({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (phase === "interrupted") return;
       if (event.code === "Space" || event.code === "Enter") {
         event.preventDefault();
@@ -472,6 +477,7 @@ function PrecisionBattleTurn({
         stop();
       }}
       role="button"
+      data-arena-key-target
       tabIndex={0}
       aria-label={`${playerName} precision battle turn`}
     >

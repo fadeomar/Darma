@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -55,8 +57,8 @@ const INITIAL_HUD: RunnerHud = { phase: "idle", score: 0, distance: 0, speed: 30
 function LiveStatPill({ label, valueRef, initial }: { label: string; valueRef: RefObject<HTMLParagraphElement | null>; initial: string }) {
   return (
     <div className="min-w-0 rounded-xl border border-white/10 bg-black/35 px-2 py-1.5 text-white shadow-inner shadow-black/20 backdrop-blur-sm sm:px-3 sm:py-2">
-      <p className="truncate font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
-      <p ref={valueRef} className="mt-1 truncate text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">
+      <p className="font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
+      <p ref={valueRef} className="mt-1 [overflow-wrap:anywhere] text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">
         {initial}
       </p>
     </div>
@@ -66,15 +68,16 @@ function LiveStatPill({ label, valueRef, initial }: { label: string; valueRef: R
 function StatPill({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="min-w-0 rounded-xl border border-white/10 bg-black/35 px-2 py-1.5 text-white shadow-inner shadow-black/20 backdrop-blur-sm sm:px-3 sm:py-2">
-      <p className="truncate font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
-      <p className="mt-1 truncate text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">{value}</p>
+      <p className="font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
+      <p className="mt-1 [overflow-wrap:anywhere] text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">{value}</p>
     </div>
   );
 }
 
 function Hearts({ lives }: { lives: number }) {
   return (
-    <span className="flex items-center gap-1">
+    <span className="flex flex-wrap items-center gap-1">
+      <span className="sr-only">{lives} of {MAX_LIVES} lives</span>
       {Array.from({ length: MAX_LIVES }).map((_, index) => (
         <Heart
           key={index}
@@ -243,14 +246,8 @@ export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
   // key-repeat from continually extending a slide and gives airborne Down a
   // responsive fast-fall that stops as soon as the key is released.
   useEffect(() => {
-    const isInteractiveTarget = (target: EventTarget | null) => {
-      const element = target as HTMLElement | null;
-      const tag = element?.tagName.toLowerCase();
-      return element?.isContentEditable || ["input", "textarea", "select", "button", "a"].includes(tag ?? "");
-    };
-
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (isInteractiveTarget(event.target)) return;
+      if (!ownsGameKey(event)) return;
 
       if (["Space", "ArrowUp", "KeyW"].includes(event.code)) {
         event.preventDefault();
@@ -276,7 +273,6 @@ export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
 
     const handleKeyUp = (event: KeyboardEvent) => {
       if (["ArrowDown", "KeyS"].includes(event.code)) {
-        event.preventDefault();
         downEnd();
       }
     };
@@ -395,6 +391,14 @@ export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
       </div>
 
       <div className="p-2 sm:p-3">
+        <div className="mx-auto mb-2 grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2" aria-label="Runner stats" role="group">
+          <LiveStatPill label="Score" valueRef={scoreElRef} initial="0" />
+          <StatPill label="Best" value={displayBest} />
+          <LiveStatPill label="Meters" valueRef={distanceElRef} initial="0" />
+          <LiveStatPill label="Speed" valueRef={speedElRef} initial="1.0×" />
+          <StatPill label="Lives" value={<Hearts lives={hud.lives} />} />
+        </div>
+
         <div
           className={cn(
             "relative mx-auto aspect-[2/1] w-full overflow-hidden rounded-[1.25rem] border border-amber-300/20 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.42)]",
@@ -408,14 +412,6 @@ export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
             role="img"
             onContextMenu={(event) => event.preventDefault()}
           />
-
-          <div className="pointer-events-none absolute inset-x-2 top-2 z-20 grid grid-cols-5 gap-1 sm:inset-x-3 sm:top-3 sm:gap-2">
-            <LiveStatPill label="Score" valueRef={scoreElRef} initial="0" />
-            <StatPill label="Best" value={displayBest} />
-            <LiveStatPill label="Meters" valueRef={distanceElRef} initial="0" />
-            <LiveStatPill label="Speed" valueRef={speedElRef} initial="1.0×" />
-            <StatPill label="Lives" value={<Hearts lives={hud.lives} />} />
-          </div>
 
           {overlayVisible ? (
             <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-center bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent p-3 sm:p-5">

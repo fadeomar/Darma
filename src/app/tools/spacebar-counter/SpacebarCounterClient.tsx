@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsArenaKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -322,7 +324,7 @@ export default function SpacebarCounterClient() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!isSpacebarEvent(event)) return;
+      if (!isSpacebarEvent(event) || !ownsArenaKey(event, arenaRef.current)) return;
       if (
         statusRef.current !== "running" &&
         statusRef.current !== "countdown"
@@ -610,6 +612,7 @@ export default function SpacebarCounterClient() {
                 >
                   <button
                     type="button"
+                    data-arena-key-target
                     onPointerDown={registerTap}
                     disabled={!isRunning}
                     className={cn(

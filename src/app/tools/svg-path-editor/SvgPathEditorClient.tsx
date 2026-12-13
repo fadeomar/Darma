@@ -1,5 +1,7 @@
 "use client";
 
+import { ModalDialog } from "@/components/ui/ModalDialog";
+
 import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -242,7 +244,7 @@ function ExampleCard({ example, onLoad }: { example: Example; onLoad: (path: str
   return (
     <button type="button" className="svg-editor-example-card" onClick={() => onLoad(example.path)} title={`Load: ${example.label}`}>
       <div className="svg-editor-example-preview">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d={preview} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
@@ -629,8 +631,8 @@ export default function SvgPathEditorClient() {
   // ── Keyboard shortcuts ─────────────────────────────────────────────────────
 
   const handleKeyDown = useCallback((e: globalThis.KeyboardEvent) => {
-    const tag = (e.target as HTMLElement).tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.defaultPrevented || e.isComposing || document.querySelector("dialog:modal")) return;
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
     if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); undo(); return; }
     if ((e.ctrlKey || e.metaKey) && (e.key === "y" || (e.shiftKey && e.key === "Z"))) { e.preventDefault(); redo(); return; }
     if (e.key === "Escape") { setSelected(0); setHovered(null); return; }
@@ -697,16 +699,15 @@ export default function SvgPathEditorClient() {
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
-    <main className="svg-editor-page">
+    <div className="svg-editor-page">
       {toast ? <div className="svg-editor-toast" role="status" aria-live="polite">{toast}</div> : null}
 
       {/* Shortcuts modal */}
       {showShortcuts && (
-        <div className="svg-editor-modal-backdrop" onClick={() => setShowShortcuts(false)}>
-          <div className="svg-editor-modal" onClick={(e) => e.stopPropagation()}>
+        <ModalDialog className="svg-editor-modal" aria-labelledby="svg-editor-shortcuts-title" onDismiss={() => setShowShortcuts(false)}>
             <div className="svg-editor-modal-header">
-              <strong>Keyboard shortcuts</strong>
-              <button type="button" className="svg-editor-modal-close" onClick={() => setShowShortcuts(false)}>✕</button>
+              <strong id="svg-editor-shortcuts-title">Keyboard shortcuts</strong>
+              <button type="button" className="svg-editor-modal-close" aria-label="Close keyboard shortcuts" onClick={() => setShowShortcuts(false)}>✕</button>
             </div>
             <div className="svg-editor-shortcuts-grid">
               {([
@@ -722,8 +723,7 @@ export default function SvgPathEditorClient() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
+        </ModalDialog>
       )}
 
       {/* Top bar */}
@@ -958,13 +958,13 @@ export default function SvgPathEditorClient() {
                 )
                 : savedPaths.map((s) => (
                   <div key={s.id} className="svg-editor-saved-card">
-                    <div className="svg-editor-saved-preview" onClick={() => { loadPath(s.path); setActiveTab("controls"); }}>
-                      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <button type="button" className="svg-editor-saved-preview" aria-label={`Load ${s.label || "saved path"}`} onClick={() => { loadPath(s.path); setActiveTab("controls"); }}>
+                      <svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                         <path d={s.path} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                    </div>
+                    </button>
                     <div className="svg-editor-saved-meta">
-                      <input className="svg-editor-saved-name" value={s.label} onChange={(e) => renameSaved(s.id, e.target.value)} />
+                      <input className="svg-editor-saved-name" aria-label="Saved path name" value={s.label} onChange={(e) => renameSaved(s.id, e.target.value)} />
                       <p className="svg-editor-saved-path">{s.path.slice(0, 50)}{s.path.length > 50 ? "…" : ""}</p>
                       <div className="svg-editor-saved-actions">
                         <button type="button" onClick={() => { loadPath(s.path); setActiveTab("controls"); }}>Load</button>
@@ -1165,6 +1165,6 @@ export default function SvgPathEditorClient() {
           </div>
         </aside>
       </section>
-    </main>
+    </div>
   );
 }

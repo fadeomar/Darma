@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Sky Hopper — the production player for `/games/sky-hopper`.
  *
@@ -202,8 +204,7 @@ export function SkyHopperGame({ game }: { game: GameDefinition }) {
   // Keyboard controls (window-level so the game responds without focusing the canvas).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (!ownsGameKey(event)) return;
 
       switch (event.code) {
         case "Space":

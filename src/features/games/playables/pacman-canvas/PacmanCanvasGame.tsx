@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -1268,11 +1270,7 @@ export function PacmanCanvasGame({ game }: { game: GameDefinition }) {
 
   const handleKeyboard = useCallback(
     (event: KeyboardEvent) => {
-      const tag =
-        event.target instanceof HTMLElement
-          ? event.target.tagName.toLowerCase()
-          : "";
-      if (["input", "textarea", "select"].includes(tag)) return;
+      if (!ownsGameKey(event)) return;
       const key = event.key.toLowerCase();
       if (["arrowleft", "a"].includes(key)) {
         event.preventDefault();

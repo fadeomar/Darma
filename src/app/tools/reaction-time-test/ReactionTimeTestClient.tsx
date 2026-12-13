@@ -39,6 +39,7 @@ import {
   saveChallengeHistory,
   type ChallengeModeOption,
 } from "@/features/tools/challenges";
+import { ChallengeResponsiveGrid } from "@/features/tools/challenges/ChallengeResponsiveGrid";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { downloadTextFile } from "@/features/tools/export/downloadText";
 import { ToolLayoutInteractiveChallenge } from "@/features/tools/layouts/ToolLayoutInteractiveChallenge";
@@ -666,7 +667,7 @@ export default function ReactionTimeTestClient() {
                 </div>
               ) : null}
 
-              <div className="relative z-10 flex min-h-[390px] flex-col sm:min-h-[450px]">
+              <div className="relative z-10 flex min-h-[390px] flex-col gap-6 sm:min-h-[450px]">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex flex-wrap gap-2">
                     <ChallengeStatusPill
@@ -877,7 +878,7 @@ export default function ReactionTimeTestClient() {
                   </div>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-5">
+                <ChallengeResponsiveGrid kind="metrics">
                   <ChallengeSmallMetric
                     label="Average"
                     value={
@@ -906,7 +907,7 @@ export default function ReactionTimeTestClient() {
                     label="Input"
                     value={stats.inputMethod}
                   />
-                </div>
+                </ChallengeResponsiveGrid>
               </div>
             </div>
           </ChallengeArenaChrome>
@@ -932,7 +933,7 @@ export default function ReactionTimeTestClient() {
                   <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--color-text-tertiary)]">
                     Signal delay profile
                   </p>
-                  <div className="mt-3 grid gap-2 md:grid-cols-3">
+                  <ChallengeResponsiveGrid kind="options" className="mt-3">
                     {(
                       Object.entries(REACTION_DELAY_PROFILES) as [
                         ReactionDelayProfile,
@@ -948,6 +949,7 @@ export default function ReactionTimeTestClient() {
                           status === "between"
                         }
                         onClick={() => handleDelayProfileChange(value)}
+                        aria-pressed={delayProfile === value}
                         className={cn(
                           "rounded-[var(--radius-md)] border p-3 text-left transition focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-55",
                           delayProfile === value
@@ -963,7 +965,7 @@ export default function ReactionTimeTestClient() {
                         </span>
                       </button>
                     ))}
-                  </div>
+                  </ChallengeResponsiveGrid>
                 </div>
               </div>
             </ChallengeCard>

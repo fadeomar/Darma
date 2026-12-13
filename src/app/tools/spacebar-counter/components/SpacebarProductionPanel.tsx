@@ -11,6 +11,7 @@ import {
   Upload,
 } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
+import { ChallengeResponsiveGrid } from "@/features/tools/challenges/ChallengeResponsiveGrid";
 import type {
   SpacebarAuditCheck,
   SpacebarAuditSeverity,
@@ -141,7 +142,7 @@ export function SpacebarProductionPanel({
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
+      <ChallengeResponsiveGrid kind="audit" className="mt-4">
         {checks.map((check) => {
           const meta = severityMeta[check.severity];
           const Icon = meta.icon;
@@ -165,7 +166,7 @@ export function SpacebarProductionPanel({
             </div>
           );
         })}
-      </div>
+      </ChallengeResponsiveGrid>
 
       <div className="mt-4 rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-subtle)] p-4">
         <div className="flex items-center gap-2">
@@ -181,7 +182,7 @@ export function SpacebarProductionPanel({
           JSON restores settings and saved runs. Reports and CSV include
           recorded press timings, so review them before sharing.
         </p>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+        <ChallengeResponsiveGrid kind="exports" className="mt-4">
           <Button
             variant="secondary"
             onClick={onImport}
@@ -220,7 +221,7 @@ export function SpacebarProductionPanel({
           >
             {isPacking ? "Packing…" : "ZIP pack"}
           </Button>
-        </div>
+        </ChallengeResponsiveGrid>
         {importStatus ? (
           <p
             role="status"

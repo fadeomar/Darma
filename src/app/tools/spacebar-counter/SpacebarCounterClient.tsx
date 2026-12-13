@@ -44,6 +44,7 @@ import {
   saveChallengeHistory,
   type ChallengeModeOption,
 } from "@/features/tools/challenges";
+import { ChallengeResponsiveGrid } from "@/features/tools/challenges/ChallengeResponsiveGrid";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { downloadTextFile } from "@/features/tools/export/downloadText";
 import { ToolLayoutInteractiveChallenge } from "@/features/tools/layouts/ToolLayoutInteractiveChallenge";
@@ -548,7 +549,7 @@ export default function SpacebarCounterClient() {
                 )}
               />
 
-              <div className="relative z-10 flex min-h-[390px] flex-col sm:min-h-[450px]">
+              <div className="relative z-10 flex min-h-[390px] flex-col gap-6 sm:min-h-[450px]">
                 <ChallengeProgressRail
                   value={progress}
                   label="Spacebar test progress"
@@ -612,7 +613,7 @@ export default function SpacebarCounterClient() {
                     onPointerDown={registerTap}
                     disabled={!isRunning}
                     className={cn(
-                      "relative flex min-h-28 w-full max-w-xl items-center justify-center rounded-[2rem] border border-white/60 bg-white/75 px-8 py-8 shadow-[0_26px_80px_rgba(98,68,33,0.2)] outline-none transition focus:shadow-[var(--focus-ring)] disabled:cursor-default disabled:opacity-95 dark:border-white/10 dark:bg-white/10 sm:min-h-36",
+                      "relative flex min-h-28 w-full max-w-xl items-center justify-center rounded-[2rem] border border-white/60 bg-white/75 px-3 py-8 sm:px-8 shadow-[0_26px_80px_rgba(98,68,33,0.2)] outline-none transition focus:shadow-[var(--focus-ring)] disabled:cursor-default disabled:opacity-95 dark:border-white/10 dark:bg-white/10 sm:min-h-36",
                       isRunning &&
                         "cursor-pointer active:scale-[0.98] motion-safe:hover:scale-[1.01] motion-safe:active:scale-[0.98]",
                     )}
@@ -623,10 +624,10 @@ export default function SpacebarCounterClient() {
                         isRunning && "motion-safe:animate-pulse",
                       )}
                     />
-                    <span className="relative flex items-center gap-4">
+                    <span className="relative flex min-w-0 items-center gap-2 sm:gap-4">
                       <Keyboard
                         className={cn(
-                          "h-12 w-12 text-[var(--color-primary-text-strong)] sm:h-16 sm:w-16",
+                          "h-8 w-8 shrink-0 text-[var(--color-primary-text-strong)] sm:h-16 sm:w-16",
                           isRunning && "motion-safe:animate-bounce",
                         )}
                         aria-hidden
@@ -635,7 +636,7 @@ export default function SpacebarCounterClient() {
                         <span className="block font-mono text-xs font-black uppercase tracking-[0.18em] text-[var(--color-text-tertiary)]">
                           Main key
                         </span>
-                        <span className="block text-4xl font-black tracking-[-0.06em] text-[var(--color-text-primary)] sm:text-6xl">
+                        <span className="block text-3xl font-black tracking-[-0.06em] text-[var(--color-text-primary)] sm:text-6xl">
                           SPACE
                         </span>
                       </span>
@@ -747,7 +748,7 @@ export default function SpacebarCounterClient() {
                   </div>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-5">
+                <ChallengeResponsiveGrid kind="metrics">
                   <ChallengeSmallMetric
                     label="Presses"
                     value={stats.totalPresses}
@@ -768,7 +769,7 @@ export default function SpacebarCounterClient() {
                     label="Input"
                     value={stats.inputMethod}
                   />
-                </div>
+                </ChallengeResponsiveGrid>
               </div>
             </div>
           </ChallengeArenaChrome>

@@ -605,6 +605,13 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     devices: ["desktop", "tablet", "mobile"],
     controls:
       "Click or tap anywhere in the arena to fire from the core toward that point. Use 1, 2, and 3 (or the weapon buttons) to switch weapons, and the same keys to pick an upgrade between waves. Press Enter to start or restart, and P or Esc to pause. Your best score, best wave, highest combo, and favourite weapon are saved on this device.",
+    bestExperience: [
+      { title: "Desktop", description: "Use a mouse to aim and the 1, 2, and 3 keys to switch weapons without moving your pointer." },
+      { title: "Mobile and tablet", description: "Tap and hold to fire continuously, drag to aim, and use the on-screen weapon buttons." },
+      { title: "Fullscreen", description: "Use the fullscreen control to give the arena more room when your browser supports it." },
+      { title: "Audio and comfort", description: "Adjust music and sound effects separately. Enable Reduced motion to calm visual effects." },
+      { title: "Performance", description: "Enable Performance mode on slower devices to reduce particle and glow effects." },
+    ],
     tips: [
       "Use edge flashes to identify the next threat before it enters the arena.",
       "Switch weapons based on enemy type instead of staying with one favorite.",

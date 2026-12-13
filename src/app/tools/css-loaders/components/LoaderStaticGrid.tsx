@@ -3,7 +3,7 @@ import { formatLoaderLabel } from "../loader-utils";
 import type { LoaderPreviewItem } from "../types";
 
 /**
- * Server-rendered loader strip.
+ * Server-rendered loader strip with a client-side open action.
  *
  * The interactive gallery loads previews from lazy chunks, so nothing a crawler
  * reads contains a real loader. This renders a small, honest set into the HTML
@@ -29,9 +29,11 @@ function previewStyle(loader: LoaderPreviewItem): CSSProperties | undefined {
 export default function LoaderStaticGrid({
   loaders,
   anchorPrefix,
+  onOpenLoader,
 }: {
   loaders: LoaderPreviewItem[];
   anchorPrefix: string;
+  onOpenLoader: (loader: LoaderPreviewItem) => void;
 }) {
   if (!loaders.length) return null;
 
@@ -49,6 +51,13 @@ export default function LoaderStaticGrid({
             <h3 className="truncate text-sm font-black text-[var(--color-text)]">{loader.name}</h3>
             <p className="css-loaders-card-category">{formatLoaderLabel(loader.category)}</p>
           </div>
+          <button
+            type="button"
+            className="css-loaders-static-card-action"
+            aria-label={`Customize ${loader.name}`}
+            aria-haspopup="dialog"
+            onClick={() => onOpenLoader(loader)}
+          />
         </li>
       ))}
     </ul>

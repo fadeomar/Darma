@@ -4,7 +4,7 @@
  * Audio is lazy-loaded on the first trusted interaction; missing/unsupported audio
  * remains silent rather than blocking gameplay or replaying unwanted legacy beeps.
  */
-import { AUDIO_ROOT, MAX_VOICES, MUSIC_FILE, SFX_CUES, selectVoiceToReplace } from "./neonCoreAudioCues";
+import { AUDIO_ROOT, MAX_VOICES, MUSIC_FILE, MUSIC_MAX_GAIN, MUSIC_FADE_IN, MUSIC_FADE_OUT, SFX_CUES, selectVoiceToReplace } from "./neonCoreAudioCues";
 import type { SfxId } from "./neonCoreAudioCues";
 export type { SfxId } from "./neonCoreAudioCues";
 
@@ -27,14 +27,17 @@ export type NeonAudio = {
   teardown: () => void;
 };
 
-type Voice = { source: AudioBufferSourceNode; gain: GainNode; priority: number; id: SfxId };
+type Voice = { source: AudioBufferSourceNode; gain: GainNode; filter: BiquadFilterNode; priority: number; id: SfxId };
 const clamp01 = (n: number) => Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0;
 
 function createEngine(): NeonAudio {
   let ctx: AudioContext | null = null;
   let musicGain: GainNode | null = null;
+  let duckGain: GainNode | null = null;
+  let duckUntil = 0;
   let sfxGain: GainNode | null = null;
   let music: AudioBufferSourceNode | null = null;
+  let musicEnvelope: GainNode | null = null;
   let abort: AbortController | null = null;
   let musicWanted = false;
   let suspended = false;
@@ -49,17 +52,26 @@ function createEngine(): NeonAudio {
     if (!ctx || !musicGain || !sfxGain) return;
     const t = ctx.currentTime;
     musicGain.gain.cancelScheduledValues(t);
-    musicGain.gain.setTargetAtTime(settings.music ? clamp01(settings.musicVolume) * 0.30 : 0, t, 0.02);
+    musicGain.gain.setTargetAtTime(settings.music ? clamp01(settings.musicVolume) * MUSIC_MAX_GAIN : 0, t, 0.02);
     sfxGain.gain.cancelScheduledValues(t);
     sfxGain.gain.setTargetAtTime(settings.sfx ? clamp01(settings.sfxVolume) : 0, t, 0.01);
   };
 
-  const stopMusic = () => {
+  const stopMusic = (fade = false) => {
     if (!music) return;
     const source = music;
+    const envelope = musicEnvelope;
     music = null;
+    musicEnvelope = null;
+    if (fade && ctx?.state === "running" && envelope) {
+      const now = ctx.currentTime;
+      envelope.gain.cancelScheduledValues(now);
+      envelope.gain.setTargetAtTime(0, now, MUSIC_FADE_OUT / 5);
+      try { source.stop(now + MUSIC_FADE_OUT); return; } catch { /* already stopped */ }
+    }
     try { source.stop(); } catch { /* already stopped */ }
     source.disconnect();
+    envelope?.disconnect();
   };
 
   const reconcileMusic = () => {
@@ -70,10 +82,25 @@ function createEngine(): NeonAudio {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
-    source.connect(musicGain);
-    source.onended = () => { if (music === source) music = null; source.disconnect(); };
+    const envelope = ctx.createGain();
+    const now = ctx.currentTime;
+    envelope.gain.setValueAtTime(0, now);
+    envelope.gain.linearRampToValueAtTime(1, now + MUSIC_FADE_IN);
+    source.connect(envelope);
+    envelope.connect(musicGain);
+    source.onended = () => {
+      if (music === source) { music = null; musicEnvelope = null; }
+      source.disconnect();
+      envelope.disconnect();
+    };
     music = source;
-    try { source.start(); } catch { music = null; source.disconnect(); }
+    musicEnvelope = envelope;
+    try { source.start(); } catch {
+      music = null;
+      musicEnvelope = null;
+      source.disconnect();
+      envelope.disconnect();
+    }
   };
 
   const load = (context: AudioContext, file: string) => {
@@ -118,8 +145,11 @@ function createEngine(): NeonAudio {
       compressor.connect(master);
       master.connect(context.destination);
       musicGain = context.createGain();
-      musicGain.gain.value = settings.music ? clamp01(settings.musicVolume) * 0.30 : 0;
-      musicGain.connect(compressor);
+      musicGain.gain.value = settings.music ? clamp01(settings.musicVolume) * MUSIC_MAX_GAIN : 0;
+      duckGain = context.createGain();
+      duckGain.gain.value = 1;
+      musicGain.connect(duckGain);
+      duckGain.connect(compressor);
       sfxGain = context.createGain();
       sfxGain.gain.value = settings.sfx ? clamp01(settings.sfxVolume) : 0;
       sfxGain.connect(compressor);
@@ -141,6 +171,7 @@ function createEngine(): NeonAudio {
     if (index !== -1) voices.splice(index, 1);
     voice.source.disconnect();
     voice.gain.disconnect();
+    voice.filter.disconnect();
   };
   const stopVoice = (voice: Voice) => {
     try { voice.source.stop(); } catch { /* already stopped */ }
@@ -181,6 +212,10 @@ function createEngine(): NeonAudio {
       try {
         const source = ctx.createBufferSource();
         const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = cue.lowPassHz;
+        filter.Q.value = 0.5;
         source.buffer = buffer;
         const rate = cue.priority <= 3 ? 0.97 + Math.random() * 0.06 : 1;
         source.playbackRate.value = rate;
@@ -191,20 +226,21 @@ function createEngine(): NeonAudio {
         gain.gain.linearRampToValueAtTime(cue.gain, now + Math.min(0.003, length / 4));
         gain.gain.setValueAtTime(cue.gain, now + length - fade);
         gain.gain.linearRampToValueAtTime(0, now + length);
-        source.connect(gain);
+        source.connect(filter);
+        filter.connect(gain);
         gain.connect(sfxGain);
-        const voice = { source, gain, priority: cue.priority, id };
+        const voice = { source, gain, filter, priority: cue.priority, id };
         source.onended = () => release(voice);
         source.start(now);
         source.stop(now + length);
         voices.push(voice);
         lastPlayed.set(id, now);
         lastVariant.set(id, variant);
-        if (cue.priority >= 4 && musicGain && settings.music) {
-          const level = clamp01(settings.musicVolume) * 0.30;
-          musicGain.gain.cancelScheduledValues(now);
-          musicGain.gain.setTargetAtTime(level * 0.4, now, 0.02);
-          musicGain.gain.setTargetAtTime(level, now + length, 0.08);
+        if (cue.priority >= 4 && duckGain && settings.music) {
+          duckUntil = Math.max(duckUntil, now + length);
+          duckGain.gain.cancelScheduledValues(now);
+          duckGain.gain.setTargetAtTime(0.55, now, 0.05);
+          duckGain.gain.setTargetAtTime(1, duckUntil, 0.25);
         }
       } catch { /* Audio failures never affect gameplay. */ }
     },
@@ -215,7 +251,7 @@ function createEngine(): NeonAudio {
     },
     stopMusic() {
       musicWanted = false;
-      stopMusic();
+      stopMusic(true);
     },
     suspend() {
       suspended = true;
@@ -241,6 +277,8 @@ function createEngine(): NeonAudio {
       const context = ctx;
       ctx = null;
       musicGain = null;
+      duckGain = null;
+      duckUntil = 0;
       sfxGain = null;
       if (context) void context.close().catch(() => undefined);
     },

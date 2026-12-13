@@ -250,10 +250,10 @@ export default function CssClampClient() {
 
       <PreviewSample input={input} computedValue={computedValue} />
 
-      <div className="grid gap-2 sm:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-2">
         {sampleValues.map((item) => (
           <div key={item.viewport} className="min-w-0 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-2 text-center">
-            <p className="truncate font-mono text-xs font-black text-[var(--color-text)]">{item.value}</p>
+            <p className="[overflow-wrap:anywhere] font-mono text-xs font-black text-[var(--color-text)]">{item.value}</p>
             <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-soft)]">{item.viewport}px</p>
           </div>
         ))}

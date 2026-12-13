@@ -72,7 +72,7 @@ function DashboardPreview() {
             {["Overview", "Revenue", "Users", "Settings"].map((item) => <div key={item} className="rounded-2xl bg-[var(--darma-content-surface)] px-4 py-3">{item}</div>)}
           </div>
         </aside>
-        <main className={`rounded-[1.75rem] border p-5 backdrop-blur-xl ${borderClass} ${surfaceClass}`}>
+        <div className={`rounded-[1.75rem] border p-5 backdrop-blur-xl ${borderClass} ${surfaceClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div><p className={`text-sm ${mutedClass}`}>Live dashboard</p><h2 className="text-3xl font-black">$128.4K revenue</h2></div>
             <div className="rounded-full bg-[var(--darma-content-solid)] px-4 py-2 text-sm font-bold text-[var(--darma-content-solid-text)]">Export report</div>
@@ -85,7 +85,7 @@ function DashboardPreview() {
               {[38, 62, 54, 86, 70, 92, 74, 98, 84].map((height, index) => <div key={index} className="flex-1 rounded-t-xl bg-[var(--darma-content-muted)]" style={{ height: `${height}%` }} />)}
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

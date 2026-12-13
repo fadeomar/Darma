@@ -297,7 +297,7 @@ export default function Base64Client() {
 
   return <div className="space-y-4">
     <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
-      <main className="min-w-0 space-y-4">
+      <div data-tool-primary-column className="min-w-0 space-y-4">
         <Card>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -411,7 +411,7 @@ export default function Base64Client() {
           <SummaryCard label="Profile" value={profileValue} hint={mode === "encode" ? `${activeEncodeOptions.outputKind === "data-url" ? "No" : activeEncodeOptions.lineWrap || "No"} line wrap${activeEncodeOptions.removePadding ? " · no padding" : ""}` : `${decodeResult?.detectedAlphabet ?? "neutral"} alphabet`} />
           <SummaryCard label="Production review" value={reviewCount ? `${reviewCount} flag${reviewCount === 1 ? "" : "s"}` : "Ready"} hint={`${checks.length} checks · local only`} />
         </div>
-      </main>
+      </div>
 
       <aside className="min-w-0 space-y-4">
         <Card>

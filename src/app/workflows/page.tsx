@@ -15,7 +15,7 @@ export default function WorkflowsPage() {
   const registry = getToolRegistry();
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
       <Card padding="lg" className="overflow-hidden">
         <div className="flex flex-wrap gap-2">
           <Badge variant="soft">Connected workflows</Badge>
@@ -60,6 +60,6 @@ export default function WorkflowsPage() {
           );
         })}
       </section>
-    </main>
+    </div>
   );
 }

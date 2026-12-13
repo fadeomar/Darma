@@ -3,7 +3,7 @@ import tooltips from "@/data/tooltips/index.json";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[var(--color-page-bg)] px-4 py-10 text-[var(--color-text-primary)]">
+    <div className="min-h-screen bg-[var(--color-page-bg)] px-4 py-10 text-[var(--color-text-primary)]">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
           <div className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">
@@ -19,6 +19,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

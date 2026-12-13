@@ -14,7 +14,7 @@
 
 .learn_css_grid figcaption,
 .learn_css_grid figure,
-.learn_css_grid main {
+.learn_css_grid .main {
   display: block;
 }
 
@@ -1179,7 +1179,7 @@
   grid-area: sidebar;
 }
 
-.learn_css_grid .\--gta main {
+.learn_css_grid .\--gta .vp-content {
   grid-area: content;
 }
 

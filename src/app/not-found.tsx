@@ -11,7 +11,7 @@ const suggestions = [
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-16 sm:px-6 lg:px-8">
       <Card padding="lg" className="w-full overflow-hidden">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center">
           <div>
@@ -45,6 +45,6 @@ export default function NotFound() {
           </div>
         </div>
       </Card>
-    </main>
+    </div>
   );
 }

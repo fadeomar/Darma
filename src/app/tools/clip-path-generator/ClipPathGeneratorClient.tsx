@@ -865,7 +865,7 @@ export default function ClipPathGeneratorClient() {
           />
         </aside>
 
-        <main className="order-1 min-w-0 xl:order-2">
+        <div data-tool-primary-column className="order-1 min-w-0 xl:order-2">
           <div className="mb-3 hidden items-center justify-end xl:flex">
             <Button size="sm" variant="ghost" leftIcon={<HelpCircle className="h-4 w-4" />} onClick={() => setHelpOpen(true)}>Shortcuts</Button>
           </div>
@@ -918,7 +918,7 @@ export default function ClipPathGeneratorClient() {
             <StatTile label="Valid" value={stats.isValid ? "Yes" : "No"} />
           </div>
           <div className="mt-4"><ClipPathFeedback status={status} messages={messages} /></div>
-        </main>
+        </div>
 
         <aside className="order-3 min-w-0 space-y-4 xl:order-3" aria-label="Editing and export controls">
           <div className={`${panelVisibility("points")} xl:block`}>

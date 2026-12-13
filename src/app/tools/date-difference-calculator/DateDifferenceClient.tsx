@@ -360,7 +360,7 @@ export default function DateDifferenceClient() {
           </section>
         </aside>
 
-        <main className="min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] shadow-[var(--shadow-sm)]">
+        <div data-tool-primary-column className="min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] shadow-[var(--shadow-sm)]">
           <div className="border-b border-[var(--color-border-subtle)] p-3">
             <div className="flex flex-wrap gap-1.5">
               {tabs.map((tab) => <Button key={tab.id} size="sm" variant={activeTab === tab.id ? "primary" : "secondary"} onClick={() => setActiveTab(tab.id)} leftIcon={tab.icon}>{tab.label}</Button>)}
@@ -504,7 +504,7 @@ export default function DateDifferenceClient() {
               </div>
             ) : null}
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

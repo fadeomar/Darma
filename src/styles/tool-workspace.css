@@ -93,26 +93,25 @@
   }
 }
 
-/* Legacy custom studios commonly render a result <main> before a controls
-   <aside>. Normalize that pattern globally so controls are discovered first on
-   narrow screens and remain visible beside the result on laptops. */
-[data-tool-workspace] :where(.grid):has(> main):has(> aside) > aside {
+/* Custom studios can mark their output column beside a controls aside. Keep
+   controls first on narrow screens and visible beside the output on laptops. */
+[data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) > aside {
   order: 1;
   min-width: 0;
 }
 
-[data-tool-workspace] :where(.grid):has(> main):has(> aside) > main {
+[data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) > [data-tool-primary-column] {
   order: 2;
   min-width: 0;
 }
 
-[data-tool-workspace] :where(.grid):has(> main):has(> aside) > aside > :where(section, div)[class*="rounded-"] {
+[data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) > aside > :where(section, div)[class*="rounded-"] {
   border-color: var(--color-tool-controls-border);
   background-color: var(--color-tool-controls-bg);
   box-shadow: var(--shadow-tool-controls);
 }
 
-[data-tool-workspace] :where(.grid):has(> main):has(> aside) > main > :where(section, div)[class*="rounded-"]:first-child {
+[data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) > [data-tool-primary-column] > :where(section, div)[class*="rounded-"]:first-child {
   border-color: var(--color-tool-result-border);
   background-color: var(--color-tool-result-bg);
   box-shadow: var(--shadow-tool-result);
@@ -138,12 +137,12 @@
 }
 
 @media (min-width: 1024px) {
-  [data-tool-workspace] :where(.grid):has(> main):has(> aside) {
+  [data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) {
     grid-template-columns: minmax(300px, var(--tool-controls-width)) minmax(0, 1fr) !important;
     align-items: start;
   }
 
-  [data-tool-workspace] :where(.grid):has(> main):has(> aside) > aside {
+  [data-tool-workspace] :where(.grid):has(> [data-tool-primary-column]):has(> aside) > aside {
     position: sticky;
     top: 6.75rem;
     max-height: calc(100vh - 7.75rem);

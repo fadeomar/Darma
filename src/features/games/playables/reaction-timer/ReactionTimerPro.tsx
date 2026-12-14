@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Reaction Timer Pro — the production player for `/games/reaction-timer`.
  *
@@ -262,7 +264,7 @@ export function ReactionTimerPro({ game }: { game: GameDefinition }) {
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.code === "Space" || event.code === "Enter") setLastInputMethod("keyboard");
+      if (ownsGameKey(event) && (event.code === "Space" || event.code === "Enter")) setLastInputMethod("keyboard");
     };
     window.addEventListener("pointerdown", onPointerDown, { capture: true });
     window.addEventListener("keydown", onKeyDown, { capture: true });
@@ -332,8 +334,7 @@ export function ReactionTimerPro({ game }: { game: GameDefinition }) {
   useEffect(() => {
     if (settingsOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (!ownsGameKey(event)) return;
 
       // Target Hunter is pointer/touch-first. Let focused buttons handle
       // Space/Enter natively; only intercept Esc to leave the mode (when not

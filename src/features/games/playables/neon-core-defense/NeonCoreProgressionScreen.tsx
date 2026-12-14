@@ -64,7 +64,7 @@ export function NeonCoreProgressionScreen({
   const level = levelForXp(progress.xp);
 
   return (
-    <div className="dncd-prog" role="dialog" aria-modal="true" aria-label="Progression">
+    <div className="dncd-prog">
       <div className="dncd-prog-head">
         <div className="dncd-prog-identity">
           <span className="dncd-prog-level">Lv {level.level}</span>

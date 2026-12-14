@@ -61,6 +61,7 @@ export function ReactionArena({
       tabIndex={interactive ? 0 : undefined}
       aria-label={interactive ? ariaLabel : undefined}
       aria-describedby={accessibilityHint ? descriptionId : undefined}
+      data-arena-key-target={interactive ? true : undefined}
       data-rtp-active-stage={interactive ? "true" : undefined}
       onPointerDown={
         interactive
@@ -75,6 +76,7 @@ export function ReactionArena({
         interactive
           ? (event) => {
               if (event.code !== "Space" && event.code !== "Enter") return;
+              if (event.repeat || event.nativeEvent.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
               if (isGameplayControlTarget(event.target, event.currentTarget)) return;
               event.preventDefault();
               event.stopPropagation();

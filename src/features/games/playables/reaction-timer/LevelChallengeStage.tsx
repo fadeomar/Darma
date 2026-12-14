@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Level Challenge gameplay engine (Sprint 7).
  *
@@ -560,8 +562,7 @@ export function LevelChallengeStage({
   useEffect(() => {
     if (def.mechanic !== "signal") return;
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (!ownsGameKey(event)) return;
       if (event.code === "Space" || event.code === "Enter") {
         event.preventDefault();
         handlePress(game.current.width / 2, game.current.height / 2);

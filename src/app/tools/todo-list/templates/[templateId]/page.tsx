@@ -28,7 +28,7 @@ export default async function TodoTemplateDetailPage({ params }: Props) {
   const related = SEED_TEMPLATES.filter((t) => t.category === template.category && t.id !== template.id).slice(0, 3);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <nav className="mb-6 text-sm text-[var(--color-text-secondary)]">
         <Link href="/tools/todo-list/templates" className="font-semibold text-[var(--color-accent-text)]">Templates</Link>
         <span className="mx-2">/</span>
@@ -96,6 +96,6 @@ export default async function TodoTemplateDetailPage({ params }: Props) {
           )}
         </aside>
       </section>
-    </main>
+    </div>
   );
 }

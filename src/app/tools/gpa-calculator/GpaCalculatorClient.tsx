@@ -261,7 +261,7 @@ export default function GpaCalculatorClient() {
           </details>
         </aside>
 
-        <main id="gpa-result" data-tool-region="result" className="min-w-0 scroll-mt-28 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
+        <div data-tool-primary-column id="gpa-result" data-tool-region="result" className="min-w-0 scroll-mt-28 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
           <div className="flex flex-col gap-3 border-b border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-header)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div><div className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Live result</div><h2 className="mt-1 text-lg font-black text-[var(--color-text-primary)]">Your GPA analysis</h2><p className="mt-1 text-[13px] text-[var(--color-text-secondary)]">Edit courses on the left. Semester, cumulative, and target results update immediately.</p></div>
             <div className="flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--color-tool-result-border)] bg-[var(--color-surface-raised)] p-1">
@@ -336,7 +336,7 @@ export default function GpaCalculatorClient() {
               <section className="space-y-2 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4"><div className="mb-2 flex items-center gap-2"><Download className="h-5 w-5 text-[var(--color-primary-text-strong)]" /><h3 className="text-sm font-black text-[var(--color-text-primary)]">Exports</h3></div><CopyButton text={summaryMarkdown} className="w-full">Copy summary</CopyButton><Button className="w-full" variant="secondary" onClick={() => downloadText("gpa-summary.md", summaryMarkdown, "text/markdown;charset=utf-8")} leftIcon={<Download className="h-4 w-4" />}>Markdown summary</Button><Button className="w-full" variant="secondary" onClick={() => downloadText("gpa-courses.csv", coursesCsv, "text/csv;charset=utf-8")} leftIcon={<FileSpreadsheet className="h-4 w-4" />}>Courses CSV</Button><Button className="w-full" variant="secondary" onClick={() => downloadText("gpa-report.json", reportJson, "application/json;charset=utf-8")} leftIcon={<FileJson className="h-4 w-4" />}>JSON audit report</Button><Button className="w-full" onClick={downloadPack} leftIcon={<PackageCheck className="h-4 w-4" />}>Download analysis pack</Button><div className="pt-2 text-xs leading-4 text-[var(--color-text-tertiary)]">Exports include entered grades and academic context. Review before sharing if course names are sensitive.</div></section>
             </div>
           ) : null}
-        </main>
+        </div>
       </div>
 
       <ToolMobileActions>

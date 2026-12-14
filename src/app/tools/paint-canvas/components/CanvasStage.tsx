@@ -41,7 +41,7 @@ export default function CanvasStage({ canvasRef, viewportRef, ready, status, zoo
   };
 
   return (
-    <main className="min-w-0 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 sm:p-5" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
+    <div className="min-w-0 rounded-[var(--radius-xl)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 sm:p-5" onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-secondary)]">
         <span>{ready ? status : "Preparing the browser-only editor…"}</span>
         <span className="rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] px-2.5 py-1 font-semibold">{size.width} × {size.height} · {background.mode === "transparent" ? "transparent" : "solid"} · local only</span>
@@ -74,6 +74,6 @@ export default function CanvasStage({ canvasRef, viewportRef, ready, status, zoo
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-tertiary)]"><span>Paste or drag an image directly into the workspace.</span><span>Autosave stays in this browser.</span><span>Pen pressure works automatically with supported styluses.</span><span>Ctrl/Cmd+Z undo</span></div>
-    </main>
+    </div>
   );
 }

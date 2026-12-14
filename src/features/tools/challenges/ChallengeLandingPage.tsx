@@ -365,7 +365,7 @@ export function ChallengeLandingPage({ tools }: { tools: ToolDefinition[] }) {
   };
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -541,6 +541,6 @@ export function ChallengeLandingPage({ tools }: { tools: ToolDefinition[] }) {
         </div>
         <ToolGrid tools={challengeTools} />
       </section>
-    </main>
+    </div>
   );
 }

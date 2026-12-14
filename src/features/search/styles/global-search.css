@@ -1,4 +1,6 @@
-.global-search-overlay {
+.global-search-panel::backdrop {
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(4px);
   animation: global-search-fade 160ms ease-out both;
 }
 
@@ -29,7 +31,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .global-search-overlay,
+  .global-search-panel::backdrop,
   .global-search-panel {
     animation: none;
   }

@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import { useEffect } from "react";
 import { actionForKey } from "./tetrisEngine";
 import { NextPreview } from "./NextPreview";
@@ -44,13 +46,7 @@ export function TetrisRunner({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
-      ) {
-        return;
-      }
+      if (!ownsGameKey(event)) return;
 
       const action = actionForKey(event.code);
       if (!action) return;

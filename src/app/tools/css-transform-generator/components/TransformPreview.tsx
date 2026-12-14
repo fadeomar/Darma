@@ -144,7 +144,7 @@ export function TransformPreview({ state, onPatch, onLoadPreset }: { state: Tran
               <div className="text-xs text-[var(--color-text-tertiary)]">Start from a visual transform preset, then fine-tune it.</div>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] gap-2">
             {visiblePresets.map((preset) => (
               <PresetCard key={preset.id} preset={preset} selected={state.presetId === preset.id} onSelect={() => onLoadPreset(preset)} />
             ))}

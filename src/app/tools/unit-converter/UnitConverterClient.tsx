@@ -310,7 +310,7 @@ export default function UnitConverterClient() {
           </section>
         </aside>
 
-        <main id="unit-result" data-tool-region="result" className="order-2 min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
+        <div data-tool-primary-column id="unit-result" data-tool-region="result" className="order-2 min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
           <div className="border-b border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-header)] p-3">
             <div className="mb-2 flex items-center justify-between gap-3">
               <div><div className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-tool-result-accent)]">Live result</div><h2 className="mt-1 text-base font-black text-[var(--color-text-primary)]">Unit conversion workspace</h2></div>
@@ -457,7 +457,7 @@ export default function UnitConverterClient() {
               </div>
             ) : null}
           </div>
-        </main>
+        </div>
       </div>
 
       <ToolMobileActions

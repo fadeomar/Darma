@@ -475,12 +475,12 @@ export default function TimezoneConverterClient() {
 
       <section className="rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-3 shadow-[var(--shadow-sm)]">
         <div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-[var(--color-primary-text-strong)]" /><h2 className="text-xs font-black text-[var(--color-text-primary)]">Practical presets</h2></div>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-6">
+        <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2">
           {(showAllPresets ? TIMEZONE_PRESETS : TIMEZONE_PRESETS.slice(0, 6)).map((preset) => (
             <button key={preset.id} type="button" onClick={() => applyPreset(preset.id)} className="min-w-0 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-2.5 text-left transition hover:border-[var(--color-primary-border)] hover:bg-[var(--color-primary-soft)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]">
               <span className="text-base" aria-hidden>{preset.icon}</span>
-              <span className="mt-1 block truncate text-xs font-bold text-[var(--color-text-primary)]">{preset.label}</span>
-              <span className="mt-0.5 block line-clamp-2 text-xs leading-4 text-[var(--color-text-tertiary)]">{preset.description}</span>
+              <span className="mt-1 block text-xs font-bold text-[var(--color-text-primary)]">{preset.label}</span>
+              <span className="mt-0.5 block text-xs leading-4 text-[var(--color-text-tertiary)]">{preset.description}</span>
             </button>
           ))}
         </div>

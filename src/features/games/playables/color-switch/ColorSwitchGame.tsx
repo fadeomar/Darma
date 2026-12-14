@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -949,6 +951,7 @@ export function ColorSwitchGame({ game }: { game: GameDefinition }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if ([" ", "ArrowUp", "w", "W"].includes(event.key)) {
         event.preventDefault();
         jump();

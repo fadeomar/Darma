@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { ArrowLeft, CalendarClock, Copy, Crosshair, RotateCcw, Timer, Zap } from "lucide-react";
 import { Badge, Button } from "@/components/ui";
@@ -498,6 +500,7 @@ export function DailyChallengeView({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (event.key === "Escape") {
         if (typeof document !== "undefined" && document.fullscreenElement) return;
         event.preventDefault();

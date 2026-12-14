@@ -18,7 +18,7 @@ export default function CollectionsPage() {
   const coreCollections = getCollectionCoreEntities();
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-10 lg:py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-10 lg:py-14 sm:px-6 lg:px-8">
       <section className="collection-framework-card collection-accent-violet rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-6 shadow-[var(--shadow-card)] sm:p-8">
         <div className="max-w-3xl">
           <div className="mb-4 flex flex-wrap gap-2">
@@ -150,6 +150,6 @@ export default function CollectionsPage() {
           </div>
         </Card>
       </section>
-    </main>
+    </div>
   );
 }

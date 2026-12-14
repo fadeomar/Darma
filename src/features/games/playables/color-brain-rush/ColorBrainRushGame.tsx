@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -452,6 +454,7 @@ export function ColorBrainRushGame({ game }: { game: GameDefinition }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (phase !== "playing") return;
       const number = Number(event.key);
       if (!Number.isNaN(number) && number >= 1 && number <= config.colors.length) {

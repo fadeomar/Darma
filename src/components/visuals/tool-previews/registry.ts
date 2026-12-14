@@ -378,6 +378,15 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
   },
 
   /* -------------------------------------------------------------- color */
+  "contrast-checker": {
+    family: "color",
+    swatches: ["#000000", "#ffffff"],
+    rows: [
+      { label: "Text", value: "#000000" },
+      { label: "Background", value: "#FFFFFF" },
+    ],
+    verdict: { text: "WCAG AA and AAA", tone: "ok", ratio: "21:1" },
+  },
   "color-converter": {
     family: "color",
     swatches: ["#ff6a3d", "#f7c948", "#2dd4bf"],

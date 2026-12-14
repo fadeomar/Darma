@@ -68,7 +68,7 @@ export default function ElementPreviewShell({ element }: Props) {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--color-page-bg)]">
+    <div className="min-h-screen bg-[var(--color-page-bg)]">
       <header className="sticky top-0 z-10 border-b border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] backdrop-blur">
         <div className="mx-auto flex max-w-[var(--container-wide)] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6 lg:px-8">
           <BackButton />
@@ -126,6 +126,6 @@ export default function ElementPreviewShell({ element }: Props) {
 
         <ElementSidebar element={element} />
       </div>
-    </main>
+    </div>
   );
 }

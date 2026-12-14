@@ -232,7 +232,7 @@ export default function SlugGeneratorClient() {
           </section>
         </aside>
 
-        <main className="min-w-0 space-y-4">
+        <div data-tool-primary-column className="min-w-0 space-y-4">
           <section className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] shadow-[var(--shadow-sm)]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] px-4 py-3">
               <div><h2 className="text-sm font-black text-[var(--color-text-primary)]">Generated route workspace</h2><p className="text-xs text-[var(--color-text-tertiary)]">Inspect every route before exporting it to a CMS or router.</p></div>
@@ -286,7 +286,7 @@ export default function SlugGeneratorClient() {
               </div>
             ) : null}
           </section>
-        </main>
+        </div>
       </div>
     </div>
   );

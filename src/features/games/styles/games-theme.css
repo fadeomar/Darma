@@ -9367,13 +9367,15 @@ html.rtp-gameplay-active body {
 
 /* Progression screen ------------------------------------------------------- */
 .dncd-prog-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding: clamp(0.5rem, 2vw, 1.25rem);
+  width: min(60rem, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.dncd-prog-scrim::backdrop {
   background: rgba(4, 3, 10, 0.82);
   backdrop-filter: blur(8px);
 }
@@ -9382,7 +9384,7 @@ html.rtp-gameplay-active body {
   display: flex;
   flex-direction: column;
   width: min(100%, 60rem);
-  max-height: 100%;
+  max-height: calc(100dvh - 1rem);
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(125, 211, 252, 0.24);
@@ -9862,7 +9864,7 @@ html.rtp-gameplay-active body {
 
 /* Settings panel ----------------------------------------------------------- */
 .dncd-settings-scrim {
-  align-items: center;
+  width: min(34rem, calc(100% - 1rem));
 }
 
 .dncd-settings {
@@ -9870,7 +9872,7 @@ html.rtp-gameplay-active body {
   flex-direction: column;
   width: min(100%, 34rem);
   min-height: 0;
-  max-height: min(100%, calc(100dvh - 6rem));
+  max-height: calc(100dvh - 1rem);
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(125, 211, 252, 0.24);
@@ -10263,6 +10265,11 @@ html.rtp-gameplay-active body {
   outline: none;
 }
 
+.darma-game-experience__player:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .darma-game-onboarding {
   position: absolute;
   z-index: 28;
@@ -10645,12 +10652,6 @@ html.rtp-gameplay-active body {
 .dncd-stage button:focus-visible,
 .dncd-prog-scrim button:focus-visible {
   outline-color: #7dd3fc;
-}
-
-@media (max-width: 767px), (max-height: 600px) {
-  .dncd-settings-scrim {
-    align-items: flex-start;
-  }
 }
 
 .darma-game-experience__history > span {

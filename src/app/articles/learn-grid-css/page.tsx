@@ -46,7 +46,7 @@ export default function Learn_CSS_Grid() {
           </p>
         </div>
       </section>
-      <main className="main" role="main">
+      <div className="main">
         <div itemProp="articleBody">
           <section id="table-of-contents" className="section">
             <header className="ex__header mb--0">
@@ -1540,7 +1540,7 @@ export default function Learn_CSS_Grid() {
               <div className="vp" style={{ minHeight: "17.4rem" }}>
                 <div className="vp__example --gta">
                   <header className="vp-item bc--teal">header</header>
-                  <main className="vp-item">content</main>
+                  <div className="vp-item vp-content">content</div>
                   <footer className="vp-item bc--purple">footer</footer>
                 </div>
               </div>
@@ -1562,7 +1562,7 @@ export default function Learn_CSS_Grid() {
               <div className="vp" style={{ minHeight: "17.4rem" }}>
                 <div className="vp__example --gta">
                   <header className="vp-item bc--teal">header</header>
-                  <main className="vp-item">content</main>
+                  <div className="vp-item vp-content">content</div>
                   <aside className="vp-item bc--deep-orange">sidebar</aside>
                   <footer className="vp-item bc--purple">footer</footer>
                 </div>
@@ -1935,7 +1935,7 @@ export default function Learn_CSS_Grid() {
                   <div className="vp-item bc--teal vp-item--implicit-grid-line-names">
                     header
                   </div>
-                  <main className="vp-item">content</main>
+                  <div className="vp-item vp-content">content</div>
                   <aside className="vp-item">sidebar</aside>
                   <footer className="vp-item">footer</footer>
                 </div>
@@ -2045,7 +2045,7 @@ export default function Learn_CSS_Grid() {
                   <div className="vp-item vp-item--implicit-grid-line-names">
                     header
                   </div>
-                  <main className="vp-item">content</main>
+                  <div className="vp-item vp-content">content</div>
                   <aside className="vp-item">sidebar</aside>
                   <footer className="vp-item">footer</footer>
                   <div className="vp-item vp-item--overlay">overlay</div>
@@ -3058,7 +3058,7 @@ export default function Learn_CSS_Grid() {
       </p> */}
           </div>
         </section>
-      </main>
+      </div>
       <footer className="footer" role="contentinfo">
         <div className="footer__info">
           <b>Learn CSS Grid</b>

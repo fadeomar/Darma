@@ -1,5 +1,7 @@
 "use client";
 
+import { keyboardControl, ownsArenaKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -405,7 +407,7 @@ export default function ReactionTimeTestClient() {
         ["countdown", "waiting", "ready", "between", "false-start"].includes(
           statusRef.current,
         ) && isReactionKey(event);
-      if (!shouldCapture) return;
+      if (!shouldCapture || !ownsArenaKey(event, arenaRef.current)) return;
 
       event.preventDefault();
       if (event.repeat) return;
@@ -419,7 +421,7 @@ export default function ReactionTimeTestClient() {
   const registerPointer = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       if (!["waiting", "ready"].includes(statusRef.current)) return;
-      if (!event.isPrimary) return;
+      if (!event.isPrimary || (event.target instanceof Element && keyboardControl(event.target))) return;
 
       event.preventDefault();
       recordReaction(pointerSource(event.pointerType));

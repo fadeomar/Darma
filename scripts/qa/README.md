@@ -1,0 +1,22 @@
+# Browser QA
+
+Use an isolated local server and the public Explore JSON source.
+
+```bash
+npm ci
+npx playwright install chromium
+EXPLORER_CONTENT_SOURCE=json npm run dev -- --hostname 127.0.0.1 --port 3100
+```
+
+Run from the repository root in a second terminal with access to that server.
+
+```bash
+QA_OUTPUT=/tmp/darma-audit npm run qa:browser
+QA_OUTPUT=/tmp/darma-regressions QA_PHASE=after npm run qa:regressions
+```
+
+The audit combines the local sitemap, filesystem routes, published Explore records and links discovered in the browser. It covers 1440 × 900 and 375 × 812 in light and dark with reduced-motion preference. The JSONL records each navigation separately. The default-state checks flag document overflow, clipped button candidates, main landmark count, console errors and automated axe violations. A flagged entry requires review. Passing these checks covers only the measured default state.
+
+Set `QA_SITEMAP` to a saved public sitemap to supplement the local inventory. Use `QA_FILTER` or `QA_CASE` with a regular expression for focused reruns. Set `QA_ORIGIN` for another loopback port, `QA_CHROMIUM` for an installed Chromium executable, and `QA_PHASE=before` against a clean baseline server for paired evidence. The Playwright scripts exit nonzero on a failed check. The audit writes its manifest and findings to the output directory, and the regression script writes scenario screenshots and JSON results.
+
+Run `QA_OUTPUT=/tmp/darma-primitives npm run qa:primitives` for a self-contained browser fixture of arena key ownership and short/long modal behaviors. This command starts a loopback fixture server and shuts it down on completion.

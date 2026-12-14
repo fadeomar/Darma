@@ -1,5 +1,7 @@
 "use client";
 
+import { ModalDialog } from "@/components/ui/ModalDialog";
+
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import {
   ChevronDown,
@@ -668,7 +670,7 @@ export default function CssGradientGeneratorClient() {
 
         </aside>
 
-        <main data-tool-region="preview" className="gs-center-panel">
+        <div data-tool-primary-column data-tool-region="preview" className="gs-center-panel">
           <section className={centerPane === "preview" ? "gs-preview-panel is-active" : "gs-preview-panel"}>
             <div className="gs-preview-toolbar">
               <div className="gs-preview-heading">
@@ -747,12 +749,12 @@ export default function CssGradientGeneratorClient() {
               <CodeBlock label="Design token JSON" code={tokenJsonSnippet} onCopy={() => copyText("json", tokenJsonSnippet)} />
             </div>
           </section>
-        </main>
+        </div>
 
         <aside data-tool-region="controls" className="gs-right-panel">
           <div className="gs-menu-bar">
-            <button className="gs-global-action-shell" type="button">
-              <SlidersHorizontal size={21} />
+            <div className="gs-global-action-shell">
+              <SlidersHorizontal size={21} aria-hidden="true" />
               <select aria-label="Global Actions" defaultValue="" onChange={(event) => { handleGlobalAction(event.target.value); event.target.value = ""; }}>
                 <option value="" disabled>
                   Global Actions
@@ -763,8 +765,8 @@ export default function CssGradientGeneratorClient() {
                 <option>Copy classic CSS</option>
                 <option>Random gradient</option>
               </select>
-              <ChevronDown size={15} />
-            </button>
+              <ChevronDown size={15} aria-hidden="true" />
+            </div>
           </div>
 
           <details className="gs-disclosure gs-summary-panel">
@@ -904,15 +906,14 @@ export default function CssGradientGeneratorClient() {
       </div>
 
       {showImport ? (
-        <div className="gs-dialog-backdrop" role="presentation" onClick={() => setShowImport(false)}>
-          <dialog className="gs-import-dialog" open onClick={(event) => event.stopPropagation()}>
+        <ModalDialog className="gs-import-dialog" aria-labelledby="gs-import-title" onDismiss={() => setShowImport(false)} initialFocus="textarea">
             <button className="gs-dialog-close" type="button" onClick={() => setShowImport(false)} aria-label="Close import dialog">
               <X size={18} />
             </button>
-            <h2>Import CSS gradient</h2>
+            <h2 id="gs-import-title">Import CSS gradient</h2>
             <p>Paste a linear, radial, conic, or multi-background gradient. It will be converted into editable layers.</p>
-            <textarea value={importValue} onChange={(event) => setImportValue(event.target.value)} placeholder="linear-gradient(to right in oklab, oklch(70% .5 340), oklch(90% .5 200))" />
-            {importError ? <p className="gs-import-error">{importError}</p> : null}
+            <textarea aria-label="CSS gradient" aria-describedby={importError ? "gs-import-error" : undefined} aria-invalid={Boolean(importError)} value={importValue} onChange={(event) => setImportValue(event.target.value)} placeholder="linear-gradient(to right in oklab, oklch(70% .5 340), oklch(90% .5 200))" />
+            {importError ? <p className="gs-import-error" id="gs-import-error" role="alert">{importError}</p> : null}
             <div className="gs-dialog-actions">
               <button type="button" onClick={() => setShowImport(false)}>
                 Cancel
@@ -921,8 +922,7 @@ export default function CssGradientGeneratorClient() {
                 <Upload size={16} /> Import gradient
               </button>
             </div>
-          </dialog>
-        </div>
+        </ModalDialog>
       ) : null}
 
       {copied ? <div className="gs-toast">Copied {copied} CSS</div> : null}
@@ -936,7 +936,7 @@ export default function CssGradientGeneratorClient() {
           --gs-surface-4: #c9ced4;
           --gs-text-1: #0e1116;
           --gs-text-2: #565d66;
-          --gs-text-3: #8a929d;
+          --gs-text-3: #4e5661;
           --gs-line: rgba(15, 23, 42, 0.12);
           --gs-shadow: 0 18px 55px rgba(15, 23, 42, 0.18);
           --gs-radius: 22px;
@@ -1253,7 +1253,7 @@ export default function CssGradientGeneratorClient() {
         .gs-builder select,
         .gs-color-text-field,
         .gs-number-input input,
-        .gs-dialog-backdrop textarea {
+        .gs-import-dialog textarea {
           border: 1px solid var(--gs-line);
           border-radius: 9px;
           background: var(--gs-surface-3);
@@ -1757,6 +1757,11 @@ export default function CssGradientGeneratorClient() {
           color: var(--gs-text-2);
         }
 
+        .gs-global-action-shell:has(select:focus-visible) {
+          outline: 2px solid var(--color-primary);
+          outline-offset: 3px;
+        }
+
         .gs-global-action-shell select {
           position: absolute;
           inset: 0;
@@ -1982,12 +1987,7 @@ export default function CssGradientGeneratorClient() {
           cursor: pointer;
         }
 
-        .gs-dialog-backdrop {
-          position: fixed;
-          inset: 0;
-          z-index: 80;
-          display: grid;
-          place-items: center;
+        .gs-import-dialog::backdrop {
           background: rgba(15, 23, 42, 0.58);
           backdrop-filter: blur(12px);
         }
@@ -1995,6 +1995,8 @@ export default function CssGradientGeneratorClient() {
         .gs-import-dialog {
           position: relative;
           width: min(680px, calc(100vw - 32px));
+          max-height: calc(100dvh - 32px);
+          overflow: auto;
           border: 0;
           border-radius: 22px;
           background: var(--gs-surface-3);

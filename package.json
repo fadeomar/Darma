@@ -48,6 +48,7 @@
     "ui:motion:audit": "node scripts/ui/audit-visual-experience.mjs",
     "qa:browser": "node scripts/qa/browser-audit.mjs",
     "qa:regressions": "node scripts/qa/browser-regressions.mjs",
+    "qa:explore-collection": "node scripts/qa/explore-collection.mjs",
     "qa:primitives": "node scripts/qa/primitives.mjs"
   },
   "dependencies": {

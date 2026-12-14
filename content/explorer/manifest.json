@@ -3,9 +3,9 @@
   "exportedAt": "2026-07-21T13:38:23.618Z",
   "source": "neon-postgresql",
   "table": "public.\"Element\"",
-  "total": 778,
+  "total": 784,
   "counts": {
-    "publicApproved": 64,
+    "publicApproved": 70,
     "pending": 705,
     "deleted": 9,
     "reviewedAndDeleted": 0
@@ -8568,7 +8568,73 @@
       "updatedAt": "2026-01-26T09:30:45.159",
       "title": "Blooming Flower Animation with HTML, CSS & JavaScript | Click to Bloom Effect",
       "checksum": "sha256:02e3008827368d5db2b2a1213b997cac2d9c999b563f7d3593e9e3710fbde6cd"
+    },
+    {
+      "id": "javascript-code-quiz",
+      "slug": null,
+      "filename": "items/javascript-code-quiz.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "JavaScript Code Quiz",
+      "checksum": "sha256:949eb501250f948617ba17e31c25e6a16876d03d4a64b93fad0bb37574d390d7"
+    },
+    {
+      "id": "personal-book-manager",
+      "slug": null,
+      "filename": "items/personal-book-manager.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "Personal Book Manager",
+      "checksum": "sha256:926563edc14f5e67c4c51fe8dff4ed91a7280b90435db37185c35b4ca63f214b"
+    },
+    {
+      "id": "hangman-word-challenge",
+      "slug": null,
+      "filename": "items/hangman-word-challenge.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "Hangman: Word Challenge",
+      "checksum": "sha256:c5fa51e52e097f9c0fe180040df12a22751b9e1e40ad57be6275bc526525efac"
+    },
+    {
+      "id": "math-buddy-practice",
+      "slug": null,
+      "filename": "items/math-buddy-practice.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "Math Buddy",
+      "checksum": "sha256:b463df78e1acb6d31b9e5728ec69f2b021d12ff9d7af11ffa7aa8ee30a5386db"
+    },
+    {
+      "id": "daily-checklist-planner",
+      "slug": null,
+      "filename": "items/daily-checklist-planner.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "Daily Checklist Planner",
+      "checksum": "sha256:6ee4cd0b056421e571a0d4d6fa9c14ad607bfb09a4a9b5cc1286417414fac307"
+    },
+    {
+      "id": "math-playground-explorer",
+      "slug": null,
+      "filename": "items/math-playground-explorer.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-14T17:00:00.000",
+      "updatedAt": "2026-12-14T17:00:00.000",
+      "title": "Math Playground",
+      "checksum": "sha256:31931b4b032fe66590e8d6c3d85a896ccb8dea92455a6399dfdd9ad938320aa4"
     }
   ],
-  "contentUpdatedAt": "2026-07-23T16:32:27.067Z"
+  "contentUpdatedAt": "2026-12-14T15:09:35.774Z"
 }

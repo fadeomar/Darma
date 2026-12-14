@@ -51,6 +51,7 @@ export default function Editor({
   previewMode = false,
 }: EditorProps) {
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit.configure({
         bulletList: { HTMLAttributes: { class: "list-disc pl-6" } },

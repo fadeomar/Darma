@@ -159,6 +159,19 @@ describe("ElementWriteService", () => {
     });
     expect(updated.createdAt).toBe(createdAt);
     expect(updated.updatedAt).toEqual(new Date("2026-04-02T00:00:00Z"));
+
+    await expect(service.update("one", {
+      title: "Revised published title",
+      slug: "new-title",
+    })).resolves.toMatchObject({ slug: "new-title", title: "Revised published title" });
+
+    await expect(service.update("one", {
+      title: "Another revision",
+    })).resolves.toMatchObject({ slug: "new-title" });
+
+    await expect(service.update("one", {
+      slug: "intentional-slug-change",
+    })).resolves.toMatchObject({ slug: "intentional-slug-change" });
   });
 
   it("preserves an explicitly supplied slug when the title is unchanged", async () => {

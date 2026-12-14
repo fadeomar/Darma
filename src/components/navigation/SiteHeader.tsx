@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -94,6 +95,7 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const atlasRef = useRef<HTMLDivElement | null>(null);
   const mobileRef = useRef<HTMLDivElement | null>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
   const mobileButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileCloseRef = useRef<HTMLButtonElement | null>(null);
 
@@ -131,9 +133,9 @@ export default function SiteHeader() {
     mobileCloseRef.current?.focus();
 
     const trapFocus = (event: KeyboardEvent) => {
-      if (event.key !== "Tab" || !mobileRef.current) return;
+      if (event.key !== "Tab" || !mobileDrawerRef.current) return;
       const focusable = Array.from(
-        mobileRef.current.querySelectorAll<HTMLElement>(
+        mobileDrawerRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
       ).filter((element) => !element.hasAttribute("hidden"));
@@ -267,10 +269,10 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {mobileOpen ? (
+      {mobileOpen ? createPortal(
         <div ref={mobileRef}>
           <button data-mobile-backdrop type="button" tabIndex={-1} className="darma-mobile-backdrop" aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />
-          <div data-mobile-drawer className="darma-mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <div ref={mobileDrawerRef} data-mobile-drawer className="darma-mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)] p-4 backdrop-blur-xl">
               <Link href="/" className="flex items-center gap-3"><span className="darma-brand-mark">D</span><span className="font-black text-[var(--color-text-primary)]">Darma</span></Link>
               <button ref={mobileCloseRef} type="button" onClick={() => setMobileOpen(false)} className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)]" aria-label="Close navigation menu"><X className="h-5 w-5" aria-hidden /></button>
@@ -294,7 +296,8 @@ export default function SiteHeader() {
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </header>
   );

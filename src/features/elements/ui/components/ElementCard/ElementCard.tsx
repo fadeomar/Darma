@@ -19,6 +19,7 @@ function ElementCardBase({
   formatDate,
   truncateText,
 }: ElementCardProps) {
+  const elementTitle = element.title?.trim() || "project";
   const iframeContent = buildElementPreviewDoc({
     html: element.html,
     css: element.css,
@@ -46,6 +47,7 @@ function ElementCardBase({
     <div className="card-container">
       <div className="card-media">
         <iframe
+          title={`${elementTitle} demo`}
           srcDoc={iframeContent}
           className="card-iframe"
           sandbox="allow-forms allow-scripts"
@@ -57,6 +59,7 @@ function ElementCardBase({
               href={previewHref}
               onClick={handlePreviewClick}
               className="preview-link"
+              aria-label={`Preview ${elementTitle}`}
             >
               ↗ Preview
             </Link>

@@ -63,7 +63,10 @@ export class ElementWriteService {
     }
     if (input.reviewed !== undefined) changes.reviewed = input.reviewed;
 
-    if (typeof input.title === "string" && input.title.trim().length > 0) {
+    if (existing.reviewed && existing.slug) {
+      // Keep published URLs stable during title edits.
+      if (input.slug !== undefined && input.slug !== existing.slug) changes.slug = input.slug;
+    } else if (typeof input.title === "string" && input.title.trim().length > 0) {
       changes.slug = await this.makeUniqueSlug(slugify(input.title), id);
     } else if (input.slug !== undefined) {
       // Preserve the previous API behavior for an explicitly supplied slug.

@@ -11,12 +11,22 @@ await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.QA_CHROMIUM });
 const results = [];
 
-async function check(id, route, run, viewport = { width: 375, height: 812 }) {
+async function check(id, route, run, viewport = { width: 375, height: 812 }, { verifyHydration = false } = {}) {
   if (process.env.QA_CASE && !new RegExp(process.env.QA_CASE).test(id)) return;
   const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
   await context.addCookies([{ name: "theme", value: "light", url: origin.href }]);
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
+  const hydrationErrors = [];
+  if (verifyHydration) {
+    const record = (message) => {
+      if (/hydration failed|hydration mismatch|SSR has been detected/i.test(message)) hydrationErrors.push(message);
+    };
+    page.on("pageerror", (error) => record(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") record(message.text());
+    });
+  }
   const result = { id, route, phase, viewport, theme: "light", browser: browser.version(), at: new Date().toISOString() };
   const screenshot = async (state) => {
     const filename = `${id}__${route.replaceAll("/", "-").slice(1) || "home"}__${viewport.width}x${viewport.height}__light__${state}__${phase}.png`;
@@ -28,6 +38,7 @@ async function check(id, route, run, viewport = { width: 375, height: 812 }) {
     assert.equal(response.status(), 200);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     Object.assign(result, await run(page, screenshot));
+    assert.deepEqual(hydrationErrors, []);
     result.status = "PASS";
   } catch (error) {
     result.status = "FAIL";
@@ -77,9 +88,21 @@ try {
     assert.equal(await active(page, opener), true);
     await opener.press("Enter");
     await search.fill("contrast checker");
+    await screenshot("exact-match-query");
     await search.press("Enter");
     await page.waitForURL("**/tools/contrast-checker");
   }, { width: 1440, height: 900 });
+
+  await check("QA-001-escape", "/", async (page, screenshot) => {
+    const opener = page.getByRole("button", { name: "Open Darma command palette" });
+    await opener.click();
+    const search = page.getByRole("searchbox", { name: "Search Darma" });
+    await search.fill("contrast checker");
+    await search.press("Escape");
+    await screenshot("first-escape");
+    assert.equal(await page.getByRole("dialog").isHidden(), true);
+    assert.equal(await active(page, opener), true);
+  });
 
   await check("QA-002", "/games/neon-core-defense", async (page, screenshot) => {
     const settings = page.getByRole("button", { name: "Settings", exact: true });
@@ -158,7 +181,7 @@ try {
   });
 
   await check("QA-017", "/tools/percentage-calculator", async (page, screenshot) => {
-    await page.getByRole("button", { name: "Scenarios", exact: true }).or(page.getByRole("tab", { name: "Scenarios", exact: true })).click();
+    await page.getByRole("button", { name: "What-if table", exact: true }).click();
     const grid = page.getByRole("heading", { name: /^What if/ }).locator("xpath=../following-sibling::div").first();
     await grid.scrollIntoViewIfNeeded();
     await screenshot("scenario-values");
@@ -170,8 +193,67 @@ try {
     assert.equal(result.overflow.length, 5);
     assert.ok(result.overflow.every((pixels) => pixels <= 1), JSON.stringify(result));
     assert.ok(result.columns < 5, JSON.stringify(result));
+    assert.equal(await page.getByRole("table").getByRole("row").count(), 6);
     return result;
   }, { width: 320, height: 640 });
+
+  for (const width of [320, 1024, 1280]) {
+    await check(`QA-020-${width}`, "/tools/app-screenshot-mockup-generator", async (page, screenshot) => {
+      const summary = page.locator("summary").filter({ hasText: "Developer handoff & QA", visible: true });
+      await summary.click();
+      const cards = summary.locator("xpath=..").getByText("Campaign checks before final export", { exact: true })
+        .locator("xpath=../../following-sibling::div").first();
+      await cards.scrollIntoViewIfNeeded();
+      await screenshot("campaign-checks");
+      assert.equal(await cards.getByText("Upload a final screenshot before campaign export.").isVisible(), true);
+      assert.equal(await cards.locator(":scope > div").count(), 5);
+      assert.ok(await cards.locator("p").evaluateAll((nodes) => nodes.every(
+        (node) => node.scrollWidth <= node.clientWidth + 1 && node.scrollHeight <= node.clientHeight + 1,
+      )));
+    }, { width, height: 812 });
+  }
+
+  for (const width of [320, 375, 1440]) {
+    await check(`QA-021-${width}`, "/games/endless-runner", async (page, screenshot) => {
+      const start = page.getByRole("button", { name: "Start run", exact: true });
+      await page.locator('button:enabled').and(start).waitFor();
+      const enter = page.getByRole("button", { name: "Enter game" });
+      if (await enter.isVisible()) await enter.click();
+      const stats = page.getByRole("group", { name: "Runner stats" });
+      const arena = page.getByRole("img", { name: "Endless Runner game" });
+      const checkPlacement = async () => {
+        const statsBox = await stats.boundingBox();
+        const arenaBox = await arena.boundingBox();
+        assert.ok(statsBox && arenaBox && statsBox.y + statsBox.height <= arenaBox.y);
+        assert.ok(await stats.locator(":scope > div").evaluateAll((nodes) => nodes.length === 5 && nodes.every(
+          (node) => node.scrollWidth <= node.clientWidth + 1,
+        )));
+      };
+      await stats.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      await screenshot("runner-hud");
+      await checkPlacement();
+      await page.getByRole("button", { name: "Open focus mode" }).click();
+      await checkPlacement();
+      await page.getByRole("button", { name: "Exit focus mode" }).click();
+      await start.click();
+      await page.getByText("Running", { exact: true }).waitFor();
+    }, { width, height: 812 }, { verifyHydration: true });
+  }
+
+  for (const [slug, title] of [
+    ["animated-geometric-grid-with-color-transitions", "Animated Geometric Grid Background"],
+    ["seamless-animated-gradient-text-fill-with-svg", "Animated SVG Gradient Text Fill"],
+  ]) {
+    await check(`QA-028-${slug}`, `/elements/${slug}`, async (page, screenshot) => {
+      const canonicalPath = `/elements/${title.toLowerCase().replaceAll(" ", "-")}`;
+      assert.equal(new URL(page.url()).pathname, canonicalPath);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      assert.equal(new URL(canonical).pathname, canonicalPath);
+      await page.getByRole("heading", { name: title, exact: true }).waitFor();
+      await page.locator(".tiptap").waitFor();
+      await screenshot("canonical-element");
+    }, undefined, { verifyHydration: true });
+  }
   await check("QA-024", "/tools/css-gradient-generator", async (page) => {
     const control = page.getByRole("combobox", { name: "Global Actions" });
     await control.waitFor();

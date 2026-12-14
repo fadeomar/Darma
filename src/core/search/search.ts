@@ -49,6 +49,11 @@ export const rankCoreEntities = <TEntity extends CoreEntity>(items: readonly TEn
   const q = normalise(query ?? "");
 
   return [...items].sort((a, b) => {
+    if (q) {
+      const exactTitle = Number(normalise(b.title) === q) - Number(normalise(a.title) === q);
+      if (exactTitle !== 0) return exactTitle;
+    }
+
     const pinnedA = a.pinned ?? Number.MAX_SAFE_INTEGER;
     const pinnedB = b.pinned ?? Number.MAX_SAFE_INTEGER;
     if (pinnedA !== pinnedB) return pinnedA - pinnedB;

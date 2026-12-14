@@ -401,7 +401,7 @@ export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
 
         <div
           className={cn(
-            "relative mx-auto aspect-[2/1] w-full overflow-hidden rounded-[1.25rem] border border-amber-300/20 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.42)]",
+            "relative isolate mx-auto aspect-[2/1] w-full overflow-hidden rounded-[1.25rem] border border-amber-300/20 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.42)]",
             focusMode ? "max-w-[1400px]" : "max-w-[1200px]",
           )}
         >

@@ -248,7 +248,7 @@ export function GameExperienceProvider({
 
   const preferences = hydrated ? store.preferences : DEFAULT_SHARED_GAME_PREFERENCES;
   const stats: GameExperienceStats = hydrated ? getStatsForGame(store, game.slug) : EMPTY_GAME_EXPERIENCE_STATS;
-  const fullscreenSupported = typeof document !== "undefined" && typeof document.documentElement.requestFullscreen === "function";
+  const fullscreenSupported = hydrated && typeof document.documentElement.requestFullscreen === "function";
 
   useEffect(() => {
     if (!preferences.autoPauseWhenHidden) return;

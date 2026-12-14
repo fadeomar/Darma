@@ -220,6 +220,13 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
   const onDialogKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     if (!(event.target instanceof HTMLInputElement) || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
+    if (event.key === "Escape") {
+      // Chromium's search input clears its value before the dialog can cancel.
+      event.preventDefault();
+      close();
+      return;
+    }
+
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActiveIndex((index) => Math.min(index + 1, Math.max(results.length - 1, 0)));

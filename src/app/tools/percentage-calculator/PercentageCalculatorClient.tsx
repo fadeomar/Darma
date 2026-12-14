@@ -220,7 +220,7 @@ export default function PercentageCalculatorClient() {
           </section>
         </aside>
 
-        <main id="percentage-result" data-tool-region="result" className="min-w-0 scroll-mt-28 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
+        <div data-tool-primary-column id="percentage-result" data-tool-region="result" className="min-w-0 scroll-mt-28 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-bg)] shadow-[var(--shadow-tool-result)]">
           <div className="border-b border-[var(--color-tool-result-border)] bg-[var(--color-tool-result-header)] p-3.5">
             <div className="mb-3"><div className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">Live result</div><h2 className="mt-1 text-lg font-black text-[var(--color-text-primary)]">Percentage analysis</h2><p className="mt-1 text-[13px] text-[var(--color-text-secondary)]">Change the mode or inputs on the left. The result and formula update immediately.</p></div>
             <div className="flex max-w-full flex-nowrap gap-1.5 overflow-x-auto">
@@ -281,10 +281,10 @@ export default function PercentageCalculatorClient() {
                   <h3 className="text-sm font-black text-[var(--color-text-primary)]">What if {meta.bLabel.toLowerCase()} changes?</h3>
                   <p className="mt-1 text-xs leading-5 text-[var(--color-text-tertiary)]">The table varies input B by ±10% and ±20% while keeping input A fixed. It is a sensitivity check, not a forecast.</p>
                 </div>
-                <div className="grid grid-cols-5 gap-1.5">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
                   {scenarios.map((scenario) => {
                     const width = outcome.valid && scenario.outcome.valid && Math.abs(outcome.value) > 0 ? Math.min(100, Math.abs(scenario.outcome.value / outcome.value) * 50) : 0;
-                    return <div key={scenario.label} className="min-w-0 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] p-2"><div className="truncate text-xs font-bold text-[var(--color-text-tertiary)]">{scenario.label}</div><div className="mt-1 truncate font-mono text-sm font-black text-[var(--color-text-primary)]">{formatValue(scenario.outcome.valid ? scenario.outcome.value : null, scenario.outcome.unit, precision)}</div><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-subtle)]"><div className="h-full rounded-full bg-[var(--color-primary)]" style={{ width: `${width}%` }} /></div></div>;
+                    return <div key={scenario.label} className="min-w-0 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] p-2"><div className="text-xs font-bold text-[var(--color-text-tertiary)]">{scenario.label}</div><div className="mt-1 [overflow-wrap:anywhere] font-mono text-sm font-black text-[var(--color-text-primary)]">{formatValue(scenario.outcome.valid ? scenario.outcome.value : null, scenario.outcome.unit, precision)}</div><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-subtle)]"><div className="h-full rounded-full bg-[var(--color-primary)]" style={{ width: `${width}%` }} /></div></div>;
                   })}
                 </div>
                 <div className="overflow-x-auto rounded-[var(--radius-md)] border border-[var(--color-border-subtle)]">
@@ -319,7 +319,7 @@ export default function PercentageCalculatorClient() {
               </div>
             ) : null}
           </div>
-        </main>
+        </div>
       </div>
 
       <ToolMobileActions>

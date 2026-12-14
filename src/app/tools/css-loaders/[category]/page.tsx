@@ -6,7 +6,6 @@ import { getToolRegistry } from "@/features/tools/registry";
 import CssLoadersClient from "../CssLoadersClient";
 import LoaderBreadcrumbs from "../components/LoaderBreadcrumbs";
 import LoaderHubNav from "../components/LoaderHubNav";
-import LoaderStaticGrid from "../components/LoaderStaticGrid";
 import { loadLoaderPreviewCategory } from "../loader-data";
 import {
   CSS_LOADERS_PATH,
@@ -88,14 +87,15 @@ export default async function LoaderHubPage({ params }: PageProps) {
         <LoaderHubNav activeSlug={hub.slug} slugs={hub.related} heading="Related categories" />
       </section>
 
-      <section className="css-loaders-featured" aria-labelledby="css-loaders-hub-featured-title">
-        <div className="css-loaders-featured-head">
-          <h2 id="css-loaders-hub-featured-title">Selected {hub.listNoun}</h2>
-        </div>
-        <LoaderStaticGrid loaders={hubLoaders} anchorPrefix={HUB_ANCHOR_PREFIX} />
-      </section>
-
-      <CssLoadersClient initialFilters={hub.filters} />
+      <CssLoadersClient
+        initialFilters={hub.filters}
+        featured={{
+          loaders: hubLoaders,
+          anchorPrefix: HUB_ANCHOR_PREFIX,
+          title: `Selected ${hub.listNoun}`,
+          titleId: "css-loaders-hub-featured-title",
+        }}
+      />
 
       <section className="css-loaders-intro" aria-label="All loader categories">
         <LoaderHubNav activeSlug={hub.slug} includeAllLink heading="All loader categories" />

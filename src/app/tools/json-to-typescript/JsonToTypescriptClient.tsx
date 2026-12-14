@@ -147,7 +147,7 @@ export default function JsonToTypescriptClient() {
     </section>
 
     <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_350px]">
-      <main className="min-w-0 space-y-4">
+      <div data-tool-primary-column className="min-w-0 space-y-4">
         <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
           <div className="min-w-0">
             <div className="mb-2 flex items-center justify-between gap-2 px-1">
@@ -231,7 +231,7 @@ export default function JsonToTypescriptClient() {
             <Button className="w-full" disabled={!artifacts} onClick={downloadPack}><Download className="h-4 w-4" />Contract pack</Button>
           </div>
         </section>
-      </main>
+      </div>
 
       <aside className="space-y-3 2xl:sticky 2xl:top-4 2xl:self-start">
         <section className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-sm)]">

@@ -101,11 +101,7 @@ export type ColorPreviewConfig = {
   rows?: { label: string; value: string }[];
   gradient?: string;
   stops?: string[];
-  /**
-   * Accessibility result for the shown colour. The catalog has no standalone
-   * contrast checker; the tools that report contrast do it alongside their
-   * values, which is what this renders.
-   */
+  /** Accessibility result for the shown colors. */
   verdict?: { text: string; tone: "ok" | "warn" | "error"; ratio?: string };
 };
 

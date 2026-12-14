@@ -709,7 +709,7 @@ export default function ColorNameFinderClient() {
                     </CopyButton>
                   }
                 />
-                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 xl:grid-cols-11">
+                <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,3.5rem),1fr))] gap-2">
                   {scale.map((item) => (
                     <button
                       key={item.label}
@@ -865,7 +865,7 @@ export default function ColorNameFinderClient() {
                     </CopyButton>
                   }
                 />
-                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 xl:grid-cols-11">
+                <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,3.5rem),1fr))] gap-2">
                   {shadeAccessibility.map((item) => (
                     <button
                       key={item.label}

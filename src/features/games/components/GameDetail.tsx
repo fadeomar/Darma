@@ -37,11 +37,11 @@ type DetailRowProps = {
 
 function DetailRow({ label, value }: DetailRowProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] py-3 last:border-0">
-      <span className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">
+    <div className="min-w-0 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-3 sm:p-4">
+      <dt className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">
         {label}
-      </span>
-      <span className="text-right text-sm font-semibold text-[var(--color-text-primary)]">{value}</span>
+      </dt>
+      <dd className="mt-2 break-words text-sm font-semibold leading-6 text-[var(--color-text-primary)]">{value}</dd>
     </div>
   );
 }
@@ -65,7 +65,7 @@ function InfoCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card variant="default" padding="lg" className="game-detail-info-card h-full">
+    <Card variant="default" padding="lg" className="game-detail-info-card">
       <div className="flex items-start gap-3">
         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] text-[var(--color-primary-text-strong)]">
           <Icon className="h-5 w-5" aria-hidden />
@@ -219,22 +219,22 @@ export function GameDetail({ game, allGames }: { game: GameDefinition; allGames:
       </section>
 
       <Card as="section" variant="default" padding="lg" className="game-details-strip mt-5">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+        <div className="flex flex-col gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-[var(--color-primary-text-strong)]" aria-hidden />
               <h2 className="text-lg font-black tracking-[-0.02em] text-[var(--color-text-primary)]">Game details</h2>
             </div>
             <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
-              Quick context for the current game without taking space from the playable stage.
+              Difficulty, typical round length, supported devices, and controls.
             </p>
           </div>
-          <div className="grid min-w-0 flex-1 gap-0 sm:grid-cols-2 xl:grid-cols-4 xl:pl-6">
+          <dl className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <DetailRow label="Difficulty" value={DIFFICULTY_LABELS[game.difficulty]} />
             <DetailRow label="Avg. play time" value={game.playTime} />
             <DetailRow label="Best played on" value={game.devices.map((device) => DEVICE_LABELS[device]).join(", ")} />
             <DetailRow label="Controls" value={game.input.map((input) => INPUT_LABELS[input]).join(", ")} />
-          </div>
+          </dl>
         </div>
         <div className="mt-5 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4">
           <div className="flex items-start gap-3">
@@ -244,7 +244,7 @@ export function GameDetail({ game, allGames }: { game: GameDefinition; allGames:
         </div>
       </Card>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
         <InfoCard icon={Sparkles} title="About this game">
           <p>{game.longDescription}</p>
         </InfoCard>
@@ -252,9 +252,20 @@ export function GameDetail({ game, allGames }: { game: GameDefinition; allGames:
           <p>{game.controls}</p>
         </InfoCard>
         <InfoCard icon={MonitorSmartphone} title="Best experience">
-          <p>
-            Works best on {game.devices.map((device) => DEVICE_LABELS[device]).join(", ")} with {game.input.map((input) => INPUT_LABELS[input]).join(", ")} input.
-          </p>
+          {game.bestExperience?.length ? (
+            <ul className="grid list-none gap-3 pl-0">
+              {game.bestExperience.map(({ title, description }) => (
+                <li key={title}>
+                  <strong className="block text-[var(--color-text-primary)]">{title}</strong>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              Works best on {game.devices.map((device) => DEVICE_LABELS[device]).join(", ")} with {game.input.map((input) => INPUT_LABELS[input]).join(", ")} input. Keep the play area in view and choose the controls that are most comfortable for your device.
+            </p>
+          )}
         </InfoCard>
       </div>
 

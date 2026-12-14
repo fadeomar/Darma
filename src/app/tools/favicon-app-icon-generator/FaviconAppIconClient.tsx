@@ -130,7 +130,7 @@ function LegibilityStrip({ assets }: { assets: GeneratedAsset[] }) {
 
   return (
     <PreviewTile title="Small-size legibility" meta="real output sizes">
-      <div className="grid gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.25rem),1fr))] gap-3">
         {previews.map((item) => (
           <div key={item.label} className="rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-3 text-center">
             <div className="grid min-h-16 place-items-center rounded-[var(--radius-sm)] bg-white shadow-[var(--shadow-xs)] dark:bg-slate-950">
@@ -1608,7 +1608,7 @@ export default function FaviconAppIconClient() {
       </Disclosure>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-        <main className="min-w-0 space-y-5">
+        <div data-tool-primary-column className="min-w-0 space-y-5">
           <PreviewPanel input={input} assets={assets} status={status} error={generationError} />
 
           <ActionBar align="between" className="sticky bottom-3 z-20 shadow-[var(--shadow-lg)] lg:static lg:shadow-none">
@@ -1637,7 +1637,7 @@ export default function FaviconAppIconClient() {
             <ValidatorPanel />
             <WarningPanel title="Readiness warnings" messages={warningMessages} />
           </Disclosure>
-        </main>
+        </div>
 
         <aside className="sticky top-24 hidden max-h-[calc(100vh-120px)] min-w-0 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-sm)] lg:block">
           <div className="space-y-4 p-4">

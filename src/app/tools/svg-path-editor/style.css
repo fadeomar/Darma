@@ -965,13 +965,8 @@
 }
 
 /* ─── Shortcuts modal ─────────────────────────────────────────────────────── */
-.svg-editor-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal, 1000);
+.svg-editor-modal::backdrop {
   background: rgba(0, 0, 0, 0.45);
-  display: grid;
-  place-items: center;
   backdrop-filter: blur(4px);
   animation: svg-editor-fade-in 0.15s ease;
 }
@@ -987,7 +982,9 @@
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-interactive);
-  overflow: hidden;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  color: var(--color-text-primary);
   animation: svg-editor-modal-in 0.18s ease;
 }
 

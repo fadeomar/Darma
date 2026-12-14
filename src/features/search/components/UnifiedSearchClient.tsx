@@ -64,7 +64,7 @@ export function UnifiedSearchClient({ entities, initialQuery = "" }: UnifiedSear
   };
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
       <section className="unified-search-hero rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-6 shadow-[var(--shadow-card)] sm:p-8 lg:p-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-center">
           <div>
@@ -198,6 +198,6 @@ export function UnifiedSearchClient({ entities, initialQuery = "" }: UnifiedSear
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

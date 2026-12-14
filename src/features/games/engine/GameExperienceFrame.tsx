@@ -1,5 +1,7 @@
 "use client";
 
+import { keyboardControl, ownsGameKey } from "@/lib/keyboard-ownership";
+
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import {
   Accessibility,
@@ -95,8 +97,7 @@ function GameExperienceContent({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.matches("input, textarea, select, [contenteditable='true']")) return;
+      if (!ownsGameKey(event)) return;
       if (event.key.toLowerCase() === "i" && event.shiftKey) {
         event.preventDefault();
         setPanel((current) => (current === "instructions" ? null : "instructions"));
@@ -242,7 +243,32 @@ function GameExperienceContent({ children }: { children: ReactNode }) {
         </section>
       ) : null}
 
-      <div ref={playerRef} tabIndex={-1} className="darma-game-experience__player">
+      <div
+        ref={playerRef}
+        tabIndex={showOnboarding ? -1 : 0}
+        role="group"
+        aria-label={`${game.title} play area`}
+        data-game-keyboard-arena
+        data-game-keyboard-disabled={showOnboarding || undefined}
+        className="darma-game-experience__player"
+        onClick={(event) => {
+          if (!(event.target instanceof Element) || event.target.closest("dialog, [role='dialog']")) return;
+          const control = keyboardControl(event.target);
+          if (!control) {
+            playerRef.current?.focus({ preventScroll: true });
+            return;
+          }
+          if (!control.matches("button")) return;
+          const wasPlaying = session.status === "playing";
+          window.requestAnimationFrame(() => {
+            const player = playerRef.current;
+            if (!player || document.querySelector("dialog:modal, [role='dialog'][aria-modal='true']")) return;
+            const started = !wasPlaying && player.closest("[data-game-session]")?.getAttribute("data-game-session") === "playing";
+            if ((!control.isConnected && document.activeElement === document.body) ||
+              (started && document.activeElement === control)) player.focus({ preventScroll: true });
+          });
+        }}
+      >
         {children}
         {showOnboarding ? (
           <div className="darma-game-onboarding" role="dialog" aria-labelledby="game-onboarding-title">

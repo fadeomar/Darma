@@ -624,10 +624,6 @@
   margin-inline: calc(var(--space-page-gutter, 0px) * -1);
 }
 
-.game-details-strip .border-b {
-  padding-inline: 0;
-}
-
 @media (min-width: 1024px) {
   .game-player-focus {
     margin-inline: -0.25rem;
@@ -9068,7 +9064,7 @@ html.rtp-gameplay-active body {
 
 .dncd-stat-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
   gap: 0.5rem;
 }
 
@@ -9080,6 +9076,12 @@ html.rtp-gameplay-active body {
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
+}
+
+.dncd-stat-grid .dncd-stat-label {
+  font-size: .65rem;
+  letter-spacing: 0.035em;
+  overflow-wrap: normal;
 }
 
 .dncd-stat--highlight {
@@ -9365,13 +9367,15 @@ html.rtp-gameplay-active body {
 
 /* Progression screen ------------------------------------------------------- */
 .dncd-prog-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding: clamp(0.5rem, 2vw, 1.25rem);
+  width: min(60rem, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.dncd-prog-scrim::backdrop {
   background: rgba(4, 3, 10, 0.82);
   backdrop-filter: blur(8px);
 }
@@ -9380,7 +9384,7 @@ html.rtp-gameplay-active body {
   display: flex;
   flex-direction: column;
   width: min(100%, 60rem);
-  max-height: 100%;
+  max-height: calc(100dvh - 1rem);
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(125, 211, 252, 0.24);
@@ -9859,11 +9863,16 @@ html.rtp-gameplay-active body {
 }
 
 /* Settings panel ----------------------------------------------------------- */
+.dncd-settings-scrim {
+  width: min(34rem, calc(100% - 1rem));
+}
+
 .dncd-settings {
   display: flex;
   flex-direction: column;
   width: min(100%, 34rem);
-  max-height: 100%;
+  min-height: 0;
+  max-height: calc(100dvh - 1rem);
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(125, 211, 252, 0.24);
@@ -9873,6 +9882,7 @@ html.rtp-gameplay-active body {
 
 .dncd-settings-head {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   padding: 0.8rem 1rem;
@@ -9887,6 +9897,8 @@ html.rtp-gameplay-active body {
 
 .dncd-settings-body {
   display: grid;
+  min-height: 0;
+  overscroll-behavior: contain;
   gap: 1rem;
   padding: 1rem;
   overflow-y: auto;
@@ -10253,6 +10265,11 @@ html.rtp-gameplay-active body {
   outline: none;
 }
 
+.darma-game-experience__player:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .darma-game-onboarding {
   position: absolute;
   z-index: 28;
@@ -10372,6 +10389,8 @@ html.rtp-gameplay-active body {
 
 .darma-game-experience__history {
   justify-content: center;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
   color: var(--color-text-secondary);
   font-size: .75rem;
   font-weight: 700;
@@ -10609,4 +10628,40 @@ html.rtp-gameplay-active body {
   .runner-details-chevron {
     transition: none;
   }
+}
+
+/* Fixed-dark game surfaces must not inherit light site control colours. */
+.dncd-stage,
+.dncd-prog-scrim {
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #a3b5ca;
+  --color-border-default: #64748b;
+  --color-border-strong: #94a3b8;
+  --color-border-subtle: #34465f;
+  --color-surface-base: #10182b;
+  --color-surface-raised: #1b2940;
+  --color-surface-subtle: #233752;
+  --color-control-hover: #233752;
+  --color-control-active: #2c435f;
+  --color-primary-soft: #18344a;
+  --color-primary-text-strong: #bae6fd;
+  --color-primary-border: #5086a4;
+}
+
+.dncd-stage button:focus-visible,
+.dncd-prog-scrim button:focus-visible {
+  outline-color: #7dd3fc;
+}
+
+.darma-game-experience__history > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.darma-game-experience__history > span > svg {
+  flex-shrink: 0;
 }

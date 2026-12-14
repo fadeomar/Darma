@@ -81,9 +81,22 @@
     border-color var(--duration-fast) var(--ease-standard);
 }
 
-.card-container:hover .preview-link {
+.card-container:hover .preview-link,
+.preview-link:focus-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (hover: none) {
+  .preview-link {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.preview-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .preview-link:hover {

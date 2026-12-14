@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 import { getToolRegistry } from "@/features/tools";
+import { buildToolMetadata } from "@/features/tools/seo";
 import { ToolLayoutVisualGenerator, ToolPage } from "@/features/tools/layouts";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import type { ColorShadesParams } from "@/types";
@@ -21,9 +22,10 @@ const SuggestionsSection = dynamic(() => import("./SuggestionsSection"), {
 
 const ColorShadesArticle = dynamic(() => import("./ColorShadesArticle"));
 
+const tool = getToolRegistry().getById("color-shades")!;
+export const metadata = buildToolMetadata(tool);
+
 export default function ColorShadesGenerator() {
-  const tool = getToolRegistry().getById("color-shades");
-  if (!tool) return null;
 
   return (
     <ToolPage

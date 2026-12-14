@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolPage } from "@/features/tools/layouts";
 import { getToolRegistry } from "@/features/tools/registry";
@@ -7,7 +6,6 @@ import CssLoadersClient from "./CssLoadersClient";
 import Article from "./Article";
 import LoaderBreadcrumbs from "./components/LoaderBreadcrumbs";
 import LoaderHubNav from "./components/LoaderHubNav";
-import LoaderStaticGrid from "./components/LoaderStaticGrid";
 import { loadLoaderPreviewCategory } from "./loader-data";
 import { CSS_LOADERS_PATH, getTotalLoaderCount } from "./loader-hubs";
 import { buildCssLoadersJsonLd, buildCssLoadersMetadata, serializeJsonLd } from "./seo";
@@ -64,17 +62,15 @@ export default async function CssLoadersPage() {
         <LoaderHubNav heading="Browse by loading state" />
       </section>
 
-      <section className="css-loaders-featured" aria-labelledby="css-loaders-featured-title">
-        <div className="css-loaders-featured-head">
-          <h2 id="css-loaders-featured-title">Featured loaders</h2>
-          <Link href="/tools/css-loaders/skeletons" className="css-loaders-hub-link">
-            Skeleton screens
-          </Link>
-        </div>
-        <LoaderStaticGrid loaders={featuredLoaders} anchorPrefix={FEATURED_ANCHOR_PREFIX} />
-      </section>
-
-      <CssLoadersClient />
+      <CssLoadersClient
+        featured={{
+          loaders: featuredLoaders,
+          anchorPrefix: FEATURED_ANCHOR_PREFIX,
+          title: "Featured loaders",
+          titleId: "css-loaders-featured-title",
+          showSkeletonLink: true,
+        }}
+      />
     </ToolPage>
   );
 }

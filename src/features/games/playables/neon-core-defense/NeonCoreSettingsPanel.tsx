@@ -22,7 +22,7 @@ import type { GameSettings } from "./neonCoreProgression";
 type ToggleKey = "music" | "sfx" | "reducedMotion" | "screenShake" | "particles" | "haptics" | "performanceMode";
 
 const TOGGLES: { key: ToggleKey; label: string; hint: string; icon: React.ReactNode }[] = [
-  { key: "music", label: "Music", hint: "Generative background music.", icon: <Music className="h-4 w-4" aria-hidden /> },
+  { key: "music", label: "Music", hint: "Ambient background music.", icon: <Music className="h-4 w-4" aria-hidden /> },
   { key: "sfx", label: "Sound effects", hint: "Shots, hits, waves, and alerts.", icon: <Volume2 className="h-4 w-4" aria-hidden /> },
   { key: "reducedMotion", label: "Reduced motion", hint: "Calms shake, trails, and pulses. Also follows your system setting.", icon: <Gauge className="h-4 w-4" aria-hidden /> },
   { key: "screenShake", label: "Screen shake", hint: "Camera kick on core hits.", icon: <Zap className="h-4 w-4" aria-hidden /> },
@@ -41,7 +41,7 @@ export function NeonCoreSettingsPanel({
   onClose: () => void;
 }) {
   return (
-    <div className="dncd-settings" role="dialog" aria-modal="true" aria-label="Settings">
+    <div className="dncd-settings">
       <div className="dncd-settings-head">
         <h3 className="dncd-settings-title">Settings</h3>
         <Button variant="ghost" size="sm" onClick={onClose} leftIcon={<X className="h-4 w-4" aria-hidden />}>

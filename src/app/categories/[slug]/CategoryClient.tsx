@@ -57,7 +57,7 @@ export default function CategoryClient({
   };
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
       <Card padding="lg">
         <Link href="/categories" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-text-secondary)] transition hover:text-[var(--color-text-primary)]">
           <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -158,6 +158,6 @@ export default function CategoryClient({
       </section>
 
       {currentCategory ? <CategoryStructuredData category={currentCategory} /> : null}
-    </main>
+    </div>
   );
 }

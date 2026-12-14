@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function TodoTemplatesPage() {
   const categories = getTemplateCategories();
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-10">
         <p className="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent-text)]">Darma Tasks templates</p>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-[var(--color-text-primary)] md:text-5xl">
@@ -66,6 +66,6 @@ export default function TodoTemplatesPage() {
         </p>
         <p className="mt-3 text-sm text-[var(--color-text-secondary)]">Total templates: {SEED_TEMPLATES.length}</p>
       </section>
-    </main>
+    </div>
   );
 }

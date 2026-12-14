@@ -16,7 +16,7 @@ export function ToolCollectionPage({ kind, slug, tools, allTools }: { kind: Tool
   const jsonLd = buildCollectionJsonLd(kind, slug, tools);
 
   return (
-    <main className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[var(--container-wide)] px-4 py-8 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-soft)] sm:p-8">
         <Link href="/tools" className="text-sm font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)]">Back to tools</Link>
@@ -60,6 +60,6 @@ export function ToolCollectionPage({ kind, slug, tools, allTools }: { kind: Tool
           </div>
         </section>
       ) : null}
-    </main>
+    </div>
   );
 }

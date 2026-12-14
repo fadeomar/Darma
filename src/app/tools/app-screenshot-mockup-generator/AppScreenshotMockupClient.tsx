@@ -666,11 +666,11 @@ function ProductionHandoffPanel({ input, assets, warnings }: { input: MockupInpu
         </div>
         <span className="rounded-[var(--radius-full)] bg-[var(--color-surface-subtle)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--color-text-secondary)]">local-only</span>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-2">
         {checks.map((check) => (
           <div key={check.id} className="min-w-0 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-3">
-            <p className={cn("truncate text-xs font-bold", check.tone === "bad" ? "text-[var(--color-danger-text)]" : check.tone === "warn" ? "text-[var(--color-warning-text)]" : "text-[var(--color-success-text)]")} title={check.label}>{check.label}</p>
-            <p className="mt-1 line-clamp-2 text-xs leading-4 text-[var(--color-text-tertiary)]">{check.detail}</p>
+            <p className={cn("[overflow-wrap:anywhere] text-xs font-bold", check.tone === "bad" ? "text-[var(--color-danger-text)]" : check.tone === "warn" ? "text-[var(--color-warning-text)]" : "text-[var(--color-success-text)]")}>{check.label}</p>
+            <p className="mt-1 [overflow-wrap:anywhere] text-xs leading-4 text-[var(--color-text-tertiary)]">{check.detail}</p>
           </div>
         ))}
       </div>

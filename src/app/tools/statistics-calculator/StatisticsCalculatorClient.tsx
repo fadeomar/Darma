@@ -159,7 +159,7 @@ export default function StatisticsCalculatorClient() {
     </div>
 
     <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_350px]">
-      <main className="min-w-0 space-y-4">
+      <div data-tool-primary-column className="min-w-0 space-y-4">
         <section className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] shadow-[var(--shadow-sm)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-base)]/75 px-4 py-3">
             <div><h2 className="text-sm font-bold text-[var(--color-text-primary)]">Data set</h2><p className="text-xs text-[var(--color-text-tertiary)]">Commas, semicolons, pipes, spaces, tabs, and line breaks are supported.</p></div>
@@ -218,7 +218,7 @@ export default function StatisticsCalculatorClient() {
             </div> : null}
           </div>
         </section>
-      </main>
+      </div>
 
       <aside className="min-w-0 space-y-4">
         <section className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-sm)]">

@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 /**
  * Tetris — the production player for `/games/tetris`.
  *
@@ -87,6 +89,7 @@ export function TetrisGame({ game }: { game: GameDefinition }) {
   useEffect(() => {
     if (status !== "idle" && status !== "over") return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!ownsGameKey(event)) return;
       if (event.code === "Enter" || event.code === "Space") {
         event.preventDefault();
         start();

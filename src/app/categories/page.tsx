@@ -30,7 +30,7 @@ export default function CategoriesPage() {
     .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
 
   return (
-    <main className="pb-16">
+    <div className="pb-16">
       <PageSection
         eyebrow="Categories"
         title="Browse Darma by topic"
@@ -96,6 +96,6 @@ export default function CategoriesPage() {
           />
         </Card>
       </section>
-    </main>
+    </div>
   );
 }

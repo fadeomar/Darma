@@ -163,7 +163,7 @@ export function ToolPage({
 
       {tool ? <ToolWorkflowNavigator toolId={tool.id} /> : null}
 
-      <main
+      <div
         id="tool-workspace"
         data-tool-workspace
         data-tool-layout={tool?.layoutType ?? "custom"}
@@ -171,7 +171,7 @@ export function ToolPage({
         className="mt-5 scroll-mt-28 sm:mt-6"
       >
         {children}
-      </main>
+      </div>
       {article ? <div className="mt-8">{article}</div> : null}
       {crossProductRecommendations.length ? (
         <div className="mt-8">

@@ -84,7 +84,7 @@ export function TodoStudioShell() {
       >
         <TodoSidebar mobileOpen={mobileSidebar} onCloseMobile={() => setMobileSidebar(false)} />
 
-        <main className="todo-panel flex min-w-0 flex-col border-x">
+        <div data-tool-primary-column className="todo-panel flex min-w-0 flex-col border-x">
           <QuickCapture />
           {(ui.activeView === "list" || ui.activeView === "table") && <FilterSummary />}
           <div className="min-h-0 flex-1 overflow-auto">
@@ -95,7 +95,7 @@ export function TodoStudioShell() {
             {ui.activeView === "checklist" && <ChecklistView />}
             {ui.activeView === "print" && <PrintView />}
           </div>
-        </main>
+        </div>
 
         <TodoInspector
           mobileOpen={mobileInspector}

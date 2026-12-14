@@ -44,6 +44,7 @@ import {
   saveChallengeHistory,
   type ChallengeModeOption,
 } from "@/features/tools/challenges";
+import { ChallengeResponsiveGrid } from "@/features/tools/challenges/ChallengeResponsiveGrid";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { downloadTextFile } from "@/features/tools/export/downloadText";
 import { ToolLayoutInteractiveChallenge } from "@/features/tools/layouts/ToolLayoutInteractiveChallenge";
@@ -624,13 +625,13 @@ export default function MouseScrollTestClient() {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-5">
+              <ChallengeResponsiveGrid kind="metrics">
                 <ChallengeSmallMetric label="Distance" value={`${formatNumber(stats.totalDistance)} px`} />
                 <ChallengeSmallMetric label="Best burst" value={`${formatNumber(stats.bestBurst)} px/s`} />
                 <ChallengeSmallMetric label="Events/s" value={stats.eventsPerSecond} />
                 <ChallengeSmallMetric label="Input" value={stats.inputMethod} />
                 <ChallengeSmallMetric label="Direction" value={stats.direction} />
-              </div>
+              </ChallengeResponsiveGrid>
             </div>
           </div>
         </ChallengeArenaChrome>

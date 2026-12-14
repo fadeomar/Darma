@@ -44,7 +44,7 @@ export function ChallengeSmallMetric({ label, value, className }: { label: strin
       )}
     >
       <p className="font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">{label}</p>
-      <p className="mt-1 truncate text-sm font-black text-[var(--color-text-primary)]">{value}</p>
+      <p className="mt-1 break-words text-sm font-black text-[var(--color-text-primary)]">{value}</p>
     </div>
   );
 }

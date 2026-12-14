@@ -1,5 +1,7 @@
 "use client";
 
+import { ownsGameKey } from "@/lib/keyboard-ownership";
+
 import {
   useCallback,
   useEffect,
@@ -231,9 +233,6 @@ export function SnakeGame({ game }: { game: GameDefinition }) {
     });
   }
 
-  // Keyboard lives on `window`, not the game root, so arrows/WASD work even when
-  // focus is on a Start/Reset button, a Select, or nothing at all. A ref holds the
-  // latest handler so the listener is installed once but always sees fresh state.
   const keyHandlerRef = useRef<(event: globalThis.KeyboardEvent) => void>(
     () => {},
   );
@@ -242,17 +241,7 @@ export function SnakeGame({ game }: { game: GameDefinition }) {
   // (fresh changeDirection / togglePause), without re-installing the listener.
   useEffect(() => {
     keyHandlerRef.current = (event: globalThis.KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      // Never hijack typing in form fields / editable content.
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
+      if (!ownsGameKey(event)) return;
       const direction = KEY_TO_DIRECTION[event.key];
       if (direction) {
         event.preventDefault(); // stop arrows/WASD from scrolling the page

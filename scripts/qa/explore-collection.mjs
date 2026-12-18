@@ -8,18 +8,19 @@
  *
  *   QA_ORIGIN=http://127.0.0.1:3100 node scripts/qa/explore-collection.mjs
  *
- * Optional: QA_CHROMIUM (browser path), QA_CASE (regex on case name), QA_OUTPUT (screenshots).
+ * Optional: QA_CHROMIUM (browser path), QA_CASE (regex on case name), QA_OUTPUT (opt-in screenshots).
  */
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 
 const origin = new URL(process.env.QA_ORIGIN ?? "http://127.0.0.1:3100");
 assert(["localhost", "127.0.0.1"].includes(origin.hostname), "Use a local test instance.");
-const output = resolve(process.env.QA_OUTPUT ?? "qa-output/explore-collection");
-await mkdir(output, { recursive: true });
+const output = process.env.QA_OUTPUT && resolve(process.env.QA_OUTPUT);
+if (output) await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.QA_CHROMIUM });
 
 const WIDTHS = [320, 375, 768, 1024, 1440];
@@ -141,7 +142,7 @@ for (const id of IDS) {
         o = await overflow(page);
         assert.ok(o.scrollWidth <= o.innerWidth, `active state overflows (${o.scrollWidth} > ${o.innerWidth})`);
         assert.deepEqual(o.clipped, []);
-        if (width === 375 || width === 1440) await page.screenshot({ path: resolve(output, `${id}-${width}.png`), fullPage: true });
+        if (output && (width === 375 || width === 1440)) await page.screenshot({ path: resolve(output, `${id}-${width}.png`), fullPage: true });
         assert.deepEqual(problems, []);
       } finally { await context.close(); }
     });
@@ -488,6 +489,300 @@ await run("explore: each project has a working element page with an isolated pre
     assert.equal(await page.getByRole("heading", { level: 1 }).first().isVisible(), true);
   }
   await context.close();
+});
+
+/* ---------- batch 02 in the real Explore preview ---------- */
+const preview = 'iframe[title="Element Preview"]';
+const require = createRequire(import.meta.url);
+const monacoPackage = require.resolve("monaco-editor/package.json");
+const monacoVersion = require(monacoPackage).version;
+const monacoAssets = `https://cdn.jsdelivr.net/npm/monaco-editor@${monacoVersion}/min/vs/`;
+const batchCases = {
+  "analog-theme-clock": async ({ frame }) => {
+    const time = frame.locator("time");
+    assert.match(await time.innerText(), /12:34\s*PM/);
+    assert.equal(await time.getAttribute("datetime"), "12:34:56");
+    const angle = await frame.locator(".minute").evaluate((hand) => hand.style.transform);
+    assert.match(angle, /209\.6deg/);
+    const toggle = frame.getByRole("button", { name: "Dark theme" });
+    const previous = await toggle.getAttribute("aria-pressed");
+    await toggle.click();
+    assert.notEqual(await toggle.getAttribute("aria-pressed"), previous);
+    await toggle.click();
+    assert.equal(await toggle.getAttribute("aria-pressed"), previous);
+  },
+  "animated-svg-bicycle": async ({ frame, page }) => {
+    const wheel = frame.locator("#left-wheel");
+    assert.equal(await frame.getByRole("img", { name: "Illustration of a cyclist" }).isVisible(), true);
+    const animation = () => wheel.evaluate((el) => getComputedStyle(el).animationName);
+    assert.equal(await animation(), "rotateWheel");
+    await frame.getByLabel("Pause animation").check();
+    assert.equal(await wheel.evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await animation(), "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await frame.getByLabel("Pause animation").uncheck();
+  },
+  "canvas-brush-studio": async ({ frame, page, width }) => {
+    const canvas = frame.locator("canvas");
+    await frame.getByRole("button", { name: "Increase brush size" }).click();
+    assert.equal(await frame.locator("#size").innerText(), "15");
+    await frame.getByRole("button", { name: "Decrease brush size" }).click();
+    assert.equal(await frame.locator("#size").innerText(), "10");
+    await frame.getByLabel("Brush colour").fill("#ff0000");
+    await canvas.scrollIntoViewIfNeeded();
+    const area = await canvas.boundingBox();
+    const x = Math.round(area.x + area.width / 2);
+    const y = Math.round(area.y + area.width / 12);
+    const pixel = (offset = 0) => canvas.evaluate((el, { x, y, area }) => {
+      const px = Math.round((x - area.x) * el.width / area.width);
+      const py = Math.round((y - area.y) * el.height / area.height);
+      return Array.from(el.getContext("2d").getImageData(px, py, 1, 1).data);
+    }, { x: x + offset, y, area });
+    if (width === 375) {
+      const session = await page.context().newCDPSession(page);
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + 30, y }] });
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await session.detach();
+    } else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 30, y, { steps: 3 });
+      await page.mouse.up();
+    }
+    assert.deepEqual(await pixel(), [255, 0, 0, 255]);
+    assert.deepEqual(await pixel(24), [255, 0, 0, 255]);
+    await frame.getByRole("button", { name: "Clear canvas" }).click();
+    assert.equal((await pixel())[3], 0);
+    await canvas.press("Space");
+    assert.equal(await canvas.evaluate((el) => el.getContext("2d").getImageData(400, 350, 1, 1).data[3]), 255);
+  },
+  "client-side-form-validator": async ({ frame }) => {
+    const submit = frame.getByRole("button", { name: "Validate form" });
+    const username = frame.getByRole("textbox", { name: "Username" });
+    const email = frame.getByRole("textbox", { name: "Email" });
+    await submit.click();
+    assert.equal(await username.evaluate((el) => el === document.activeElement), true);
+    assert.equal(await username.getAttribute("aria-invalid"), "true");
+    await username.fill("Darma");
+    await email.fill("invalid");
+    await frame.getByLabel("Password", { exact: true }).fill("sample-pass");
+    await frame.getByLabel("Confirm password").fill("different-pass");
+    await submit.click();
+    assert.match(await frame.locator("#email-error").innerText(), /valid email/);
+    assert.match(await frame.locator("#password2-error").innerText(), /do not match/);
+    await email.fill("demo@example.com");
+    await frame.getByLabel("Confirm password").fill("sample-pass");
+    await submit.click();
+    assert.equal(await frame.getByRole("status").innerText(), "All fields passed validation.");
+    assert.equal(await frame.locator('[aria-invalid="true"]').count(), 0);
+  },
+  "custom-value-range-slider": async ({ frame }) => {
+    const range = frame.getByRole("slider");
+    const value = frame.locator("#range-value");
+    const position = async () => (await value.boundingBox()).x;
+    const center = await position();
+    assert.equal(await value.innerText(), "50");
+    await range.press("End");
+    const right = await position();
+    assert.equal(await value.innerText(), "100");
+    await range.press("Home");
+    const left = await position();
+    assert.equal(await value.innerText(), "0");
+    await range.press("ArrowRight");
+    assert.equal(await value.innerText(), "1");
+    assert.ok(left < center && center < right);
+    const track = await range.boundingBox();
+    assert.ok(left >= track.x - 1 && right + (await value.boundingBox()).width <= track.x + track.width + 1);
+  },
+  "neon-hoverboard-grid": async ({ frame }) => {
+    const grid = frame.getByRole("group", { name: "Neon grid" });
+    const cells = grid.locator(".square");
+    assert.equal(await cells.count(), 500);
+    assert.equal(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length), 20);
+    await cells.nth(5).hover();
+    assert.notEqual(await cells.nth(5).evaluate((el) => el.style.backgroundColor), "");
+    await grid.press("ArrowDown");
+    assert.equal(await grid.locator(".current").evaluate((el) => [...el.parentElement.children].indexOf(el)), 20);
+    await grid.press("Space");
+    assert.match(await cells.nth(20).evaluate((el) => el.style.boxShadow), /0px 0px 10px/);
+  },
+  "personal-expense-tracker": async ({ frame, page, blockedStorage }) => {
+    const description = frame.getByRole("textbox", { name: "Description" });
+    const amount = frame.getByRole("spinbutton", { name: /Amount/ });
+    const add = frame.getByRole("button", { name: "Add transaction" });
+    await add.click();
+    assert.match(await frame.getByRole("status").innerText(), /non-zero/);
+    await description.fill("Income");
+    await amount.fill("100.25");
+    await add.click();
+    await description.fill("<b>Groceries</b>");
+    await amount.fill("-32.10");
+    await add.click();
+    assert.equal(await frame.locator("#balance").innerText(), "$68.15");
+    assert.equal(await frame.locator("#money-minus").innerText(), "-$32.10");
+    assert.equal(await frame.locator("#list b").count(), 0);
+    if (blockedStorage) {
+      assert.match(await frame.getByRole("status").innerText(), /storage is unavailable/);
+    } else {
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await frame.getByRole("button", { name: "Delete <b>Groceries</b>" }).waitFor();
+      assert.equal(await frame.locator("#balance").innerText(), "$68.15");
+    }
+    await frame.getByRole("button", { name: "Delete <b>Groceries</b>" }).click();
+    assert.equal(await frame.locator("#balance").innerText(), "$100.25");
+  },
+  "random-choice-picker": async ({ frame, page }) => {
+    const choices = frame.getByRole("textbox", { name: "Choices" });
+    const pick = frame.getByRole("button", { name: "Pick a choice" });
+    await pick.click();
+    assert.match(await frame.getByRole("status").innerText(), /at least one/);
+    await choices.fill(" Coffee, ,Tea,\n<b>Water</b>");
+    assert.deepEqual(await frame.locator(".tag").allInnerTexts(), ["Coffee", "Tea", "<b>Water</b>"]);
+    await choices.press("Enter");
+    await frame.getByText(/^Selected:/).waitFor();
+    assert.equal(await frame.locator(".highlight").count(), 1);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await choices.fill("New choice");
+    await pick.click();
+    assert.equal(await frame.getByRole("status").innerText(), "Selected: New choice");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  },
+  "relaxer-breathing-exercise": async ({ frame, page }) => {
+    const status = frame.getByRole("status");
+    await frame.getByRole("button", { name: "Start breathing" }).click();
+    assert.equal(await status.innerText(), "Breathe in for 4 seconds");
+    assert.equal(await frame.locator("#breathing-circle").evaluate((el) => getComputedStyle(el).animationName), "grow");
+    await page.clock.runFor(4000);
+    assert.equal(await status.innerText(), "Hold for 7 seconds");
+    await page.clock.runFor(7000);
+    assert.equal(await status.innerText(), "Breathe out for 8 seconds");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await frame.locator("#breathing-circle").evaluate((el) => getComputedStyle(el).animationName), "none");
+    await page.clock.runFor(8000);
+    assert.equal(await status.innerText(), "Breathe in for 4 seconds");
+    await frame.getByRole("button", { name: "Stop breathing" }).click();
+    await page.clock.runFor(4000);
+    assert.equal(await status.innerText(), "Ready when you are.");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  },
+  "sortable-ranking-challenge": async ({ frame, width }) => {
+    const names = frame.locator(".handle");
+    const original = await names.allInnerTexts();
+    const move = frame.getByRole("button", { name: `Move ${original[1]} up` });
+    await move.press("Enter");
+    assert.deepEqual((await names.allInnerTexts()).slice(0, 2), [original[1], original[0]]);
+    assert.equal(await move.evaluate((el) => el === document.activeElement), true);
+    if (width === 1440) {
+      const before = await names.allInnerTexts();
+      await names.nth(0).dragTo(names.nth(2));
+      assert.deepEqual((await names.allInnerTexts()).slice(0, 3), [before[2], before[1], before[0]]);
+    }
+    await frame.getByRole("button", { name: "Check order" }).click();
+    assert.match(await frame.getByRole("status").innerText(), /\d+ of 10/);
+    assert.equal(await frame.locator(".feedback[data-correct]").count(), 10);
+  },
+};
+
+async function openBatch(id, width, { blockedStorage = false } = {}) {
+  const context = await browser.newContext({
+    viewport: { width, height: width === 375 ? 812 : 900 },
+    colorScheme: width === 375 ? "light" : "dark",
+    hasTouch: width === 375,
+  });
+  try {
+    // Serve the code editor's pinned assets locally so preview QA runs offline.
+    await context.route(`${monacoAssets}**`, (route) => {
+      const file = new URL(route.request().url()).pathname.split("/min/vs/")[1];
+      return route.fulfill({ path: resolve(dirname(monacoPackage), "min/vs", file) });
+    });
+    if (blockedStorage) await context.addInitScript(() => {
+      if (window.frameElement) Object.defineProperty(window, "localStorage", {
+        get() { throw new DOMException("Blocked by browser", "SecurityError"); },
+      });
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    if (id === "analog-theme-clock") {
+      const localTime = await page.evaluate(() => new Date(2026, 11, 18, 12, 34, 56).getTime());
+      await page.clock.setFixedTime(localTime);
+    }
+    if (id === "relaxer-breathing-exercise") await page.clock.install();
+    const problems = [];
+    page.on("request", (request) => {
+      if (!request.isNavigationRequest() && request.frame().url() === "about:srcdoc") {
+        problems.push(`Unexpected preview request: ${request.url()}`);
+      }
+    });
+    page.on("pageerror", (error) => problems.push(error.message));
+    page.on("console", (message) => { if (message.type() === "error") problems.push(message.text()); });
+    const response = await page.goto(new URL(`/element/${id}`, origin).href, { waitUntil: "domcontentloaded" });
+    assert.equal(response.status(), 200, id);
+    const frame = page.frameLocator(preview);
+    await frame.getByRole("heading", { level: 1 }).waitFor({ timeout: 20000 });
+    return { context, page, frame, width, problems, blockedStorage };
+  } catch (error) {
+    await context.close();
+    throw error;
+  }
+}
+
+async function checkBatchLayout(frame) {
+  const issues = await frame.locator("main").evaluate((main) => {
+    const issues = [];
+    if (document.documentElement.scrollWidth > innerWidth) issues.push("document overflow");
+    const targets = [...main.querySelectorAll("button, input, textarea, canvas, svg, h1, h2, label, output")];
+    for (const target of targets) {
+      const box = target.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      const name = target.id || target.textContent.trim().slice(0, 35) || target.tagName;
+      if (box.left < -1 || box.right > innerWidth + 1) issues.push(name + " outside preview");
+      if (target.matches("button, h1, h2, label, output") && target.scrollWidth > target.clientWidth + 1 &&
+          getComputedStyle(target).display !== "inline") issues.push(name + " clipped text");
+    }
+    const controls = targets.filter((target) => target.matches("button, input, textarea"));
+    for (const [index, control] of controls.entries()) {
+      const box = control.getBoundingClientRect();
+      for (const other of controls.slice(index + 1)) {
+        const next = other.getBoundingClientRect();
+        const overlapX = Math.min(box.right, next.right) - Math.max(box.left, next.left);
+        const overlapY = Math.min(box.bottom, next.bottom) - Math.max(box.top, next.top);
+        if (overlapX > 1 && overlapY > 1) issues.push("overlapping controls");
+      }
+    }
+    return issues;
+  });
+  assert.deepEqual(issues, []);
+}
+
+for (const [id, check] of Object.entries(batchCases)) {
+  for (const width of [375, 1440]) {
+    await run(`batch 02 ${id}: Explore preview and interactions at ${width}px`, async () => {
+      const session = await openBatch(id, width);
+      const { context, page, frame, problems } = session;
+      try {
+        await checkBatchLayout(frame);
+        const firstControl = frame.locator("main :is(button, input, textarea, [tabindex='0'])").first();
+        await firstControl.focus();
+        assert.equal(await firstControl.evaluate((el) => getComputedStyle(el).outlineStyle), "solid");
+        await check(session);
+        await checkBatchLayout(frame);
+        const { violations } = await new AxeBuilder({ page }).include([preview, ".b2"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+        assert.deepEqual(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]), []);
+        assert.deepEqual(problems, []);
+      } finally { await context.close(); }
+    });
+  }
+}
+
+await run("batch 02 personal-expense-tracker: storage blocked", async () => {
+  const session = await openBatch("personal-expense-tracker", 375, { blockedStorage: true });
+  try {
+    await batchCases["personal-expense-tracker"](session);
+    assert.deepEqual(session.problems, []);
+  } finally { await session.context.close(); }
 });
 
 await browser.close();

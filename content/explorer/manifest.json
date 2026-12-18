@@ -5,8 +5,8 @@
   "table": "public.\"Element\"",
   "total": 794,
   "counts": {
-    "publicApproved": 80,
-    "pending": 705,
+    "publicApproved": 82,
+    "pending": 703,
     "deleted": 9,
     "reviewedAndDeleted": 0
   },
@@ -8015,9 +8015,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-10T01:24:35.183",
-      "updatedAt": "2026-07-23T15:28:49.378",
+      "updatedAt": "2026-07-28T15:21:57.668",
       "title": "Floating Shapes Animation – CSS Background Effect",
-      "checksum": "sha256:acac3e01aa96b5b0a8e99281d680d021d81888b439262c80cc8de504d62b75b9"
+      "checksum": "sha256:bb1bc741d0169baa485a1080a5d29cfad22923ef84d42f2f70679409826dfeea"
     },
     {
       "id": "1741570208845",
@@ -8026,9 +8026,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-10T01:30:08.845",
-      "updatedAt": "2026-07-23T15:28:49.378",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "Seamless Geometric Pattern Background using Pure CSS",
-      "checksum": "sha256:91a160b6086313fcf25294f87d274bbb69334ca2aa6fe6da1dab203619c5f365"
+      "checksum": "sha256:e814c16657fe8af55133908224baf0acfc646b69ad669f851617c31e6bcf8f4d"
     },
     {
       "id": "1741640432849",
@@ -8037,20 +8037,20 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-10T21:00:32.849",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "🚀 Pure CSS Animated Background | Floating Circle Animation 🌟",
-      "checksum": "sha256:5775eaa6c057c45c1de27fb30ef437e43a9173a6fd88263cb274535b1eb1a294"
+      "checksum": "sha256:de53b881c40cd92c7b0f3ec5bc14b28075146ac356cbed45cb034279460cb382"
     },
     {
       "id": "1741641184081",
-      "slug": null,
+      "slug": "candy-match-3-game-with-timed-and-endless-modes",
       "filename": "items/1741641184081.json",
-      "reviewed": false,
+      "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-10T21:13:04.081",
-      "updatedAt": "2026-01-26T09:20:20.386",
-      "title": "Candy Crush Game",
-      "checksum": "sha256:ecda545c1892864bee18f84039a6109a58f00b03abb80460cd8bdbb78b37209e"
+      "updatedAt": "2026-07-28T15:23:55.546",
+      "title": "Candy Match-3 Game with Timed and Endless Modes🍬",
+      "checksum": "sha256:66af5e14d734ae47c4da39ff158bcc04f903b8250b7ba45a8a2b5efdcdca90a9"
     },
     {
       "id": "1741641904271",
@@ -8059,9 +8059,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-10T21:25:04.271",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "CSS Bubble Animation Button | Click Effect with Smooth Bouncing Bubbles",
-      "checksum": "sha256:021bec41d52cab1b89ce97ecc90f4abcc126321ebf4c97cee1d32b093185f9e2"
+      "checksum": "sha256:701d83dae27ec762bfee424113ff512790dcd0712acb1e3a2e24c7e54cd30c66"
     },
     {
       "id": "1741725759299",
@@ -8070,9 +8070,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-11T20:42:39.299",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "🔢 Simple JavaScript Calculator for Beginners – HTML, CSS & JS 💡",
-      "checksum": "sha256:c4c3f50ec4487b5a8657b710e9baf84513be2971ce8724f3d51f38cb9e06ea70"
+      "checksum": "sha256:dcd33a378b487a426ac4148677205823bfacf477d5a1c77bb68909890944dbf5"
     },
     {
       "id": "1741726427645",
@@ -8081,9 +8081,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-11T20:53:47.645",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "2048 Game – Merge Tiles & Score High!",
-      "checksum": "sha256:53e0765b95aa24d69b3f57e46542c555819ba7b4782bd3d4edf71bbb777029e3"
+      "checksum": "sha256:adb3e88fcda3e40c5ea3fd9c5e1d116cde5179ccbc1ff5991c67e338d774c325"
     },
     {
       "id": "1741727476035",
@@ -8092,9 +8092,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-11T21:11:16.035",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:13:08.384",
       "title": "🎯 Build a Sudoku Game with JavaScript – Interactive & Fun! 🧩✨",
-      "checksum": "sha256:920b4b3f2f43642d860afc9106d6487102af4240c4cc2baf0ac314baf1ed80a6"
+      "checksum": "sha256:61c8a5b0fa94e8f2d0921dbd9ad4bd37eceffd679d420ed8b3bbfb26bb811e01"
     },
     {
       "id": "1741727999160",
@@ -8103,9 +8103,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-11T21:19:59.160",
-      "updatedAt": "2026-07-23T15:05:43.271",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "Build a Secure Password Generator with HTML, CSS, and JavaScript",
-      "checksum": "sha256:90fb1f5d567a9f5a8a52c249c367836ed3c2664b2e227e6b93f24bb38ae834f6"
+      "checksum": "sha256:6dc8f0a3af5e908cb46f48a3bf83634bbe2ac9dbf1b44ac833470ac47fbb208b"
     },
     {
       "id": "1741881156022",
@@ -8114,9 +8114,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T15:52:36.022",
-      "updatedAt": "2026-07-23T15:28:11.870",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "🚀 Build a Simple Calculator with HTML, CSS, and JavaScript! 🎯",
-      "checksum": "sha256:c418190a887d799049b0464b8b78c3af4b206d06bf0ecabbdedf5c08d30c9968"
+      "checksum": "sha256:c774bcea0f97668cd471b0f33b9208c6cf0be63031abc7d16e2e7575d8758411"
     },
     {
       "id": "1741893412829",
@@ -8125,9 +8125,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T19:16:52.829",
-      "updatedAt": "2026-07-23T15:04:58.424",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "🔥 Stunning CSS Casio Calculator UI – Clean & Improved Design! 🎨✨",
-      "checksum": "sha256:05c91b32bbb559d3427f5ec6ca8f1263f0f111c817b605a47eb1acf0c7fac154"
+      "checksum": "sha256:413d3064eb7857116a27b5d657f237f6b0aa8f1e79d453ae7b47e9b7a6ddf1d2"
     },
     {
       "id": "1741894233456",
@@ -8136,9 +8136,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T19:30:33.456",
-      "updatedAt": "2026-07-23T15:04:24.226",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "🎨 Dynamic Pixel Grid Animation – A Colorful Canvas with JavaScript & CSS! ✨",
-      "checksum": "sha256:5e9ea08598524fe63873cbaabc3482cc7f59d41c131e2ef4b753bcf6264f7cfd"
+      "checksum": "sha256:afbb1617906e8619f4871bd116f75ed64970ba94515e1542dff58d02c3432562"
     },
     {
       "id": "1741900539173",
@@ -8147,9 +8147,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T21:15:39.173",
-      "updatedAt": "2026-07-23T15:03:44.829",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "3D Spinning Dice Animation using HTML & CSS 🎲✨",
-      "checksum": "sha256:3fe061c6c526b752e4bc677bf7719ef8d214e092502a6c3f1630d90355f5e545"
+      "checksum": "sha256:e623846cd17640a574895fb2cefe81845aeb722c6eed28c1b66e732127fac0d9"
     },
     {
       "id": "1741900837094",
@@ -8158,9 +8158,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T21:20:37.094",
-      "updatedAt": "2026-07-23T14:57:47.884",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "CSS Loader Animation | Unique Spinning Glow Effect! 🚀✨",
-      "checksum": "sha256:48ae9391374b485c32062331394bb4b1d62194c7e435bf2b1d4a66d0b2b3285e"
+      "checksum": "sha256:103141941ee14fef3cfc6689940d173a1d946b6caf9cd0e5a109e964ff08debc"
     },
     {
       "id": "1741901027482",
@@ -8169,31 +8169,31 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-13T21:23:47.482",
-      "updatedAt": "2026-07-23T15:00:44.670",
+      "updatedAt": "2026-07-28T15:12:38.260",
       "title": "CSS Path Animation | Smooth Moving Objects Along a Custom Path! 🚀✨",
-      "checksum": "sha256:19fea531d8eaeff2985aaeeaca2dcf2cb380e14d40ceb4ac407bb3aceed4e1be"
+      "checksum": "sha256:34af94843007fd9945922f23f67770567d5cb778724c03a76efaf09338259d0f"
     },
     {
       "id": "1741964516982",
-      "slug": null,
+      "slug": "dynamic-gradient-waves-with-fluid-css-animation",
       "filename": "items/1741964516982.json",
-      "reviewed": false,
+      "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-14T15:01:56.982",
-      "updatedAt": "2026-01-26T09:25:04.67",
-      "title": "Dynamic Waves: A Fluid Background Animation",
-      "checksum": "sha256:c7c47ff2e25c8f432aabc7dd94d3eee6d1ac38fd00d973e9b8e1ce6d2c423f43"
+      "updatedAt": "2026-07-28T15:29:37.173",
+      "title": "Dynamic Gradient Waves with Fluid CSS Animation 🌊",
+      "checksum": "sha256:9dc96576eca8a48e53d4c18d8c1097e2a8ad86e2e974af306904dcc6fad724d8"
     },
     {
       "id": "1741964588082",
-      "slug": "animated-geometric-grid-background",
+      "slug": "animated-geometric-grid-with-color-transitions",
       "filename": "items/1741964588082.json",
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-14T15:03:08.081",
-      "updatedAt": "2026-07-23T16:32:07.153",
-      "title": "Animated Geometric Grid Background",
-      "checksum": "sha256:b782665e2bc711eebd6987f957280c580dd199a78e835ae09a190c6f2afcea7c"
+      "updatedAt": "2026-07-28T15:21:26.877",
+      "title": "Animated Geometric Grid with Color Transitions🎨",
+      "checksum": "sha256:9a4668f1723b115a955f366416dccc7739cc5e26bac98858206e31de37a72b41"
     },
     {
       "id": "1741964850578",
@@ -8202,20 +8202,20 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-14T15:07:30.578",
-      "updatedAt": "2026-07-23T14:59:56.460",
+      "updatedAt": "2026-07-28T15:12:15.808",
       "title": "🚀 Futuristic 3D Rotating Glowing Cube with Pure CSS! 🔥✨",
-      "checksum": "sha256:d909493e5f5cb392359788991a470a6ce23af83e458701bab9c66a3e57dd21d1"
+      "checksum": "sha256:0eb10503c5bab30b7d4d8a5521d74af967acbcfff9fa8fb447d52372c3983e41"
     },
     {
       "id": "1741980955190",
-      "slug": "animated-svg-gradient-text-fill",
+      "slug": "seamless-animated-gradient-text-fill-with-svg",
       "filename": "items/1741980955190.json",
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-14T19:35:55.190",
-      "updatedAt": "2026-07-23T16:01:13.128",
-      "title": "Animated SVG Gradient Text Fill",
-      "checksum": "sha256:2842dcc80b9c6f0ac07f0b52d4961dc4ed3683b60355f05cbd59109fbbd2a28c"
+      "updatedAt": "2026-07-28T15:17:39.995",
+      "title": "🌈Seamless Animated Gradient Text Fill with SVG🌈",
+      "checksum": "sha256:6aa9339c0a695ba2becaad0fd8d476aa0317d0548ff43957ddac1c8221979148"
     },
     {
       "id": "1742348169716",
@@ -8224,9 +8224,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-19T01:36:09.716",
-      "updatedAt": "2026-07-23T15:01:04.620",
+      "updatedAt": "2026-07-28T15:12:05.885",
       "title": "🚀 Smooth Expanding Navigation Menu with Animation | HTML, CSS & JS",
-      "checksum": "sha256:c1c62d03e73da672d394136f508fbd0ef4281ab7266dddd24f7d0f68b6a5dce3"
+      "checksum": "sha256:79b6cae2ba80ac1c3c326efbac5c668b6a377815844debefaafc3621077a1a15"
     },
     {
       "id": "1742348357643",
@@ -8235,20 +8235,20 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-19T01:39:17.643",
-      "updatedAt": "2026-07-23T14:59:26.182",
+      "updatedAt": "2026-07-28T15:11:54.066",
       "title": "🌟 CSS Hover Effect Buttons with Animated Text! 🎨✨",
-      "checksum": "sha256:1245c92fbe965919f718e447fc7839c79593b0d3a5a8c16a683546e292f17147"
+      "checksum": "sha256:c1b3d2d61efd062a08ed131ebca0bf52c36d568ec715b438b822035df0f6630e"
     },
     {
       "id": "1742420069806",
-      "slug": null,
+      "slug": "memory-cards-game",
       "filename": "items/1742420069806.json",
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-19T21:34:29.806",
-      "updatedAt": "2026-07-23T15:06:12.762",
+      "updatedAt": "2026-07-28T15:11:20.852",
       "title": "Memory Cards Game",
-      "checksum": "sha256:b1bb806b8ca89a0a2206673167af7a4c87e30e5a378d6196ed8c051502271deb"
+      "checksum": "sha256:ebf55b17a4b5c86bd999de867aeeabc3eac129f9ca3eab09fe763fa79350fc4a"
     },
     {
       "id": "1742432543001",
@@ -8257,9 +8257,9 @@
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-20T01:02:23.001",
-      "updatedAt": "2026-07-23T14:57:13.555",
+      "updatedAt": "2026-07-28T15:03:49.528",
       "title": "🔥 Build a Tic-Tac-Toe Game with HTML, CSS, and JavaScript! 🎮",
-      "checksum": "sha256:e595d8d12773819f96c10f2f7f7597a77ddbefb36990eb3735f63b71579cf838"
+      "checksum": "sha256:8a878784f5f7ac5b65687418adb2ce7b69fe774efe434ec8b6d7adfcf864c266"
     },
     {
       "id": "1742433710561",
@@ -8296,14 +8296,14 @@
     },
     {
       "id": "1742481303104",
-      "slug": null,
+      "slug": "retro-crt-d20-dice-roller-with-three-js-shaders",
       "filename": "items/1742481303104.json",
       "reviewed": true,
       "deleted": false,
       "createdAt": "2025-03-20T14:35:03.104",
-      "updatedAt": "2026-07-23T14:54:38.497",
-      "title": "Retro D20 Dice Roller with CRT Shader Effects",
-      "checksum": "sha256:0ea3cb417c9d1f45af79fd29a683130631bbf747e931e52c0405c82d70babf1c"
+      "updatedAt": "2026-07-28T15:06:25.109",
+      "title": "Retro CRT D20 Dice Roller with Three.js Shaders",
+      "checksum": "sha256:4242f8ee5a47470c1c519a16803bb5f22402097de1116ec4e4a987669be742e4"
     },
     {
       "id": "cm8hq7bmz0000ccs4ce9nh2v4",
@@ -8746,5 +8746,5 @@
       "checksum": "sha256:9bb5c6a8780ecbe674d072d693d449a186075efe95278e71a94a43785fb3a961"
     }
   ],
-  "contentUpdatedAt": "2026-12-18T17:41:31.082Z"
+  "contentUpdatedAt": "2026-12-18T18:23:37.879Z"
 }

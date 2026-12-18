@@ -13,18 +13,6 @@ function cloneDefault<TState>(state: TState): TState {
   return JSON.parse(JSON.stringify(state)) as TState;
 }
 
-function storageAvailable(): boolean {
-  if (typeof window === "undefined" || !window.localStorage) return false;
-  try {
-    const probe = "__darma_game_engine_probe__";
-    window.localStorage.setItem(probe, "1");
-    window.localStorage.removeItem(probe);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /**
  * Small local JSON store for future games.
  *
@@ -44,7 +32,7 @@ export function createLocalJsonStore<TState>({
     key,
     version,
     read() {
-      if (!storageAvailable()) return safeDefault();
+      if (typeof window === "undefined") return safeDefault();
       try {
         const raw = window.localStorage.getItem(key);
         if (!raw) return safeDefault();
@@ -56,7 +44,7 @@ export function createLocalJsonStore<TState>({
       }
     },
     write(state) {
-      if (!storageAvailable()) return false;
+      if (typeof window === "undefined") return false;
       try {
         window.localStorage.setItem(key, JSON.stringify(state));
         return true;
@@ -66,7 +54,7 @@ export function createLocalJsonStore<TState>({
       }
     },
     reset() {
-      if (!storageAvailable()) return false;
+      if (typeof window === "undefined") return false;
       try {
         window.localStorage.removeItem(key);
         return true;

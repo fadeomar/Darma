@@ -24,6 +24,7 @@ function ElementCardBase({
     html: element.html,
     css: element.css,
     js: element.js,
+    card: true,
   });
 
   const createdAtIso =

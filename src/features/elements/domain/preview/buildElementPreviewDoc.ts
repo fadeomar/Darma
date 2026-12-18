@@ -4,6 +4,7 @@ type PreviewInput = {
   html?: string | null;
   css?: string | null;
   js?: string | null;
+  card?: boolean;
 };
 
 const DEFAULT_BASE_CSS = `
@@ -29,6 +30,7 @@ export function buildElementPreviewDoc(input: PreviewInput): string {
   const html = input.html ?? "";
   const css = input.css ?? "";
   const js = input.js ?? "";
+  const cardCss = input.card ? `html, body { overflow: auto; align-items: safe center; justify-content: safe center; }\n.b2 > .wrap > header { display: none; }\n.b2 { min-height: 0; }` : "";
 
   // Prevent accidental </script> breakouts (common bug in srcDoc)
   const safeJs = js.replaceAll("</script>", "<\\/script>");
@@ -38,7 +40,7 @@ export function buildElementPreviewDoc(input: PreviewInput): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>${DEFAULT_BASE_CSS}\n${css}</style>
+  <style>${DEFAULT_BASE_CSS}\n${css}\n${cardCss}</style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
 </head>
 <body>

@@ -10,18 +10,15 @@ type StoredPayload<TValue> = {
   value: TValue;
 };
 
-const canUseStorage = () => typeof window !== "undefined" && typeof window.localStorage !== "undefined";
-
 export const createLocalStore = <TValue>(options: LocalStoreOptions<TValue>) => {
   const read = (): TValue => {
-    if (!canUseStorage()) return options.fallback;
-
     try {
+      if (typeof window === "undefined") return options.fallback;
       const raw = window.localStorage.getItem(options.key);
       if (!raw) return options.fallback;
 
       const payload = JSON.parse(raw) as StoredPayload<TValue>;
-      if (payload.version !== options.version) return options.fallback;
+      if (!payload || payload.version !== options.version || !Object.hasOwn(payload, "value")) return options.fallback;
 
       return options.normalise ? options.normalise(payload.value) : payload.value;
     } catch {
@@ -30,15 +27,21 @@ export const createLocalStore = <TValue>(options: LocalStoreOptions<TValue>) => 
   };
 
   const write = (value: TValue) => {
-    if (!canUseStorage()) return;
-
     const normalised = options.normalise ? options.normalise(value) : value;
-    window.localStorage.setItem(options.key, JSON.stringify({ version: options.version, value: normalised }));
+    try {
+      if (typeof window === "undefined") return;
+      window.localStorage.setItem(options.key, JSON.stringify({ version: options.version, value: normalised }));
+    } catch {
+      // Storage may be blocked or full.
+    }
   };
 
   const reset = () => {
-    if (!canUseStorage()) return;
-    window.localStorage.removeItem(options.key);
+    try {
+      if (typeof window !== "undefined") window.localStorage.removeItem(options.key);
+    } catch {
+      // Storage may be blocked.
+    }
   };
 
   return { read, write, reset };

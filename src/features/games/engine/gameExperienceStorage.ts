@@ -127,7 +127,7 @@ export const gameExperienceStore = createLocalJsonStore<GameExperienceStore>({
 
 
 export function readGameExperienceStore(): GameExperienceStore {
-  if (typeof window === "undefined" || !window.localStorage) return DEFAULT_GAME_EXPERIENCE_STORE;
+  if (typeof window === "undefined") return DEFAULT_GAME_EXPERIENCE_STORE;
 
   try {
     if (window.localStorage.getItem(GAME_EXPERIENCE_STORAGE_KEY)) {

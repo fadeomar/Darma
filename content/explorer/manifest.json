@@ -3,9 +3,9 @@
   "exportedAt": "2026-07-21T13:38:23.618Z",
   "source": "neon-postgresql",
   "table": "public.\"Element\"",
-  "total": 784,
+  "total": 794,
   "counts": {
-    "publicApproved": 70,
+    "publicApproved": 80,
     "pending": 705,
     "deleted": 9,
     "reviewedAndDeleted": 0
@@ -8634,7 +8634,117 @@
       "updatedAt": "2026-12-14T17:00:00.000",
       "title": "Math Playground",
       "checksum": "sha256:31931b4b032fe66590e8d6c3d85a896ccb8dea92455a6399dfdd9ad938320aa4"
+    },
+    {
+      "id": "analog-theme-clock",
+      "slug": null,
+      "filename": "items/analog-theme-clock.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Analog Theme Clock",
+      "checksum": "sha256:a7d3752c95cebeb92b0d546c2e2703f15f6a0846030854bb89a013fe0ab80701"
+    },
+    {
+      "id": "animated-svg-bicycle",
+      "slug": null,
+      "filename": "items/animated-svg-bicycle.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Animated SVG Bicycle",
+      "checksum": "sha256:6beb54efadcfffaadedc0708bbf39a0dde13b810c529e82788e80d4168c8daa1"
+    },
+    {
+      "id": "canvas-brush-studio",
+      "slug": null,
+      "filename": "items/canvas-brush-studio.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Canvas Brush Studio",
+      "checksum": "sha256:4f0816253b4e8cdb4074add51a0ca1052673829b3ea313c5fff831048740cbb6"
+    },
+    {
+      "id": "client-side-form-validator",
+      "slug": null,
+      "filename": "items/client-side-form-validator.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Client-Side Form Validator",
+      "checksum": "sha256:65cdd5653a8224ff14b25aa24e0d9edf79d45672f208ad4791d42c7b82f76ba0"
+    },
+    {
+      "id": "custom-value-range-slider",
+      "slug": null,
+      "filename": "items/custom-value-range-slider.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Custom Value Range Slider",
+      "checksum": "sha256:b277ce0a5bb665c6c8169948e22a98eaf72dd07919de48df2ce78cafea5a9f39"
+    },
+    {
+      "id": "neon-hoverboard-grid",
+      "slug": null,
+      "filename": "items/neon-hoverboard-grid.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Neon Hoverboard Grid",
+      "checksum": "sha256:e4f81a261e943f4ec45d20320aa13f35671738f20e4c95f5d4c0ab28d1f6fba5"
+    },
+    {
+      "id": "personal-expense-tracker",
+      "slug": null,
+      "filename": "items/personal-expense-tracker.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Personal Expense Tracker",
+      "checksum": "sha256:5458e2718db5a0970c7bdd1ae2edc9434aa5ceea99ffa2eeac1f82adb6bb09c2"
+    },
+    {
+      "id": "random-choice-picker",
+      "slug": null,
+      "filename": "items/random-choice-picker.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Random Choice Picker",
+      "checksum": "sha256:0b5b961432ef066d71b4d74c4b2f65920c63b34d9b4d04fbb27ec0a362842b17"
+    },
+    {
+      "id": "relaxer-breathing-exercise",
+      "slug": null,
+      "filename": "items/relaxer-breathing-exercise.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Relaxer Breathing Exercise",
+      "checksum": "sha256:f1c50b0d4ccb989fb3c7849ed7b6b18da7fcc4fba8bba45266d2fd75c41bc340"
+    },
+    {
+      "id": "sortable-ranking-challenge",
+      "slug": null,
+      "filename": "items/sortable-ranking-challenge.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T17:35:00.000",
+      "updatedAt": "2026-12-18T17:35:00.000",
+      "title": "Sortable Ranking Challenge",
+      "checksum": "sha256:9bb5c6a8780ecbe674d072d693d449a186075efe95278e71a94a43785fb3a961"
     }
   ],
-  "contentUpdatedAt": "2026-12-14T15:09:35.774Z"
+  "contentUpdatedAt": "2026-12-18T17:41:31.082Z"
 }

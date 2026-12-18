@@ -14,6 +14,20 @@ describe("sitemap", () => {
     }
   });
 
+  it("preserves flagship loader metadata", () => {
+    const loader = entries.find((entry) => entry.url.endsWith("/tools/css-loaders"));
+    expect(loader?.priority).toBe(0.9);
+    expect(loader?.changeFrequency).toBe("weekly");
+  });
+
+  it("excludes internal search and parameterized URLs", () => {
+    for (const url of urls) {
+      const parsed = new URL(url);
+      expect(parsed.search).toBe("");
+      expect(parsed.pathname).not.toBe("/search");
+    }
+  });
+
   it("contains no duplicate URLs", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });

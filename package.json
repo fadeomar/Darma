@@ -49,7 +49,9 @@
     "qa:browser": "node scripts/qa/browser-audit.mjs",
     "qa:regressions": "node scripts/qa/browser-regressions.mjs",
     "qa:explore-collection": "node scripts/qa/explore-collection.mjs",
-    "qa:primitives": "node scripts/qa/primitives.mjs"
+    "qa:primitives": "node scripts/qa/primitives.mjs",
+    "perf:analyze": "next experimental-analyze --output",
+    "perf:assets": "node scripts/performance/audit-assets.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

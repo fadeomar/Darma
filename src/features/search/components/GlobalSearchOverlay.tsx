@@ -166,14 +166,15 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
   const contextValue = useMemo(() => ({ open, close, toggle, isOpen }), [close, isOpen, open, toggle]);
 
   const results = useMemo(() => {
+    if (!isOpen) return [];
     const trimmed = query.trim();
     if (!trimmed) {
       return entities.filter((entity) => entity.featured || entity.popular || entity.pinned).slice(0, 8);
     }
     return searchUnifiedEntities({ entities, query: trimmed }).slice(0, 10);
-  }, [entities, query]);
+  }, [entities, query, isOpen]);
 
-  const featuredQueries = useMemo(() => FEATURED_QUERIES.filter((term) => searchUnifiedEntities({ entities, query: term }).length > 0).slice(0, 6), [entities]);
+  const featuredQueries = useMemo(() => isOpen ? FEATURED_QUERIES.filter((term) => searchUnifiedEntities({ entities, query: term }).length > 0).slice(0, 6) : [], [entities, isOpen]);
 
   useEffect(() => {
     setActiveIndex(0);

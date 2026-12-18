@@ -68,6 +68,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).map((entry) => ({ ...entry, url: absoluteUrl(entry.url) }));
 
   const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const entry of [...staticEntries, ...toolEntries, ...gameEntries, ...pathEntries, ...careerEntries, ...wayEntries, ...editorialEntries, ...resourceHubEntries, ...loaderEntries, ...discoveryEntries]) byUrl.set(entry.url, entry);
+  for (const entry of [...staticEntries, ...toolEntries, ...gameEntries, ...pathEntries, ...careerEntries, ...wayEntries, ...editorialEntries, ...resourceHubEntries, ...loaderEntries, ...discoveryEntries]) {
+    const existing = byUrl.get(entry.url);
+    if (!existing) {
+      byUrl.set(entry.url, entry);
+      continue;
+    }
+    const preferred = (entry.priority ?? 0) > (existing.priority ?? 0) ? entry : existing;
+    const time = (value: string | Date | undefined) => value ? new Date(value).getTime() : -Infinity;
+    byUrl.set(entry.url, {
+      ...preferred,
+      lastModified: time(entry.lastModified) > time(existing.lastModified) ? entry.lastModified : existing.lastModified,
+    });
+  }
   return [...byUrl.values()];
 }

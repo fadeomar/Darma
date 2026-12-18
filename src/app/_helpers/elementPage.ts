@@ -11,7 +11,7 @@ type ElementLike = {
 
 export function getElementSeoDescription(el: ElementLike) {
   return (
-    el.shortDescription || el.description || "HTML/CSS/JS element from Darma."
+    el.shortDescription?.trim() || el.description?.trim() || "HTML/CSS/JS element from Darma."
   );
 }
 
@@ -21,7 +21,8 @@ export function getElementSeoDescription(el: ElementLike) {
  * - Otherwise fall back to id route: /element/[id]
  */
 export function getElementCanonicalPath(el: ElementLike) {
-  if (el.slug) return `/elements/${el.slug}`;
+  const slug = el.slug?.trim();
+  if (slug) return `/elements/${slug}`;
   if (el.id) return `/element/${el.id}`;
   return "/elements";
 }

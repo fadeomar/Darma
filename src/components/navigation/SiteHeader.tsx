@@ -274,7 +274,7 @@ export default function SiteHeader() {
           <div ref={mobileDrawerRef} data-mobile-drawer className="darma-mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)] p-4 backdrop-blur-xl">
               <Link href="/" className="flex items-center gap-3"><span className="darma-brand-mark">D</span><span className="font-black text-[var(--color-text-primary)]">Darma</span></Link>
-              <button ref={mobileCloseRef} type="button" onClick={() => setMobileOpen(false)} className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)]" aria-label="Close navigation menu"><X className="h-5 w-5" aria-hidden /></button>
+              <button ref={mobileCloseRef} type="button" onClick={() => setMobileOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-[var(--color-text-primary)]" aria-label="Close navigation menu"><X className="h-5 w-5" aria-hidden /></button>
             </div>
             <div className="space-y-7 p-4 pb-10 sm:p-6">
               <div data-mobile-link className="visual-grid-bg rounded-[1.4rem] border border-[var(--color-border-default)] p-5">
@@ -288,7 +288,7 @@ export default function SiteHeader() {
                   <div className="grid gap-2 sm:grid-cols-2">
                     {group.links.map((item) => {
                       const Icon = item.icon;
-                      return <Link key={`${group.title}-${item.href}`} href={item.href} data-mobile-link className="darma-mobile-nav-card" aria-current={item.href === activeHref ? "page" : undefined}><span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-text-strong)]"><Icon className="h-5 w-5" aria-hidden /></span><span className="font-bold text-[var(--color-text-primary)]">{item.label}</span></Link>;
+                      return <Link key={`${group.title}-${item.href}`} href={item.href} onClick={() => setMobileOpen(false)} data-mobile-link className="darma-mobile-nav-card" aria-current={item.href === activeHref ? "page" : undefined}><span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary-text-strong)]"><Icon className="h-5 w-5" aria-hidden /></span><span className="font-bold text-[var(--color-text-primary)]">{item.label}</span></Link>;
                     })}
                   </div>
                 </section>

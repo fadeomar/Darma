@@ -57,8 +57,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       type={type}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-semibold leading-none outline-none transition duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:shadow-[var(--focus-ring)] disabled:opacity-45",
+        "inline-flex items-center justify-center gap-2 min-w-0 max-w-full font-semibold leading-snug break-words [&>svg]:shrink-0 outline-none transition duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:shadow-[var(--focus-ring)] disabled:opacity-45",
         "active:translate-y-px",
         variantClass[variant],
         sizeClass[size],
@@ -67,7 +68,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       )}
       {...props}
     >
-      {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : leftIcon}
+      {loading ? <Loader2 className="h-4 w-4 shrink-0 motion-safe:animate-spin" aria-hidden /> : leftIcon}
       {size !== "icon" ? (
         children
       ) : leftIcon ? (

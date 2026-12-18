@@ -30,7 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       aria-invalid={ariaInvalid}
       className={cn(
-        "rounded-[var(--radius-sm)] border bg-[var(--color-control-bg)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)] outline-none transition duration-[var(--duration-fast)]",
+        "min-w-0 max-w-full rounded-[var(--radius-sm)] border bg-[var(--color-control-bg)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)] outline-none transition duration-[var(--duration-fast)]",
         "border-[var(--color-border-default)] placeholder:text-[var(--color-text-tertiary)]",
         "hover:border-[var(--color-border-strong)]",
         "focus:border-[var(--color-primary)] focus:bg-[var(--color-surface-base)] focus:shadow-[var(--focus-ring)]",

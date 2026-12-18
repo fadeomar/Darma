@@ -30,7 +30,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       ref={ref}
       aria-invalid={ariaInvalid}
       className={cn(
-        "darma-select-control rounded-[var(--radius-sm)] border bg-[var(--color-control-bg)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)] outline-none transition duration-[var(--duration-fast)]",
+        "darma-select-control min-w-0 max-w-full rounded-[var(--radius-sm)] border bg-[var(--color-control-bg)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)] outline-none transition duration-[var(--duration-fast)]",
         "border-[var(--color-border-default)] hover:border-[var(--color-border-strong)]",
         "focus:border-[var(--color-primary)] focus:bg-[var(--color-surface-base)] focus:shadow-[var(--focus-ring)]",
         "aria-[invalid=true]:border-[var(--color-danger)] aria-[invalid=true]:shadow-[0_0_0_3px_var(--color-danger-bg)]",

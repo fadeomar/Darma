@@ -5,6 +5,8 @@ import { chromium } from "playwright";
 
 const origin = new URL(process.env.QA_ORIGIN ?? "http://127.0.0.1:3100");
 assert(["localhost", "127.0.0.1"].includes(origin.hostname), "Use a local test instance.");
+const theme = process.env.QA_THEME ?? "light";
+assert(["light", "dark"].includes(theme), "QA_THEME must be light or dark");
 const phase = process.env.QA_PHASE ?? "after";
 const output = resolve(process.env.QA_OUTPUT ?? "/tmp/darma-browser-regressions");
 await mkdir(output, { recursive: true });
@@ -13,8 +15,8 @@ const results = [];
 
 async function check(id, route, run, viewport = { width: 375, height: 812 }, { verifyHydration = false } = {}) {
   if (process.env.QA_CASE && !new RegExp(process.env.QA_CASE).test(id)) return;
-  const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
-  await context.addCookies([{ name: "theme", value: "light", url: origin.href }]);
+  const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion: "reduce" });
+  await context.addCookies([{ name: "theme", value: theme, url: origin.href }]);
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const hydrationErrors = [];
@@ -27,9 +29,9 @@ async function check(id, route, run, viewport = { width: 375, height: 812 }, { v
       if (message.type() === "error") record(message.text());
     });
   }
-  const result = { id, route, phase, viewport, theme: "light", browser: browser.version(), at: new Date().toISOString() };
+  const result = { id, route, phase, viewport, theme, browser: browser.version(), at: new Date().toISOString() };
   const screenshot = async (state) => {
-    const filename = `${id}__${route.replaceAll("/", "-").slice(1) || "home"}__${viewport.width}x${viewport.height}__light__${state}__${phase}.png`;
+    const filename = `${id}__${route.replaceAll("/", "-").slice(1) || "home"}__${viewport.width}x${viewport.height}__${theme}__${state}__${phase}.png`;
     await page.screenshot({ path: resolve(output, filename), animations: "disabled" });
     (result.evidence ??= []).push(filename);
   };

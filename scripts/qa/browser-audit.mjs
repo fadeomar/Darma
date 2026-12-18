@@ -32,12 +32,13 @@ for (const item of catalog.items) {
 }
 
 const browser = await chromium.launch({ executablePath: process.env.QA_CHROMIUM });
-const configurations = [
-  { width: 1440, height: 900, theme: "light" },
-  { width: 375, height: 812, theme: "light" },
-  { width: 1440, height: 900, theme: "dark" },
-  { width: 375, height: 812, theme: "dark" },
-];
+const configurations = ["light", "dark"].flatMap((theme) => [
+  { width: 320, height: 568 },
+  { width: 375, height: 812 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+].map((viewport) => ({ ...viewport, theme })));
 const filter = process.env.QA_FILTER ? new RegExp(process.env.QA_FILTER) : null;
 const resultsPath = resolve(output, "browser-results.jsonl");
 await writeFile(resultsPath, "");
@@ -127,9 +128,9 @@ try {
     }));
   }
   const records = (await readFile(resultsPath, "utf8")).trim().split("\n").filter(Boolean).map(JSON.parse);
-  const failed = records.filter((x) => x.error || x.status >= 400 || x.renderedTheme !== x.theme || x.mainLandmarks !== 1 || x.overflow > 2 || x.clippedButtons?.length || x.errors.length || x.violations?.length);
+  const failed = records.filter((x) => x.error || x.status == null || x.status >= 400 || x.renderedTheme !== x.theme || x.mainLandmarks !== 1 || x.overflow > 2 || x.clippedButtons?.length || x.errors.length || x.violations?.length);
   console.log(JSON.stringify({ paths: checked.size, configurations: records.length, flaggedConfigurations: failed.length }));
-  process.exitCode = failed.length ? 1 : 0;
+  process.exitCode = !records.length || failed.length ? 1 : 0;
 } finally {
   await browser.close();
 }

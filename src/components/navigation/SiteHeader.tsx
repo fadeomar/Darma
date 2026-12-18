@@ -272,11 +272,11 @@ export default function SiteHeader() {
         <div ref={mobileRef}>
           <button data-mobile-backdrop type="button" tabIndex={-1} className="darma-mobile-backdrop" aria-label="Close navigation menu" onClick={() => setMobileOpen(false)} />
           <div ref={mobileDrawerRef} data-mobile-drawer className="darma-mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)] p-4 backdrop-blur-xl">
+            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)] p-4 backdrop-blur-xl">
               <Link href="/" className="flex items-center gap-3"><span className="darma-brand-mark">D</span><span className="font-black text-[var(--color-text-primary)]">Darma</span></Link>
               <button ref={mobileCloseRef} type="button" onClick={() => setMobileOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-[var(--color-text-primary)]" aria-label="Close navigation menu"><X className="h-5 w-5" aria-hidden /></button>
             </div>
-            <div className="space-y-7 p-4 pb-10 sm:p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain space-y-7 p-4 pb-10 sm:p-6">
               <div data-mobile-link className="visual-grid-bg rounded-[1.4rem] border border-[var(--color-border-default)] p-5">
                 <p className="font-mono text-xs font-black uppercase tracking-[0.16em] text-[var(--color-primary-text-strong)]">Start with a goal</p>
                 <h2 className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--color-text-primary)]">Search the whole Darma workspace.</h2>

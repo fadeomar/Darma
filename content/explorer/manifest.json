@@ -3,9 +3,9 @@
   "exportedAt": "2026-07-21T13:38:23.618Z",
   "source": "neon-postgresql",
   "table": "public.\"Element\"",
-  "total": 804,
+  "total": 814,
   "counts": {
-    "publicApproved": 92,
+    "publicApproved": 102,
     "pending": 703,
     "deleted": 9,
     "reviewedAndDeleted": 0
@@ -8854,7 +8854,117 @@
       "updatedAt": "2026-12-18T19:35:00.000",
       "title": "Typing Sprint",
       "checksum": "sha256:768bef1711aee547a533b1b83b042265e00676823ed99b21ca4ab47ab3e56966"
+    },
+    {
+      "id": "interactive-weekly-bar-chart",
+      "slug": "interactive-weekly-bar-chart",
+      "filename": "items/interactive-weekly-bar-chart.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Weekly Bar Chart",
+      "checksum": "sha256:0bfe7ddb424ebe6ef7fa3234a739a810487ffdeee815c789fc0d3e55f58f0b53"
+    },
+    {
+      "id": "category-expense-dashboard",
+      "slug": "category-expense-dashboard",
+      "filename": "items/category-expense-dashboard.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Category Expense Dashboard",
+      "checksum": "sha256:53c5b468f56e0397b9231edfec52520a44309088f7cdec9b66b15e68de9ff608"
+    },
+    {
+      "id": "milestone-progress-dashboard",
+      "slug": "milestone-progress-dashboard",
+      "filename": "items/milestone-progress-dashboard.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Milestone Progress Board",
+      "checksum": "sha256:caff7a0e51b1e20d2394bfb8542271f503768d4bd1b174594bc82fe70e8c5172"
+    },
+    {
+      "id": "interactive-pricing-comparison",
+      "slug": "interactive-pricing-comparison",
+      "filename": "items/interactive-pricing-comparison.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Pricing Plan Comparison",
+      "checksum": "sha256:56f3a501f0aae6484f5ec2fa9d8f5923a03eec8387ff8be4a40e71490c61fdad"
+    },
+    {
+      "id": "multi-step-workshop-form",
+      "slug": "multi-step-workshop-form",
+      "filename": "items/multi-step-workshop-form.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Workshop Signup Walkthrough",
+      "checksum": "sha256:51a0c875a4ca512e2222d8267d84f717311a64050f2a8ad6ffeb24c7bbe62da0"
+    },
+    {
+      "id": "geometric-art-gallery",
+      "slug": "geometric-art-gallery",
+      "filename": "items/geometric-art-gallery.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Geometric Art Gallery",
+      "checksum": "sha256:0a0a8af52aec8bd7052c11f9b1a860bec255d4de59d1cfd8d1585d53227682dc"
+    },
+    {
+      "id": "harmony-color-palette-generator",
+      "slug": "harmony-color-palette-generator",
+      "filename": "items/harmony-color-palette-generator.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Color Harmony Palette",
+      "checksum": "sha256:b795d123d38f4d06a2f83b8ed788bcc1ebc27e1eaea49e3f955f0da1f5a76bb9"
+    },
+    {
+      "id": "css-gradient-workbench",
+      "slug": "css-gradient-workbench",
+      "filename": "items/css-gradient-workbench.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "CSS Gradient Workbench",
+      "checksum": "sha256:488c908d5c03398b64f8636b71a993d694d3562bd917d4b398abc10a2a17dc37"
+    },
+    {
+      "id": "eight-bit-pixel-editor",
+      "slug": "eight-bit-pixel-editor",
+      "filename": "items/eight-bit-pixel-editor.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "8×8 Pixel Art Editor",
+      "checksum": "sha256:c9947286cf8d03311f31c491a8b18b897c89c4ce508dff682d8cada995b6dc63"
+    },
+    {
+      "id": "visual-design-quiz",
+      "slug": "visual-design-quiz",
+      "filename": "items/visual-design-quiz.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:45:00.000",
+      "updatedAt": "2026-12-18T19:45:00.000",
+      "title": "Visual Design Quiz",
+      "checksum": "sha256:a841a98a4a03293b125af02b1fcbfc988f921ff05428fdc240ebf3017b1a9eb2"
     }
   ],
-  "contentUpdatedAt": "2026-12-18T19:35:00.000Z"
+  "contentUpdatedAt": "2026-12-18T19:45:00.000Z"
 }

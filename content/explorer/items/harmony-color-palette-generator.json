@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "harmony-color-palette-generator",
+  "title": "Color Harmony Palette",
+  "description": "<p>Generate five coordinated colors from a base hue.</p><h2>What you can learn from the code</h2><p>Convert hue offsets into HSL color swatches and expose CSS-ready values.</p><p><strong>Source and license.</strong> Original code and design contributed to Darma under the MIT license included in the HTML source.</p>",
+  "shortDescription": "Generate five coordinated colors from a base hue.",
+  "html": "<!--\nOriginal Darma Explore project\n\nThe MIT License (MIT)\n\nCopyright (c) 2026 Darma contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n<main>\n<h1>Color Harmony Palette</h1>\n<div class=\"card stack\">\n<label>Base hue <input id=\"hue\" type=\"range\" min=\"0\" max=\"359\" value=\"205\"></label>\n<div class=\"row\"><button id=\"rotate\">Rotate hue</button><output id=\"value\" aria-live=\"polite\"></output></div>\n</div>\n<div id=\"palette\" class=\"grid\" style=\"margin-top:.75rem\"></div>\n</main>",
+  "css": ":root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; --accent: #3b4083; --surface: #ebeffc; --ink: #272a50; }\n* { box-sizing: border-box; }\nbody { display: block; height: auto; min-height: 100vh; margin: 0; padding: clamp(.65rem, 3vw, 1.5rem); color: var(--ink); background: var(--surface); }\nmain { width: 100%; max-width: 42rem; margin: auto; }\nh1, h2, p, ul, figure { margin-block: 0 .75rem; overflow-wrap: anywhere; }\nh1 { font-size: clamp(1.35rem, 5vw, 2.2rem); line-height: 1.13; }\nh2 { font-size: 1.1rem; }\nbutton, input, textarea, select { font: inherit; color: inherit; }\nbutton, input, select, textarea { min-height: 2.75rem; border: 1px solid currentColor; border-radius: .5rem; padding: .45rem .65rem; min-width: 0; }\ninput, textarea, select { width: 100%; background: white; }\ntextarea { resize: vertical; }\nbutton { cursor: pointer; background: var(--accent); color: white; overflow-wrap: anywhere; }\nbutton.secondary { background: white; color: var(--ink); }\nbutton:disabled { opacity: .65; cursor: default; }\n:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }\nlabel { display: grid; gap: .25rem; min-width: 0; }\nform, .stack { display: grid; gap: .7rem; }\n.row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }\n.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; }\n.card { min-width: 0; background: white; border-radius: .85rem; padding: .85rem; border: 1px solid #98a2aa; }\noutput { display: block; font-weight: 700; overflow-wrap: anywhere; }\nprogress { width: 100%; accent-color: var(--accent); }\n[hidden] { display: none !important; }\n.swatch { display: block; height: 3.6rem; border-radius: .4rem; margin-bottom: .4rem; } code { overflow-wrap: anywhere; } input[type=range] { padding: 0; accent-color: var(--accent); }",
+  "js": "const $ = (id) => document.getElementById(id);\nconst offsets = [-45, -22, 0, 22, 45];\nconst swatches = offsets.map(() => {\n  const card = document.createElement('div');\n  card.className = 'card';\n  const sample = document.createElement('span');\n  sample.className = 'swatch';\n  sample.setAttribute('aria-hidden', 'true');\n  const value = document.createElement('code');\n  card.append(sample, value);\n  $('palette').append(card);\n  return { sample, value };\n});\nfunction render() {\n  const base = $('hue').valueAsNumber;\n  $('value').textContent = base + '°';\n  swatches.forEach(({ sample, value }, index) => {\n    const angle = (base + offsets[index] + 360) % 360;\n    const color = 'hsl(' + angle + ' 64% ' + (34 + index * 10) + '%)';\n    sample.style.background = color;\n    value.textContent = color;\n  });\n}\n$('hue').oninput = render;\n$('rotate').onclick = () => { $('hue').value = ($('hue').valueAsNumber + 37) % 360; render(); };\nrender();\n",
+  "tags": [
+    "colors",
+    "css",
+    "generator"
+  ],
+  "mainCategory": [
+    "Apps"
+  ],
+  "secondaryCategory": [
+    "generators"
+  ],
+  "deleted": false,
+  "createdAt": "2026-12-18T19:45:00.000",
+  "updatedAt": "2026-12-18T19:45:00.000",
+  "reviewed": true,
+  "slug": "harmony-color-palette-generator"
+}

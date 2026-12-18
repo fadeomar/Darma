@@ -901,7 +901,7 @@
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text-strong);
   font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 900;
@@ -935,7 +935,7 @@
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text-strong);
   font-size: .86rem;
   font-weight: 900;
 }
@@ -1820,7 +1820,7 @@
 .landing-proof-step:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .landing-proof-step-number { display: grid; width: 2.35rem; height: 2.35rem; place-items: center; border-radius: .75rem; background: var(--color-primary-soft); color: var(--color-primary-text-strong); font-family: var(--font-mono); font-size: .75rem; font-weight: 950; }
 .landing-proof-step-copy { min-width: 0; }
-.landing-proof-step-copy small { display: block; color: var(--color-primary); font-family: var(--font-mono); font-size: .75rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+.landing-proof-step-copy small { display: block; color: var(--color-primary-text-strong); font-family: var(--font-mono); font-size: .75rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
 .landing-proof-step-copy strong { display: block; margin-top: .2rem; color: var(--color-text-primary); font-size: .9rem; font-weight: 950; }
 .landing-proof-step-copy p { margin-top: .3rem; color: var(--color-text-secondary); font-size: .75rem; line-height: 1.55; }
 .landing-proof-step-arrow { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: .7rem; background: var(--color-surface-inset); color: var(--color-primary); }

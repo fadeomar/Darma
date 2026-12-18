@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "tip-and-split-calculator",
+  "title": "Tip & Bill Splitter",
+  "description": "<p>Split a tipped bill while accounting for every cent.</p><h2>What you can learn from the code</h2><p>Round the tip once in cents and distribute the remainder across the group.</p><p><strong>Source and license.</strong> Original code and design contributed to Darma under the MIT license included in the HTML source.</p>",
+  "shortDescription": "Split a tipped bill while accounting for every cent.",
+  "html": "<!--\nOriginal Darma Explore project\n\nThe MIT License (MIT)\n\nCopyright (c) 2026 Darma contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n<main>\n<h1>Tip & Bill Splitter</h1>\n<form id=\"split\" class=\"card\">\n<div class=\"grid\">\n<label>Bill ($)<input id=\"bill\" type=\"number\" min=\"0\" max=\"100000\" step=\".01\" value=\"48\" required></label>\n<label>Tip (%)<input id=\"tip\" type=\"number\" min=\"0\" max=\"100\" step=\".1\" value=\"18\" required></label>\n<label>People<input id=\"people\" type=\"number\" min=\"1\" max=\"100\" value=\"3\" required></label>\n</div>\n<div class=\"row\"><button>Split bill</button></div><output id=\"result\" aria-live=\"polite\"></output>\n</form>\n</main>",
+  "css": ":root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; --accent: #903d2b; --surface: #fff2e9; --ink: #442820; }\n* { box-sizing: border-box; }\nbody { display: block; height: auto; min-height: 100vh; margin: 0; padding: clamp(.65rem, 3vw, 1.5rem); color: var(--ink); background: var(--surface); }\nmain { width: 100%; max-width: 42rem; margin: auto; }\nh1, h2, p, ul, figure { margin-block: 0 .75rem; overflow-wrap: anywhere; }\nh1 { font-size: clamp(1.35rem, 5vw, 2.2rem); line-height: 1.13; }\nh2 { font-size: 1.1rem; }\nbutton, input, textarea, select { font: inherit; color: inherit; }\nbutton, input, select, textarea { min-height: 2.75rem; border: 1px solid currentColor; border-radius: .5rem; padding: .45rem .65rem; min-width: 0; }\ninput, textarea, select { width: 100%; background: white; }\ntextarea { resize: vertical; }\nbutton { cursor: pointer; background: var(--accent); color: white; overflow-wrap: anywhere; }\nbutton.secondary { background: white; color: var(--ink); }\nbutton:disabled { opacity: .65; cursor: default; }\n:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }\nlabel { display: grid; gap: .25rem; min-width: 0; }\nform, .stack { display: grid; gap: .7rem; }\n.row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }\n.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; }\n.card { min-width: 0; background: white; border-radius: .85rem; padding: .85rem; border: 1px solid #98a2aa; }\noutput { display: block; font-weight: 700; overflow-wrap: anywhere; }\nprogress { width: 100%; accent-color: var(--accent); }\n[hidden] { display: none !important; }\nmain { max-width: 34rem; } .card { border-top: 5px solid var(--accent); }",
+  "js": "const $ = (id) => document.getElementById(id);\nconst money = (cents) => '$' + (cents / 100).toFixed(2);\nfunction split(event) {\n  event?.preventDefault();\n  const bill = Math.round($('bill').valueAsNumber * 100);\n  const tip = Math.round(bill * $('tip').valueAsNumber / 100);\n  const people = $('people').valueAsNumber;\n  const total = bill + tip;\n  const share = Math.floor(total / people);\n  const extra = total % people;\n  $('result').textContent = money(tip) + ' tip · ' + money(total) + ' total · ' +\n    (extra ? extra + ' pay ' + money(share + 1) + '; ' + (people - extra) + ' pay ' + money(share) : money(share) + ' each');\n}\n$('split').onsubmit = split;\nsplit();\n",
+  "tags": [
+    "calculator",
+    "currency",
+    "forms"
+  ],
+  "mainCategory": [
+    "Apps"
+  ],
+  "secondaryCategory": [
+    "calculators"
+  ],
+  "deleted": false,
+  "createdAt": "2026-12-18T19:35:00.000",
+  "updatedAt": "2026-12-18T19:35:00.000",
+  "reviewed": true,
+  "slug": "tip-and-split-calculator"
+}

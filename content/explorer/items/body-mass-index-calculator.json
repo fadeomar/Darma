@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "body-mass-index-calculator",
+  "title": "BMI Calculator",
+  "description": "<p>Calculate adult BMI from metric or US measurements.</p><h2>What you can learn from the code</h2><p>Normalize units and display a rounded result from numeric form inputs.</p><p><strong>Source and license.</strong> Original code and design contributed to Darma under the MIT license included in the HTML source.</p><p><a href=\"https://www.cdc.gov/bmi/adult-calculator/index.html\">CDC adult BMI reference</a></p>",
+  "shortDescription": "Calculate adult BMI from metric or US measurements.",
+  "html": "<!--\nOriginal Darma Explore project\n\nThe MIT License (MIT)\n\nCopyright (c) 2026 Darma contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n-->\n<main>\n<h1>BMI Calculator</h1>\n<p>For adults 20 and older. BMI is a screening measure.</p>\n<form id=\"bmi\" class=\"card\">\n<label>Units <select id=\"unit\"><option value=\"metric\">Metric</option><option value=\"us\">US customary</option></select></label>\n<div class=\"grid\">\n<label><span id=\"height-label\">Height (cm)</span><input id=\"height\" type=\"number\" min=\".01\" step=\"any\" required></label>\n<label><span id=\"weight-label\">Weight (kg)</span><input id=\"weight\" type=\"number\" min=\".01\" step=\"any\" required></label>\n</div>\n<div class=\"row\"><button>Calculate BMI</button><output id=\"result\" aria-live=\"polite\">Enter your measurements</output></div>\n</form>\n</main>",
+  "css": ":root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; --accent: #125d53; --surface: #eaf7f2; --ink: #102e2a; }\n* { box-sizing: border-box; }\nbody { display: block; height: auto; min-height: 100vh; margin: 0; padding: clamp(.65rem, 3vw, 1.5rem); color: var(--ink); background: var(--surface); }\nmain { width: 100%; max-width: 42rem; margin: auto; }\nh1, h2, p, ul, figure { margin-block: 0 .75rem; overflow-wrap: anywhere; }\nh1 { font-size: clamp(1.35rem, 5vw, 2.2rem); line-height: 1.13; }\nh2 { font-size: 1.1rem; }\nbutton, input, textarea, select { font: inherit; color: inherit; }\nbutton, input, select, textarea { min-height: 2.75rem; border: 1px solid currentColor; border-radius: .5rem; padding: .45rem .65rem; min-width: 0; }\ninput, textarea, select { width: 100%; background: white; }\ntextarea { resize: vertical; }\nbutton { cursor: pointer; background: var(--accent); color: white; overflow-wrap: anywhere; }\nbutton.secondary { background: white; color: var(--ink); }\nbutton:disabled { opacity: .65; cursor: default; }\n:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }\nlabel { display: grid; gap: .25rem; min-width: 0; }\nform, .stack { display: grid; gap: .7rem; }\n.row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }\n.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .65rem; }\n.card { min-width: 0; background: white; border-radius: .85rem; padding: .85rem; border: 1px solid #98a2aa; }\noutput { display: block; font-weight: 700; overflow-wrap: anywhere; }\nprogress { width: 100%; accent-color: var(--accent); }\n[hidden] { display: none !important; }",
+  "js": "const $ = (id) => document.getElementById(id);\n$('unit').onchange = () => {\n  const us = $('unit').value === 'us';\n  $('height-label').textContent = us ? 'Height (in)' : 'Height (cm)';\n  $('weight-label').textContent = us ? 'Weight (lb)' : 'Weight (kg)';\n  $('height').value = '';\n  $('weight').value = '';\n  $('result').textContent = 'Enter your measurements';\n};\n$('bmi').onsubmit = (event) => {\n  event.preventDefault();\n  const us = $('unit').value === 'us';\n  const metres = $('height').valueAsNumber * (us ? .0254 : .01);\n  const kg = $('weight').valueAsNumber * (us ? .45359237 : 1);\n  $('result').textContent = 'BMI ' + (kg / metres ** 2).toFixed(1);\n};\n",
+  "tags": [
+    "calculator",
+    "forms",
+    "units"
+  ],
+  "mainCategory": [
+    "Apps"
+  ],
+  "secondaryCategory": [
+    "calculators"
+  ],
+  "deleted": false,
+  "createdAt": "2026-12-18T19:35:00.000",
+  "updatedAt": "2026-12-18T19:35:00.000",
+  "reviewed": true,
+  "slug": "body-mass-index-calculator"
+}

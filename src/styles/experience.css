@@ -416,7 +416,7 @@
 .darma-mega-link:hover { background: var(--color-control-hover); transform: translateY(-2px); }
 
 .darma-mobile-backdrop { position: fixed; inset: 0; z-index: calc(var(--z-modal) - 1); background: rgba(10, 12, 11, .54); backdrop-filter: blur(5px); }
-.darma-mobile-drawer { position: fixed; inset: .75rem; z-index: var(--z-modal); overflow: auto; border: 1px solid var(--color-border-default); border-radius: 1.75rem; background: var(--color-surface-base); box-shadow: 0 30px 90px rgba(0,0,0,.35); }
+.darma-mobile-drawer { position: fixed; inset: .75rem; z-index: var(--z-modal); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border-default); border-radius: 1.75rem; background: var(--color-surface-base); box-shadow: 0 30px 90px rgba(0,0,0,.35); }
 .darma-mobile-nav-card { display: flex; align-items: center; gap: .85rem; padding: .9rem; border: 1px solid var(--color-border-subtle); border-radius: 1rem; background: var(--color-surface-raised); }
 
 .pathfinder-shell { position: relative; overflow: hidden; }

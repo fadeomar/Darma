@@ -3,9 +3,9 @@
   "exportedAt": "2026-07-21T13:38:23.618Z",
   "source": "neon-postgresql",
   "table": "public.\"Element\"",
-  "total": 794,
+  "total": 804,
   "counts": {
-    "publicApproved": 82,
+    "publicApproved": 92,
     "pending": 703,
     "deleted": 9,
     "reviewedAndDeleted": 0
@@ -8744,7 +8744,117 @@
       "updatedAt": "2026-12-18T17:35:00.000",
       "title": "Sortable Ranking Challenge",
       "checksum": "sha256:9bb5c6a8780ecbe674d072d693d449a186075efe95278e71a94a43785fb3a961"
+    },
+    {
+      "id": "body-mass-index-calculator",
+      "slug": "body-mass-index-calculator",
+      "filename": "items/body-mass-index-calculator.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "BMI Calculator",
+      "checksum": "sha256:cd5ac1ac3c1f57afa12a980d752d71f2a1bd5a0a99b510285927983082f34e9a"
+    },
+    {
+      "id": "fixed-loan-payment-planner",
+      "slug": "fixed-loan-payment-planner",
+      "filename": "items/fixed-loan-payment-planner.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Loan Payment Planner",
+      "checksum": "sha256:85a53eea5ada7356538cdd9e7d087eedd2f5bb8012cbb5426ea0f7c532a52ac3"
+    },
+    {
+      "id": "tip-and-split-calculator",
+      "slug": "tip-and-split-calculator",
+      "filename": "items/tip-and-split-calculator.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Tip & Bill Splitter",
+      "checksum": "sha256:66f0043398b0ef2ce796576f85d60ed74e56a87bca2b7b300564b195b51c5ea8"
+    },
+    {
+      "id": "three-lane-kanban-board",
+      "slug": "three-lane-kanban-board",
+      "filename": "items/three-lane-kanban-board.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Three-Lane Kanban Board",
+      "checksum": "sha256:344d498420ad61c9e197610737467034d1589e056d21de1d910e1ed3e6c77152"
+    },
+    {
+      "id": "daily-water-goal-tracker",
+      "slug": "daily-water-goal-tracker",
+      "filename": "items/daily-water-goal-tracker.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Daily Water Goal Tracker",
+      "checksum": "sha256:8eb0b092192d24b202f1a9ac02a957e0b9ae601b4ffeaa8fca87c45df66d7c2e"
+    },
+    {
+      "id": "focus-cycle-pomodoro",
+      "slug": "focus-cycle-pomodoro",
+      "filename": "items/focus-cycle-pomodoro.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Focus Cycle Timer",
+      "checksum": "sha256:cd4324a3c0ff8ea88874e11592f74bd3ec5a8b1a1a0a2519bdd9556f5a2167bf"
+    },
+    {
+      "id": "notebook-quick-notes",
+      "slug": "notebook-quick-notes",
+      "filename": "items/notebook-quick-notes.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Quick Notes Notebook",
+      "checksum": "sha256:9b4bb578e4567564188ef37c90529a854bd7ddd4d524a85d9dd540cc53b86b45"
+    },
+    {
+      "id": "monthly-date-picker-calendar",
+      "slug": "monthly-date-picker-calendar",
+      "filename": "items/monthly-date-picker-calendar.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Monthly Date Picker",
+      "checksum": "sha256:a4679c5ad8016571b162c131b10bee413b379dce86e042fcc744563545488d22"
+    },
+    {
+      "id": "flip-deck-flashcards",
+      "slug": "flip-deck-flashcards",
+      "filename": "items/flip-deck-flashcards.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Flip Deck Flashcards",
+      "checksum": "sha256:b47d9e465a1cc68942aee5797070b2294f5c2169f6ce0c9f348e191db8ebea3b"
+    },
+    {
+      "id": "typing-sprint-speed-test",
+      "slug": "typing-sprint-speed-test",
+      "filename": "items/typing-sprint-speed-test.json",
+      "reviewed": true,
+      "deleted": false,
+      "createdAt": "2026-12-18T19:35:00.000",
+      "updatedAt": "2026-12-18T19:35:00.000",
+      "title": "Typing Sprint",
+      "checksum": "sha256:768bef1711aee547a533b1b83b042265e00676823ed99b21ca4ab47ab3e56966"
     }
   ],
-  "contentUpdatedAt": "2026-12-18T18:23:37.879Z"
+  "contentUpdatedAt": "2026-12-18T19:35:00.000Z"
 }

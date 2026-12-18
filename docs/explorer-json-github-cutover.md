@@ -3,11 +3,11 @@
 Explorer now has two independent server-side source switches:
 
 ```env
-EXPLORER_CONTENT_SOURCE=database       # database | json
+EXPLORER_CONTENT_SOURCE=json          # json | database
 EXPLORER_ADMIN_CONTENT_SOURCE=database # database | github
 ```
 
-Both default to `database`. Keep those defaults until the validation gates below pass.
+Public reads default to `json`. The admin source defaults to `database` and can independently switch to `github` after write validation. In database admin mode, public JSON reads pick up changes through the Git catalog and the next deployment.
 
 ## GitHub configuration
 
@@ -53,7 +53,7 @@ Verify public search, ID and slug pages, categories, admin list/edit, create, so
 
 ## Production cutover
 
-After all gates pass, set both production variables:
+Verify the public catalog and validate GitHub writes in Preview before switching the admin source in production. Set the production sources explicitly if needed:
 
 ```env
 EXPLORER_CONTENT_SOURCE=json

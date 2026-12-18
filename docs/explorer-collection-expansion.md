@@ -62,8 +62,8 @@ progress, and explicit move and reorder buttons instead of a single list.
   projects work in that format, but axe reports `document-title` and `html-has-lang` for the
   exported file. Fixing the exporter is outside this change.
 - BigInt needs a current browser.
-- The public site reads these items from JSON only when `EXPLORER_CONTENT_SOURCE=json`. With the
-  default `database` source they will not appear until the content is also in the database.
+- The public site reads these items from the JSON catalog by default. An explicit
+  `EXPLORER_CONTENT_SOURCE=database` override reads the database instead.
 
 ## Checking the work
 

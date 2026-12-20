@@ -7,10 +7,9 @@ import { cookies } from "next/headers";
 import SiteHeader from "@/components/navigation/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteFooterGate from "@/components/layout/SiteFooterGate";
-import { GlobalSearchProvider } from "@/features/search/components/GlobalSearchOverlay";
+import SiteFrame from "@/components/layout/SiteFrame";
 import { getUnifiedSearchEntities } from "@/features/search/lib";
 import { absoluteUrl, getSiteUrl } from "@/features/tools/seo";
-import { RouteMotion } from "@/components/motion";
 
 const googleVerification =
   process.env.GOOGLE_SITE_VERIFICATION?.trim() || "rEiVLI5Ko5lbIeRn63YUMdilwf543vpO02W96psPbfs";
@@ -95,14 +94,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en" data-mode={theme}>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-        <GlobalSearchProvider entities={searchEntities}>
-          <a href="#main-content" className="darma-skip-link">Skip to main content</a>
-          <div className="flex min-h-screen flex-col bg-[var(--color-app-bg)] text-[var(--color-text-primary)]">
-            <Suspense fallback={null}><SiteHeader /></Suspense>
-            <main id="main-content" className="flex-1" tabIndex={-1}><RouteMotion>{children}</RouteMotion></main>
-            <SiteFooterGate><SiteFooter /></SiteFooterGate>
-          </div>
-        </GlobalSearchProvider>
+        <SiteFrame
+          entities={searchEntities}
+          header={<Suspense fallback={null}><SiteHeader /></Suspense>}
+          footer={<SiteFooterGate><SiteFooter /></SiteFooterGate>}
+        >
+          {children}
+        </SiteFrame>
         <GoogleAnalytics />
         <Suspense fallback={null}><AnalyticsRouteTracker /></Suspense>
       </body>

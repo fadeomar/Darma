@@ -485,6 +485,13 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
       { label: "Screensaver", width: 1 },
     ],
   },
+  "mini-paint": {
+    family: "image",
+    mode: "before-after",
+    before: { label: "Original · 3 layers", tone: "linear-gradient(150deg,#526b8b,#c4d8ec)" },
+    after: { label: "Color adjusted", tone: "linear-gradient(150deg,#206b40,#d7e9ba)" },
+    badge: "Layers + filters",
+  },
   "paint-canvas": {
     family: "image",
     mode: "canvas",

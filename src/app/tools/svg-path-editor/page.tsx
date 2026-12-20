@@ -54,7 +54,7 @@ export default function SvgPathEditorPage() {
         </ToolContentCard>
       }
       related={
-        <NextToolSuggestions toolIds={["css-transform-generator", "image-converter", "favicon-app-icon-generator", "code-preview-tool"]} />
+        <NextToolSuggestions toolIds={["mini-paint", "css-transform-generator", "image-converter", "favicon-app-icon-generator", "code-preview-tool"]} />
       }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

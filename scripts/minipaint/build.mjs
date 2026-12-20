@@ -1,0 +1,12 @@
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const source = fileURLToPath(new URL("../../vendor/minipaint/source/", import.meta.url));
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+const run = (args) => execFileSync(npm, args, { cwd: source, stdio: "inherit", shell: process.platform === "win32" });
+run(["ci", "--include=dev", "--no-audit", "--no-fund"]);
+run(["run", "build"]);
+execFileSync(process.execPath, ["--check", source + "dist/bundle.js"], { stdio: "inherit" });
+mkdirSync(root + "public/minipaint/dist", { recursive: true });
+for (const name of ["bundle.js", "bundle.js.LICENSE.txt"]) copyFileSync(source + "dist/" + name, root + "public/minipaint/dist/" + name);

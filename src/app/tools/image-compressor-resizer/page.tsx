@@ -44,6 +44,7 @@ export default function ImageCompressorPage() {
       related={
         <NextToolSuggestions
           toolIds={[
+            "mini-paint",
             "image-converter",
             "favicon-app-icon-generator",
             "aspect-ratio-calculator",

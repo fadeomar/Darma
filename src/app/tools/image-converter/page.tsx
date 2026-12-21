@@ -30,7 +30,7 @@ export default function ImageConverterPage() {
           and lightweight files for sharing.
         </p>
       }
-      related={<NextToolSuggestions toolIds={["qr-code", "color-palette-generator", "responsive-image-srcset-generator", "text-cleaner"]} />}
+      related={<NextToolSuggestions toolIds={["mini-paint", "qr-code", "color-palette-generator", "responsive-image-srcset-generator", "text-cleaner"]} />}
     >
       <ImageConverterClient />
     </ToolPage>

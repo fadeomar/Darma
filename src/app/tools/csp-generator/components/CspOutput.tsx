@@ -1,7 +1,8 @@
 "use client";
 
-import { AlertTriangle, KeyRound } from "lucide-react";
+import { AlertTriangle, KeyRound, ShieldCheck } from "lucide-react";
 import { CodeOutputPanel } from "@/features/tools/components";
+import { downloadTextFile } from "@/features/tools/export/downloadText";
 import { cn } from "@/lib/cn";
 import type { CspPolicyMode } from "../builder";
 import type { CspRiskLevel } from "../types";
@@ -66,6 +67,7 @@ export function CspOutput({
   explanation: string;
 }) {
   const riskMeta = RISK_META[risk];
+  const isBlocked = risk === "invalid" || risk === "risky";
 
   return (
     <div className="space-y-3">
@@ -98,6 +100,26 @@ export function CspOutput({
         </div>
       </div>
 
+      <div
+        className={cn(
+          "flex gap-2.5 rounded-[var(--radius-md)] border px-3 py-2.5 shadow-[var(--shadow-xs)]",
+          isBlocked
+            ? "border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] text-[var(--color-danger-text)]"
+            : "border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] text-[var(--color-warning-text)]",
+        )}
+        role="status"
+      >
+        {isBlocked ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> : <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />}
+        <div className="min-w-0 space-y-1 text-xs leading-5">
+          <p className="font-bold">{isBlocked ? "Do not deploy this policy yet" : "Generated template — deployment review required"}</p>
+          <p>
+            {isBlocked
+              ? "Resolve the high-risk or invalid findings below before testing."
+              : "Verify every allowed origin, test the real application in report-only mode, confirm reports arrive, then enforce gradually. A generated policy is not automatically production-safe."}
+          </p>
+        </div>
+      </div>
+
       {mode === "strict" ? (
         <div className="flex gap-2.5 rounded-[var(--radius-md)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] px-3 py-2.5 text-[var(--color-warning-text)] shadow-[var(--shadow-xs)]">
           <KeyRound className="mt-0.5 h-4 w-4 shrink-0 opacity-80" aria-hidden />
@@ -117,7 +139,7 @@ export function CspOutput({
           <div className="min-w-0 space-y-1 text-xs leading-5">
             <p className="font-bold">Report-only logs violations without blocking</p>
             <p>
-              Use server headers for report-only. The <span className="font-bold">Meta Tag</span> tab is replaced with a warning because meta CSP can only enforce.
+              The template sends reports to <code className="rounded bg-black/10 px-1 font-mono">/csp-report</code>. Implement or replace that endpoint before testing. Use server headers; the <span className="font-bold">Meta Tag</span> tab is replaced because meta CSP can only enforce.
             </p>
           </div>
         </div>
@@ -125,8 +147,15 @@ export function CspOutput({
 
       <CodeOutputPanel
         title="Your CSP"
-        description="Copy the format that matches your deploy target. Test in report-only mode before enforcing."
+        description="Copy the format that matches your deploy target. Strict nonce placeholders require runtime replacement; never deploy them literally."
         defaultTab="header"
+        onDownload={(tab) =>
+          downloadTextFile({
+            content: tab.code,
+            filename: tab.filename ?? "darma-csp.txt",
+            mimeType: tab.language === "json" ? "application/json;charset=utf-8" : "text/plain;charset=utf-8",
+          })
+        }
         className="[&_[role=tablist]]:!max-w-full [&_[role=tablist]]:!overflow-x-auto [&_pre]:!min-h-[14rem] [&_pre]:!max-h-[24rem]"
         tabs={[
           { id: "header", label: "Header", code: header, language: "http", filename: "csp-header.txt" },

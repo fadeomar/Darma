@@ -28,12 +28,15 @@ export default function Article() {
 
       <h2>Report-only mode</h2>
       <p>
-        Report-only mode lets browsers send violation reports without blocking resources. It is useful when testing a new policy against production traffic before turning enforcement on.
+        Report-only mode lets browsers send violation reports without blocking resources. It is useful when testing a new policy against production traffic before turning enforcement on. A report-only header is useful only when its <code>report-uri</code> or <code>report-to</code> destination is implemented and monitored. The generated starter uses <code>/csp-report</code>; replace it if your collector uses another endpoint.
       </p>
 
       <h2>Deployment examples</h2>
       <p>
         CSP is strongest as an HTTP header configured in your framework or platform. This generator can export header text plus examples for Next.js, Vercel, Netlify, Nginx, Apache, Express, and Cloudflare Workers.
+      </p>
+      <p>
+        Static configuration examples are appropriate only for policies without per-request values. A strict nonce policy must generate a new nonce for every response and apply the same nonce to trusted script tags. Never deploy the literal <code>{"{RANDOM_NONCE}"}</code> placeholder or reuse a fixed nonce.
       </p>
 
       <h2>CSP testing tips</h2>

@@ -104,9 +104,15 @@ export default function CspGeneratorClient() {
 
   /** Format + duplicate validation for a custom/advanced source. */
   function sourceError(directive: string, value: string): string | null {
-    const formatError = validateCspSourceValue(value);
+    const formatError = validateCspSourceValue(value, directive);
     if (formatError) return formatError;
     const existing = state.directives.find((item) => item.name === directive);
+    if (value.trim() === "'none'" && existing?.sources.length) {
+      return "'none' must be the only source. Remove the existing sources first.";
+    }
+    if (existing?.sources.some((source) => source.value === "'none'") && value.trim() !== "'none'") {
+      return "Remove 'none' before adding another source.";
+    }
     if (existing?.sources.some((source) => source.value === value.trim())) {
       return "That source is already in this directive.";
     }

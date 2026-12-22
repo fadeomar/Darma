@@ -293,6 +293,7 @@ export function buildCspState(builder: CspBuilderState): CspGeneratorState {
   }
 
   for (const custom of builder.added) add(custom.directive, [custom.value]);
+  if (builder.reportOnly) add("report-uri", ["/csp-report"]);
 
   // Directives the active mode / services / custom sources actually include.
   // These default to enabled; everything else defaults to disabled so the

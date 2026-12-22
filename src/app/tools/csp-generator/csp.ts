@@ -55,6 +55,29 @@ export const CSP_DIRECTIVE_ORDER = [
   "report-to",
 ];
 
+const CSP_SOURCE_KEYWORDS = new Set([
+  "'self'",
+  "'none'",
+  "'unsafe-inline'",
+  "'unsafe-eval'",
+  "'unsafe-hashes'",
+  "'wasm-unsafe-eval'",
+  "'strict-dynamic'",
+  "'report-sample'",
+  "'inline-speculation-rules'",
+  "'script'",
+]);
+const NO_VALUE_DIRECTIVES = new Set(["upgrade-insecure-requests"]);
+const META_UNSUPPORTED_DIRECTIVES = new Set(["frame-ancestors", "report-uri", "report-to"]);
+const NONCE_SOURCE = /^'nonce-(?:[A-Za-z0-9+/_=-]{8,}|\{RANDOM_NONCE\})'$/;
+const HASH_SOURCE = /^'(sha256|sha384|sha512)-([A-Za-z0-9+/_-]+={0,2})'$/;
+const HASH_MIN_LENGTH: Record<string, number> = { sha256: 43, sha384: 64, sha512: 86 };
+
+function isValidHashSource(value: string) {
+  const match = value.match(HASH_SOURCE);
+  return Boolean(match && match[2].length >= HASH_MIN_LENGTH[match[1]]);
+}
+
 /** Stable, collision-resistant slug for deterministic React keys. */
 function slug(value: string) {
   return value.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase() || "x";
@@ -69,9 +92,9 @@ export function classifySourceRisk(directiveName: string, source: string): CspSo
   return "normal";
 }
 
-const QUOTED_TOKEN = /^'[^']+'$/;
 const SCHEME_ONLY = /^[a-z][a-z0-9.+-]*:$/i;
-const HOST_SOURCE = /^([a-z][a-z0-9.+-]*:\/\/)?(\*\.)?([a-z0-9-]+\.)*[a-z0-9-]+(:\d{1,5}|:\*)?(\/[^\s]*)?$/i;
+const HOST_SOURCE = /^(?:[a-z][a-z0-9.+-]*:\/\/)?(?:\*\.)?(?:[a-z0-9-]+\.)*[a-z0-9-]+(?::\d{1,5}|:\*)?(?:\/[A-Za-z0-9._~!$&()*+,\-/:=?@%]*)?$/i;
+const REPORTING_PATH = /^\/[A-Za-z0-9._~!$&()*+,\-/:=?@%]*$/;
 
 /**
  * Validate a single CSP source token before it is added to a directive.
@@ -79,16 +102,19 @@ const HOST_SOURCE = /^([a-z][a-z0-9.+-]*:\/\/)?(\*\.)?([a-z0-9-]+\.)*[a-z0-9-]+(
  * The goal is to keep the generated snippets unbreakable, not to be a
  * full CSP linter.
  */
-export function validateCspSourceValue(rawValue: string): string | null {
+export function validateCspSourceValue(rawValue: string, directiveName?: string): string | null {
   const value = rawValue.trim();
   if (!value) return "Enter a source value.";
   if (/[\r\n]/.test(value)) return "Source cannot contain line breaks.";
   if (value.includes(";")) return "Remove the “;” — it would break the policy.";
   if (value.includes('"')) return "Use single quotes for keywords (e.g. 'self'), not double quotes.";
   if (/\s/.test(value)) return "A single source cannot contain spaces.";
-  if (/[,<>]/.test(value)) return "Remove the “,”, “<”, or “>” character.";
   if (value === "*") return null;
-  if (QUOTED_TOKEN.test(value) || SCHEME_ONLY.test(value) || HOST_SOURCE.test(value)) return null;
+  if (CSP_SOURCE_KEYWORDS.has(value) || NONCE_SOURCE.test(value) || isValidHashSource(value)) return null;
+  if (/[<>\\`{}]/.test(value)) return "Remove angle brackets, backslashes, backticks, or braces.";
+  if (directiveName === "report-uri" && REPORTING_PATH.test(value)) return null;
+  if (SCHEME_ONLY.test(value) || HOST_SOURCE.test(value)) return null;
+  if (value.startsWith("'")) return "Use a supported CSP keyword, nonce, or sha256/384/512 hash.";
   return "That doesn’t look like a valid CSP source (try 'self', https:, or example.com).";
 }
 
@@ -165,13 +191,21 @@ export function generateCspHeader(state: CspGeneratorState): string {
 }
 
 export function generateCspMetaTag(state: CspGeneratorState): string {
-  const policy = generateCspPolicy(state).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<meta\n  http-equiv="Content-Security-Policy"\n  content="${policy}"\n/>`;
+  const omitted = state.directives.some((directiveItem) => directiveItem.enabled && META_UNSUPPORTED_DIRECTIVES.has(directiveItem.name));
+  const metaState = {
+    ...state,
+    directives: state.directives.map((directiveItem) =>
+      META_UNSUPPORTED_DIRECTIVES.has(directiveItem.name) ? { ...directiveItem, enabled: false } : directiveItem,
+    ),
+  };
+  const policy = generateCspPolicy(metaState).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const notice = omitted ? "<!-- frame-ancestors and reporting directives require an HTTP header and are omitted here. -->\n" : "";
+  return `${notice}<meta\n  http-equiv="Content-Security-Policy"\n  content="${policy}"\n/>`;
 }
 
 export function generateNextJsHeadersConfig(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  return `const securityHeaders = [\n  {\n    key: "${key}",\n    value: "${generateCspPolicy(state)}",\n  },\n];\n\nexport default {\n  async headers() {\n    return [\n      {\n        source: "/(.*)",\n        headers: securityHeaders,\n      },\n    ];\n  },\n};`;
+  return `const securityHeaders = [\n  {\n    key: "${key}",\n    value: ${JSON.stringify(generateCspPolicy(state))},\n  },\n];\n\nexport default {\n  async headers() {\n    return [\n      {\n        source: "/(.*)",\n        headers: securityHeaders,\n      },\n    ];\n  },\n};`;
 }
 
 /**
@@ -181,7 +215,10 @@ export function generateNextJsHeadersConfig(state: CspGeneratorState): string {
  */
 export function generateNextJsStrictSnippet(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  const policy = generateCspPolicy(state);
+  const policy = generateCspPolicy(state)
+    .replace(/\\/g, "\\\\")
+    .replace(/`/g, "\\`")
+    .replace(/\$\{/g, "\\${");
   return [
     "// middleware.ts",
     "// Strict CSP needs a NEW nonce on every request — a static",
@@ -217,22 +254,22 @@ export function generateNetlifyHeaders(state: CspGeneratorState): string {
 
 export function generateNginxHeader(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  return `add_header ${key} "${generateCspPolicy(state)}" always;`;
+  return `add_header ${key} ${JSON.stringify(generateCspPolicy(state))} always;`;
 }
 
 export function generateApacheHeader(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  return `Header always set ${key} "${generateCspPolicy(state)}"`;
+  return `Header always set ${key} ${JSON.stringify(generateCspPolicy(state))}`;
 }
 
 export function generateExpressMiddleware(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  return `app.use((req, res, next) => {\n  res.setHeader(\n    "${key}",\n    "${generateCspPolicy(state)}"\n  );\n  next();\n});`;
+  return `app.use((req, res, next) => {\n  res.setHeader(\n    "${key}",\n    ${JSON.stringify(generateCspPolicy(state))}\n  );\n  next();\n});`;
 }
 
 export function generateCloudflareWorkerSnippet(state: CspGeneratorState): string {
   const key = state.reportOnly ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
-  return `export default {\n  async fetch(request, env, ctx) {\n    const response = await fetch(request);\n    const newResponse = new Response(response.body, response);\n    newResponse.headers.set("${key}", "${generateCspPolicy(state)}");\n    return newResponse;\n  },\n};`;
+  return `export default {\n  async fetch(request) {\n    const response = await fetch(request);\n    const newResponse = new Response(response.body, response);\n    newResponse.headers.set("${key}", ${JSON.stringify(generateCspPolicy(state))});\n    return newResponse;\n  },\n};`;
 }
 
 export function generateCspExplanation(state: CspGeneratorState): string {
@@ -245,14 +282,21 @@ export function generateCspExplanation(state: CspGeneratorState): string {
 export function parseCspPolicy(input: string): { directives: CspDirective[]; warnings: CspValidationMessage[] } {
   const warnings: CspValidationMessage[] = [];
   const trimmed = input.replace(/^Content-Security-Policy(-Report-Only)?:/i, "").trim().slice(0, 10000);
+  const seen = new Set<string>();
   const directives = trimmed
     .split(";")
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
       const [name = "", ...sources] = part.split(/\s+/).filter(Boolean);
-      if (!name.includes("-")) {
-        warnings.push({ type: "warning", severity: "medium", message: `“${name}” may not be a valid CSP directive.`, directiveName: name });
+      if (!CSP_DIRECTIVE_ORDER.includes(name)) {
+        warnings.push({ type: "error", severity: "high", message: `“${name}” is not a supported CSP directive.`, directiveName: name });
+      }
+      if (seen.has(name)) warnings.push({ type: "error", severity: "high", message: `“${name}” appears more than once. Browsers ignore duplicate directives after the first.`, directiveName: name });
+      seen.add(name);
+      for (const source of sources) {
+        const error = validateCspSourceValue(source, name);
+        if (error) warnings.push({ type: "error", severity: "high", message: error, directiveName: name, source });
       }
       return createCspDirective({ name, sources: sources.map((source) => createSource(source, name)) });
     });
@@ -269,8 +313,17 @@ function findDirective(state: CspGeneratorState, name: string) {
 export function validateCspState(state: CspGeneratorState): CspValidationMessage[] {
   const messages: CspValidationMessage[] = [];
   const directives = enabledDirectives(state);
+  const directiveNames = new Set<string>();
   for (const item of directives) {
+    if (directiveNames.has(item.name)) messages.push({ type: "error", severity: "high", message: "Duplicate directive. Keep a single directive and merge its sources.", directiveName: item.name });
+    directiveNames.add(item.name);
+    const values = item.sources.map((source) => source.value);
+    if (values.includes("'none'") && values.length > 1) messages.push({ type: "error", severity: "high", message: "'none' cannot be combined with other sources.", directiveName: item.name, source: "'none'" });
+    if (NO_VALUE_DIRECTIVES.has(item.name) && values.length > 0) messages.push({ type: "error", severity: "high", message: `${item.name} does not accept source values.`, directiveName: item.name });
+    if (new Set(values).size !== values.length) messages.push({ type: "warning", severity: "medium", message: "Duplicate source values should be removed.", directiveName: item.name });
     for (const source of item.sources) {
+      const sourceError = validateCspSourceValue(source.value, item.name);
+      if (sourceError) messages.push({ type: "error", severity: "high", message: sourceError, directiveName: item.name, source: source.value });
       if (source.value === "'unsafe-inline'" && item.name === "script-src") messages.push({ type: "warning", severity: "high", message: "script-src allows 'unsafe-inline'. Prefer nonces or hashes for production.", directiveName: item.name, source: source.value });
       if (source.value === "'unsafe-eval'") messages.push({ type: "warning", severity: "high", message: "'unsafe-eval' enables string-to-code execution and should be avoided.", directiveName: item.name, source: source.value });
       if (source.value === "*") messages.push({ type: "warning", severity: "high", message: "Wildcard * allows any origin for this directive.", directiveName: item.name, source: source.value });
@@ -283,7 +336,10 @@ export function validateCspState(state: CspGeneratorState): CspValidationMessage
   if (!findDirective(state, "object-src")) messages.push({ type: "warning", severity: "medium", message: "Consider object-src 'none' to restrict plugin/object content.", directiveName: "object-src" });
   if (!findDirective(state, "base-uri")) messages.push({ type: "warning", severity: "medium", message: "Consider base-uri 'none' or 'self' to reduce base tag injection risk.", directiveName: "base-uri" });
   if (!findDirective(state, "frame-ancestors")) messages.push({ type: "info", severity: "low", message: "frame-ancestors is not set. Add it to define who can embed your site.", directiveName: "frame-ancestors" });
-  if (state.reportOnly || state.policyMode === "report-only") messages.push({ type: "info", severity: "medium", message: "Report-only mode logs violations but does not block them." });
+  if (state.reportOnly || state.policyMode === "report-only") {
+    messages.push({ type: "info", severity: "medium", message: "Report-only mode logs violations but does not block them." });
+    if (!findDirective(state, "report-uri") && !findDirective(state, "report-to")) messages.push({ type: "warning", severity: "high", message: "Report-only mode needs report-uri or report-to, otherwise browsers have nowhere to send violations." });
+  }
   messages.push({ type: "info", severity: "low", message: "A CSP generator is not a full security audit. Test the policy against your real application." });
   return messages;
 }

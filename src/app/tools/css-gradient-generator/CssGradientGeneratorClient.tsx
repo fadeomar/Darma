@@ -2224,6 +2224,8 @@ export default function CssGradientGeneratorClient() {
 
         .gs-preview-preset-list {
           display: flex;
+          min-width: 0;
+          max-width: 100%;
           gap: 8px;
           overflow-x: auto;
           padding: 2px;
@@ -2391,7 +2393,7 @@ export default function CssGradientGeneratorClient() {
           .gs-preview-actions .gs-primary-action span { display: inline; }
           .gs-preview-stage { min-height: 430px; padding: 18px 10px; }
           .gs-resizer { width: 92%; height: 350px; min-width: 0; min-height: 280px; max-width: calc(100% - 12px); }
-          .gs-preview-presets { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px 12px; }
+          .gs-preview-presets { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 12px 12px; }
           .gs-preview-presets > div:first-child span { display: none; }
           .gs-preview-preset-list button { width: 64px; height: 42px; }
           .gs-menu-bar { position: static; }

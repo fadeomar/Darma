@@ -67,7 +67,7 @@ function SummaryCard({ label, value, hint }: { label: string; value: string; hin
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-sm)] ${className}`}
+      className={`min-w-0 max-w-full rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 shadow-[var(--shadow-sm)] ${className}`}
     >
       {children}
     </section>
@@ -157,7 +157,7 @@ export default function HtmlEntityClient() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <Card>
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           <div>
@@ -208,7 +208,7 @@ export default function HtmlEntityClient() {
         </div>
       </Card>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <Card>
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
@@ -285,7 +285,7 @@ export default function HtmlEntityClient() {
         </div>
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:items-start">
+      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:items-start">
         <Card className="xl:sticky xl:top-24">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[var(--color-primary-text-strong)]" />

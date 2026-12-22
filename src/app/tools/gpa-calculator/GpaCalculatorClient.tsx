@@ -202,8 +202,8 @@ export default function GpaCalculatorClient() {
 
   return (
     <div className="space-y-5">
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(320px,390px)_minmax(0,1fr)]">
-        <aside data-tool-region="controls" className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--color-tool-controls-border)] bg-[var(--color-tool-controls-bg)] p-3 shadow-[var(--shadow-tool-controls)] lg:sticky lg:top-[6.75rem] lg:max-h-[calc(100vh-7.75rem)] lg:overflow-y-auto lg:overscroll-contain">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(320px,390px)_minmax(0,1fr)]">
+        <aside data-tool-region="controls" className="min-w-0 space-y-4 rounded-[var(--radius-lg)] border border-[var(--color-tool-controls-border)] bg-[var(--color-tool-controls-bg)] p-3 shadow-[var(--shadow-tool-controls)] lg:sticky lg:top-[6.75rem] lg:max-h-[calc(100vh-7.75rem)] lg:overflow-y-auto lg:overscroll-contain">
 
           <section className="rounded-[var(--radius-lg)] border border-[var(--color-tool-controls-border)] bg-[var(--color-tool-controls-bg)] p-4">
             <div className="mb-3 flex items-center gap-2"><GraduationCap className="h-4 w-4 text-[var(--color-primary-text-strong)]" /><div><h2 className="text-sm font-black text-[var(--color-text-primary)]">Current record & target</h2><p className="text-xs text-[var(--color-text-tertiary)]">Use zero completed credits for a first semester.</p></div></div>
@@ -219,16 +219,16 @@ export default function GpaCalculatorClient() {
               <div><h2 className="text-sm font-black text-[var(--color-text-primary)]">Semester courses</h2><p className="text-xs text-[var(--color-text-tertiary)]">Use Count/Skip for pass/fail or withdrawn courses.</p></div>
               <Button size="sm" variant="secondary" onClick={addCourse} leftIcon={<Plus className="h-3.5 w-3.5" />}>Add</Button>
             </div>
-            <div className="max-h-[430px] overflow-auto p-3">
-              <div className="min-w-[390px] space-y-2">
-                <div className="grid grid-cols-[minmax(0,1fr)_72px_60px_58px_44px] gap-2 px-1 text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]"><span>Course</span><span>Grade</span><span>Credits</span><span>Use</span><span /></div>
+            <div className="min-w-0 max-w-full max-h-[430px] overflow-auto p-3">
+              <div className="min-w-0 space-y-2 sm:min-w-[390px]">
+                <div className="hidden grid-cols-[minmax(0,1fr)_72px_60px_58px_44px] gap-2 px-1 text-xs sm:grid font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]"><span>Course</span><span>Grade</span><span>Credits</span><span>Use</span><span /></div>
                 {courseForms.map((course, index) => (
-                  <div key={course.id} className={`grid grid-cols-[minmax(0,1fr)_72px_60px_58px_44px] gap-2 rounded-[var(--radius-sm)] p-1 ${course.included ? "bg-transparent" : "bg-[var(--color-surface-subtle)] opacity-70"}`}>
-                    <Input value={course.name} onChange={(event) => updateCourse(course.id, { name: event.target.value })} placeholder={`Course ${index + 1}`} aria-label={`Course ${index + 1} name`} />
-                    <Select value={course.grade} onChange={(event) => updateCourse(course.id, { grade: event.target.value as LetterGrade })} aria-label={`Course ${index + 1} grade`}>{LETTER_GRADES.map((grade) => <option key={grade} value={grade}>{grade}</option>)}</Select>
-                    <Input type="text" inputMode="decimal" value={course.credits} onChange={(event) => updateCourse(course.id, { credits: event.target.value })} aria-label={`Course ${index + 1} credits`} />
+                  <div key={course.id} className={`grid grid-cols-2 items-end gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] p-2 sm:grid-cols-[minmax(0,1fr)_72px_60px_58px_44px] sm:gap-2 sm:border-0 sm:p-1 ${course.included ? "bg-transparent" : "bg-[var(--color-surface-subtle)] opacity-70"}`}>
+                    <Input className="col-span-2 sm:col-span-1" value={course.name} onChange={(event) => updateCourse(course.id, { name: event.target.value })} placeholder={`Course ${index + 1}`} aria-label={`Course ${index + 1} name`} />
+                    <label className="relative min-w-0"><span className="mb-1 block text-xs font-bold text-[var(--color-text-tertiary)] sm:sr-only">Grade</span><Select value={course.grade} onChange={(event) => updateCourse(course.id, { grade: event.target.value as LetterGrade })} aria-label={`Course ${index + 1} grade`}>{LETTER_GRADES.map((grade) => <option key={grade} value={grade}>{grade}</option>)}</Select></label>
+                    <label className="relative min-w-0"><span className="mb-1 block text-xs font-bold text-[var(--color-text-tertiary)] sm:sr-only">Credits</span><Input type="text" inputMode="decimal" value={course.credits} onChange={(event) => updateCourse(course.id, { credits: event.target.value })} aria-label={`Course ${index + 1} credits`} /></label>
                     <Button size="sm" variant={course.included ? "primary" : "secondary"} onClick={() => updateCourse(course.id, { included: !course.included })} aria-pressed={course.included}>{course.included ? "Count" : "Skip"}</Button>
-                    <Button size="icon" variant="ghost" className="h-11 w-11" onClick={() => removeCourse(course.id)} disabled={courseForms.length <= 1} aria-label={`Remove course ${index + 1}`} leftIcon={<Trash2 className="h-4 w-4" />} />
+                    <Button size="icon" variant="ghost" className="relative h-11 w-11 justify-self-end" onClick={() => removeCourse(course.id)} disabled={courseForms.length <= 1} aria-label={`Remove course ${index + 1}`} leftIcon={<Trash2 className="h-4 w-4" />} />
                   </div>
                 ))}
               </div>

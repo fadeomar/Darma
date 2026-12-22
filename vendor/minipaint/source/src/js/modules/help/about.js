@@ -7,6 +7,12 @@ class Help_about_class {
 		this.POP = new Dialog_class();
 	}
 
+	darma_features() {
+		if (window.parent !== window) {
+			window.parent.postMessage({ type: 'darma:minipaint-about' }, window.location.origin);
+		}
+	}
+
 	//about
 	about() {
 		var email = 'www.viliusl@gmail.com';	

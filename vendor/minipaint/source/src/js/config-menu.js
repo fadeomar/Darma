@@ -755,6 +755,11 @@ const menuDefinition = [
 			{
 				divider: true
 			},
+			...(window.parent !== window ? [{
+				name: 'Help & features',
+				ellipsis: true,
+				target: 'help/about.darma_features'
+			}] : []),
 			{
 				name: 'About',
 				ellipsis: true,

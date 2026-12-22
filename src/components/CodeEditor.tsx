@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from "react";
-import Editor from "@monaco-editor/react";
+import Editor from "@/components/LocalMonacoEditor";
 import { editor } from "monaco-editor";
 import { FiCheck, FiCopy } from "react-icons/fi";
 import { trackEvent } from "@/lib/analytics/gtag";

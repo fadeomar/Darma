@@ -1,6 +1,6 @@
 "use client";
 
-import Editor, { type OnMount } from "@monaco-editor/react";
+import Editor, { type OnMount } from "@/components/LocalMonacoEditor";
 import JSZip from "jszip";
 import {
   Captions,

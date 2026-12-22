@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useImperativeHandle, useRef } from "react";
-import Editor from "@monaco-editor/react";
+import Editor from "@/components/LocalMonacoEditor";
 import type { editor } from "monaco-editor";
 import { cn } from "@/lib/cn";
 

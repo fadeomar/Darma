@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useBrowserReady } from "@/features/tools/hooks/useBrowserReady";
 import {
   AlertTriangle,
   Braces,
@@ -27,7 +28,7 @@ import {
   encodeJwtSample,
   verifyJwtSignature,
 } from "./jwt";
-import { DEFAULT_JWT, getJwtSamples } from "./presets";
+import { getJwtSamples } from "./presets";
 import type {
   JwtCheck,
   JwtSampleDefinition,
@@ -82,8 +83,17 @@ function formatStatus(status: ReturnType<typeof decodeJwt>["status"]) {
 }
 
 export default function JwtDecoderClient() {
-  const samples = useMemo(() => getJwtSamples(), []);
-  const [token, setToken] = useState(DEFAULT_JWT);
+  const ready = useBrowserReady();
+  return ready ? <JwtWorkspace /> : (
+    <div role="status" className="min-h-[24rem] rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
+      Preparing the local JWT decoder…
+    </div>
+  );
+}
+
+function JwtWorkspace() {
+  const [samples] = useState(() => getJwtSamples());
+  const [token, setToken] = useState(() => samples[0] ? encodeJwtSample(samples[0]) : "");
   const [selectedPreset, setSelectedPreset] = useState(samples[0]?.id ?? "");
   const [tab, setTab] = useState<JwtTab>("payload");
   const [verificationMode, setVerificationMode] = useState<JwtVerificationMode>("secret");
@@ -177,7 +187,7 @@ export default function JwtDecoderClient() {
   function resetTool() {
     const first = samples[0];
     if (first) applyPreset(first);
-    else updateToken(DEFAULT_JWT);
+    else updateToken("");
   }
 
   async function runVerification() {

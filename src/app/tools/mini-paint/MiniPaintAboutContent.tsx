@@ -7,11 +7,11 @@ export default function MiniPaintAboutContent() {
       <section>
         <h3 className="font-bold">Start editing</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>Choose File → Open to import a local image, or start with a blank canvas using File → New.</li>
+          <li>Choose File → Open → Open File to import a local image, or start with a blank canvas using File → New.</li>
           <li>Choose a brush or shape from the toolbar. Adjust its color and size, then draw on the canvas.</li>
           <li>Use the Layers panel to arrange separate pieces of artwork and adjust their order. Keep an original image on a separate layer before retouching it.</li>
           <li>Explore the Image and Effects menus for adjustments, filters, crop and resize operations.</li>
-          <li>Choose File → Save to export a finished image or an editable project.</li>
+          <li>Choose File → Export to export a finished image, or File → Save As to save an editable project.</li>
         </ol>
       </section>
       <section>

@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { validateGeneratedCssLoaderDefinition } from "../src/app/tools/css-loaders/data/validateGeneratedLoaders";
 import { getToolRegistry } from "../src/features/tools/registry/index";
+import { isPublicReadyTool } from "../src/features/tools/domain/publication";
 import type { ToolLayoutType, ToolPrivacy } from "../src/features/tools/domain/tool";
 
 const KNOWN_NON_TOOL_FOLDERS = new Set(["_shared", "audience", "category", "fun", "privacy", "workflows"]);
@@ -82,6 +83,7 @@ const registryIdSet = new Set(registryIds);
 const hrefs = tools.map((tool) => tool.href);
 const publicTools = tools.filter((tool) => tool.visibility === "public");
 
+const publicationIssues = publicTools.filter((tool) => !isPublicReadyTool(tool)).map((tool) => `${tool.id}: ${tool.status ?? "missing status"} / ${tool.completion ?? "missing completion"}`);
 const routeFoldersMissingRegistry = routeFolders.filter((folder) => !registryIdSet.has(folder));
 const publicRegistryMissingRoutes = publicTools
   .filter((tool) => !routeFolderSet.has(tool.id))
@@ -103,7 +105,7 @@ const unknownPrivacy = publicTools
   .filter((tool) => tool.privacy && !VALID_PRIVACY.includes(tool.privacy))
   .map((tool) => `${tool.id}: ${tool.privacy}`);
 const hrefMismatches = publicTools
-  .filter((tool) => !tool.href.startsWith("/tools/"))
+  .filter((tool) => tool.href !== `/tools/${tool.id}`)
   .map((tool) => `${tool.id}: ${tool.href}`);
 const invalidRelatedTools: string[] = [];
 const selfRelatedTools: string[] = [];
@@ -130,6 +132,7 @@ for (const tool of tools) {
 }
 
 const issues: Record<string, string[]> = {
+  "Public tools must be ready and 100% complete": publicationIssues,
   "Tool route folders missing registry entries": routeFoldersMissingRegistry,
   "Public registry entries missing route folders": publicRegistryMissingRoutes,
   "Duplicate registry ids": duplicateIds,
@@ -140,7 +143,7 @@ const issues: Record<string, string[]> = {
   "Public tools missing layoutType": missingLayoutType,
   "Public tools with unknown layoutType": unknownLayoutType,
   "Public tools with unknown privacy value": unknownPrivacy,
-  "Public tool hrefs that do not start with /tools/": hrefMismatches,
+  "Public tool hrefs that do not match their id": hrefMismatches,
   "Invalid relatedTools references": invalidRelatedTools,
   "Self-referencing relatedTools": selfRelatedTools,
   "Related tools that are not public": nonPublicRelatedTools,

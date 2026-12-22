@@ -1,3 +1,4 @@
+import { isPublicReadyTool } from "../domain/publication";
 import type { Metadata } from "next";
 import type { ToolAudience, ToolDefinition, ToolPrivacy } from "@/features/tools/domain/tool";
 
@@ -24,7 +25,7 @@ export function normalizePrivacySlug(slug: string): ToolPrivacy | null {
 
 export function getCollectionTools(tools: ToolDefinition[], kind: ToolCollectionKind, slug: string) {
   return tools.filter((tool) => {
-    if (tool.visibility !== "public") return false;
+    if (!isPublicReadyTool(tool)) return false;
     if (kind === "category") {
       return [...(tool.mainCategory ?? []), ...(tool.secondaryCategory ?? []), ...(tool.tags ?? [])].some((value) => slugifyCollectionValue(value) === slug);
     }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ToolDefinition } from "@/features/tools/domain/tool";
+import { isPublicReadyTool } from "../domain/publication";
 import { absoluteUrl } from "./site";
 
 export function getToolKeywords(tool: ToolDefinition) {
@@ -23,6 +24,7 @@ export function buildToolMetadata(tool: ToolDefinition): Metadata {
     title,
     description: tool.description,
     keywords,
+    ...(!isPublicReadyTool(tool) ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),
     alternates: {
       canonical: tool.href,
     },

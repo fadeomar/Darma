@@ -1,5 +1,6 @@
 // src/features/tools/infra/inMemory/toolRegistry.memory.ts
 
+import { isPublicReadyTool } from "../../domain/publication";
 import type { ToolDefinition, ToolId } from "../../domain/tool";
 import type {
   ToolRegistry,
@@ -28,7 +29,7 @@ export class InMemoryToolRegistry implements ToolRegistry {
     const tags = query.tags ?? [];
 
     return this.tools.filter((t) => {
-      if (t.visibility !== "public") return false;
+      if (!isPublicReadyTool(t)) return false;
 
       if (main.length > 0 && !t.mainCategory.some((x) => main.includes(x)))
         return false;

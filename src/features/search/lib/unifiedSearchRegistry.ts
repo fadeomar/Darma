@@ -3,14 +3,14 @@ import { getCollectionCoreEntities } from "@/features/collections";
 import { getElementCoreEntities } from "@/features/elements/lib/elementCoreSource";
 import { getGames } from "@/features/games";
 import { toGameCoreEntities } from "@/features/games/lib/gameCoreAdapter";
-import { getToolRegistry } from "@/features/tools";
+import { getPublicTools } from "@/features/tools/registry";
 import { toToolCoreEntities } from "@/features/tools/lib/toolCoreAdapter";
 import { toolWorkflows } from "@/features/tools/workflows";
 import { toWorkflowCoreEntities } from "@/features/tools/workflows/workflowCoreAdapter";
 import { getAtlasSearchEntities } from "./atlasSearchAdapter";
 
 export function getUnifiedSearchEntities(): CoreEntity[] {
-  const toolEntities = toToolCoreEntities(getToolRegistry().list().filter((tool) => tool.visibility === "public"));
+  const toolEntities = toToolCoreEntities(getPublicTools());
   const gameEntities = toGameCoreEntities(getGames().filter((game) => (game.visibility ?? "public") === "public"));
   const projectEntities = getElementCoreEntities();
   const workflowEntities = toWorkflowCoreEntities(toolWorkflows);

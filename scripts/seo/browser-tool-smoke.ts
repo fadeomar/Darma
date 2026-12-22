@@ -35,17 +35,21 @@ async function main() {
               let catalog;
               if (path === "/tools") {
                 const indexLinks = await page.locator("#all-tool-links a[href]").count();
-                const loadMore = page.getByRole("button", { name: /load more/i });
+                const loadMore = page.getByRole("button", { name: /load \d+ more tools/i });
                 const hadLoadMore = await loadMore.count();
                 let loadMoreClicked = false;
-                if (hadLoadMore) { await loadMore.first().click({ timeout: 5_000 }); loadMoreClicked = true; }
+                if (hadLoadMore) {
+                  await loadMore.first().click({ timeout: 5_000 });
+                  loadMoreClicked = await page.getByText(/Showing 36 of 71 matching tools/).isVisible();
+                }
                 catalog = { indexLinks, hadLoadMore, loadMoreClicked };
               }
               let miniPaint;
               if (path === "/tools/mini-paint") {
                 const iframe = page.frameLocator('iframe[title="miniPaint image editor"]');
                 await iframe.locator("#canvas_minipaint").waitFor({ state: "visible", timeout: 15_000 });
-                const renderedTools = await iframe.locator("#tools_container button").count();
+                await iframe.locator("#tools_container .item").first().waitFor({ state: "attached" });
+                const renderedTools = await iframe.locator("#tools_container .item").count();
                 const before = await iframe.locator("#canvas_minipaint").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
                 const trigger = page.getByRole("button", { name: "About miniPaint", exact: true });
                 await trigger.focus();

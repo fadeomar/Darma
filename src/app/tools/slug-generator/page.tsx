@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "Slug Route Studio - Bulk Slugs, Redirects & Collision Checks",
-  description:
-    "Generate single or bulk URL slugs, resolve collisions, audit reserved routes, create redirect mappings, and export CSV, JSON, Next.js, or ZIP route packs locally.",
+const metadataTool = getToolRegistry().getById("slug-generator")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool, {
   keywords: [
     "slug generator",
     "bulk slug generator",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Build production-ready route manifests with bulk slug generation, collision handling, redirect exports, Unicode support, and browser-local checks.",
   },
-};
+});
 
 const SlugGeneratorClient = dynamic(() => import("./SlugGeneratorClient"), {
   loading: () => <div className="h-[720px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
@@ -89,6 +88,7 @@ export default function SlugGeneratorPage() {
         </div>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolContentCard
         title="Slug Route Studio"
         description="Generate, review, de-duplicate, and export production URL routes."

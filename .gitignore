@@ -82,3 +82,6 @@ SHA256SUMS
 /TECH_ATLAS_AUDIT.json
 /VISUAL_EXPERIENCE_AUDIT.md
 /VISUAL_EXPERIENCE_AUDIT.json
+
+# locally served Monaco runtime (copied from the lockfile during dev/build)
+/public/monaco/

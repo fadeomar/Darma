@@ -2,6 +2,8 @@ import { getToolRegistry } from "@/features/tools";
 import { absoluteUrl, buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { RecentToolTracker } from "@/features/tools/components/RecentToolTracker";
 import MiniPaintFrame from "./MiniPaintFrame";
+import MiniPaintAboutDialog from "./MiniPaintAboutDialog";
+import MiniPaintAboutContent from "./MiniPaintAboutContent";
 
 const tool = getToolRegistry().getById("mini-paint")!;
 const title = `${tool.title} | Darma`;
@@ -36,6 +38,7 @@ export default function MiniPaintPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <h1 className="sr-only">{tool.title}</h1>
       <RecentToolTracker id={tool.id} title={tool.title} href={tool.href} />
+      <MiniPaintAboutDialog><MiniPaintAboutContent /></MiniPaintAboutDialog>
       <MiniPaintFrame />
     </>
   );

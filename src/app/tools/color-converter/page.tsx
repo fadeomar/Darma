@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "Free Color Converter - HEX, RGB, HSL, HWB, CMYK, LAB and OKLCH",
-  description:
-    "Convert HEX, RGB, HSL, RGBA, HSLA, CSS names, HWB, CMYK, LAB, and OKLCH colors, preview accessibility, generate shade scales, and copy developer-ready tokens.",
+const metadataTool = getToolRegistry().getById("color-converter")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool, {
   keywords: [
     "color converter",
     "hex to rgb",
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Convert colors, check accessibility, generate shade scales, and copy CSS, Tailwind, JSON, and SCSS tokens in your browser.",
   },
-};
+});
 
 const ColorConverterClient = dynamic(() => import("./ColorConverterClient"), {
   loading: () => <div className="h-[560px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
@@ -86,6 +85,7 @@ export default function ColorConverterPage() {
         </div>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolContentCard
         title="Color Converter"
         description="Enter a color once and get production-ready conversions, contrast checks, shade scales, and exports."

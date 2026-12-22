@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ChangeEvent, type ReactNode } from "react";
 import JSZip from "jszip";
+import { useBrowserReady } from "@/features/tools/hooks/useBrowserReady";
 import {
   AlertTriangle,
   Braces,
@@ -103,6 +104,15 @@ function nowSeconds() {
 }
 
 export default function TimestampConverterClient() {
+  const ready = useBrowserReady();
+  return ready ? <TimestampWorkspace /> : (
+    <div role="status" className="min-h-[24rem] rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)] p-4 text-sm text-[var(--color-text-secondary)]">
+      Preparing your browser time and time zones…
+    </div>
+  );
+}
+
+function TimestampWorkspace() {
   const initialNow = useMemo(() => new Date(), []);
   const [inputMode, setInputMode] = useState<TimestampInputMode>("epoch");
   const [timestamp, setTimestamp] = useState(String(Math.floor(initialNow.getTime() / 1000)));

@@ -1,0 +1,110 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "steps": {
+      "color": {
+        "entered": "#E02040"
+      },
+      "draw": {
+        "changed": true,
+        "layers": [
+          "Brush #2"
+        ]
+      },
+      "about": {
+        "closeFocused": true,
+        "noOverlap": true,
+        "helpBox": {
+          "x": 343.703125,
+          "y": 0,
+          "width": 44.6875,
+          "height": 30
+        },
+        "canvasBox": {
+          "x": 125.5,
+          "y": 101,
+          "width": 1026,
+          "height": 770
+        },
+        "workPreserved": true,
+        "focusReturned": true
+      },
+      "undoRedo": {
+        "undoChanged": true,
+        "redoRestored": true
+      },
+      "layers": {
+        "before": [
+          "Brush #2"
+        ],
+        "after": [
+          "Brush #3",
+          "Brush #2"
+        ],
+        "added": true
+      },
+      "quickSaveLoad": {
+        "savedBytes": 1759,
+        "changed": true,
+        "restored": true
+      },
+      "import": {
+        "names": [
+          "qa-image.png",
+          "Brush #3",
+          "Brush #2"
+        ],
+        "imported": true
+      },
+      "exportPNG": {
+        "filename": "Brush-#2.png",
+        "length": 19537,
+        "header": "89504e470d0a1a0a",
+        "correctSignature": true
+      },
+      "exportGIF": {
+        "filename": "Brush-#2.gif",
+        "length": 10644,
+        "header": "4749463839610004",
+        "correctSignature": true
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "errors": [],
+    "steps": {
+      "draw": {
+        "changed": true,
+        "layers": [
+          "Brush #2"
+        ]
+      },
+      "about": {
+        "closeFocused": true,
+        "noOverlap": true,
+        "helpBox": {
+          "x": 292.515625,
+          "y": 0,
+          "width": 32.484375,
+          "height": 50
+        },
+        "canvasBox": {
+          "x": 7.5,
+          "y": 110,
+          "width": 362,
+          "height": 694
+        },
+        "workPreserved": true,
+        "focusReturned": true
+      }
+    }
+  }
+]

@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "Lorem Ipsum Generator & Placeholder Content Studio | Darma Tools",
-  description:
-    "Generate reproducible lorem ipsum, readable placeholder copy, structured UI content, responsive HTML previews, React starters, and production-ready content packs.",
+const metadataTool = getToolRegistry().getById("lorem-ipsum-generator")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool, {
   keywords: [
     "lorem ipsum generator",
     "placeholder text",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Generate seeded placeholder text and structured UI blocks, inspect responsive previews, run production checks, and export plain text, HTML, React, JSON, CSV, or ZIP.",
   },
-};
+});
 
 const LoremIpsumClient = dynamic(() => import("./LoremIpsumClient"), {
   loading: () => <div className="h-[540px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
@@ -47,6 +46,7 @@ export default function LoremIpsumPage() {
         </p>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolContentCard
         title="Reproducible placeholder content studio"
         description="Generate realistic content shapes, preview them responsively, run production checks, and export a complete local content pack."

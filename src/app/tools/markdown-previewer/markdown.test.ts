@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   analyzeMarkdown,
+  embedMarkdownPreviewHtml,
   buildMarkdownProductionChecks,
   buildStandaloneHtml,
   extractMarkdownHeadings,
@@ -43,6 +44,12 @@ describe("Markdown previewer", () => {
       expect(analysis.stats.headings).toBeGreaterThan(0);
       expect(result.sanitizedHtml.length).toBeGreaterThan(50);
     }
+  });
+
+  it("demotes headings only in the embedded tool preview", () => {
+    const html = '<h1 id="hello">Hello</h1><h2 id="next">Next</h2>';
+    expect(embedMarkdownPreviewHtml(html)).toBe('<h2 data-preview-heading="1" id="hello">Hello</h2><h3 data-preview-heading="2" id="next">Next</h3>');
+    expect(buildStandaloneHtml(html, "Hello")).toContain('<h1 id="hello">Hello</h1>');
   });
 
   it("builds a complete standalone HTML document", () => {

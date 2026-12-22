@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
-import { buildToolMetadata } from "@/features/tools/seo";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 
@@ -11,6 +11,7 @@ const ContrastCheckerClient = dynamic(() => import("./ContrastCheckerClient"), {
 });
 export default function ContrastCheckerPage() {
   return <ToolPageShell tool={tool} description="Find out what’s readable. Make it better." eyebrow={null}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
     <ContrastCheckerClient />
     <ToolContentCard title="A little more clarity"><div className="grid gap-6 text-sm leading-7 text-[var(--color-text-secondary)] md:grid-cols-2">
       <div><h2 className="font-bold text-[var(--color-text-primary)]">What do the results mean?</h2><p>Normal text needs 4.5:1 for AA or 7:1 for AAA. Large text needs 3:1 for AA or 4.5:1 for AAA. Large means at least 24 CSS pixels, or 14 points (about 18.67 CSS pixels) in bold.</p><p className="mt-3">Meaningful graphics and visual information needed to identify interface controls or states require 3:1 against adjacent colors under WCAG 1.4.11. There is no separate AAA threshold for that criterion.</p></div>

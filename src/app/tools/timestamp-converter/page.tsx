@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "Timestamp Converter Studio - Unix Seconds, Milliseconds, Microseconds & Nanoseconds",
-  description:
-    "Convert Unix timestamps in seconds, milliseconds, microseconds, and nanoseconds. Compare time zones, process timestamp batches, inspect unit ambiguity, and export CSV, JSON, Markdown, JavaScript, or ZIP reports locally.",
+const metadataTool = getToolRegistry().getById("timestamp-converter")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool, {
   keywords: [
     "timestamp converter",
     "unix timestamp converter",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Convert epoch values and ISO dates, compare time zones, inspect unit ambiguity, and export production-ready timestamp reports.",
   },
-};
+});
 
 const TimestampConverterClient = dynamic(
   () => import("./TimestampConverterClient"),
@@ -86,6 +85,7 @@ export default function TimestampConverterPage() {
         </div>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolContentCard
         title="Timestamp Converter Studio"
         description="Convert, inspect, batch-process, compare, and export epoch timestamps and dates."

@@ -626,12 +626,15 @@ function runHtmlMetaChecks(source: string): MetaTagCheck[] {
 function LocalMetaChecker({ generatedHtmlSnippet }: { generatedHtmlSnippet: string }) {
   const [html, setHtml] = useState(generatedHtmlSnippet);
   const [userEdited, setUserEdited] = useState(false);
+  const [checks, setChecks] = useState<MetaTagCheck[]>([]);
 
   useEffect(() => {
     if (!userEdited) setHtml(generatedHtmlSnippet);
   }, [generatedHtmlSnippet, userEdited]);
 
-  const checks = useMemo(() => runHtmlMetaChecks(html), [html]);
+  useEffect(() => {
+    setChecks(runHtmlMetaChecks(html));
+  }, [html]);
   const total = checks.length;
   const passed = checks.filter((c) => c.passed).length;
   const critical = checks.filter((c) => !c.passed && c.level === "error").length;

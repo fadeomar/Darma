@@ -1,5 +1,6 @@
 import { PortalHero } from "@/components/portals";
 import { ToolLayoutDirectory } from "@/features/tools/layouts";
+import ToolDirectoryLinks from "./ToolDirectoryLinks";
 import type { ToolDefinition } from "@/features/tools";
 
 export default function ToolsDirectoryPage({ tools }: { tools: ToolDefinition[] }) {
@@ -33,6 +34,7 @@ export default function ToolsDirectoryPage({ tools }: { tools: ToolDefinition[] 
         ]}
       />
       <ToolLayoutDirectory tools={tools} />
+      <ToolDirectoryLinks tools={tools} />
     </>
   );
 }

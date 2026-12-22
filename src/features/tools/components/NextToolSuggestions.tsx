@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
 import { getToolRegistry } from "@/features/tools/registry";
+import { isPublicReadyTool } from "@/features/tools/domain/publication";
 import type { ToolId } from "@/features/tools/domain/tool";
 
 export function NextToolSuggestions({
@@ -16,7 +17,7 @@ export function NextToolSuggestions({
   const registry = getToolRegistry();
   const tools = toolIds
     .map((id) => registry.getById(id))
-    .filter((tool) => tool && tool.visibility === "public");
+    .filter((tool) => tool !== null && isPublicReadyTool(tool));
 
   if (!tools.length) return null;
 

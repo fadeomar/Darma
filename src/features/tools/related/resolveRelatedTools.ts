@@ -1,5 +1,5 @@
 import type { ToolDefinition, ToolId } from "@/features/tools/domain/tool";
-import { getToolRegistry } from "@/features/tools/registry";
+import { getPublicTools, getToolRegistry } from "@/features/tools/registry";
 import { toolWorkflows } from "@/features/tools/workflows";
 
 export type RelatedToolReason =
@@ -58,7 +58,7 @@ export function resolveRelatedTools(currentToolId: string, options?: { limit?: n
   const current = registry.getById(currentToolId);
   if (!current) return [];
 
-  const tools = registry.list().filter((tool) => tool.visibility === "public" && tool.id !== current.id);
+  const tools = getPublicTools().filter((tool) => tool.id !== current.id);
   const byId = new Map(tools.map((tool) => [tool.id, tool]));
   const scored = new Map<ToolId, { tool: ToolDefinition; score: number; reasons: Set<RelatedToolReason> }>();
 

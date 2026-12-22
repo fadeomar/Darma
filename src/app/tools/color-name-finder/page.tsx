@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "Color Name Finder — Identify, Match, and Export Colors",
-  description: "Find the closest human color name, source-specific names, framework matches, OKLCH, production checks, color-vision previews, semantic role guidance, accessible shade scales, and developer tokens from HEX, RGB, RGBA, HSL, HSLA, or known color names.",
-};
+const metadataTool = getToolRegistry().getById("color-name-finder")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool);
 
 const ColorNameFinderClient = dynamic(() => import("./ColorNameFinderClient"), {
   loading: () => <div className="h-[520px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
@@ -27,6 +26,7 @@ export default function ColorNameFinderPage() {
       <SurfaceCard><h2 className="text-lg font-bold text-[var(--color-text-primary)]">Privacy</h2><p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">All matching and conversion runs locally in the browser.</p></SurfaceCard>
     </div>}
   >
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
     <ToolContentCard title="Color Name Finder" description="Instant color identity, framework matching, compact tabbed production checks, color-vision previews, accessible shades, and developer exports without dead controls.">
       <ColorNameFinderClient />
     </ToolContentCard>

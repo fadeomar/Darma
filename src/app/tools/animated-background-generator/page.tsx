@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import AnimatedBackgroundClient from "./AnimatedBackgroundClient";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 
-export const metadata: Metadata = {
-  title: "Animated Background Studio | Darma Tools",
-  description:
-    "Design deterministic animated CSS backgrounds, audit motion and performance, import or export editable projects, and download HTML, CSS, React, tokens, reports, and a production ZIP.",
-};
+const metadataTool = getToolRegistry().getById("animated-background-generator")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool);
 
 export default function AnimatedBackgroundPage() {
   const tool = getToolRegistry().getById("animated-background-generator");
@@ -23,6 +21,7 @@ export default function AnimatedBackgroundPage() {
         </p>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <AnimatedBackgroundClient />
     </ToolPageShell>
   );

@@ -24,6 +24,7 @@ import { downloadText } from "../_shared/clientUtils";
 import { ToolMobileActions } from "@/features/tools/components/ToolMobileActions";
 import {
   analyzeMarkdown,
+  embedMarkdownPreviewHtml,
   buildMarkdownReport,
   buildStandaloneHtml,
   renderMarkdownToHtml,
@@ -53,7 +54,7 @@ const CHECK_STYLES: Record<MarkdownCheckSeverity, string> = {
 };
 
 const PREVIEW_THEME_CLASSES: Record<MarkdownPreviewTheme, string> = {
-  github: "prose prose-sm max-w-none dark:prose-invert prose-headings:scroll-mt-28 [&_h1]:border-b [&_h1]:border-[var(--color-border-subtle)] [&_h1]:pb-3 [&_.markdown-table-wrap]:overflow-x-auto [&_.markdown-task]:list-none",
+  github: "prose prose-sm max-w-none dark:prose-invert prose-headings:scroll-mt-28 [&_[data-preview-heading='1']]:border-b [&_[data-preview-heading='1']]:border-[var(--color-border-subtle)] [&_[data-preview-heading='1']]:pb-3 [&_.markdown-table-wrap]:overflow-x-auto [&_.markdown-task]:list-none",
   document: "prose max-w-none dark:prose-invert prose-headings:font-serif prose-headings:scroll-mt-28 prose-p:leading-8 [&_.markdown-table-wrap]:overflow-x-auto [&_.markdown-task]:list-none",
   compact: "prose prose-sm max-w-none dark:prose-invert prose-headings:scroll-mt-28 prose-headings:mb-2 prose-headings:mt-5 prose-p:my-2 prose-li:my-0 [&_.markdown-table-wrap]:overflow-x-auto [&_.markdown-task]:list-none",
 };
@@ -387,7 +388,7 @@ export default function MarkdownPreviewerClient() {
                   </div>
                 ) : null}
                 {committedInput.trim() ? (
-                  <div className={PREVIEW_THEME_CLASSES[options.previewTheme]} dangerouslySetInnerHTML={{ __html: rendered.sanitizedHtml }} />
+                  <div className={PREVIEW_THEME_CLASSES[options.previewTheme]} dangerouslySetInnerHTML={{ __html: embedMarkdownPreviewHtml(rendered.sanitizedHtml) }} />
                 ) : (
                   <div className="flex min-h-[330px] items-center justify-center text-center text-sm text-[var(--color-text-tertiary)]">Add Markdown to see a sanitized preview.</div>
                 )}

@@ -2,9 +2,9 @@ export default function ColorShadesArticle() {
   return (
     <article className="prose prose-lg max-w-4xl mx-auto py-12 px-6 bg-[var(--color-surface-base)] rounded-xl shadow-lg">
       <header>
-        <h1 className="text-4xl font-bold text-[var(--color-text-primary)] mb-6">
-          🌈 Ultimate Color Shades Generator Tool: Create Perfect Gradients
-        </h1>
+        <h2 className="text-4xl font-bold text-[var(--color-text-primary)] mb-6">
+          How to create color shades and gradients
+        </h2>
         <p className="text-xl text-[var(--color-text-secondary)]">
           Discover how to generate stunning color gradients and palettes for
           your designs with this free, powerful tool.
@@ -16,7 +16,7 @@ export default function ColorShadesArticle() {
           ✨ What is a Color Shades Generator?
         </h2>
         <p>
-          A **color shades generator** creates smooth transitions between two
+          A color shades generator creates smooth transitions between two
           colors, producing a range of shades in between. Whether you&apos;re a
           designer, developer, or artist, this tool empowers you to:
         </p>

@@ -56,6 +56,7 @@ async function main() {
     const expectedCanonical = new URL(tool.href, canonicalOrigin).href;
     const initialDiscovery = discoveryLinks.has(tool.href) || discoveryLinks.has(expectedCanonical);
     const sitemapCount = sitemapUrls.filter((url) => url === expectedCanonical).length;
+    const lastmod = $sitemap("url").filter((_, node) => $sitemap(node).find("loc").text().trim() === expectedCanonical).find("lastmod").text().trim();
     const response = await request(tool.href);
     const html = await response.text();
     const $ = load(html);
@@ -75,7 +76,7 @@ async function main() {
     return {
       tool: tool.id, route: tool.href, ready, catalog: initialDiscovery, initialDiscovery, status: response.status,
       canonical, canonicalOk: canonical.length === 1 && canonical[0] === expectedCanonical,
-      robots, indexable, sitemapCount, title: $("title").first().text(), description: meta("description"),
+      robots, indexable, sitemapCount, lastmod, title: $("title").first().text(), description: meta("description"),
       schemaCount: applications.length, jsonErrors,
       freeOffer: applications.some((app) => {
         const offer = app.offers as { price?: unknown } | undefined;
@@ -107,15 +108,18 @@ async function main() {
     og: publicResults.filter((r) => r.og.ok).length, twitter: publicResults.filter((r) => r.twitter.ok).length,
     freeOffer: publicResults.filter((r) => r.freeOffer).length, oneH1: publicResults.filter((r) => r.heading.length === 1).length,
     uniqueTitles: uniqueTitles.size, uniqueDescriptions: uniqueDescriptions.size,
+    fallbackLastmod: publicResults.filter((r) => r.lastmod.startsWith("2026-07-22")).length,
+    descriptionOver160: publicResults.filter((r) => (r.description?.length ?? 0) > 160).length,
+    titleOver60: publicResults.filter((r) => r.title.length > 60).length,
     nonPublicIndexable: results.filter((r) => !r.ready && r.indexable).map((r) => r.tool),
   };
   await writeFile(output, JSON.stringify({ origin, canonicalOrigin, summary, results }, null, 2));
   console.log(JSON.stringify(summary, null, 2));
   const publicationFailures = results.filter((r) => r.ready
-    ? r.status !== 200 || !r.initialDiscovery || !r.indexable || r.sitemapCount !== 1
+    ? r.status !== 200 || !r.initialDiscovery || !r.indexable || r.sitemapCount !== 1 || !r.canonicalOk || r.schemaCount !== 1 || r.jsonErrors.length > 0 || !r.og.ok || !r.twitter.ok || !r.freeOffer || r.heading.length !== 1 || !r.title || !r.description
     : r.indexable || r.sitemapCount !== 0 || r.initialDiscovery);
-  if (catalog.status !== 200 || sitemap.status !== 200 || publicationFailures.length) process.exitCode = 1;
-  // Metadata and editorial warnings are recorded until the technical SEO phase is applied.
+  if (catalog.status !== 200 || sitemap.status !== 200 || publicationFailures.length || uniqueTitles.size !== publicResults.length || uniqueDescriptions.size !== publicResults.length) process.exitCode = 1;
+  // Editorial relevance, title length, description length and browser usability remain review signals.
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

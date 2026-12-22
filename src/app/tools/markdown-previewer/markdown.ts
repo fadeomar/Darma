@@ -527,3 +527,12 @@ export function buildMarkdownReport(input: string, rendered: MarkdownRenderResul
     generatedHtmlCharacters: rendered.sanitizedHtml.length,
   }, null, 2);
 }
+
+/** Keep the embedded preview subordinate to the tool heading; exported HTML keeps the original document headings. */
+export function embedMarkdownPreviewHtml(html: string): string {
+  return html.replace(/<(\/?)(h[1-6])(?=\s|>)/gi, (_match, closing: string, tag: string) => {
+    const level = Number(tag.slice(1));
+    const heading = `h${Math.min(level + 1, 6)}`;
+    return closing ? `</${heading}` : `<${heading} data-preview-heading="${level}"`;
+  });
+}

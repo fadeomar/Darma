@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublicTools } from "@/features/tools";
 import { absoluteUrl } from "@/features/tools/seo";
+import toolLastModified from "@/features/tools/seo/toolLastModified.json";
 import { getGames } from "@/features/games";
 import { getLearningPaths } from "@/features/learning-paths";
 import { getTechCareers } from "@/features/tech-careers";
@@ -38,7 +39,12 @@ const STATIC_ROUTES: Array<{ route: string; modified: Date; priority: number; fr
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((item) => ({ url: absoluteUrl(item.route), lastModified: item.modified, changeFrequency: item.frequency, priority: item.priority }));
-  const toolEntries: MetadataRoute.Sitemap = getPublicTools().map((tool) => ({ url: absoluteUrl(tool.href), lastModified: tool.updatedAt ?? tool.createdAt ?? ORIGINAL_CONTENT_DATE, changeFrequency: "monthly", priority: tool.featured ? 0.8 : 0.7 }));
+  const toolEntries: MetadataRoute.Sitemap = getPublicTools().map((tool) => ({
+    url: absoluteUrl(tool.href),
+    lastModified: (toolLastModified as Record<string, string>)[tool.id] ?? tool.updatedAt ?? tool.createdAt,
+    changeFrequency: "monthly",
+    priority: tool.featured ? 0.8 : 0.7,
+  }));
   const gameEntries: MetadataRoute.Sitemap = getGames().map((game) => ({ url: absoluteUrl(game.href), lastModified: ORIGINAL_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 }));
   const pathEntries: MetadataRoute.Sitemap = getLearningPaths().map((path) => ({ url: absoluteUrl(`/learning-paths/${path.slug}`), lastModified: ATLAS_DATE, changeFrequency: "monthly", priority: path.featured ? 0.85 : 0.75 }));
   const careerEntries: MetadataRoute.Sitemap = getTechCareers().map((career) => ({ url: absoluteUrl(`/tech-careers/${career.slug}`), lastModified: ATLAS_DATE, changeFrequency: "monthly", priority: career.featured ? 0.8 : 0.7 }));
@@ -52,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * the URL map below keeps the higher-priority entry and drops the duplicate.
    */
   const loaderEntries: MetadataRoute.Sitemap = [
-    { url: absoluteUrl(CSS_LOADERS_PATH), lastModified: ORIGINAL_CONTENT_DATE, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl(CSS_LOADERS_PATH), lastModified: toolLastModified["css-loaders"], changeFrequency: "weekly", priority: 0.9 },
     ...LOADER_HUB_SLUGS.map((slug) => ({ url: absoluteUrl(getLoaderHubPath(slug)), lastModified: ORIGINAL_CONTENT_DATE, changeFrequency: "monthly" as const, priority: 0.75 })),
   ];
 

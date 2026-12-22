@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import ToolPageShell from "@/features/tools/ui/ToolPageShell";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 
-export const metadata: Metadata = {
-  title: "URL Encoder, Decoder & Query Inspector",
-  description:
-    "Encode full URLs or components, decode percent escapes, edit query parameters, inspect URL structure, detect leakage risks, and export production-ready reports locally.",
+const metadataTool = getToolRegistry().getById("url-encoder-decoder")!;
+export const metadata: Metadata = buildToolMetadata(metadataTool, {
   keywords: [
     "url encoder",
     "url decoder",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Encode, decode, inspect, edit, audit, and export URLs and query parameters without uploading data.",
   },
-};
+});
 
 const UrlEncoderDecoderClient = dynamic(() => import("./UrlEncoderDecoderClient"), {
   loading: () => (
@@ -82,6 +81,7 @@ export default function UrlEncoderDecoderPage() {
         </div>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolContentCard
         title="URL Encoding & Query Studio"
         description="Transform, inspect, edit, review, and export URLs and query strings from one compact workspace."

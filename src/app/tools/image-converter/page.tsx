@@ -1,9 +1,9 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import { getToolRegistry } from "@/features/tools";
 import { NextToolSuggestions } from "@/features/tools/components/NextToolSuggestions";
-import { buildToolMetadata } from "@/features/tools/seo";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { ToolPage } from "@/features/tools/layouts";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,6 +32,7 @@ export default function ImageConverterPage() {
       }
       related={<NextToolSuggestions toolIds={["mini-paint", "qr-code", "color-palette-generator", "responsive-image-srcset-generator", "text-cleaner"]} />}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ImageConverterClient />
     </ToolPage>
   );

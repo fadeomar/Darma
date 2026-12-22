@@ -4,6 +4,7 @@ import {
   CSS_LOADERS_PATH,
   countLoadersForHub,
   getLoaderHubPath,
+  getTotalLoaderCount,
   type LoaderHub,
 } from "./loader-hubs";
 import type { LoaderIndexItem } from "./types";
@@ -13,9 +14,9 @@ import type { LoaderIndexItem } from "./types";
  * generic "<tool title> | Darma Tools" metadata every utility page uses. The
  * shared helper stays in place for normal tools; this file is the override.
  */
-export const CSS_LOADERS_TITLE = "CSS Loaders: 1,300+ Spinners & Skeletons | Darma";
+export const CSS_LOADERS_TITLE = `CSS Loaders: ${getTotalLoaderCount().toLocaleString("en-US")} Spinners & Skeletons | Darma`;
 export const CSS_LOADERS_DESCRIPTION =
-  "Browse 1,300+ free CSS loaders, spinners, skeleton screens, button loaders and progress animations. Customize colors, size and speed, then copy CSS, React or Tailwind.";
+  `Browse ${getTotalLoaderCount().toLocaleString("en-US")} free CSS loaders, spinners, skeletons and progress animations. Customize colors, size and speed; copy CSS, React or Tailwind.`;
 
 /** JSON-LD is injected as raw HTML, so close any tag sequence the data contains. */
 export function serializeJsonLd(data: unknown) {
@@ -32,11 +33,13 @@ export function buildCssLoadersMetadata(): Metadata {
       description: CSS_LOADERS_DESCRIPTION,
       url: absoluteUrl(CSS_LOADERS_PATH),
       type: "website",
+      images: [{ url: absoluteUrl(`${CSS_LOADERS_PATH}/opengraph-image`), width: 1200, height: 630, alt: "Darma CSS loaders gallery" }],
     },
     twitter: {
       card: "summary_large_image",
       title: CSS_LOADERS_TITLE,
       description: CSS_LOADERS_DESCRIPTION,
+      images: [absoluteUrl(`${CSS_LOADERS_PATH}/opengraph-image`)],
     },
   };
 }
@@ -78,7 +81,7 @@ export function buildBreadcrumbList(entries: BreadcrumbEntry[]) {
 
 /**
  * Only the loaders actually rendered into the HTML are listed. The gallery
- * holds 1,300+, but claiming all of them in an ItemList would not match the
+ * holds many more, but claiming all of them in an ItemList would not match the
  * page a crawler receives.
  */
 function buildLoaderItemList(id: string, pagePath: string, loaders: LoaderIndexItem[], anchorPrefix: string) {

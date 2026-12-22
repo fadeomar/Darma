@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import SurfaceCard from "@/components/ui/SurfaceCard";
 import { getToolRegistry } from "@/features/tools";
-import { buildToolMetadata } from "@/features/tools/seo";
+import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { ToolLayoutVisualGenerator, ToolPage } from "@/features/tools/layouts";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import type { ColorShadesParams } from "@/types";
@@ -37,6 +37,7 @@ export default function ColorShadesGenerator() {
         </p>
       }
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <ToolLayoutVisualGenerator
         previewSlot={
           <div className="p-4 sm:p-5">

@@ -460,17 +460,7 @@ export default function TextCleanerClient() {
                       ? "Completed with empty output. Review the production checks."
                       : "Current result ready."}
               </span>
-              <div className="flex flex-wrap items-center gap-2">
-              <Button
-                size="sm"
-                className="min-h-11 lg:min-h-9"
-                disabled={!input || !selectedActionIds.length}
-                onClick={runSelectedPipeline}
-                leftIcon={<Play className="h-4 w-4" aria-hidden />}
-              >
-                Run workflow ({selectedActionIds.length})
-              </Button>
-            {lastRun && isCurrent ? (
+              {lastRun && isCurrent ? (
                 <span className="block">
                   {`${formatStatsLine(outputStats)} / ${signed(snapshot.metrics.characterDelta)} chars / ${snapshot.metrics.changedLines.toLocaleString()} lines changed`}
                 </span>
@@ -517,11 +507,21 @@ export default function TextCleanerClient() {
                 Run one action now or add it to an ordered workflow.
               </p>
             </div>
-            {lastRun && isCurrent ? (
-              <a href="#tool-result" className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-2 text-sm font-semibold text-[var(--color-primary-text-strong)] focus-visible:shadow-[var(--focus-ring)] lg:hidden">
-                View result
-              </a>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                className="min-h-11 lg:min-h-9"
+                disabled={!input || !selectedActionIds.length}
+                onClick={runSelectedPipeline}
+                leftIcon={<Play className="h-4 w-4" aria-hidden />}
+              >
+                Run workflow ({selectedActionIds.length})
+              </Button>
+              {lastRun && isCurrent ? (
+                <a href="#tool-result" className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-2 text-sm font-semibold text-[var(--color-primary-text-strong)] focus-visible:shadow-[var(--focus-ring)] lg:hidden">
+                  View result
+                </a>
+              ) : null}
             </div>
           </div>
           <SegmentedControl<TextActionGroup>

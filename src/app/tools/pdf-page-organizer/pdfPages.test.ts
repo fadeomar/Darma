@@ -27,6 +27,15 @@ describe("PDF Page Organizer export", () => {
     expect(selection.getPage(0).getWidth()).toBe(310);
   });
 
+  it("keeps duplicate pages independent when their rotations change", async () => {
+    const source = await PDFDocument.create();
+    source.addPage([300, 400]);
+    const original = { id: "a1", sourceId: "a", index: 0, rotation: 0 };
+    const duplicate = { ...original, id: "a2", rotation: 270 };
+    const result = await PDFDocument.load(await createOrganizedPdf([original, duplicate], new Map([["a", source]])));
+    expect(result.getPages().map((page) => page.getRotation().angle)).toEqual([0, 270]);
+  });
+
   it("rejects empty output or pages without source documents", async () => {
     await expect(createOrganizedPdf([], new Map())).rejects.toThrow("Choose at least one page");
     await expect(createOrganizedPdf([

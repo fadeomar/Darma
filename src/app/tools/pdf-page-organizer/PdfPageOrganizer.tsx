@@ -1,0 +1,370 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, Download, FileText, GripVertical, Plus, RotateCw, Trash2, Undo2 } from "lucide-react";
+import { closestCenter, DndContext, MouseSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
+import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import type { PDFDocument } from "pdf-lib";
+import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
+import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
+import { cn } from "@/lib/cn";
+import { PageThumbnail } from "./PageThumbnail";
+import type { OrganizedPage } from "./pdfPages";
+
+const MAX_BYTES = 50 * 1024 * 1024;
+const MAX_PAGES = 300;
+const button = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:cursor-default disabled:opacity-50";
+const secondary = `${button} border-[var(--color-border-default)] bg-[var(--color-surface-base)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-control-hover)]`;
+const primary = `${button} border-transparent bg-[var(--color-primary)] text-[var(--color-primary-text)] enabled:hover:bg-[var(--color-primary-hover)]`;
+
+type Source = {
+  id: string;
+  name: string;
+  bytes: number;
+  pdf: PDFDocument;
+  preview: PDFDocumentProxy;
+};
+
+function PageCard({
+  page, source, position, selected, disabled, onToggle,
+}: {
+  page: OrganizedPage;
+  source: Source;
+  position: number;
+  selected: boolean;
+  disabled: boolean;
+  onToggle: () => void;
+}) {
+  const { setNodeRef, setActivatorNodeRef, transform, transition, isDragging, listeners } =
+    useSortable({ id: page.id, disabled });
+  return (
+    <li
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition: transition,
+        zIndex: isDragging ? 1 : undefined,
+      }}
+      className={cn(
+        "relative min-w-0 rounded-xl border",
+        selected
+          ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)]"
+          : "border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]",
+      )}
+    >
+      <button
+        type="button"
+        disabled={disabled}
+        aria-pressed={selected}
+        aria-label={`Output page ${position}, ${source.name}, source page ${page.index + 1}`}
+        onClick={onToggle}
+        className="block w-full min-w-0 rounded-xl p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:p-3"
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute left-2 top-2 z-10 grid size-5 place-items-center rounded border text-xs font-bold",
+            selected
+              ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-primary-text)]"
+              : "border-[var(--color-text-secondary)] bg-[var(--color-surface-base)]",
+          )}
+        >
+          {selected ? "✓" : ""}
+        </span>
+        <PageThumbnail document={source.preview} pageNumber={page.index + 1} rotation={page.rotation} />
+        <span className="mt-2 flex min-w-0 items-center gap-1.5 text-xs text-[var(--color-text-primary)]">
+          <span className="shrink-0 rounded border border-[var(--color-border-default)] px-1 font-bold">{position}</span>
+          <span className="min-w-0 truncate" title={`${source.name} · p${page.index + 1}`}>{source.name}</span>
+          <span className="shrink-0 text-[var(--color-text-secondary)]">p{page.index + 1}</span>
+        </span>
+      </button>
+      <span
+        ref={setActivatorNodeRef}
+        {...listeners}
+        aria-hidden="true"
+        title="Drag to reorder"
+        className="absolute right-1 top-1 hidden size-8 cursor-grab place-items-center rounded-md text-[var(--color-text-secondary)] active:cursor-grabbing [@media(pointer:fine)]:grid"
+      >
+        <GripVertical className="size-4" />
+      </span>
+    </li>
+  );
+}
+
+export default function PdfPageOrganizer() {
+  const input = useRef<HTMLInputElement>(null);
+  const loadingTasks = useRef(new Set<PDFDocumentLoadingTask>());
+  const busy = useRef(false);
+  const lifetime = useRef<AbortController | null>(null);
+  const [sources, setSources] = useState<Source[]>([]);
+  const [pages, setPages] = useState<OrganizedPage[]>([]);
+  const [history, setHistory] = useState<OrganizedPage[][]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [pending, setPending] = useState("");
+  const [status, setStatus] = useState("");
+  const [errors, setErrors] = useState<string[]>([]);
+  const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 5 } }));
+
+  useEffect(() => {
+    const tasks = loadingTasks.current;
+    const controller = new AbortController();
+    lifetime.current = controller;
+    return () => {
+      controller.abort();
+      for (const task of tasks) void task.destroy().catch(() => {});
+      tasks.clear();
+    };
+  }, []);
+
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const chosen = pages.filter((page) => selected.includes(page.id));
+  const selectedPage = chosen.length === 1 ? chosen[0] : undefined;
+  const selectedPosition = selectedPage ? pages.indexOf(selectedPage) : -1;
+  const disabled = Boolean(pending);
+
+  async function addFiles(files: File[]) {
+    const signal = lifetime.current?.signal;
+    if (!signal || signal.aborted || busy.current || !files.length) return;
+    busy.current = true;
+    setPending("Opening PDFs…");
+    setErrors([]);
+    setStatus("");
+
+    const addedSources: Source[] = [];
+    const addedPages: OrganizedPage[] = [];
+    const rejected: string[] = [];
+    let totalBytes = sources.reduce((sum, source) => sum + source.bytes, 0);
+    let totalPages = sources.reduce((sum, source) => sum + source.pdf.getPageCount(), 0);
+    try {
+      const [{ PDFDocument, EncryptedPDFError }, { openPdfPreview }] = await Promise.all([
+        import("pdf-lib"),
+        import("./pdfPreview"),
+      ]);
+
+      for (const file of files) {
+        if (signal.aborted) break;
+        if (totalBytes + file.size > MAX_BYTES) {
+          rejected.push(`${file.name}: exceeds the 50 MB workspace limit.`);
+          continue;
+        }
+        let task: PDFDocumentLoadingTask | undefined;
+        try {
+          const bytes = await file.arrayBuffer();
+          const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
+          const count = pdf.getPageCount();
+          if (!count || totalPages + count > MAX_PAGES) {
+            rejected.push(`${file.name}: ${count ? "exceeds the 300-page workspace limit." : "has no pages."}`);
+            continue;
+          }
+
+          if (signal.aborted) break;
+          ({ task } = await openPdfPreview(bytes));
+          if (signal.aborted) {
+            await task.destroy();
+            break;
+          }
+          loadingTasks.current.add(task);
+          const preview = await task.promise;
+          if (preview.numPages !== count) throw new Error("Inconsistent page count.");
+
+          const id = crypto.randomUUID();
+          addedSources.push({ id, name: file.name, bytes: file.size, pdf, preview });
+          for (let index = 0; index < count; index += 1) {
+            addedPages.push({ id: `${id}-${index}`, sourceId: id, index, rotation: 0 });
+          }
+          totalBytes += file.size;
+          totalPages += count;
+        } catch (error) {
+          if (task) {
+            loadingTasks.current.delete(task);
+            await task.destroy().catch(() => {});
+          }
+          const passwordProtected = error instanceof EncryptedPDFError ||
+            (error instanceof Error && error.name === "PasswordException");
+          rejected.push(`${file.name}: ${passwordProtected ? "password-protected PDFs are unsupported." : "could not open this PDF."}`);
+        }
+      }
+    } catch {
+      rejected.push("The PDF tools could not load. Try adding the files again.");
+    } finally {
+      busy.current = false;
+      if (!signal.aborted && addedSources.length) {
+        setSources((current) => [...current, ...addedSources]);
+        setPages((current) => [...current, ...addedPages]);
+        setHistory((current) => current.map((previous) => [...previous, ...addedPages]));
+        setStatus(`Added ${addedPages.length} ${addedPages.length === 1 ? "page" : "pages"}.`);
+      }
+      if (!signal.aborted) {
+        setErrors(rejected);
+        setPending("");
+      }
+    }
+  }
+
+  function applyEdit(next: OrganizedPage[], message: string) {
+    if (next === pages) return;
+    setHistory((current) => [...current.slice(-39), pages]);
+    setPages(next);
+    setStatus(message);
+  }
+
+  function reorder(from: string, to: string) {
+    const sourceIndex = pages.findIndex((page) => page.id === from);
+    const targetIndex = pages.findIndex((page) => page.id === to);
+    if (sourceIndex < 0 || targetIndex < 0 || sourceIndex === targetIndex) return;
+    const next = [...pages];
+    const [page] = next.splice(sourceIndex, 1);
+    next.splice(targetIndex, 0, page);
+    applyEdit(next, `Moved page to position ${targetIndex + 1}.`);
+  }
+
+  function handleDrag({ active, over }: DragEndEvent) {
+    if (over && !busy.current) reorder(String(active.id), String(over.id));
+  }
+
+  function moveSelected(offset: number) {
+    const target = pages[selectedPosition + offset];
+    if (selectedPage && target) reorder(selectedPage.id, target.id);
+  }
+
+  function undo() {
+    const previous = history.at(-1);
+    if (!previous) return;
+    setPages(previous);
+    setHistory(history.slice(0, -1));
+    setStatus("Undid the last page change.");
+  }
+
+  async function exportPdf(onlySelected: boolean) {
+    const output = onlySelected ? chosen : pages;
+    if (busy.current || !output.length) return;
+    busy.current = true;
+    setPending("Preparing PDF…");
+    setStatus("");
+    setErrors([]);
+    try {
+      const { createOrganizedPdf } = await import("./pdfPages");
+      const bytes = await createOrganizedPdf(output, new Map(sources.map((source) => [source.id, source.pdf])));
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+      downloadBlobFile({ blob, filename: onlySelected ? "selected-pages.pdf" : "organized.pdf" });
+      setStatus(`Prepared a PDF with ${output.length} ${output.length === 1 ? "page" : "pages"}.`);
+    } catch {
+      setErrors(["The PDF could not be exported. Try a smaller selection of pages."]);
+    } finally {
+      setPending("");
+      busy.current = false;
+    }
+  }
+
+  return (
+    <section
+      aria-label="PDF organizer workspace"
+      className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)]"
+      onDragOver={(event) => {
+        if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+      }}
+      onDrop={(event) => {
+        if (!event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        void addFiles(Array.from(event.dataTransfer.files));
+      }}
+    >
+      <input
+        ref={input}
+        type="file"
+        accept=".pdf,application/pdf"
+        multiple
+        hidden
+        onChange={(event) => {
+          const files = Array.from(event.currentTarget.files ?? []);
+          event.currentTarget.value = "";
+          void addFiles(files);
+        }}
+      />
+      <div className="grid lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <aside className="border-b border-[var(--color-border-default)] p-3 sm:p-4 lg:border-b-0 lg:border-r">
+          <h2 className="sr-only text-base font-bold lg:not-sr-only">Files</h2>
+          {sources.length > 0 && (
+            <ul className="mb-3 flex max-h-40 flex-wrap gap-x-4 gap-y-1 overflow-y-auto lg:mt-3 lg:grid lg:max-h-64">
+              {sources.map((source) => (
+                <li key={source.id} className="flex min-w-0 max-w-full items-center gap-2 py-1 text-sm" title={source.name}>
+                  <FileText aria-hidden className="size-4 shrink-0 text-[var(--color-primary-text-strong)]" />
+                  <span className="truncate">{source.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className={`${secondary} w-full border-[var(--color-primary-border)]`} onClick={() => input.current?.click()} disabled={disabled}>
+            <Plus aria-hidden className="size-4" /> Add PDFs
+          </button>
+        </aside>
+        <div className="min-w-0 p-3 sm:p-4">
+          <div className="mb-3">
+            <p role="status" className={cn("text-sm text-[var(--color-text-secondary)]", !pending && !status && "sr-only")}>{pending || status}</p>
+            {errors.length > 0 && (
+              <ul role="alert" className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
+                {errors.map((error, index) => <li key={index}>{error}</li>)}
+              </ul>
+            )}
+          </div>
+          {pages.length === 0 ? (
+            <div className="grid min-h-56 place-content-center justify-items-center gap-2 rounded-xl border border-dashed border-[var(--color-border-default)] px-4 text-center">
+              <FileText aria-hidden className="size-8 text-[var(--color-primary-text-strong)]" />
+              <h2 className="text-lg font-bold">{sources.length ? "No pages in the output" : "Drop your PDFs here"}</h2>
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                {sources.length ? "Undo the last change to restore pages, or add another PDF." : "Or choose Add PDFs. Up to 50 MB and 300 pages per workspace."}
+              </p>
+              {history.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>}
+            </div>
+          ) : (
+            <>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold">Pages</h2>
+                  <p className="text-sm text-[var(--color-text-secondary)]">{pages.length} {pages.length === 1 ? "page" : "pages"} · {chosen.length} selected</p>
+                </div>
+                <div role="group" aria-label="Page actions" className="flex flex-wrap gap-1.5">
+                  <button type="button" className={secondary} disabled={disabled || !history.length} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>
+                  <button type="button" className={secondary} aria-label="Move page earlier" disabled={disabled || selectedPosition <= 0} onClick={() => moveSelected(-1)}><ArrowUp aria-hidden className="size-4" /> Earlier</button>
+                  <button type="button" className={secondary} aria-label="Move page later" disabled={disabled || selectedPosition < 0 || selectedPosition >= pages.length - 1} onClick={() => moveSelected(1)}><ArrowDown aria-hidden className="size-4" /> Later</button>
+                  <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => applyEdit(pages.map((page) => selected.includes(page.id) ? { ...page, rotation: (page.rotation + 90) % 360 } : page), "Rotated the selected pages.")}><RotateCw aria-hidden className="size-4" /> Rotate</button>
+                  <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => {
+                    applyEdit(pages.filter((page) => !selected.includes(page.id)), "Removed the selected pages.");
+                    setSelected([]);
+                  }}><Trash2 aria-hidden className="size-4" /> Remove</button>
+                </div>
+              </div>
+              <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDrag}>
+                <SortableContext items={pages} strategy={rectSortingStrategy}>
+                  <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+                    {pages.map((page, index) => (
+                      <PageCard
+                        key={page.id}
+                        page={page}
+                        position={index + 1}
+                        source={sourceById.get(page.sourceId)!}
+                        selected={selected.includes(page.id)}
+                        disabled={disabled}
+                        onToggle={() => setSelected((current) => current.includes(page.id) ? current.filter((id) => id !== page.id) : [...current, page.id])}
+                      />
+                    ))}
+                  </ol>
+                </SortableContext>
+              </DndContext>
+            </>
+          )}
+        </div>
+      </div>
+      {pages.length > 0 && (
+        <footer className="sticky bottom-0 z-20 grid gap-2 rounded-b-xl border-t border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:items-center sm:justify-between sm:px-4">
+          <p className="hidden text-sm font-semibold sm:block">{pages.length} {pages.length === 1 ? "page" : "pages"} in output</p>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row">
+            <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => void exportPdf(true)}>Export selected</button>
+            <button type="button" className={primary} disabled={disabled} onClick={() => void exportPdf(false)}><Download aria-hidden className="size-4" /> Download PDF</button>
+          </div>
+        </footer>
+      )}
+    </section>
+  );
+}

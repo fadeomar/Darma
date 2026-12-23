@@ -10,6 +10,14 @@ A browser-local text cleanup workbench with ordered workflows, Arabic normalizat
 - The production ZIP intentionally includes `cleaned-text.txt`; users should review where that archive is stored or shared.
 - No network breach, content, or analytics service is called by the tool.
 
+## Interaction
+
+- Sample loads example text and immediately runs the basic spacing cleanup workflow.
+- Run executes one named action; Add/Remove edits the ordered workflow without executing it.
+- Run workflow executes the selected steps. The result status indicates when a rerun is required.
+- Copy, download, reuse, and result-based exports are unavailable for stale results.
+- Source and result fields have accessible names and automatic text direction.
+
 ## Core files
 
 - `transforms.ts` — pure transform functions, action registry, pipeline runner, and text statistics.

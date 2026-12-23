@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Download, FileText, GripVertical, Plus, RotateCw, Trash2, Undo2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, Download, Eye, FileText, GripVertical, Move, Plus, RotateCcw, RotateCw, Trash2, Undo2 } from "lucide-react";
 import { closestCenter, DndContext, MouseSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -9,7 +9,12 @@ import type { PDFDocument } from "pdf-lib";
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { cn } from "@/lib/cn";
+import { ModalDialog } from "@/components/ui/ModalDialog";
+import { MovePagesDialog } from "./MovePagesDialog";
+import { PdfPagePreview } from "./PdfPagePreview";
+import { movePageSelection, type PageDestination } from "./movePageSelection";
 import { PageThumbnail } from "./PageThumbnail";
+import { parsePageRange } from "./pageRange";
 import type { OrganizedPage } from "./pdfPages";
 
 const MAX_BYTES = 50 * 1024 * 1024;
@@ -27,14 +32,16 @@ type Source = {
 };
 
 function PageCard({
-  page, source, position, selected, disabled, onToggle,
+  page, source, position, selected, previewed, disabled, onToggle, onPreview,
 }: {
   page: OrganizedPage;
   source: Source;
   position: number;
   selected: boolean;
+  previewed: boolean;
   disabled: boolean;
   onToggle: () => void;
+  onPreview: () => void;
 }) {
   const { setNodeRef, setActivatorNodeRef, transform, transition, isDragging, listeners } =
     useSortable({ id: page.id, disabled });
@@ -51,6 +58,7 @@ function PageCard({
         selected
           ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)]"
           : "border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]",
+        previewed && "xl:ring-2 xl:ring-[var(--color-primary)] xl:ring-offset-2",
       )}
     >
       <button
@@ -79,6 +87,16 @@ function PageCard({
           <span className="shrink-0 text-[var(--color-text-secondary)]">p{page.index + 1}</span>
         </span>
       </button>
+      <button
+        type="button"
+        aria-label={`Preview output page ${position}`}
+        title={`Preview page ${position}`}
+        disabled={disabled}
+        onClick={onPreview}
+        className="ml-auto flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[var(--color-text-secondary)] enabled:hover:bg-[var(--color-control-hover)]"
+      >
+        <Eye aria-hidden className="size-4" /> Preview
+      </button>
       <span
         ref={setActivatorNodeRef}
         {...listeners}
@@ -101,6 +119,11 @@ export default function PdfPageOrganizer() {
   const [pages, setPages] = useState<OrganizedPage[]>([]);
   const [history, setHistory] = useState<OrganizedPage[][]>([]);
   const [selected, setSelected] = useState<string[]>([]);
+  const [previewId, setPreviewId] = useState<string>();
+  const [mobilePreview, setMobilePreview] = useState(false);
+  const [moveDialog, setMoveDialog] = useState(false);
+  const [range, setRange] = useState("");
+  const [rangeError, setRangeError] = useState("");
   const [pending, setPending] = useState("");
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -118,14 +141,28 @@ export default function PdfPageOrganizer() {
   }, []);
 
   const sourceById = new Map(sources.map((source) => [source.id, source]));
-  const chosen = pages.filter((page) => selected.includes(page.id));
+  const selectedIds = new Set(selected);
+  const chosen = pages.filter((page) => selectedIds.has(page.id));
+  const previewIndex = Math.max(0, pages.findIndex((page) => page.id === previewId));
+  const previewPage = pages[previewIndex];
+  const previewSource = previewPage && sourceById.get(previewPage.sourceId);
+  const previewProps = previewPage && previewSource ? {
+    document: previewSource.preview,
+    pageId: previewPage.id,
+    pageNumber: previewPage.index + 1,
+    rotation: previewPage.rotation,
+    position: previewIndex + 1,
+    total: pages.length,
+    source: previewSource.name,
+    onStep: (offset: number) => setPreviewId(pages[previewIndex + offset]?.id),
+  } : null;
   const selectedPage = chosen.length === 1 ? chosen[0] : undefined;
   const selectedPosition = selectedPage ? pages.indexOf(selectedPage) : -1;
   const disabled = Boolean(pending);
 
-  async function addFiles(files: File[]) {
+  async function addFiles(inputFiles: File[] | (() => Promise<File[]>)) {
     const signal = lifetime.current?.signal;
-    if (!signal || signal.aborted || busy.current || !files.length) return;
+    if (!signal || signal.aborted || busy.current || (Array.isArray(inputFiles) && !inputFiles.length)) return;
     busy.current = true;
     setPending("Opening PDFs…");
     setErrors([]);
@@ -135,8 +172,13 @@ export default function PdfPageOrganizer() {
     const addedPages: OrganizedPage[] = [];
     const rejected: string[] = [];
     let totalBytes = sources.reduce((sum, source) => sum + source.bytes, 0);
-    let totalPages = sources.reduce((sum, source) => sum + source.pdf.getPageCount(), 0);
+    let totalPages = Math.max(
+      sources.reduce((sum, source) => sum + source.pdf.getPageCount(), 0),
+      pages.length,
+      ...history.map((previous) => previous.length),
+    );
     try {
+      const files = typeof inputFiles === "function" ? await inputFiles() : inputFiles;
       const [{ PDFDocument, EncryptedPDFError }, { openPdfPreview }] = await Promise.all([
         import("pdf-lib"),
         import("./pdfPreview"),
@@ -228,6 +270,51 @@ export default function PdfPageOrganizer() {
     if (selectedPage && target) reorder(selectedPage.id, target.id);
   }
 
+  function chooseRange() {
+    const positions = parsePageRange(range, pages.length);
+    if (!positions) {
+      setRangeError(`Enter pages from 1 to ${pages.length}, for example 1${pages.length >= 3 ? ", 3" : ""}.`);
+      return;
+    }
+    setRangeError("");
+    setSelected(positions.map((position) => pages[position].id));
+  }
+
+  function moveSelection(destination: PageDestination) {
+    const next = movePageSelection(pages, selectedIds, destination);
+    if (!next) return;
+    setMoveDialog(false);
+    if (next === pages) {
+      setStatus("The selection is already in that position.");
+      return;
+    }
+    const first = next.findIndex((page) => selectedIds.has(page.id)) + 1;
+    const last = first + chosen.length - 1;
+    applyEdit(next, first === last ? `Moved to page ${first}.` : `Moved to pages ${first}–${last}.`);
+  }
+
+  function openPagePreview(pageId: string) {
+    setPreviewId(pageId);
+    if (!window.matchMedia("(min-width: 80rem)").matches) setMobilePreview(true);
+  }
+
+  function duplicateSelected() {
+    if (!chosen.length || pages.length + chosen.length > MAX_PAGES) return;
+    const copies = new Map(chosen.map((page) => [page.id, { ...page, id: crypto.randomUUID() }]));
+    const next = pages.flatMap((page) => {
+      const copy = copies.get(page.id);
+      return copy ? [page, copy] : [page];
+    });
+    applyEdit(next, `Duplicated ${chosen.length} ${chosen.length === 1 ? "page" : "pages"}.`);
+    setSelected(Array.from(copies.values(), (page) => page.id));
+  }
+
+  function rotateSelected(degrees: number) {
+    applyEdit(pages.map((page) => selected.includes(page.id)
+      ? { ...page, rotation: (page.rotation + degrees + 360) % 360 }
+      : page), "Rotated the selected pages.");
+  }
+
   function undo() {
     const previous = history.at(-1);
     if (!previous) return;
@@ -315,6 +402,10 @@ export default function PdfPageOrganizer() {
               <p className="text-sm text-[var(--color-text-secondary)]">
                 {sources.length ? "Undo the last change to restore pages, or add another PDF." : "Or choose Add PDFs. Up to 50 MB and 300 pages per workspace."}
               </p>
+              {!sources.length && <button type="button" className={secondary} disabled={disabled} onClick={() => void addFiles(async () => {
+                const { createSamplePdfs } = await import("./samplePdfs");
+                return createSamplePdfs();
+              })}>Try sample PDFs</button>}
               {history.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>}
             </div>
           ) : (
@@ -328,34 +419,93 @@ export default function PdfPageOrganizer() {
                   <button type="button" className={secondary} disabled={disabled || !history.length} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>
                   <button type="button" className={secondary} aria-label="Move page earlier" disabled={disabled || selectedPosition <= 0} onClick={() => moveSelected(-1)}><ArrowUp aria-hidden className="size-4" /> Earlier</button>
                   <button type="button" className={secondary} aria-label="Move page later" disabled={disabled || selectedPosition < 0 || selectedPosition >= pages.length - 1} onClick={() => moveSelected(1)}><ArrowDown aria-hidden className="size-4" /> Later</button>
-                  <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => applyEdit(pages.map((page) => selected.includes(page.id) ? { ...page, rotation: (page.rotation + 90) % 360 } : page), "Rotated the selected pages.")}><RotateCw aria-hidden className="size-4" /> Rotate</button>
+                  <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => rotateSelected(-90)}><RotateCcw aria-hidden className="size-4" /> Rotate left</button>
+                  <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => rotateSelected(90)}><RotateCw aria-hidden className="size-4" /> Rotate right</button>
+                  <button type="button" className={secondary} disabled={disabled || !chosen.length || pages.length + chosen.length > MAX_PAGES} onClick={duplicateSelected}><Copy aria-hidden className="size-4" /> Duplicate</button>
                   <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => {
                     applyEdit(pages.filter((page) => !selected.includes(page.id)), "Removed the selected pages.");
                     setSelected([]);
                   }}><Trash2 aria-hidden className="size-4" /> Remove</button>
                 </div>
               </div>
-              <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDrag}>
-                <SortableContext items={pages} strategy={rectSortingStrategy}>
-                  <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
-                    {pages.map((page, index) => (
-                      <PageCard
-                        key={page.id}
-                        page={page}
-                        position={index + 1}
-                        source={sourceById.get(page.sourceId)!}
-                        selected={selected.includes(page.id)}
-                        disabled={disabled}
-                        onToggle={() => setSelected((current) => current.includes(page.id) ? current.filter((id) => id !== page.id) : [...current, page.id])}
-                      />
-                    ))}
-                  </ol>
-                </SortableContext>
-              </DndContext>
+              <div className="mb-4 flex flex-wrap items-end gap-2 rounded-lg border border-[var(--color-border-default)] p-2.5">
+                <form className="flex min-w-0 items-end gap-2" onSubmit={(event) => {
+                  event.preventDefault();
+                  chooseRange();
+                }}>
+                  <label className="grid min-w-0 gap-1 text-xs font-semibold">
+                    Page range
+                    <input
+                      type="text"
+                      value={range}
+                      onChange={(event) => {
+                        setRange(event.currentTarget.value);
+                        setRangeError("");
+                      }}
+                      placeholder="1, 3–5"
+                      aria-invalid={Boolean(rangeError)}
+                      aria-describedby={rangeError ? "pdf-page-range-error" : undefined}
+                      disabled={disabled}
+                      className="min-h-11 w-28 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-surface-base)] px-2 text-sm"
+                    />
+                  </label>
+                  <button type="submit" className={secondary} disabled={disabled || !range.trim()}>Select range</button>
+                </form>
+                <button type="button" className={secondary} disabled={disabled || chosen.length === pages.length} onClick={() => {
+                  setSelected(pages.map((page) => page.id));
+                  setRangeError("");
+                }}>Select all</button>
+                {chosen.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={() => {
+                  setSelected([]);
+                  setRangeError("");
+                }}>Clear selection</button>}
+                <button type="button" className={secondary} onClick={() => setMoveDialog(true)} disabled={disabled || !chosen.length || chosen.length === pages.length}><Move aria-hidden className="size-4" /> Move selected</button>
+                {rangeError && <p id="pdf-page-range-error" role="alert" className="basis-full text-sm text-[var(--color-text-secondary)]">{rangeError}</p>}
+              </div>
+              {chosen.length > 0 && pages.length + chosen.length > MAX_PAGES && (
+                <p className="mb-3 text-sm text-[var(--color-text-secondary)]">Reduce the selection to stay within the 300-page output limit.</p>
+              )}
+              <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDrag}>
+                  <SortableContext items={pages} strategy={rectSortingStrategy}>
+                    <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-2 2xl:grid-cols-3">
+                      {pages.map((page, index) => (
+                        <PageCard
+                          key={page.id}
+                          page={page}
+                          position={index + 1}
+                          source={sourceById.get(page.sourceId)!}
+                          selected={selectedIds.has(page.id)}
+                          previewed={previewPage?.id === page.id}
+                          onPreview={() => openPagePreview(page.id)}
+                          disabled={disabled}
+                          onToggle={() => setSelected((current) => current.includes(page.id) ? current.filter((id) => id !== page.id) : [...current, page.id])}
+                        />
+                      ))}
+                    </ol>
+                  </SortableContext>
+                </DndContext>
+                {previewProps && <div className="sticky top-24 hidden h-[min(68vh,40rem)] min-w-0 rounded-xl border border-[var(--color-border-default)] p-3 xl:block">
+                  <PdfPagePreview {...previewProps} />
+                </div>}
+              </div>
             </>
           )}
         </div>
       </div>
+      {moveDialog && (
+        <MovePagesDialog pages={pages} selection={selectedIds} onDismiss={() => setMoveDialog(false)} onMove={moveSelection} />
+      )}
+      {mobilePreview && previewProps && (
+        <ModalDialog
+          aria-label="Full-page preview"
+          onDismiss={() => setMobilePreview(false)}
+          initialFocus='[aria-label="Close preview"]'
+          className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-[var(--color-surface-base)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-[var(--color-text-primary)] backdrop:bg-black/45"
+        >
+          <PdfPagePreview {...previewProps} onClose={() => setMobilePreview(false)} />
+        </ModalDialog>
+      )}
       {pages.length > 0 && (
         <footer className="sticky bottom-0 z-20 grid gap-2 rounded-b-xl border-t border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:items-center sm:justify-between sm:px-4">
           <p className="hidden text-sm font-semibold sm:block">{pages.length} {pages.length === 1 ? "page" : "pages"} in output</p>

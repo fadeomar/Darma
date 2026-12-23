@@ -11,6 +11,8 @@ import {
   computeTextCleanerMetrics,
   createTextCleanerProject,
   firstWorkflowGroup,
+  isTextCleanerResultCurrent,
+  type TextCleanerLastRun,
   normalizeTextCleanerWorkflow,
   parseTextCleanerProject,
   runTextCleanerWorkflow,
@@ -35,6 +37,59 @@ function snapshot(
     ...overrides,
   });
 }
+
+describe("Text Cleaner result freshness", () => {
+  const source = "  Alpha  ";
+  const run: TextCleanerLastRun = { input: source, workflow, kind: "pipeline" };
+
+  it("requires a run on the current source", () => {
+    expect(isTextCleanerResultCurrent(null, source, workflow)).toBe(false);
+    expect(isTextCleanerResultCurrent(run, source, workflow)).toBe(true);
+    expect(isTextCleanerResultCurrent(run, "Beta", workflow)).toBe(false);
+  });
+
+  it("invalidates ordered pipeline changes", () => {
+    for (const actionIds of [
+      [...workflow.actionIds].reverse(),
+      [...workflow.actionIds, "sort-az"],
+      workflow.actionIds.slice(1),
+      [],
+    ]) {
+      expect(isTextCleanerResultCurrent(run, source, { ...workflow, actionIds })).toBe(false);
+    }
+  });
+
+  it("only invalidates settings used by the last run", () => {
+    const changed = { ...workflow, prefixText: "! ", suffixText: "?" };
+    expect(isTextCleanerResultCurrent(run, source, changed)).toBe(true);
+    for (const action of ["prefix-lines", "suffix-lines"]) {
+      const settings = { ...workflow, actionIds: [action] };
+      for (const kind of ["pipeline", "single"] as const) {
+        expect(isTextCleanerResultCurrent(
+          { input: source, workflow: settings, kind },
+          source,
+          { ...changed, actionIds: [action] },
+        )).toBe(false);
+      }
+    }
+  });
+
+  it("keeps a single action result independent of the selected pipeline", () => {
+    const single: TextCleanerLastRun = {
+      input: source,
+      kind: "single",
+      workflow: { ...workflow, actionIds: ["trim"] },
+    };
+    expect(isTextCleanerResultCurrent(single, source, { ...workflow, actionIds: [] })).toBe(true);
+    expect(isTextCleanerResultCurrent(single, "Beta", workflow)).toBe(false);
+  });
+
+  it("uses a non-destructive basic spacing workflow for the sample", () => {
+    const input = "  Alpha  \nAlpha\n\n\nBeta   test ";
+    expect(runTextCleanerWorkflow(input, DEFAULT_TEXT_CLEANER_WORKFLOW))
+      .toBe("Alpha\nAlpha\n\nBeta test");
+  });
+});
 
 describe("Text Cleaner production workflow", () => {
   it("normalizes workflow settings and removes invalid or duplicate actions", () => {

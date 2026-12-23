@@ -7,6 +7,7 @@ export function ToolLayoutTextWorkbench({
   inputSlot,
   outputSlot,
   actionsSlot,
+  primaryActionsSlot,
   optionsSlot,
   statsSlot,
   articleSlot,
@@ -14,15 +15,19 @@ export function ToolLayoutTextWorkbench({
   inputSlot: ReactNode;
   outputSlot: ReactNode;
   actionsSlot?: ReactNode;
+  primaryActionsSlot?: ReactNode;
   optionsSlot?: ReactNode;
   statsSlot?: ReactNode;
   articleSlot?: ReactNode;
 }) {
   return (
-    <div data-tool-layout="text-workbench" className="space-y-5 sm:space-y-6">
-      <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
+    <div data-tool-layout="text-workbench" className={cn("space-y-5 sm:space-y-6", primaryActionsSlot && "space-y-3 sm:space-y-4")}>
+      <div className={cn("grid gap-5 lg:grid-cols-2 lg:items-stretch", primaryActionsSlot && "gap-3 lg:grid-rows-[auto_auto]")}>
         <div className="min-w-0 [&>section]:h-full" data-tool-column="input" data-tool-region="input">{inputSlot}</div>
-        <div id="tool-result" className="min-w-0 scroll-mt-28 [&>section]:h-full" data-tool-column="output" data-tool-region="output">{outputSlot}</div>
+        {primaryActionsSlot ? (
+          <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-2">{primaryActionsSlot}</div>
+        ) : null}
+        <div id={primaryActionsSlot ? "tool-result" : undefined} className={cn("min-w-0 [&>section]:h-full", primaryActionsSlot && "scroll-mt-28 lg:col-start-2 lg:row-start-1")} data-tool-column="output" data-tool-region="output">{outputSlot}</div>
       </div>
 
       {actionsSlot ? (

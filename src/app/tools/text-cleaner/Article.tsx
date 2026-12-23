@@ -128,9 +128,9 @@ export default function TextCleanerArticle() {
               Why is my output marked stale?
             </h3>
             <p className="mt-1">
-              The input changed after the last run. Run the workflow again so
-              the displayed result and production pack correspond to the current
-              source text.
+              The source text, selected workflow order, or a setting used by
+              the last run changed. Run the action or workflow again to enable
+              copying, downloading, or using the current result.
             </p>
           </div>
           <div>

@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const TextCleanerClient = dynamic(() => import("./TextCleanerClient"), {
   loading: () => (
-    <div className="h-[620px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />
+    <div className="h-[440px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />
   ),
 });
 const Article = dynamic(() => import("./Article"));
@@ -31,15 +31,7 @@ export default function TextCleanerPage() {
       maxWidth="wide"
       eyebrow="Local text workflow studio"
       headerSize="compact"
-      intro={
-        <p className="max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)] sm:text-base">
-          Clean copied documents, normalize Arabic text, extract structured
-          values, format lists, and convert case with ordered browser-local
-          workflows. Compare what changed, review production checks, import
-          reusable workflow JSON, and export cleaned text with reports or a ZIP
-          pack.
-        </p>
-      }
+      description="Paste text, run a cleanup action or build an ordered workflow, then copy or export the result. Supports Arabic, lists, extraction, and case conversion. Free and browser-local."
       article={
         <ToolContentCard
           title="Text cleanup workflows, ordering, privacy, and exports"
@@ -53,11 +45,8 @@ export default function TextCleanerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ToolContentCard
-        title="Text Cleaner Studio"
-        description="Ordered cleanup pipelines, Arabic normalization, extraction, diff-aware metrics, validated workflow import, and local production exports."
-      >
-        <TextCleanerClient tool={{ id: tool.id, title: tool.title }} />
+      <ToolContentCard className="p-3 sm:p-3">
+        <TextCleanerClient />
       </ToolContentCard>
     </ToolPage>
   );

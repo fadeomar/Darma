@@ -28,6 +28,29 @@ export type TextCleanerWorkflow = {
   suffixText: string;
 };
 
+export type TextCleanerLastRun = {
+  input: string;
+  workflow: TextCleanerWorkflow;
+  kind: "single" | "pipeline";
+};
+
+export function isTextCleanerResultCurrent(
+  lastRun: TextCleanerLastRun | null,
+  input: string,
+  currentWorkflow: TextCleanerWorkflow,
+): boolean {
+  if (!lastRun || lastRun.input !== input) return false;
+  const previous = lastRun.workflow;
+  if (
+    lastRun.kind === "pipeline" &&
+    (previous.actionIds.length !== currentWorkflow.actionIds.length ||
+      previous.actionIds.some((id, index) => id !== currentWorkflow.actionIds[index]))
+  ) return false;
+  if (previous.actionIds.includes("prefix-lines") && previous.prefixText !== currentWorkflow.prefixText) return false;
+  if (previous.actionIds.includes("suffix-lines") && previous.suffixText !== currentWorkflow.suffixText) return false;
+  return true;
+}
+
 export type TextCleanerMetrics = {
   inputCharacters: number;
   outputCharacters: number;
@@ -450,7 +473,7 @@ export function buildTextCleanerAudit(
     checks.push({
       id: "sensitive-content",
       title: "Potential personal data detected",
-      message: `${sensitiveSignals} email or phone-like ${sensitiveSignals === 1 ? "value was" : "values were"} detected. Processing is local, but downloaded reports and ZIP files can contain the cleaned text.`,
+      message: `${sensitiveSignals} email or phone-like ${sensitiveSignals === 1 ? "value was" : "values were"} detected. Processing is local. TXT and ZIP exports can contain cleaned text; Markdown and CSV reports contain workflow details and metrics, not the pasted text or result.`,
       severity: "info",
     });
   } else if (input.trim()) {
@@ -468,7 +491,7 @@ export function buildTextCleanerAudit(
       id: "stale-output",
       title: "Output is out of date",
       message:
-        "The input or workflow changed after the last run. Run the current workflow again before exporting the production pack.",
+        "The input or workflow changed after the last run. Run the action or workflow again before copying, using, or exporting the result.",
       severity: "warning",
     });
   } else if (hasRun && isCurrent && input.trim()) {

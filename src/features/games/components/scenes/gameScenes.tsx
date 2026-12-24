@@ -779,6 +779,165 @@ export function SceneChessMini() {
   );
 }
 
+/* --------------------------------------------------------- bridge master */
+
+export function SceneBridgeMaster() {
+  const tone = palette(["#8fc3c9", "#ffdca8"], "rgba(255,255,255,0.14)", "#14604f", "#f2bd3b", "#163f36");
+  const pines = (y: number, size: number, fill: string, xs: number[]) =>
+    xs.map((x, i) => {
+      const h = size + ((i * 7) % 11);
+      return (
+        <path
+          key={x}
+          fill={fill}
+          d={`M${x} ${y - h} l${h * 0.22} ${h * 0.4} h${-h * 0.1} l${h * 0.22} ${h * 0.36} h${-h * 0.11} l${h * 0.2} ${h * 0.34} h${-h * 0.86} l${h * 0.2} ${-h * 0.34} h${-h * 0.11} l${h * 0.22} ${-h * 0.36} h${-h * 0.1} Z`}
+        />
+      );
+    });
+  const flower = (x: number, y: number) => (
+    <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+      <path d="M0 -4 Q3 -3 1 0 Q4 -1 4 2 Q2 4 0 1 Q1 5 -2 4 Q-3 2 -1 0 Q-5 2 -4 -2 Q-2 -3 0 -1 Z" fill="#fffaf0" />
+      <circle r="1.4" fill="#e9a92f" />
+    </g>
+  );
+  const cliff = (d: string, x: number, width: number) => (
+    <g>
+      <path d={d} fill="url(#sbridge-rock)" />
+      <path d={`M${x + 8} 134 l13 7 -5 20 -11 -6 Z M${x + 30} 150 l17 3 -3 22 -16 -4 Z M${x + width - 22} 132 l12 4 -2 24 -12 -8 Z`} fill="#fff1d2" opacity="0.2" />
+      <path d={`M${x + 21} 141 l9 9 -6 30 h-8 Z M${x + width - 26} 158 l14 -6 4 28 h-16 Z`} fill="#27343a" opacity="0.28" />
+      <path d={`M${x} 118 h${width} v8 q-5 9 -8 0 q-6 6 -11 0 q-4 13 -9 1 q-8 5 -13 -1 q-5 10 -10 0 q-7 6 -12 -1 l${-(width - 63)} 1 Z`} fill="#6f9a35" />
+      <rect x={x} y="117" width={width} height="5" rx="2.5" fill="#cbdc58" />
+    </g>
+  );
+
+  return (
+    <SceneStage palette={tone} id="sbridge" texture="none">
+      <defs>
+        <linearGradient id="sbridge-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#86bfc9" />
+          <stop offset="0.45" stopColor="#f7cdb4" />
+          <stop offset="0.72" stopColor="#ffe6a6" />
+          <stop offset="1" stopColor="#cfe6da" />
+        </linearGradient>
+        <radialGradient id="sbridge-sun">
+          <stop offset="0" stopColor="#fffbe0" />
+          <stop offset="0.25" stopColor="#ffeaa0" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="sbridge-mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e9f4ea" stopOpacity="0" />
+          <stop offset="0.55" stopColor="#e9f4ea" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#e9f4ea" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="sbridge-rock" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a58f7a" />
+          <stop offset="0.55" stopColor="#6c6a66" />
+          <stop offset="1" stopColor="#517066" />
+        </linearGradient>
+      </defs>
+
+      <rect width="320" height="180" fill="url(#sbridge-sky)" />
+      <circle cx="182" cy="66" r="62" fill="url(#sbridge-sun)" />
+      <g className="bmc-clouds" fill="#fff6ea" opacity="0.75">
+        <path d="M52 34 q6 -10 18 -6 q8 -9 20 -1 q12 -1 13 7 Z" />
+        <path d="M226 24 q7 -9 17 -4 q9 -7 17 1 q10 0 11 6 h-45 Z" />
+      </g>
+
+      {/* Far mountains, lit on the sun side. */}
+      <path d="M-4 118 L58 44 L120 118 Z" fill="#8fb3b8" />
+      <path d="M58 44 L120 118 H70 L66 80 Z" fill="#a9c6c2" />
+      <path d="M58 44 l12 15 -7 -2 -4 7 -5 -6 -7 3 Z" fill="#fdf1e4" />
+      <path d="M188 118 L260 36 L332 118 Z" fill="#83a8b0" />
+      <path d="M260 36 L188 118 H236 L250 74 Z" fill="#a4c2bf" />
+      <path d="M260 36 l13 16 -8 -2 -5 8 -5 -7 -9 4 Z" fill="#fdf1e4" />
+
+      {/* Ridge, ruined arch and waterfall. */}
+      <path d="M0 104 Q34 86 74 101 T160 100 Q190 88 222 96 T320 90 V180 H0 Z" fill="#74a392" />
+      <g fill="#7f8f86">
+        <path d="M236 96 V68 q0 -13 13 -15 l1 7 q-7 2 -7 10 v26 Z" />
+        <path d="M258 94 V66 q0 -7 -5 -10 l3 -5 q10 4 10 15 v28 Z" />
+        <rect x="233" y="92" width="36" height="5" />
+      </g>
+      <path d="M146 100 h9 l6 80 h-22 Z" fill="#f4fbf8" opacity="0.92" />
+      <path className="bmc-water" d="M149 101 l-5 76 M153 104 l4 70" fill="none" stroke="#a9d3d6" strokeWidth="1.3" strokeDasharray="7 6" />
+      <rect y="88" width="320" height="34" fill="url(#sbridge-mist)" />
+      {pines(128, 22, "#4f856e", [6, 24, 44, 63, 118, 134, 170, 188, 262, 280, 300, 318])}
+      <rect y="112" width="320" height="34" fill="url(#sbridge-mist)" />
+      {pines(194, 30, "#2f614f", [116, 133, 188, 204])}
+
+      {cliff("M-4 118 H112 L106 134 L109 152 L101 166 L104 184 H-4 Z", -4, 116)}
+      {cliff("M208 118 H324 V184 H214 L217 165 L208 150 L213 134 Z", 208, 116)}
+      {[[16, 133], [31, 147], [79, 136], [236, 137], [281, 131], [296, 150]].map(([x, y]) => flower(x, y))}
+
+      {/* Gold landing mark. */}
+      <ellipse className="bmc-glow" cx="224" cy="116" rx="24" ry="9" fill="#ffe27a" opacity="0.55" />
+      <rect x="213" y="113" width="22" height="6" rx="2" fill="#f2b632" />
+      <rect x="213" y="113" width="22" height="2.4" rx="1.2" fill="#fff0ae" />
+
+      <g transform="translate(111 119)">
+        <g className="bmc-bridge">
+          <rect x="-3.5" y="-113" width="7" height="113" rx="2" fill="#a86f34" stroke="#5f3c1c" strokeWidth="1.4" />
+          <path d="M-1.4 -110 V-4" stroke="#e0ae68" strokeWidth="1.6" />
+          <path d="M-3 -84 h6 M-3 -56 h6 M-3 -28 h6" stroke="#5f3c1c" strokeWidth="1.2" />
+        </g>
+        <circle r="5.5" fill="#d9a752" stroke="#5f3c1c" strokeWidth="1.4" />
+        <circle r="1.8" fill="#5f3c1c" />
+      </g>
+
+      {/* The explorer. */}
+      <g transform="translate(170 115)">
+        <g className="bmc-walk">
+          <g className="bmc-bob" transform="scale(0.95)">
+            <path d="M-4 -10 L-8 -1 M4 -10 L9 -2" stroke="#4a3624" strokeWidth="5" strokeLinecap="round" />
+            <ellipse cx="-12" cy="-20" rx="7.5" ry="10" fill="#8a5f36" />
+            <ellipse cx="-13" cy="-30" rx="7" ry="4.5" fill="#d3a56b" />
+            <circle cx="-13" cy="-30" r="2" fill="#8a5f36" />
+            <path d="M-9 -28 H8 L12 -8 H-12 Z" fill="#6c7841" />
+            <path d="M-3 -27 h8 l1 17 h-9 Z" fill="#e3c084" />
+            <path d="M-12 -15 h24" stroke="#4a3624" strokeWidth="3" />
+            <path d="M3 -23 q9 3 9 10" fill="none" stroke="#59642f" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="12" cy="-12" r="2.6" fill="#f1c092" />
+            <path d="M-17 -40 Q-16 -58 1 -58 Q17 -56 15 -39 Q12 -27 0 -27 Q-13 -28 -17 -40 Z" fill="#2f7359" />
+            <ellipse cx="3" cy="-39" rx="11" ry="10.5" fill="#f6c99a" />
+            <path d="M-9 -44 Q1 -55 14 -45 Q9 -57 -1 -55 Q-9 -52 -9 -44 Z" fill="#245c47" />
+            <path d="M-8 -54 q-9 -6 -8 -10 q8 1 8 10 Z" fill="#b9d35c" />
+            <path d="M2 -41 q2 -3 4 0 M9 -41 q2 -3 4 0" fill="none" stroke="#3a2a1c" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M4 -35 q3.5 3.5 7 0" fill="none" stroke="#8a3f2a" strokeWidth="1.3" strokeLinecap="round" />
+            <circle cx="-1" cy="-36" r="2" fill="#ee9b83" opacity="0.7" />
+            <path d="M-9 -29 Q2 -23 12 -29 Q11 -22 1 -22 Q-8 -23 -9 -29 Z" fill="#d35a32" />
+            <path d="M-8 -28 L-24 -31 L-18 -26 L-25 -21 L-7 -23 Z" fill="#d35a32" />
+          </g>
+        </g>
+      </g>
+
+      {/* Perfect landing. */}
+      <g className="bmc-perfect">
+        <text x="162" y="42" textAnchor="middle" fill="#163f36" stroke="#fff6c9" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke" fontSize="19" fontWeight="900" fontFamily="Georgia, serif">
+          PERFECT +2
+        </text>
+        <path d="M98 33 l-9 -4 M99 42 h-10 M226 33 l9 -4 M225 42 h10 M124 49 q38 8 76 0" fill="none" stroke="#f2b632" strokeWidth="2.4" strokeLinecap="round" />
+      </g>
+      <g className="bmc-sparks" fill="#ffe680">
+        <circle cx="150" cy="78" r="2.4" />
+        <circle cx="194" cy="86" r="1.8" />
+        <circle cx="206" cy="102" r="2.2" />
+        <circle cx="138" cy="94" r="1.6" />
+        <circle cx="232" cy="100" r="1.8" />
+      </g>
+
+      {/* Framing foliage. */}
+      <path d="M-6 62 Q30 44 33 -6 M20 34 Q44 24 70 8" fill="none" stroke="#6b4a2a" strokeWidth="7" strokeLinecap="round" />
+      <g className="bmc-leaves">
+        {[[4, 8, "#3f7236"], [22, 2, "#5f9140"], [46, 10, "#7dab45"], [68, 4, "#4f8339"], [80, 14, "#8fba4e"], [10, 26, "#6c9e42"], [44, 28, "#3f7236"], [2, 44, "#86b34a"], [60, 20, "#6c9e42"], [306, 8, "#4f8339"], [320, 22, "#7dab45"], [290, 0, "#6c9e42"]].map(([x, y, fill]) => (
+          <path key={`${x}-${y}`} fill={fill as string} d={`M${x} ${y} q10 -11 22 -2 q-10 13 -22 2 Z M${x} ${y} q-2 14 -15 14 q0 -15 15 -14 Z M${x} ${y} q13 3 10 16 q-14 -3 -10 -16 Z`} />
+        ))}
+        <path fill="#47793a" d="M-6 184 q2 -34 22 -28 q-8 8 -6 16 q14 -20 30 -10 q-16 4 -18 22 Z M326 184 q0 -38 -22 -30 q9 8 7 17 q-15 -20 -32 -8 q17 4 20 21 Z" />
+        {[[14, 168], [30, 176], [300, 170], [285, 178]].map(([x, y]) => flower(x, y))}
+      </g>
+    </SceneStage>
+  );
+}
+
 /* ----------------------------------------------------------- floppy bird */
 
 export function SceneFloppyBird() {

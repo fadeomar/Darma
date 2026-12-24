@@ -318,6 +318,8 @@ export function PageEditor({
     if (!wide) {
       if (next === "signature") openSheet("panel");
       else if (next === "highlight" && tool === "highlight") openSheet("panel");
+      // Shows that the fonts are loading, or lets people try again.
+      else if (next === "text" && fontState !== "ready") openSheet("panel");
       else setSheet(null);
     }
     setTool(next);
@@ -595,7 +597,7 @@ export function PageEditor({
       {!wide && (
         <div className="shrink-0 [@media(max-height:34rem)_and_(min-width:40rem)]:flex [@media(max-height:34rem)_and_(min-width:40rem)]:w-80 [@media(max-height:34rem)_and_(min-width:40rem)]:min-h-0 [@media(max-height:34rem)_and_(min-width:40rem)]:flex-col [@media(max-height:34rem)_and_(min-width:40rem)]:justify-end [@media(max-height:34rem)_and_(min-width:40rem)]:overflow-y-auto [@media(max-height:34rem)_and_(min-width:40rem)]:border-l [@media(max-height:34rem)_and_(min-width:40rem)]:border-[var(--color-border-default)]">
           {sheet ? (
-            <section aria-label={sheet === "list" ? "Marks on this page" : panelTitle} className="flex max-h-[min(calc(var(--editor-height)*0.46),24rem)] min-h-32 flex-col [@media(max-height:34rem)_and_(min-width:40rem)]:max-h-none [@media(max-height:34rem)_and_(min-width:40rem)]:flex-1 rounded-t-2xl border-t border-[var(--color-border-strong)] bg-[var(--color-surface-base)] shadow-[0_-6px_16px_rgba(0,0,0,0.12)]">
+            <section aria-label={sheet === "list" ? "Marks on this page" : panelTitle} className={`flex ${sheet === "panel" && tool === "signature" ? "max-h-[min(calc(var(--editor-height)*0.66),30rem)]" : "max-h-[min(calc(var(--editor-height)*0.46),24rem)]"} min-h-32 flex-col [@media(max-height:34rem)_and_(min-width:40rem)]:max-h-none [@media(max-height:34rem)_and_(min-width:40rem)]:flex-1 rounded-t-2xl border-t border-[var(--color-border-strong)] bg-[var(--color-surface-base)] shadow-[0_-6px_16px_rgba(0,0,0,0.12)]`}>
               <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-1">
                 <h3 className="text-sm font-bold">{sheet === "list" ? `Marks on this page (${shown.length})` : panelTitle}</h3>
                 <button type="button" aria-label="Close panel" className={editorButton} onClick={closeSheet}><X aria-hidden className="size-4" /></button>

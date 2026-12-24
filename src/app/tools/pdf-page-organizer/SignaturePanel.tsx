@@ -21,9 +21,15 @@ export function SignaturePanel({
 
   return (
     <div className="grid grid-cols-1 gap-3">
-      <p className={editorHint}>
-        A visible signature is a picture on the page. It is not a certificate-based digital signature: it does not prove who signed or show later changes.
-      </p>
+      {/* First, so the drawing box shows on a phone without scrolling. */}
+      <div role="group" aria-label="New signature method" className="grid grid-cols-3 gap-2">
+        {(["draw", "type", "upload"] as const).map((option) => (
+          <button key={option} type="button" aria-pressed={method === option} className={`${editorButton} ${pressed} capitalize`} onClick={() => setMethod(option)}>{option}</button>
+        ))}
+      </div>
+      {method === "draw" && <Draw onDone={(image) => choose(image, "Drawn signature")} />}
+      {method === "type" && <Type onDone={(image) => choose(image, "Typed signature")} />}
+      {method === "upload" && <Upload onDone={(image) => choose(image, "Signature image")} />}
       {saved.length > 0 && (
         <section aria-labelledby="pdf-saved-signatures" className="grid grid-cols-1 gap-2">
           <h4 id="pdf-saved-signatures" className="text-sm font-bold">Use again</h4>
@@ -41,14 +47,9 @@ export function SignaturePanel({
           <p className={editorHint}>Kept only until you close or reload this page.</p>
         </section>
       )}
-      <div role="group" aria-label="New signature method" className="grid grid-cols-3 gap-2">
-        {(["draw", "type", "upload"] as const).map((option) => (
-          <button key={option} type="button" aria-pressed={method === option} className={`${editorButton} ${pressed} capitalize`} onClick={() => setMethod(option)}>{option}</button>
-        ))}
-      </div>
-      {method === "draw" && <Draw onDone={(image) => choose(image, "Drawn signature")} />}
-      {method === "type" && <Type onDone={(image) => choose(image, "Typed signature")} />}
-      {method === "upload" && <Upload onDone={(image) => choose(image, "Signature image")} />}
+      <p className={editorHint}>
+        A visible signature is a picture on the page. It is not a certificate-based digital signature: it does not prove who signed or show later changes.
+      </p>
     </div>
   );
 }
@@ -74,7 +75,6 @@ function Draw({ onDone }: { onDone: (image: MarkImage) => void }) {
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      <p id="pdf-signature-help" className={editorHint}>Draw with a mouse, finger or pen. With a keyboard, use Type or Upload.</p>
       <canvas
         ref={canvas}
         width={600}
@@ -118,6 +118,7 @@ function Draw({ onDone }: { onDone: (image: MarkImage) => void }) {
           if (image) onDone(image);
         }}>Choose position</button>
       </Actions>
+      <p id="pdf-signature-help" className={editorHint}>Draw with a mouse, finger or pen. With a keyboard, use Type or Upload.</p>
     </div>
   );
 }

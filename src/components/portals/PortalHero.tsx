@@ -117,6 +117,9 @@ export function PortalHero({
           {heroSignals.length ? (
             <dl
               className="portal-hero-signals"
+              // Scrolls sideways on small screens, so the keyboard must be able to reach it.
+              tabIndex={0}
+              aria-label="Page facts"
               data-signal-count={heroSignals.length}
               style={{ "--portal-hero-signal-count": heroSignals.length } as CSSProperties}
             >

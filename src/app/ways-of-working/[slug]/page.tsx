@@ -14,7 +14,7 @@ import { WayCard } from "@/features/ways-of-working/components";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return getWaysOfWorking().map((way) => ({ slug: way.slug })); }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const way = getWayOfWorking(slug); if (!way) return {}; return { title: `${way.title}: flow, roles, strengths, and risks | Darma`, description: way.summary, keywords: way.tags, alternates: { canonical: `/ways-of-working/${way.slug}` }, openGraph: { title: way.title, description: way.summary, url: absoluteUrl(`/ways-of-working/${way.slug}`), type: "article" } }; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const way = getWayOfWorking(slug); if (!way) return {}; return { title: `${way.title}: Flow, Roles and Risks | Darma`, description: way.summary, keywords: way.tags, alternates: { canonical: `/ways-of-working/${way.slug}` }, openGraph: { title: way.title, description: way.summary, url: absoluteUrl(`/ways-of-working/${way.slug}, twitter: { card: "summary_large_image", title: way.title, description: way.summary }`), type: "article" } }; }
 const KIND: Record<string, string> = { principles: "Principles", framework: "Framework", method: "Method", lifecycle: "Lifecycle", "design-process": "Design process", "predictive-model": "Predictive model", hybrid: "Hybrid" };
 
 export default async function WayPage({ params }: Props) {

@@ -471,7 +471,7 @@
       },
       {
         "name": "CSS Transform Generator",
-        "url": "https://www.cssportal.com/css-transform-generator/",
+        "url": "https://www.cssportal.com/css-3d-transform-generator/",
         "favIcon": "https://www.cssportal.com/favicon.ico",
         "logo": "https://www.cssportal.com/logo.png",
         "description": "Creates CSS transforms like rotate or scale, great for element animations. Visit when adding movement to elements."
@@ -590,14 +590,14 @@
       },
       {
         "name": "CSS Polygon Generator",
-        "url": "https://css-generators.com/polygon/",
+        "url": "https://css-generators.com/polygon-shape/",
         "favIcon": "https://css-generators.com/favicon.ico",
         "logo": "https://css-generators.com/logo.png",
         "description": "Designs polygon shapes with CSS, perfect for creative layouts. Use it for unique, geometric designs."
       },
       {
         "name": "CSS Wave Animation Generator",
-        "url": "https://css-generators.com/wave/",
+        "url": "https://css-generators.com/wavy-shapes/",
         "favIcon": "https://css-generators.com/favicon.ico",
         "logo": "https://css-generators.com/logo.png",
         "description": "Animates wave effects with CSS, great for dynamic backgrounds. Visit for flowing, animated designs."
@@ -765,7 +765,7 @@
       },
       {
         "name": "CSS Portal Shadow Generator",
-        "url": "https://www.cssportal.com/css-shadow-generator/",
+        "url": "https://www.cssportal.com/css-box-shadow-generator/",
         "favIcon": "https://www.cssportal.com/favicon.ico",
         "logo": "https://www.cssportal.com/logo.png",
         "description": "Creates box shadows with CSS, great for depth effects. Visit for adding shadows to elements."
@@ -786,7 +786,7 @@
       },
       {
         "name": "CSS Portal Filter Generator",
-        "url": "https://www.cssportal.com/css-filter-generator/",
+        "url": "https://www.cssportal.com/css-image-filter-generator/",
         "favIcon": "https://www.cssportal.com/favicon.ico",
         "logo": "https://www.cssportal.com/logo.png",
         "description": "Applies filters like blur to images, perfect for effects. Use it for enhancing visuals."
@@ -895,13 +895,13 @@
       },
       {
         "name": "CSS Portal Gradient Text Generator",
-        "url": "https://www.cssportal.com/css-gradient-text-generator/",
+        "url": "https://www.cssportal.com/css-text-gradient-generator/",
         "favIcon": "https://www.cssportal.com/favicon.ico",
         "logo": "https://www.cssportal.com/logo.png"
       },
       {
         "name": "CSS Portal Loaders Generator",
-        "url": "https://www.cssportal.com/css-loaders-generator/",
+        "url": "https://www.cssportal.com/css-loader-generator/",
         "favIcon": "https://www.cssportal.com/favicon.ico",
         "logo": "https://www.cssportal.com/logo.png"
       },
@@ -1608,7 +1608,7 @@
       },
       {
         "name": "CSSgram",
-        "url": "https://una.im/CSSgram/",
+        "url": "https://github.com/una/CSSgram",
         "favIcon": "https://una.im/favicon.ico",
         "logo": "https://una.im/logo.png",
         "about": "A CSS library for Instagram-like filters with animation potential."
@@ -2047,7 +2047,7 @@
       },
       {
         "name": "Silktide",
-        "url": "https://silktide.com/tools",
+        "url": "https://silktide.com",
         "favIcon": "https://silktide.com/favicon.ico",
         "logo": "https://silktide.com/logo.png",
         "about": "Simulates how users with disabilities experience your site. Offers automated audits."
@@ -2159,7 +2159,7 @@
       },
       {
         "name": "SEMrush Site Audit",
-        "url": "https://semrush.com/site-audit",
+        "url": "https://www.semrush.com/siteaudit/",
         "favIcon": "https://semrush.com/favicon.ico",
         "logo": "https://semrush.com/logo.png",
         "about": "Comprehensive SEO audit tool for technical issues, backlinks, and content gaps."
@@ -2470,7 +2470,7 @@
       },
       {
         "name": "Material Icons",
-        "url": "https://material.io/resources/icons",
+        "url": "https://fonts.google.com/icons",
         "favIcon": "https://material.io/favicon.ico",
         "logo": "https://material.io/logo.png"
       },

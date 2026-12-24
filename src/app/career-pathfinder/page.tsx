@@ -5,13 +5,13 @@ import { AtlasHeroScene, MotionSection, SplitTextReveal } from "@/components/mot
 import { Badge, Card } from "@/components/ui";
 import { CareerPathfinder, type PathfinderCareer } from "@/features/career-pathfinder";
 import { getTechCareers } from "@/features/tech-careers";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
-  title: "Career Pathfinder — explore technology roles that fit your interests | Darma",
+  title: "Career Pathfinder: Find Tech Roles That Suit You | Darma",
   description: "Answer six practical questions and explore technology roles that match the kind of outcomes, craft, collaboration, and work environment you prefer.",
   alternates: { canonical: "/career-pathfinder" },
-  openGraph: { title: "Darma Career Pathfinder", description: "A practical, privacy-friendly way to explore technology careers and the learning paths connected to them.", url: absoluteUrl("/career-pathfinder"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Career Pathfinder", description: "A practical, privacy-friendly way to explore technology careers and the learning paths connected to them.", url: absoluteUrl("/career-pathfinder"), type: "website" },
 };
 
 export default async function CareerPathfinderPage({ searchParams }: { searchParams: Promise<{ matches?: string }> }) {

@@ -9,13 +9,13 @@ import {
   Users,
 } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getGlossaryTermsBySlugs } from "@/features/tech-glossary";
 import { getTechCareersBySlugs } from "@/features/tech-careers";
 import { getDeliveryFlow, getTeamModels } from "@/features/tech-teams";
 
 export const metadata: Metadata = {
-  title: "Technology Teams — structures, roles, and end-to-end delivery flow | Darma",
+  title: "Technology Teams: Structures, Roles and Delivery | Darma",
   description:
     "Compare technology organization models and follow how a real product need moves through discovery, design, delivery, release, operation, and learning.",
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "software delivery flow",
   ],
   alternates: { canonical: "/tech-teams" },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Darma Technology Team Map",
     description: "See how technology organizations structure teams and how roles collaborate from need to learning.",
     url: absoluteUrl("/tech-teams"),

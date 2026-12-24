@@ -678,7 +678,7 @@
     "references": [
       {
         "name": "Learn Node.js",
-        "url": "https://nodejs.org/en/learn"
+        "url": "https://nodejs.org/learn"
       },
       {
         "name": "Next.js Docs",
@@ -1362,11 +1362,11 @@
       },
       {
         "name": "Docker Get Started",
-        "url": "https://docs.docker.com/get-started/"
+        "url": "https://docs.docker.com/learn/"
       },
       {
         "name": "OWASP Guide",
-        "url": "https://owasp.org/www-project-web-security-testing-guide/"
+        "url": "https://owasp.org/projects/web-security-testing-guide"
       }
     ]
   }

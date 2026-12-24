@@ -5,14 +5,14 @@ import { MotionSection } from "@/components/motion";
 import { PortalHero } from "@/components/portals";
 import { Card } from "@/components/ui";
 import { EditorialCard, getEditorialPagesByKind } from "@/features/editorial";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
   title: "Technology Guides | practical learning and career roadmaps | Darma",
   description: "Read practical, reviewed guides for web development, frontend, full stack JavaScript, mobile development, UI/UX, DevOps, technology careers, and software methodologies.",
   keywords: ["technology guides", "developer roadmaps", "web development roadmap", "technology career guide", "software development guide"],
   alternates: { canonical: "/guides" },
-  openGraph: { title: "Darma Technology Guides", description: "Practical roadmaps and decision guides connected to cataloged sources, learning paths, careers, and real projects.", url: absoluteUrl("/guides"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Technology Guides", description: "Practical roadmaps and decision guides connected to cataloged sources, learning paths, careers, and real projects.", url: absoluteUrl("/guides"), type: "website" },
 };
 
 export default function GuidesPage() {

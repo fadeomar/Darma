@@ -112,14 +112,16 @@ for (const group of raw) {
 
 const usedIds = new Set();
 const catalog = [...merged.values()].map((entry) => {
-  let id = slugify(entry.domain || entry.name) || "resource";
+  // Visitors save resources by id, so a page that moves domain keeps the id of its original domain.
+  const idDomain = overrides[entry.url]?.idDomain ?? entry.domain;
+  let id = slugify(idDomain || entry.name) || "resource";
   let suffix = 2;
-  while (usedIds.has(id)) id = `${slugify(entry.domain || entry.name)}-${suffix++}`;
+  while (usedIds.has(id)) id = `${slugify(idDomain || entry.name)}-${suffix++}`;
   usedIds.add(id);
   const override = overrides[entry.url] ?? {};
   const inferredType = resourceTypeFor(entry.name, entry.url, entry.categories);
   const resourceType = TYPE_VALUES.has(override.resourceType) ? override.resourceType : inferredType;
-  const summary = entry.summary || fallbackSummary(entry.name, entry.categories);
+  const summary = override.summary || entry.summary || fallbackSummary(entry.name, entry.categories);
   return {
     id, slug: id, name: entry.name, url: entry.url, domain: entry.domain, summary,
     categories: entry.categories.sort((a, b) => a.localeCompare(b)),
@@ -132,8 +134,8 @@ const catalog = [...merged.values()].map((entry) => {
       status: entry.logoCandidates.length || entry.faviconCandidates.length ? "remote-candidate" : "fallback-only",
     },
     review: {
-      status: "review-needed", lastChecked: null,
-      notes: entry.duplicateCount > 1 ? `Merged ${entry.duplicateCount} legacy entries.` : undefined,
+      status: override.review?.status ?? "review-needed", lastChecked: override.review?.lastChecked ?? null,
+      notes: override.review?.notes ?? (entry.duplicateCount > 1 ? `Merged ${entry.duplicateCount} legacy entries.` : undefined),
     },
     source: { importedFrom: "src/sections/GoodLinks/resources.json", originalUrls: entry.sourceUrls },
   };

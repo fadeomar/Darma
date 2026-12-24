@@ -7,6 +7,8 @@ body:
     attributes:
       label: Atlas section
       options:
+        - Technologies
+        - Guides and Comparisons
         - Tech Careers
         - Ways of Working
         - Technology Teams

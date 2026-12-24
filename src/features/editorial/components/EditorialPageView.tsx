@@ -7,6 +7,8 @@ import { getLearningPath } from "@/features/learning-paths";
 import { getResourcesByIds } from "@/features/resources";
 import { getTechCareer } from "@/features/tech-careers";
 import { getWayOfWorking } from "@/features/ways-of-working";
+import { getTechnologiesBySlugs } from "@/features/technologies";
+import { TechnologyLinks } from "@/features/technologies/components/TechnologyLinks";
 import { absoluteUrl } from "@/features/tools/seo";
 import type { EditorialPage } from "../schema";
 
@@ -24,6 +26,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
   const careers = page.relatedCareerSlugs.map(getTechCareer).filter(Boolean);
   const ways = page.relatedWaySlugs.map(getWayOfWorking).filter(Boolean);
   const resources = getResourcesByIds(page.resourceIds);
+  const technologies = getTechnologiesBySlugs(page.relatedTechnologySlugs);
   const KindIcon = page.kind === "guide" ? BookOpen : GitCompareArrows;
 
   const jsonLd = {
@@ -41,7 +44,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
         articleSection: page.kind === "guide" ? "Technology guides" : "Technology comparisons",
         keywords: [page.primaryKeyword, ...page.secondaryKeywords].join(", "),
         author: { "@type": "Organization", name: page.author.name, url: absoluteUrl(page.author.href) },
-        reviewedBy: { "@type": "Organization", name: page.reviewer.name, url: absoluteUrl(page.reviewer.href) },
+        ...(page.reviewer ? { reviewedBy: { "@type": "Organization", name: page.reviewer.name, url: absoluteUrl(page.reviewer.href) } } : {}),
         publisher: { "@type": "Organization", name: "Darma", url: absoluteUrl("/") },
         isPartOf: { "@type": "WebSite", name: "Darma Tech Atlas", url: absoluteUrl("/") },
       },
@@ -76,7 +79,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
         badges={[
           { label: page.kind === "guide" ? "Practical technology guide" : "Decision comparison", tone: "soft" },
           { label: `${page.readingMinutes} minute read`, tone: "outline" },
-          { label: "Reviewed", tone: "success" },
+          page.reviewer ? { label: "Reviewed", tone: "success" as const } : { label: "Sources checked", tone: "outline" as const },
         ]}
         title={page.title}
         description={page.description}
@@ -94,7 +97,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
         signals={[
           { label: "Updated", value: formatDate(page.updatedAt) },
           { label: "Author", value: page.author.name },
-          { label: "Reviewed by", value: page.reviewer.name },
+          { label: page.reviewer ? "Reviewed by" : "Review", value: page.reviewer?.name ?? "Waiting for a second reviewer" },
           { label: "Primary topic", value: page.primaryKeyword },
         ]}
         asideTitle="Keep these decisions in view"
@@ -108,6 +111,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
           ...(page.comparisonTable ? [{ id: "comparison-table", label: "Comparison table" }] : []),
           ...(page.decisionFramework ? [{ id: "decision-guide", label: "Decision guide" }] : []),
           { id: "questions", label: "Questions" },
+          ...(technologies.length ? [{ id: "related-technologies", label: "Technologies" }] : []),
           ...((paths.length || careers.length || ways.length) ? [{ id: "continue-atlas", label: "Next actions" }] : []),
           { id: "sources-next", label: "Sources" },
         ] satisfies DetailSectionNavItem[]}
@@ -145,10 +149,10 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
       {page.comparisonTable ? (
         <section id="comparison-table" className={`${sectionClass} scroll-mt-28`}>
           <div className="mb-5"><Badge variant="soft">Side-by-side</Badge><h2 className="mt-3 text-3xl font-black tracking-[-0.035em] text-[var(--color-text-primary)]">Compare the practical differences</h2></div>
-          <div className="overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)] shadow-[var(--shadow-card)]">
+          <div tabIndex={0} role="region" aria-label={`${page.shortTitle} comparison table`} className="overflow-x-auto rounded-[var(--radius-xl)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)] shadow-[var(--shadow-card)]">
             <table className="min-w-[760px] w-full border-collapse text-left">
-              <thead><tr className="bg-[var(--color-surface-subtle)]"><th className="p-4 text-xs font-black uppercase tracking-[0.12em] text-[var(--color-text-tertiary)]">Decision area</th>{page.comparisonTable.columns.map((column) => <th key={column} className="p-4 text-sm font-black text-[var(--color-text-primary)]">{column}</th>)}</tr></thead>
-              <tbody>{page.comparisonTable.rows.map((row) => <tr key={row.label} className="border-t border-[var(--color-border-subtle)]"><th className="p-4 align-top text-sm font-black text-[var(--color-text-primary)]">{row.label}</th>{row.values.map((value, index) => <td key={`${row.label}-${index}`} className="p-4 align-top text-sm leading-6 text-[var(--color-text-secondary)]">{value}</td>)}</tr>)}</tbody>
+              <thead><tr className="bg-[var(--color-surface-subtle)]"><th scope="col" className="p-4 text-xs font-black uppercase tracking-[0.12em] text-[var(--color-text-tertiary)]">Decision area</th>{page.comparisonTable.columns.map((column) => <th key={column} scope="col" className="p-4 text-sm font-black text-[var(--color-text-primary)]">{column}</th>)}</tr></thead>
+              <tbody>{page.comparisonTable.rows.map((row) => <tr key={row.label} className="border-t border-[var(--color-border-subtle)]"><th scope="row" className="p-4 align-top text-sm font-black text-[var(--color-text-primary)]">{row.label}</th>{row.values.map((value, index) => <td key={`${row.label}-${index}`} className="p-4 align-top text-sm leading-6 text-[var(--color-text-secondary)]">{value}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </section>
@@ -179,6 +183,8 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
           ))}
         </div>
       </section>
+
+      <TechnologyLinks technologies={technologies} title="Technologies on this page" />
 
       {(paths.length || careers.length || ways.length) ? (
         <section id="continue-atlas" className={`${sectionClass} scroll-mt-28`}>

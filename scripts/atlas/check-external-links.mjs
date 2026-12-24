@@ -18,12 +18,24 @@ const catalogs = [
   "src/features/resources/curated-resources.json",
 ].map((file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")));
 const unique = new Map();
-for (const resource of catalogs.flat()) unique.set(resource.url, resource);
+for (const resource of catalogs.flat()) if (resource.review?.status !== "archived") unique.set(resource.url, resource);
+
+// Sources cited by Atlas pages matter as much as the catalogue. Skip them with --scope=resources.
+if (args.scope !== "resources") {
+  const cited = (owner, url) => { if (!unique.has(url)) unique.set(url, { id: owner, name: owner, url, featured: true }); };
+  const contentDir = path.join(root, "src/features/technologies/content");
+  for (const file of fs.readdirSync(contentDir)) {
+    for (const match of fs.readFileSync(path.join(contentDir, file), "utf8").matchAll(/\b(?:url|sourceUrl): "(https:[^"]+)"/g)) cited(`Technology source (${file})`, match[1]);
+  }
+  for (const file of ["editorial/editorial-pages", "tech-careers/tech-careers", "ways-of-working/ways-of-working", "learning-paths/learning-paths"]) {
+    for (const entry of JSON.parse(fs.readFileSync(path.join(root, `src/features/${file}.json`), "utf8"))) for (const reference of entry.references ?? []) cited(`${entry.slug}: ${reference.name}`, reference.url);
+  }
+}
 let resources = [...unique.values()].sort((a, b) => Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name));
 if (limit) resources = resources.slice(0, limit);
 
 const headers = {
-  "user-agent": "Darma-Tech-Atlas-Link-Health/1.0 (+https://github.com/fadeomar/Darma)",
+  "user-agent": typeof args["user-agent"] === "string" ? args["user-agent"] : "Darma-Tech-Atlas-Link-Health/1.0 (+https://github.com/fadeomar/Darma)",
   accept: "text/html,application/xhtml+xml,application/json;q=0.8,*/*;q=0.5",
 };
 
@@ -101,7 +113,7 @@ const markdown = [
   "",
   `Generated: ${generatedAt}`,
   "",
-  `Checked **${results.length}** unique resource URLs. Automated blocking and temporary failures require manual confirmation before a source is archived.`,
+  `Checked **${results.length}** unique URLs, including the sources cited by Atlas pages. Automated blocking and temporary failures require manual confirmation before a source is archived.`,
   "",
   "## Summary",
   "",

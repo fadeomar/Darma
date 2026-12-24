@@ -23,7 +23,10 @@ function mergeCatalogs(catalogs:Resource[][]):Resource[]{
   return [...byUrl.values()].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.name.localeCompare(b.name));
 }
 const merged=mergeCatalogs([legacy,curated]);
-export const RESOURCE_CATALOG:Resource[]=merged.map((resource)=>{const local=iconManifest[resource.id];return local?{...resource,icon:{...resource.icon,localPath:local.path,status:"local"}}:resource;});
+/** Every record, including archived ones kept for history. Use RESOURCE_CATALOG for anything a visitor sees. */
+export const ALL_RESOURCES:Resource[]=merged.map((resource)=>{const local=iconManifest[resource.id];return local?{...resource,icon:{...resource.icon,localPath:local.path,status:"local"}}:resource;});
+/** Archived records point at pages that no longer exist, so they never reach listings, hubs, search or the sitemap. */
+export const RESOURCE_CATALOG:Resource[]=ALL_RESOURCES.filter((r)=>r.review.status!=="archived");
 export const RESOURCE_CATEGORIES=[...new Set(RESOURCE_CATALOG.flatMap((r)=>r.categories))].sort((a,b)=>a.localeCompare(b));
 export const RESOURCE_TYPES=[...new Set(RESOURCE_CATALOG.map((r)=>r.resourceType))].sort((a,b)=>a.localeCompare(b));
 export const FEATURED_RESOURCES=RESOURCE_CATALOG.filter((r)=>r.featured);

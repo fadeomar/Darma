@@ -2705,7 +2705,7 @@
   transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease;
 }
 .detail-section-nav-link:hover { color: var(--color-primary); transform: translateY(-1px); }
-.detail-section-nav-link.is-active { border-color: var(--color-primary-border); background: var(--color-primary-soft); color: var(--color-primary); }
+.detail-section-nav-link.is-active { border-color: var(--color-primary-border); background: var(--color-primary-soft); color: var(--color-primary-text-strong); }
 .detail-section-nav-index { color: var(--color-text-tertiary); font-family: var(--font-mono); font-size: .75rem; font-weight: 900; }
 .detail-section-nav-link.is-active .detail-section-nav-index { color: var(--color-primary-text-strong); }
 

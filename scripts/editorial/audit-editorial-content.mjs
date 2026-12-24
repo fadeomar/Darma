@@ -10,6 +10,8 @@ const learningPaths = readJson("src/features/learning-paths/learning-paths.json"
 const careers = readJson("src/features/tech-careers/tech-careers.json");
 const ways = readJson("src/features/ways-of-working/ways-of-working.json");
 
+const technologySlugs = new Set(fs.readdirSync(path.join(root, "src/features/technologies/content")).flatMap((file) => [...fs.readFileSync(path.join(root, "src/features/technologies/content", file), "utf8").matchAll(/^    slug: "([^"]+)"/gm)].map((match) => match[1])));
+
 const errors = [];
 const warnings = [];
 const slugs = new Set();
@@ -41,6 +43,8 @@ for (const page of pages) {
   for (const slug of page.relatedPathSlugs) if (!pathSlugs.has(slug)) errors.push(`${page.slug}: missing learning path ${slug}`);
   for (const slug of page.relatedCareerSlugs) if (!careerSlugs.has(slug)) errors.push(`${page.slug}: missing career ${slug}`);
   for (const slug of page.relatedWaySlugs) if (!waySlugs.has(slug)) errors.push(`${page.slug}: missing way of working ${slug}`);
+  for (const slug of page.relatedTechnologySlugs || []) if (!technologySlugs.has(slug)) errors.push(`${page.slug}: missing technology ${slug}`);
+  if (!page.reviewer) warnings.push(`${page.slug}: sources checked, waiting for a second reviewer`);
   for (const reference of page.references) {
     try { new URL(reference.url); } catch { errors.push(`${page.slug}: invalid reference URL ${reference.url}`); }
   }

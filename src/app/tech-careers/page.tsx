@@ -3,16 +3,16 @@ import Link from "next/link";
 import { BriefcaseBusiness, GitBranch, Network, ShieldCheck } from "lucide-react";
 import { PortalHero } from "@/components/portals";
 import { Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getTechCareers } from "@/features/tech-careers";
 import { CareerExplorer } from "@/features/tech-careers/components";
 
 export const metadata: Metadata = {
-  title: "Technology Careers | roles, skills, seniority, and team collaboration | Darma",
+  title: "Technology Careers: Roles, Skills and Seniority | Darma",
   description: "Explore technology careers across engineering, design, product, delivery, quality, security, leadership, operations, and growth with practical role guides.",
   keywords: ["technology careers", "software engineering roles", "tech job titles", "junior vs senior developer", "product design careers", "DevOps careers", "technology team roles"],
   alternates: { canonical: "/tech-careers" },
-  openGraph: { title: "Darma Technology Career Atlas", description: "Understand what technology roles actually do, how they collaborate, and how responsibility grows from junior to senior.", url: absoluteUrl("/tech-careers"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Technology Career Atlas", description: "Understand what technology roles actually do, how they collaborate, and how responsibility grows from junior to senior.", url: absoluteUrl("/tech-careers"), type: "website" },
 };
 
 const PRINCIPLES = [

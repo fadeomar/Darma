@@ -3,16 +3,16 @@ import Link from "next/link";
 import { ArrowRight, GitBranch, Layers3, RefreshCw, Scale, ShieldCheck } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
 import { AtlasHeroScene, MotionSection, SplitTextReveal } from "@/components/motion";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getWaysOfWorking } from "@/features/ways-of-working";
 import { WaysExplorer } from "@/features/ways-of-working/components";
 
 export const metadata: Metadata = {
-  title: "Ways of Working — Agile, Scrum, Kanban, Waterfall, DevOps, and design processes | Darma",
+  title: "Agile, Scrum, Kanban and Other Ways of Working | Darma",
   description: "Compare technology and product working methods through their purpose, flow, roles, cadence, artifacts, strengths, risks, and healthy signals.",
   keywords: ["Agile vs Scrum", "Scrum vs Kanban", "ways of working", "software development methodologies", "DevOps lifecycle", "Double Diamond", "Shape Up"],
   alternates: { canonical: "/ways-of-working" },
-  openGraph: { title: "Darma Ways of Working Atlas", description: "Understand how product and technology teams organize discovery, delivery, flow, quality, and learning.", url: absoluteUrl("/ways-of-working"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Ways of Working Atlas", description: "Understand how product and technology teams organize discovery, delivery, flow, quality, and learning.", url: absoluteUrl("/ways-of-working"), type: "website" },
 };
 const PRINCIPLES = [
   { icon: Scale, title: "Compare the operating system", text: "The same ceremony can serve different purposes. Compare decisions, flow, roles, evidence, and constraints before choosing a label." },

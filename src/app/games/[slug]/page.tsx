@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  buildGameJsonLd,
   buildGameMetadata,
   GameDetail,
   getGameBySlug,
@@ -28,5 +29,17 @@ export default async function GamePage({ params }: GamePageParams) {
   const game = getGameBySlug(slug);
   if (!game || (game.visibility ?? "public") !== "public") notFound();
 
-  return <GameDetail game={game} allGames={getGames()} />;
+  const jsonLd = buildGameJsonLd(game);
+
+  return (
+    <>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      ) : null}
+      <GameDetail game={game} allGames={getGames()} />
+    </>
+  );
 }

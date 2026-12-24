@@ -72,7 +72,6 @@ function PageCard({
         type="button"
         disabled={disabled}
         aria-pressed={selected}
-        aria-label={`Output page ${position}, ${source.name}, source page ${page.index + 1}${page.marks?.length ? `, ${page.marks.length} added ${page.marks.length === 1 ? "mark" : "marks"}` : ""}`}
         onClick={onToggle}
         className="block w-full min-w-0 rounded-xl p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:p-3"
       >
@@ -89,7 +88,7 @@ function PageCard({
         </span>
         <PageThumbnail document={source.preview} pageNumber={page.index + 1} rotation={page.rotation} />
         <span className="mt-2 flex min-w-0 items-center gap-1.5 text-xs text-[var(--color-text-primary)]">
-          <span className="shrink-0 rounded border border-[var(--color-border-default)] px-1 font-bold">{position}</span>
+          <span className="shrink-0 rounded border border-[var(--color-border-default)] px-1 font-bold"><span className="sr-only">Output page </span>{position}</span>
           <span className="min-w-0 truncate" title={`${source.name} · p${page.index + 1}`}>{source.name}</span>
           <span className="shrink-0 text-[var(--color-text-secondary)]">p{page.index + 1}</span>
         </span>
@@ -443,9 +442,11 @@ export default function PdfPageOrganizer() {
           <div className="mb-3">
             <p role="status" className={cn("text-sm text-[var(--color-text-secondary)]", !pending && !status && "sr-only")}>{pending || status}</p>
             {errors.length > 0 && (
-              <ul role="alert" className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
-                {errors.map((error, index) => <li key={index}>{error}</li>)}
-              </ul>
+              <div role="alert">
+                <ul className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
+                  {errors.map((error, index) => <li key={index}>{error}</li>)}
+                </ul>
+              </div>
             )}
           </div>
           {pages.length === 0 ? (

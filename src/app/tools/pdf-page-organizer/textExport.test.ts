@@ -89,6 +89,33 @@ describe("real text in the exported PDF", () => {
     expect(normal(pages[2].text)).toBe(style.text);
   });
 
+  it("keeps a mark on one copy of a duplicated page off the other copy", async () => {
+    const draft = await PDFDocument.create();
+    draft.addPage([600, 800]).drawText("Page body", { x: 40, y: 40, size: 12 });
+    // Saved by pdf-lib, the page keeps its content streams in an array.
+    const source = await PDFDocument.load(await draft.save());
+    const style = { text: "Only here", fontSize: 18, color: "#121826", align: "left" as TextAlign };
+    const shaped = shapeText(loaded.fonts, style, 540);
+    const mark: PageMark = {
+      id: "t", kind: "text", ...style, png: "", label: style.text, shaped, angle: 0, box: [0, 0, 600, 800],
+      rect: { x: 0.1, y: 0.1, width: shaped.width / 600, height: shaped.height / 800 },
+    };
+    const page = { sourceId: "s", index: 0, rotation: 0 };
+    const bytes = await createOrganizedPdf(
+      [{ ...page, id: "a", marks: [mark] }, { ...page, id: "copy" }],
+      new Map([["s", source]]),
+      async () => loaded,
+    );
+    const pdf = await getDocument({ data: bytes, useSystemFonts: false }).promise;
+    const texts = await Promise.all([1, 2].map(async (number) => {
+      const content = await (await pdf.getPage(number)).getTextContent();
+      return content.items.map((item) => ("str" in item ? item.str : "")).join("");
+    }));
+    await pdf.loadingTask.destroy();
+    expect(texts[0]).toContain("Only here");
+    expect(texts[1]).toBe("Page body");
+  });
+
   it("embeds only the glyphs it uses", async () => {
     const { size } = await exportText("Small مدفوع");
     expect(size).toBeLessThan(40_000);

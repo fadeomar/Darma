@@ -1,4 +1,4 @@
-import { degrees, PDFDocument, rgb, type PDFImage } from "pdf-lib";
+import { degrees, PDFArray, PDFDocument, PDFName, rgb, type PDFImage } from "pdf-lib";
 import { pdfMarkPlacement, type PageMark } from "./pageMarks";
 import { loadTextFonts, type LoadedFonts } from "./textFonts";
 import { createTextWriter } from "./textPdf";
@@ -32,7 +32,13 @@ export async function createOrganizedPdf(
     if (!source) throw new Error("A source PDF is missing.");
 
     const copies = await output.copyPages(source, group.map((page) => page.index));
-    group.forEach((page, index) => copiedPages.set(page.id, copies[index]));
+    group.forEach((page, index) => {
+      const { node } = copies[index];
+      // Copies of one page share this array, so a mark on one would show on all.
+      const contents = node.Contents();
+      if (contents instanceof PDFArray) node.set(PDFName.of("Contents"), contents.clone());
+      copiedPages.set(page.id, copies[index]);
+    });
   }
 
   const images = new Map<string, PDFImage>();

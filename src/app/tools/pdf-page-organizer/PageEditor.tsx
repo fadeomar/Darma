@@ -142,6 +142,13 @@ export function PageEditor({
     body.querySelector<HTMLElement>("button, input, textarea, select")?.focus({ preventScroll: true });
   }, [sheet]);
 
+  // Undo, Cancel and placing a signature can remove the focused control. Without
+  // this, focus leaves the editor and its keyboard shortcuts stop working.
+  useEffect(() => {
+    if (window.document.activeElement !== window.document.body) return;
+    root.current?.querySelector<HTMLElement>('[data-tool="select"]')?.focus({ preventScroll: true });
+  }, [marks, draft, pending]);
+
   function announce(message: string) {
     setAnnouncement(message);
   }

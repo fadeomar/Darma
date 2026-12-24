@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublicTools } from "@/features/tools";
 import { absoluteUrl } from "@/features/tools/seo";
 import toolLastModified from "@/features/tools/seo/toolLastModified.json";
-import { getGames } from "@/features/games";
+import { getGames, getGameSeoContent } from "@/features/games";
 import { getLearningPaths } from "@/features/learning-paths";
 import { getTechCareers } from "@/features/tech-careers";
 import { getWaysOfWorking } from "@/features/ways-of-working";
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: tool.featured ? 0.8 : 0.7,
   }));
-  const gameEntries: MetadataRoute.Sitemap = getGames().map((game) => ({ url: absoluteUrl(game.href), lastModified: ORIGINAL_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 }));
+  const gameEntries: MetadataRoute.Sitemap = getGames().map((game) => ({ url: absoluteUrl(game.href), lastModified: getGameSeoContent(game.slug)?.updatedAt ?? ORIGINAL_CONTENT_DATE, changeFrequency: "monthly", priority: 0.7 }));
   const pathEntries: MetadataRoute.Sitemap = getLearningPaths().map((path) => ({ url: absoluteUrl(`/learning-paths/${path.slug}`), lastModified: ATLAS_DATE, changeFrequency: "monthly", priority: path.featured ? 0.85 : 0.75 }));
   const careerEntries: MetadataRoute.Sitemap = getTechCareers().map((career) => ({ url: absoluteUrl(`/tech-careers/${career.slug}`), lastModified: ATLAS_DATE, changeFrequency: "monthly", priority: career.featured ? 0.8 : 0.7 }));
   const wayEntries: MetadataRoute.Sitemap = getWaysOfWorking().map((way) => ({ url: absoluteUrl(`/ways-of-working/${way.slug}`), lastModified: ATLAS_DATE, changeFrequency: "monthly", priority: way.featured ? 0.8 : 0.7 }));

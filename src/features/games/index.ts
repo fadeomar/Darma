@@ -22,7 +22,8 @@ export {
 export { getGames, getGameBySlug, getGameSlugs } from "./registry";
 export { GamesDirectory } from "./components/GamesDirectory";
 export { GameDetail } from "./components/GameDetail";
-export { buildGamesDirectoryMetadata, buildGameMetadata } from "./seo/gameMetadata";
+export { buildGamesDirectoryMetadata, buildGameMetadata, buildGameJsonLd } from "./seo/gameMetadata";
+export { getGameSeoContent } from "./seo/gameSeoContent";
 
 export { GameCoreBridgePanel } from "./components/GameCoreBridgePanel";
 export { createGameCoreIndex, createGameCoreRegistry, getGameCoreBridgeStats, toGameCoreEntities, toGameCoreEntity } from "./lib/gameCoreAdapter";

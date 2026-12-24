@@ -46,6 +46,10 @@ export default function ElementSidebar({ element }: Props) {
     { icon: FiCodepen, label: "CodePen (coming soon)" },
   ];
 
+  const credit = element.managed?.attribution;
+  const difficulty = element.managed?.difficulty;
+  const technologies = element.managed?.technologies ?? [];
+
   return (
     <aside className="space-y-4 pb-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
       <MetadataCard title="Quick summary">
@@ -90,6 +94,33 @@ export default function ElementSidebar({ element }: Props) {
               </span>
             ))}
           </div>
+        </MetadataCard>
+      ) : null}
+
+      {credit ? (
+        <MetadataCard title="Credits and licence">
+          {credit.author ? <p>Created by {credit.author}</p> : null}
+          {credit.sourceUrl ? (
+            <p>
+              <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="break-all font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-2">
+                View the original project
+              </a>
+            </p>
+          ) : null}
+          {credit.license ? <p>Licence: {credit.license === "unknown" ? "Not stated. Used with permission." : credit.license}</p> : null}
+          {credit.notice ? (
+            <details>
+              <summary className="cursor-pointer font-semibold">Copyright notice</summary>
+              <pre className="mt-2 whitespace-pre-wrap break-words font-mono text-xs leading-5">{credit.notice}</pre>
+            </details>
+          ) : null}
+        </MetadataCard>
+      ) : null}
+
+      {technologies.length > 0 || difficulty ? (
+        <MetadataCard title="Built with">
+          {technologies.length > 0 ? <p>{technologies.join(", ")}</p> : null}
+          {difficulty ? <p>Level: {difficulty}</p> : null}
         </MetadataCard>
       ) : null}
 

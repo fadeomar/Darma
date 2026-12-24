@@ -1,5 +1,7 @@
 // src/features/projects/dto/element.dto.ts
 
+import type { ManagedElementInfo } from "../domain/element";
+
 export type ElementDTO = {
   id: string;
   title: string;
@@ -22,6 +24,8 @@ export type ElementDTO = {
   updatedAt: string; // ISO
 
   slug?: string | null;
+
+  managed?: ManagedElementInfo;
 };
 
 export type PaginatedResultDTO<T> = {

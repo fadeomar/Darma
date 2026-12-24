@@ -27,7 +27,7 @@ function privacyLabel(privacy?: ToolDefinition["privacy"]) {
   return null;
 }
 
-export function ToolPage({
+export async function ToolPage({
   tool,
   title,
   description,
@@ -63,7 +63,7 @@ export function ToolPage({
    * keeps that override untouched below.
    */
   const crossProductRecommendations = tool
-    ? getDiscoveryRecommendations(toToolCoreEntity(tool), { limit: 4, kinds: ["workflow", "project"] })
+    ? await getDiscoveryRecommendations(toToolCoreEntity(tool), { limit: 4, kinds: ["workflow", "project"] })
     : [];
   const privacy = privacyLabel(tool?.privacy);
   const primaryCategory = tool?.mainCategory?.[0] ?? tool?.secondaryCategory?.[0];

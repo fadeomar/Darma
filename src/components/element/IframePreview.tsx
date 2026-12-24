@@ -55,7 +55,7 @@ export default function IframePreview({ html, css, js, managed, onWidthChange, c
             srcDoc={srcDoc}
             sandbox={managed ? PROJECT_SANDBOX : BUNDLED_SANDBOX}
             allow="clipboard-write"
-            className="h-full w-full rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-preview-bg)]"
+            className={`h-full w-full rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] ${managed ? "bg-white" : "bg-[var(--color-preview-bg)]"}`}
             title="Element Preview"
           />
         </div>

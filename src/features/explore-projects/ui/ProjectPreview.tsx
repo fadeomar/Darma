@@ -38,7 +38,7 @@ export function ProjectPreview({
   const [device, setDevice] = useState<Device>("desktop");
   const [autoRun, setAutoRun] = useState(true);
   const [running, setRunning] = useState(true);
-  const [run, setRun] = useState({ count: 0, source });
+  const [run, setRun] = useState({ count: 0, source, assetKey });
   const [messages, setMessages] = useState<PreviewMessage[]>([]);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
@@ -49,17 +49,19 @@ export function ProjectPreview({
   const start = () => {
     setMessages([]);
     setRunning(true);
-    setRun((previous) => ({ count: previous.count + 1, source }));
+    setRun((previous) => ({ count: previous.count + 1, source, assetKey }));
   };
 
   useEffect(() => {
     if (!autoRun || !running) return;
+    // Nothing changed, so running again would only reset what the project is doing.
+    if (run.source === source && run.assetKey === assetKey) return;
     const timer = setTimeout(() => {
       setMessages([]);
-      setRun((previous) => ({ count: previous.count + 1, source }));
+      setRun((previous) => ({ count: previous.count + 1, source, assetKey }));
     }, AUTO_RUN_DELAY);
     return () => clearTimeout(timer);
-  }, [source, assetKey, autoRun, running]);
+  }, [source, assetKey, autoRun, running, run]);
 
   useEffect(() => {
     const stage = stageRef.current;

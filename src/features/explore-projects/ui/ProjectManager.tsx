@@ -151,7 +151,7 @@ export function ProjectManager() {
         </div>
         {page ? (
           <p className="mt-3 text-xs leading-5 text-[var(--color-text-tertiary)]">
-            {page.counts.published} published, {page.counts.draft} drafts, {page.counts.archived} archived, {page.counts.pending} awaiting review.
+            {page.counts.published} published, {page.counts.draft} {page.counts.draft === 1 ? "draft" : "drafts"}, {page.counts.archived} archived, {page.counts.pending} awaiting review.
           </p>
         ) : null}
       </Card>
@@ -217,7 +217,7 @@ export function ProjectManager() {
                     </Link>
                   ) : null}
                   <Button size="sm" variant="outline" aria-label={`Preview ${entry.title}`} onClick={() => setPreviewing(entry)}>Preview</Button>
-                  <Button size="sm" variant="outline" disabled={busy} aria-label={`Duplicate ${entry.title} as a draft`} onClick={() => void duplicate(entry)}>{entry.source === "bundled" ? "Duplicate to edit" : "Duplicate"}</Button>
+                  <Button size="sm" variant="outline" disabled={busy} aria-label={entry.source === "bundled" ? `Duplicate to edit ${entry.title}` : `Duplicate ${entry.title}`} onClick={() => void duplicate(entry)}>{entry.source === "bundled" ? "Duplicate to edit" : "Duplicate"}</Button>
                   {entry.source === "managed" && entry.status === "draft" ? <Button size="sm" variant="outline" disabled={busy} aria-label={`Publish ${entry.title}`} onClick={() => { setIssues([]); setConfirming({ entry, action: "publish" }); }}>Publish</Button> : null}
                   {entry.source === "managed" && entry.status === "published" ? <Button size="sm" variant="outline" disabled={busy} aria-label={`Unpublish ${entry.title}`} onClick={() => setConfirming({ entry, action: "unpublish" })}>Unpublish</Button> : null}
                   {entry.source === "managed" && entry.status === "archived" ? <Button size="sm" variant="outline" disabled={busy} aria-label={`Restore ${entry.title}`} onClick={() => void perform(entry, "restore")}>Restore</Button> : null}

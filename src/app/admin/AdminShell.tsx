@@ -88,8 +88,8 @@ export default function AdminShell({
     <div className="min-h-screen bg-[var(--color-page-bg)] text-[var(--color-text-primary)]">
       <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <aside className="flex rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] shadow-[var(--shadow-card)] lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:flex-col">
-            <div className="flex-1 p-4">
+          <aside className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] shadow-[var(--shadow-card)] lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
+            <div className="min-w-0 flex-1 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="font-semibold tracking-tight text-[var(--color-text-primary)]">
@@ -100,7 +100,7 @@ export default function AdminShell({
                   </div>
                 </div>
 
-                <span className="rounded-[var(--radius-full)] border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
+                <span className="rounded-[var(--radius-full)] border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary-text-strong)]">
                   Admin
                 </span>
               </div>
@@ -118,7 +118,7 @@ export default function AdminShell({
                         item.nested && "ml-5",
                         "flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] px-3 text-sm font-semibold transition duration-[var(--duration-fast)]",
                         active
-                          ? "border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                          ? "border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] text-[var(--color-primary-text-strong)]"
                           : "text-[var(--color-text-secondary)] hover:bg-[var(--color-control-hover)] hover:text-[var(--color-text-primary)]",
                       )}
                     >
@@ -156,7 +156,7 @@ export default function AdminShell({
             </div>
           </aside>
 
-          <main className="rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] p-4 shadow-[var(--shadow-card)] lg:p-6">
+          <div className="min-w-0 rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] p-4 shadow-[var(--shadow-card)] lg:p-6">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-default)] pb-4">
               <div className="min-w-0">
                 <div className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-tertiary)]">
@@ -190,7 +190,7 @@ export default function AdminShell({
             </div>
 
             {children}
-          </main>
+          </div>
         </div>
       </div>
     </div>

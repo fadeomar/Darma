@@ -1,10 +1,10 @@
 # PDF Studio: current state and next steps
 
-Date: 2026-12-24. Branch: `feat/pdf-studio-v1`, based on `main` at `08fb334`. Visible name: PDF Studio (previously PDF Page Organizer). Tool id and URL unchanged: `/tools/pdf-page-organizer`.
+Date: 2026-12-24. Branch: `feat/pdf-studio-v1`, with `main` merged in at `508ab52`. Visible name: PDF Studio (previously PDF Page Organizer). Tool id and URL unchanged: `/tools/pdf-page-organizer`.
 
 ## State
 
-Release candidate, approved on 2026-12-24. Committed locally. **Not pushed, merged or deployed**. Feature work has stopped.
+Release candidate, approved on 2026-12-24. In review as a pull request. **Not merged or deployed**. Feature work has stopped.
 
 - Merge, reorder, rotate, duplicate, remove and export pages. Undo for page changes.
 - Page editor: highlight, added text (Latin and Arabic, written as real PDF text) and visible signature.
@@ -58,8 +58,8 @@ Transitive packages are MIT, Apache-2.0 or 0BSD. `@types/fontkit` is for develop
 
 ## Next steps
 
-1. When PR #112 (Next.js security upgrade) is merged: merge `main` into this branch, resolve `package.json` and `package-lock.json`, then rerun the full tests, typecheck, lint and production build.
-2. If those pass: push, open the pull request and use its Vercel Preview for final QA.
+1. Done on 2026-12-24: `main` merged in (Next.js 16.5.3). Typecheck, lint and production build pass. Two of 2146 tests failed, neither caused by this work: `src/app/elements/[slug]/page.test.ts` also fails without it, and one Minesweeper test fails now and then.
+2. Use the pull request's Vercel Preview for final QA.
 3. Final QA on a real iPhone and Android phone: warnings, download, keyboard over the text field, signature drawing.
 4. In final QA, check copy and search of Arabic in Acrobat and Chrome's viewer.
 5. Before release, check the Preview against WCAG 2.2 AA with a keyboard and a screen reader. This has not been done. Fix any failure before merging.

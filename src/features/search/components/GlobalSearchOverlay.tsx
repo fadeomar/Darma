@@ -16,6 +16,7 @@ import {
   type CoreEntityKind,
 } from "@/core";
 import { cn } from "@/lib/cn";
+import { guardedNavigation } from "@/lib/navigationGuard";
 import { searchUnifiedEntities } from "../lib/unifiedSearchQuery";
 import "../styles/global-search.css";
 
@@ -222,7 +223,7 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
       persistQuery(query);
       recordCoreActivity(toCoreActivityRef(entity), "open");
       close();
-      router.push(entity.href);
+      guardedNavigation(entity.href, () => router.push(entity.href));
     },
     [close, persistQuery, query, router],
   );
@@ -357,7 +358,7 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
 
           <div className="flex flex-col gap-2 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)] px-4 py-3 text-xs font-semibold text-[var(--color-text-tertiary)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <span>Searches tools, projects, workflows, games, resources, paths, and careers.</span>
-            <button type="button" onClick={() => { close(); router.push(`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`); }} className="self-start font-bold text-[var(--color-primary-text-strong)] hover:underline focus-visible:shadow-[var(--focus-ring)] sm:self-auto">
+            <button type="button" onClick={() => { close(); const href = `/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`; guardedNavigation(href, () => router.push(href)); }} className="self-start font-bold text-[var(--color-primary-text-strong)] hover:underline focus-visible:shadow-[var(--focus-ring)] sm:self-auto">
               Open full search page
             </button>
           </div>

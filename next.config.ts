@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
       fs: { browser: emptyNodeModule },
       path: { browser: emptyNodeModule },
       crypto: { browser: emptyNodeModule },
+      // The HarfBuzz WASM glue (PDF text shaping) has the same dead Node branch.
+      module: { browser: emptyNodeModule },
     },
   },
   outputFileTracingIncludes: {

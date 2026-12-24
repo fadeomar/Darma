@@ -1,15 +1,20 @@
-import { degrees, PDFDocument } from "pdf-lib";
+import { degrees, PDFDocument, rgb, type PDFImage } from "pdf-lib";
+import { pdfMarkPlacement, type PageMark } from "./pageMarks";
+import { loadTextFonts, type LoadedFonts } from "./textFonts";
+import { createTextWriter } from "./textPdf";
 
 export type OrganizedPage = {
   id: string;
   sourceId: string;
   index: number;
   rotation: number;
+  marks?: PageMark[];
 };
 
 export async function createOrganizedPdf(
   pages: OrganizedPage[],
   sources: ReadonlyMap<string, PDFDocument>,
+  loadFonts: () => Promise<LoadedFonts> = loadTextFonts,
 ) {
   if (!pages.length) throw new Error("Choose at least one page.");
 
@@ -30,10 +35,36 @@ export async function createOrganizedPdf(
     group.forEach((page, index) => copiedPages.set(page.id, copies[index]));
   }
 
+  const images = new Map<string, PDFImage>();
+  const needsFonts = pages.some((page) => page.marks?.some((mark) => mark.kind === "text" && mark.shaped));
+  let writer: ReturnType<typeof createTextWriter> | undefined;
+  if (needsFonts) {
+    // Only loaded when there is text to write.
+    writer = createTextWriter(output, await loadFonts());
+  }
   for (const page of pages) {
     const copy = copiedPages.get(page.id)!;
     copy.setRotation(degrees((copy.getRotation().angle + page.rotation + 360) % 360));
+    for (const mark of page.marks ?? []) {
+      const placement = { ...pdfMarkPlacement(mark), rotate: degrees(mark.angle) };
+      if (mark.kind === "highlight") {
+        const [red, green, blue] = [1, 3, 5].map((at) => parseInt(mark.color.slice(at, at + 2), 16) / 255);
+        copy.drawRectangle({ ...placement, color: rgb(red, green, blue), opacity: mark.opacity });
+      } else if (mark.kind === "text" && mark.shaped) {
+        writer!.draw(copy, mark.shaped, mark.fontSize, mark.color, placement, mark.angle);
+      } else {
+        // Signatures, and text the bundled fonts cannot draw.
+        if (!mark.png) throw new Error("A mark is not ready yet. Edit it and try again.");
+        let image = images.get(mark.png);
+        if (!image) {
+          image = await output.embedPng(mark.png);
+          images.set(mark.png, image);
+        }
+        copy.drawImage(image, placement);
+      }
+    }
     output.addPage(copy);
   }
+  writer?.finish();
   return output.save();
 }

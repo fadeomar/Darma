@@ -7,6 +7,10 @@ const OVERRIDES: Record<string, Partial<GameExperienceManifest>> = {
     intro: "Reaction Timer Pro already includes a guided first-run flow. The shared Darma shell adds consistent preferences, fullscreen, and session controls around it.",
     accessibilityNote: "Keyboard, pointer, touch, reduced effects, contrast, sound, and haptic options are available inside the game.",
   },
+  "bridge-master": {
+    nativeOnboarding: true,
+    accessibilityNote: "Playable with touch, mouse or keyboard. A tap to start and tap to stop mode replaces holding, and reduced motion is respected. The game relies on seeing the gap.",
+  },
   "neon-core-defense": {
     nativeOnboarding: true,
     intro: "Choose a loadout, defend the core, and use the shared toolbar for fullscreen, accessibility preferences, pause, resume, and replay.",

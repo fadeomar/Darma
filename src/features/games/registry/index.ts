@@ -523,6 +523,37 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     createdAt: "2026-04-05",
   },
   {
+    id: "bridge-master",
+    slug: "bridge-master",
+    title: "Bridge Master",
+    description: "Hold to build a bridge, release to cross the valley.",
+    longDescription:
+      "Bridge Master is a calm one-button timing game. Judge the gap, hold to extend a wooden bridge, then let go and watch your explorer cross. Land the end on the gold mark for a double score. The platforms get narrower as you travel further.",
+    href: "/games/bridge-master",
+    categories: ["arcade", "casual", "quick-break", "mobile-friendly"],
+    tags: ["bridge", "timing", "one-button", "adventure", "casual"],
+    thumbnail: "🌉",
+    thumbnailType: "gradient",
+    accent: "teal",
+    isNew: true,
+    difficulty: "easy",
+    playTime: "1 min",
+    input: ["mouse", "touch", "keyboard"],
+    devices: ["desktop", "tablet", "mobile"],
+    controls:
+      "Press and hold on the scene, or hold Space, to extend the bridge. Release to cross. P pauses. Settings offer a tap to start and tap to stop mode if holding is difficult.",
+    tips: [
+      "Aim for the gold mark in the middle of the next platform.",
+      "Count a steady rhythm while the bridge grows.",
+      "A short bridge and a long bridge both fall, so judge the far edge too.",
+    ],
+    privacyNote: LOCAL_SCORE_NOTE,
+    seoTitle: "Play Bridge Master Online Free | Darma Games",
+    seoDescription:
+      "Play Bridge Master free in your browser. Hold to build a bridge, release to cross, and score double for a perfect landing. Works with touch, mouse and keyboard. No signup.",
+    createdAt: "2026-12-24",
+  },
+  {
     id: "floppy-bird",
     slug: "floppy-bird",
     title: "Floppy Bird",

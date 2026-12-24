@@ -399,7 +399,7 @@ export default function PdfPageOrganizer() {
 
   return (
     <section
-      aria-label="PDF organizer workspace"
+      aria-label="PDF Studio workspace"
       className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)]"
       onDragOver={(event) => {
         if (event.dataTransfer.types.includes("Files")) event.preventDefault();

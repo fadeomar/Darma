@@ -7,7 +7,7 @@ import { validateToolRegistry } from "./validate";
 const TOOL_DEFINITIONS: ToolDefinition[] = [
   {
     id: "pdf-page-organizer",
-    title: "PDF Page Organizer",
+    title: "PDF Studio",
     description: "Merge PDFs, reorder, rotate and extract pages, and add highlights, text or a visible signature, all in your browser.",
     shortDescription: "Merge, reorder, extract and mark up PDF pages locally.",
     useCases: ["Merge an invoice and receipts", "Reorder scanned pages", "Extract selected pages from a document", "Add a note or visible signature to a page"],
@@ -25,7 +25,7 @@ const TOOL_DEFINITIONS: ToolDefinition[] = [
     visibility: "public",
     layoutType: "single-utility",
     privacy: "client-only",
-    keywords: ["pdf organizer", "merge pdf", "reorder pdf pages", "rotate pdf pages", "extract pdf pages", "add text to pdf", "highlight pdf", "sign pdf"],
+    keywords: ["pdf studio", "pdf page organizer", "pdf organizer", "merge pdf", "reorder pdf pages", "rotate pdf pages", "extract pdf pages", "add text to pdf", "highlight pdf", "sign pdf"],
     relatedTools: ["image-compressor-resizer", "image-converter", "text-cleaner"],
   },
   {

@@ -8,6 +8,7 @@ import { ReactionTimerPro } from "../playables/reaction-timer";
 import { TetrisGame } from "../playables/tetris";
 import { ChessMiniGame } from "../playables/chess-mini";
 import { FloppyBirdGame } from "../playables/floppy-bird";
+import { BridgeMasterGame } from "../playables/bridge-master";
 import { MathSprintGame } from "../playables/math-sprint";
 import { ColorBrainRushGame } from "../playables/color-brain-rush";
 import { ColorSwitchGame } from "../playables/color-switch";
@@ -114,6 +115,10 @@ function GamePlayerContent({
 
   if (game.slug === "chess-mini") {
     return <ChessMiniGame game={game} />;
+  }
+
+  if (game.slug === "bridge-master") {
+    return <BridgeMasterGame game={game} />;
   }
 
   if (game.slug === "floppy-bird") {

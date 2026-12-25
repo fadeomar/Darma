@@ -2,8 +2,6 @@
 
 How to add and look after Explore projects from the admin area, without editing the repository.
 
-> **Before first use,** the migration under [Release](#release) must be run on production. Until then, projects cannot be saved.
-
 Sign in, then open **Explore Projects**. The menu also has **Add Project**, **Drafts** and **Published Projects**.
 
 ## Two kinds of project

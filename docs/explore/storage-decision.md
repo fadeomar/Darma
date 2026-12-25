@@ -1,10 +1,10 @@
 # Where Explore projects made in the admin area should be stored
 
-Status: **option A chosen** on 25 December 2026. The migration is in the repository. It must be run once on production before projects can be saved.
+Status: **option A chosen** on 25 December 2026. The migration was run on production the same day.
 
 ## What went wrong
 
-PR 117 stores projects in four new Postgres tables. Production does not have them, so every save fails with "relation ExploreProject does not exist".
+PR 117 stores projects in four new Postgres tables. Production did not have them, so every save failed with "relation ExploreProject does not exist".
 
 They were never created because `.gitignore` excludes `*.sql`, so the migration file was left out of the commit without any warning. Running `npx prisma migrate deploy` from `main` did not help: we tried it on an empty local database and it created no project tables. The ignore rule is now fixed. The migration has been added too.
 

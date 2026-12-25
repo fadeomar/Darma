@@ -141,6 +141,8 @@ export function GlobalSearchProvider({ children }: { children: ReactNode }) {
   const inputAreaRef = useRef<HTMLDivElement | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  /* The query Enter was pressed for before the index had loaded. */
+  const [submittedQuery, setSubmittedQuery] = useState<string | null>(null);
   const [recentQueries, setRecentQueries] = useState<string[]>([]);
   const shortcutLabel = useMemo(() => getShortcutLabel(), []);
 
@@ -264,6 +266,13 @@ export function GlobalSearchProvider({ children }: { children: ReactNode }) {
     [close, persistQuery, query, router],
   );
 
+  /* Honour an early Enter once results exist, unless the visitor has moved on. */
+  useEffect(() => {
+    if (submittedQuery === null || (isOpen && status === "loading" && submittedQuery === query)) return;
+    setSubmittedQuery(null);
+    if (isOpen && status === "ready" && submittedQuery === query && results[0]) selectEntity(results[0]);
+  }, [isOpen, query, results, selectEntity, status, submittedQuery]);
+
   const onDialogKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     if (!(event.target instanceof HTMLInputElement) || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
@@ -287,6 +296,9 @@ export function GlobalSearchProvider({ children }: { children: ReactNode }) {
     if (event.key === "Enter" && results[activeIndex]) {
       event.preventDefault();
       selectEntity(results[activeIndex]);
+    } else if (event.key === "Enter" && status === "loading" && query.trim()) {
+      event.preventDefault();
+      setSubmittedQuery(query);
     }
   };
 
@@ -376,7 +388,7 @@ export function GlobalSearchProvider({ children }: { children: ReactNode }) {
 
             {/* Always mounted: a live region has to exist before its text changes. */}
             <div role="status" className={status === "loading" ? "flex min-h-64 items-center justify-center gap-2 text-sm font-semibold text-[var(--color-text-secondary)]" : "sr-only"}>
-              {status === "loading" ? <><Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />Loading search…</> : null}
+              {status === "loading" ? <><Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />{submittedQuery === null ? "Loading search…" : "Loading search. The top result will open when it is ready."}</> : null}
               {status === "ready" ? (trimmedQuery ? resultCount : "Search is ready") : null}
             </div>
 

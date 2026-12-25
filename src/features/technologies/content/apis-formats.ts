@@ -129,7 +129,7 @@ Content-Type: application/problem+json
       paths: ["full-stack-javascript"],
       careers: ["backend-developer", "full-stack-developer"],
       terms: ["api", "idempotency", "authorization", "webhook"],
-      editorial: ["rest-vs-graphql", "full-stack-javascript-roadmap"],
+      editorial: ["idempotency-keys-for-safe-retries", "rest-vs-graphql", "full-stack-javascript-roadmap"],
     },
     seo: { title: "REST APIs explained: methods, errors and design", keywords: ["what is a REST API", "PUT vs PATCH", "401 vs 403", "REST API error format"] },
     ...reviewedOn("2026-12-24", "2027-12-24", "P0"),

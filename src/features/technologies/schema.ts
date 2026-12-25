@@ -18,7 +18,7 @@ const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
  * `ran` means a maintainer executed the example and saw the described result.
  * `not-run` must say why, and the page shows the difference to the reader.
  */
-const exampleSchema = z.object({
+export const exampleSchema = z.object({
   id: slug,
   title: z.string().min(8),
   explanation: z.string().min(60),

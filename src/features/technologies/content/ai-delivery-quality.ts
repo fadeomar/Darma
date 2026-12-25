@@ -741,7 +741,7 @@ test("explains what to fix when the email is missing", async ({ page }) => {
       paths: ["frontend-javascript", "full-stack-javascript"],
       careers: ["software-qa-engineer", "frontend-developer"],
       terms: ["accessibility", "continuous-integration", "acceptance-criteria"],
-      editorial: ["frontend-developer-roadmap"],
+      editorial: ["unit-vs-integration-vs-end-to-end-tests", "how-to-test-website-accessibility", "frontend-developer-roadmap"],
     },
     seo: { title: "Playwright explained: reliable browser testing", keywords: ["what is Playwright", "Playwright vs Cypress", "Playwright best practices", "Playwright accessibility testing"] },
     ...reviewedOn("2026-12-24", "2027-06-24", "P1"),

@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function CssGridGeneratorArticle() {
   return (
     <div className="space-y-8 text-sm leading-7 text-[var(--color-text-muted)]">
@@ -14,7 +15,7 @@ export default function CssGridGeneratorArticle() {
         <p className="mt-3">
           Use CSS Grid when you need control over rows and columns at the same time. Use Flexbox when the layout is mostly one-dimensional,
           such as a navigation row, a button group, or aligning items inside a card. Many production interfaces use both: Grid for the main
-          structure and Flexbox for small alignment details inside each grid item.
+          structure and Flexbox for small alignment details inside each grid item. <Link href="/comparisons/css-grid-vs-flexbox" className="font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4">Compare Grid and Flexbox with a working example</Link>.
         </p>
       </section>
 

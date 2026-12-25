@@ -8,6 +8,8 @@ import { getResourcesByIds } from "@/features/resources";
 import { getTechCareer } from "@/features/tech-careers";
 import { getWayOfWorking } from "@/features/ways-of-working";
 import { getTechnologiesBySlugs } from "@/features/technologies";
+import { CodeExample } from "@/features/technologies/components/CodeExample";
+import { RichText } from "@/features/technologies/components/RichText";
 import { TechnologyLinks } from "@/features/technologies/components/TechnologyLinks";
 import { absoluteUrl } from "@/features/tools/seo";
 import type { EditorialPage } from "../schema";
@@ -136,10 +138,11 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
           <MotionSection as="section" id={section.id} key={section.id} className={`${sectionClass} scroll-mt-28`} distance={18}>
             <div className="detail-editorial-section grid gap-6 lg:grid-cols-[minmax(260px,0.38fr)_minmax(0,760px)] lg:justify-between">
               <div><span className="font-mono text-xs font-black text-[var(--color-primary-text-strong)]">{String(index + 1).padStart(2, "0")}</span><h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-3xl">{section.title}</h2></div>
-              <div>
-                <div className="space-y-5">{section.paragraphs.map((paragraph) => <p key={paragraph} className="text-base leading-8 text-[var(--color-text-secondary)]">{paragraph}</p>)}</div>
+              <div className="min-w-0">
+                <div className="space-y-5">{section.paragraphs.map((paragraph) => <p key={paragraph} className="text-base leading-8 text-[var(--color-text-secondary)]"><RichText text={paragraph} /></p>)}</div>
                 {section.bullets?.length ? <ul className="mt-6 grid gap-3 sm:grid-cols-2">{section.bullets.map((item) => <li key={item} className="flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 text-sm leading-6 text-[var(--color-text-secondary)]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary-text-strong)]" aria-hidden />{item}</li>)}</ul> : null}
-                {section.note ? <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-5 text-sm leading-7 text-[var(--color-text-primary)]"><strong>Keep in mind:</strong> {section.note}</div> : null}
+                {section.note ? <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-5 text-sm leading-7 text-[var(--color-text-primary)]"><strong>Keep in mind:</strong> <RichText text={section.note} /></div> : null}
+                {section.example ? <div className="mt-6 min-w-0"><CodeExample example={section.example} /></div> : null}
               </div>
             </div>
           </MotionSection>

@@ -13,8 +13,8 @@ Updated: 25 December 2026.
 
 | Workstream | State |
 |---|---|
-| A. Resource recovery and saved resources | Implemented and tested, waiting for review. See [RESOURCE-RECOVERY.md](RESOURCE-RECOVERY.md) |
-| B. Content from the package (31 drafts) | Not started. No draft has been imported or approved |
+| A. Resource recovery and saved resources | Pull request 121, stacked on 120. See [RESOURCE-RECOVERY.md](RESOURCE-RECOVERY.md) |
+| B. Content from the package (31 drafts) | All 31 reviewed. First batch written on `feat/atlas-content-batch-1`: 5 new pages and 1 expanded. See [CONTENT-REVIEW-V15.md](CONTENT-REVIEW-V15.md) |
 | C. Interactive learning (8 prototypes) | Not started. Compare each with existing tools first |
 | D. SEO release checks | Not started. The package validator needs real page evidence, which it does not collect |
 
@@ -37,7 +37,7 @@ Updated: 25 December 2026.
 2. Ask a second person to review the pages in 120, starting with authentication, MCP and RAG.
 3. On another day, run `npm run resources:links` again for the 10 unreachable or insecure links.
 4. Open the 25 links that refuse automated checks by hand.
-5. Start workstream B: compare the 31 drafts with the inventory and decide create, expand, merge or reject for each.
+5. Ask a second person to review the first content batch, then decide on the 3 drafts on hold.
 6. After release, submit the sitemap and compare search data after about 28 days.
 
 ## Good to know

@@ -26,6 +26,8 @@ interface EditorProps {
   placeholder?: string;
   className?: string;
   previewMode?: boolean;
+  /** Accessible name for the text area. */
+  ariaLabel?: string;
 }
 
 function cn(...classes: Array<string | false | null | undefined>) {
@@ -49,6 +51,7 @@ export default function Editor({
   placeholder,
   className = "",
   previewMode = false,
+  ariaLabel,
 }: EditorProps) {
   const editor = useEditor({
     immediatelyRender: false,
@@ -67,6 +70,7 @@ export default function Editor({
     content,
     onUpdate: previewMode ? undefined : ({ editor }) => onUpdate(editor.getHTML()),
     editable: !previewMode,
+    editorProps: ariaLabel ? { attributes: { "aria-label": ariaLabel } } : undefined,
   });
 
   const setLink = useCallback(() => {

@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import { PrismaClient } from "@prisma/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -93,6 +95,28 @@ describe.skipIf(!isLocal)("ExploreProjectService", () => {
     const project = await create("conflict");
     const results = await Promise.all([code(save(project, { title: "A" })), code(save(project, { title: "B" }))]);
     expect(results.sort()).toEqual(["conflict", "ok"]);
+  });
+
+  it("saves a retried new project once, and never over different work", async () => {
+    const id = randomUUID();
+    created.add(id);
+    const sent = input("retry") as never;
+    const [a, b] = await Promise.all([service.create(sent, userId, id), service.create(sent, userId, id)]);
+    const third = await service.create(sent, userId, id);
+    expect([a.id, b.id, third.id]).toEqual([id, id, id]);
+    expect(third.version).toBe(1);
+    expect(await db.exploreProject.count({ where: { title: `${run} retry` } })).toBe(1);
+
+    expect(await code(service.create(input("retry", { source: { ...EMPTY_SOURCE, html: "<p>newer</p>" } }) as never, userId, id))).toBe("already-saved");
+    expect((await service.get(id)).source.html).toBe("<p>one</p>");
+  });
+
+  it("accepts a repeated save whose first answer was lost", async () => {
+    const project = await create("lost answer");
+    const change = { source: { ...EMPTY_SOURCE, html: "<p>two</p>" } };
+    const first = await save(project, change);
+    expect((await save(project, change)).version).toBe(first.version);
+    expect(await code(save(project, { title: "Different" }))).toBe("conflict");
   });
 
   it("keeps every address unique, and fixed once published", async () => {

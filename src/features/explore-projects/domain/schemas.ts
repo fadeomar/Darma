@@ -95,6 +95,10 @@ export type ProjectCreateInput = {
   source: ProjectSource;
 };
 
+/** The browser picks the id, so sending the same new project twice cannot make two. */
+export const projectCreateRequestSchema = projectCreateSchema.extend({ id: z.string().uuid().optional() });
+export type ProjectCreateRequest = ProjectCreateInput & { id?: string };
+
 export const projectUpdateSchema = projectCreateSchema.extend({
   expectedVersion: z.number().int().positive(),
 });

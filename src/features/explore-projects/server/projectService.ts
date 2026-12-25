@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import vm from "node:vm";
 
 import { Prisma, type ExploreProject, type PrismaClient } from "@prisma/client";
@@ -94,11 +95,31 @@ export class ExploreProjectService {
     };
   }
 
-  async create(input: ProjectCreateInput, userId: number): Promise<ManagedProjectDetail> {
+  /** Throws when saving cannot work, so the editor can warn before any work is lost. */
+  async checkStorage(): Promise<void> {
+    await this.db.exploreProject.findFirst({ select: { id: true } });
+  }
+
+  /**
+   * A retry sends the same id, so a save whose answer was lost is found again
+   * instead of being repeated. It never replaces work that differs.
+   */
+  async create(input: ProjectCreateInput, userId: number, id: string = randomUUID()): Promise<ManagedProjectDetail> {
+    const findEarlier = async () => {
+      if (await this.isAlreadySaved(id, input, userId)) return this.get(id);
+      if (await this.db.exploreProject.findUnique({ where: { id }, select: { id: true } })) {
+        throw new ProjectError("already-saved", "An earlier version of this project was already saved. Your latest changes have not been saved.");
+      }
+      return null;
+    };
+    const earlier = await findEarlier();
+    if (earlier) return earlier;
+
     const slug = await this.resolveSlug(input.slug, input.title);
-    const id = await this.guardSlug(async () => {
-      const project = await this.db.exploreProject.create({
+    try {
+      await this.db.exploreProject.create({
         data: {
+          id,
           slug,
           title: input.title,
           metadata: toJson(input.metadata),
@@ -108,9 +129,30 @@ export class ExploreProjectService {
         },
         select: { id: true },
       });
-      return project.id;
-    });
+    } catch (error) {
+      if (!isUniqueViolation(error)) throw error;
+      // Either the same save arrived twice at once, or the address was taken.
+      const simultaneous = await findEarlier();
+      if (simultaneous) return simultaneous;
+      throw slugTaken();
+    }
     return this.get(id);
+  }
+
+  /** True when this administrator's stored copy already has exactly this content. */
+  private async isAlreadySaved(id: string, input: ProjectCreateInput, userId: number): Promise<boolean> {
+    const stored = await this.db.exploreProject.findUnique({
+      where: { id },
+      select: { slug: true, title: true, metadata: true, source: true, updatedById: true },
+    });
+    return (
+      stored !== null &&
+      stored.updatedById === userId &&
+      stored.title === input.title &&
+      (!input.slug || stored.slug === input.slug) &&
+      isDeepStrictEqual(parseMetadata(stored.metadata), input.metadata) &&
+      isDeepStrictEqual(parseSource(stored.source), input.source)
+    );
   }
 
   async update(id: string, input: ProjectUpdateInput, userId: number): Promise<ManagedProjectDetail> {
@@ -148,7 +190,11 @@ export class ExploreProjectService {
           },
         });
       }, TRANSACTION),
-    );
+    ).catch(async (error) => {
+      // A retry after a lost answer looks like a conflict with yourself.
+      if (error instanceof ProjectError && error.code === "conflict" && (await this.isAlreadySaved(id, input, userId))) return;
+      throw error;
+    });
     return this.get(id);
   }
 

@@ -58,6 +58,8 @@ prisma/migrations_backup/
 /migration-backups/
 *.dump
 *.sql
+# Migrations are source code. Without this, a new one is silently left out of commits.
+!/prisma/migrations/*/migration.sql
 *.sql.gz
 *.backup
 *.pgpass

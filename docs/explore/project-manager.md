@@ -2,6 +2,8 @@
 
 How to add and look after Explore projects from the admin area, without editing the repository.
 
+> **Not ready to use yet.** Saving needs storage that has not been set up. See [the storage decision](storage-decision.md).
+
 Sign in, then open **Explore Projects**. The menu also has **Add Project**, **Drafts** and **Published Projects**.
 
 ## Two kinds of project
@@ -101,7 +103,9 @@ Save the project once, then open **Files**. Refer to a file by the path shown, f
 
 The **Status** tab lists up to 20 published versions. **Copy into draft** brings one back for you to check and publish.
 
-If someone else saved the project after you opened it, Darma stops and asks which version to keep. If a save fails, your work stays on screen and this browser keeps a recovery copy.
+If someone else saved the project after you opened it, Darma stops and asks which version to keep. If a save fails, your work stays on screen and this browser keeps a recovery copy. Trying again never makes a second project.
+
+Each piece of unsaved work has its own recovery copy, with its title and time. Bringing one back keeps what was in the editor as another copy. Imported files are not included, so keep the tab open until they have uploaded.
 
 ## Licensing and credit
 
@@ -133,6 +137,8 @@ Project code runs in a sandboxed frame with its own strict security policy. It n
 
 | Problem | Try |
 | --- | --- |
+| "Project storage has not been set up" | Trying again will not help. Copy your work somewhere safe and ask a developer to follow Release below |
+| "Reference: 1a2b3c4d" in a message | Search the Vercel logs for that reference to find the cause |
 | Publish is unavailable in the dialog | Fix each item marked as an error. Items marked "Check" are advice |
 | "Blocked by the security policy" | Upload the file under Files, or use an approved library host |
 | `import` does not work | Tick **Module** under the JavaScript tab |
@@ -149,13 +155,15 @@ Project code runs in a sandboxed frame with its own strict security policy. It n
 
 ### Release
 
-Vercel builds do not run migrations. Run this once against each database:
+The tables are not in production, and their migration is not in this repository. PR 117 left it out because `.gitignore` excluded `*.sql`. Migrations are no longer ignored.
+
+If [option A or C](storage-decision.md) is chosen, commit the migration first. Vercel builds do not run migrations, so then run this once against each database:
 
 ```bash
 npx prisma migrate deploy
 ```
 
-It only adds tables. The code can be deployed first: until the tables exist, the public site shows bundled projects and the admin list shows an error.
+It only adds tables. Until they exist, the public site shows bundled projects, and the admin area explains that storage is not set up.
 
 ### Roll back
 

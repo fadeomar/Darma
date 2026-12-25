@@ -123,7 +123,7 @@ export function DetailsPanel({
 
       <div className="space-y-1.5">
         <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Detailed description</h3>
-        <RichTextEditor key={contentKey} content={metadata.description} previewMode={readOnly} onUpdate={(description) => setMetadata({ description: description === "<p></p>" ? "" : description })} />
+        <RichTextEditor key={contentKey} ariaLabel="Detailed description" content={metadata.description} previewMode={readOnly} onUpdate={(description) => setMetadata({ description: description === "<p></p>" ? "" : description })} />
       </div>
     </div>
   );

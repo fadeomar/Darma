@@ -18,15 +18,17 @@ import { FilesPanel } from "./FilesPanel";
 import { ImportPanel } from "./ImportPanel";
 import { IssueList } from "./IssueList";
 import { ProjectCodeEditor } from "./ProjectCodeEditor";
-import { EMPTY_DRAFT, NEW_PROJECT_KEY, recovery, serializeDraft, toDraft, type ProjectDraft, type RecoveredDraft } from "./projectDraft";
+import { EMPTY_DRAFT, serializeDraft, toDraft, type ProjectDraft } from "./projectDraft";
 import { ProjectPreview, type PreviewReport } from "./ProjectPreview";
+import { NEW_PROJECT_SCOPE, recovery, type RecoverySnapshot } from "./recovery";
 import { formatDateTime, StatusBadge } from "./StatusBadge";
 import { useLeaveGuard } from "./useLeaveGuard";
 
 type Section = "code" | "preview" | "details" | "files" | "credits" | "status";
-type Dialog = "publish" | "conflict" | "unpublish" | "archive" | "delete" | { restoreRevision: string; number: number } | null;
+type Dialog = "publish" | "conflict" | "unpublish" | "archive" | "delete" | { restoreRevision: string; number: number } | { recover: RecoverySnapshot } | { discard: RecoverySnapshot } | null;
 
 const RECOVERY_DELAY = 800;
+const snapshotName = (snapshot: RecoverySnapshot) => snapshot.draft.title.trim() || "an untitled project";
 
 export function ProjectEditor({ projectId }: { projectId?: string }) {
   const router = useRouter();
@@ -42,14 +44,26 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
   const [section, setSection] = useState<Section>("code");
   const [dialog, setDialog] = useState<Dialog>(null);
   const [serverIssues, setServerIssues] = useState<ReviewIssue[]>([]);
-  const [recovered, setRecovered] = useState<RecoveredDraft | null>(null);
+  const [snapshots, setSnapshots] = useState<RecoverySnapshot[]>([]);
+  const [recoveryFailed, setRecoveryFailed] = useState(false);
+  const [storageError, setStorageError] = useState("");
+  // Names this piece of work in recovery storage. For a new project it is also
+  // the id it will be saved under, which is what makes a retry safe.
+  const [workId, setWorkId] = useState(() => crypto.randomUUID() as string);
+  /** Imported files that still need the project to be saved first. */
+  const pendingFiles = useRef<ImportPlan["assets"]>([]);
+  const [filesWaiting, setFilesWaiting] = useState(false);
+  const setPendingFiles = useCallback((files: ImportPlan["assets"]) => {
+    pendingFiles.current = files;
+    setFilesWaiting(files.length > 0);
+  }, []);
   const [contentRevision, setContentRevision] = useState(0);
   const [report, setReport] = useState<PreviewReport>({ ready: false, problems: [] });
 
   // A new project keeps the key it started with after its first save, so the
   // code editor and its undo history stay in place.
   const [editorKey] = useState(() => projectId ?? `new-${Date.now()}`);
-  const recoveryKey = project?.id ?? projectId ?? NEW_PROJECT_KEY;
+  const recoveryScope = project?.id ?? projectId ?? NEW_PROJECT_SCOPE;
   const draftRef = useRef(draft);
   useEffect(() => {
     draftRef.current = draft;
@@ -76,9 +90,12 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
     try {
       const next = await projectApi.get(projectId);
       show(next);
-      const saved = recovery.read(projectId);
-      if (saved && serializeDraft(saved.draft) !== serializeDraft(toDraft(next))) setRecovered(saved);
-      else recovery.clear(projectId);
+      const current = serializeDraft(toDraft(next));
+      setSnapshots(recovery.list(projectId).filter((snapshot) => {
+        if (serializeDraft(snapshot.draft) !== current) return true;
+        recovery.remove(snapshot.key);
+        return false;
+      }));
     } catch (error) {
       setLoadError(errorMessage(error));
     } finally {
@@ -87,18 +104,60 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
   }, [projectId, show]);
 
   useEffect(() => {
-    if (projectId) void load();
-    else {
-      const saved = recovery.read(NEW_PROJECT_KEY);
-      if (saved && serializeDraft(saved.draft) !== serializeDraft(EMPTY_DRAFT)) setRecovered(saved);
+    if (projectId) {
+      void load();
+      return;
     }
+    setSnapshots(recovery.list(NEW_PROJECT_SCOPE).filter((snapshot) => serializeDraft(snapshot.draft) !== serializeDraft(EMPTY_DRAFT)));
+    // Say so before any work is done, not after. Other failures surface on save.
+    projectApi.status().catch((error) => {
+      if (error instanceof ApiError && error.code.startsWith("storage-")) setStorageError(error.message);
+    });
   }, [projectId, load]);
 
+  const keepRecoveryCopy = useCallback(
+    (work: ProjectDraft) => setRecoveryFailed(!recovery.write(recoveryScope, workId, work)),
+    [recoveryScope, workId],
+  );
   useEffect(() => {
-    if (!dirty || recovered) return;
-    const timer = setTimeout(() => recovery.write(recoveryKey, draftRef.current), RECOVERY_DELAY);
-    return () => clearTimeout(timer);
-  }, [dirty, serialized, recovered, recoveryKey]);
+    if (!dirty) return;
+    const timer = setTimeout(() => keepRecoveryCopy(draftRef.current), RECOVERY_DELAY);
+    // Covers a tab closed within the delay.
+    const onHide = () => keepRecoveryCopy(draftRef.current);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, [dirty, serialized, keepRecoveryCopy]);
+
+  /** Puts a recovery copy in the editor. Work it replaces stays recoverable. */
+  const recover = (snapshot: RecoverySnapshot) => {
+    setDialog(null);
+    let others = snapshots.filter((item) => item.key !== snapshot.key);
+    if (dirty) {
+      if (!recovery.write(recoveryScope, workId, draft)) {
+        setSaveError("This browser could not keep a copy of your current work, so nothing was replaced. Save it, or copy it somewhere safe, then try again.");
+        return;
+      }
+      others = [...recovery.list(recoveryScope).filter((item) => item.workId === workId), ...others];
+    }
+    const nextId = snapshot.workId ?? (crypto.randomUUID() as string);
+    // Older copies had no work id. Only drop one once its replacement is stored.
+    if (!snapshot.workId && recovery.write(recoveryScope, nextId, snapshot.draft)) recovery.remove(snapshot.key);
+    setPendingFiles([]);
+    setWorkId(nextId);
+    setDraft({ ...snapshot.draft, slug: project?.slugLocked ? project.slug : snapshot.draft.slug });
+    setContentRevision((value) => value + 1);
+    setSnapshots(others);
+    setSaveError("");
+    setNotice("Recovered work is in the editor. Save it to keep it.");
+  };
+  const discard = (snapshot: RecoverySnapshot) => {
+    recovery.remove(snapshot.key);
+    setSnapshots((items) => items.filter((item) => item.key !== snapshot.key));
+    setDialog(null);
+  };
 
   const change = useCallback((next: Partial<ProjectDraft>) => {
     setDraft((previous) => ({ ...previous, ...next }));
@@ -125,8 +184,15 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
       try {
         const next = project
           ? await projectApi.update(project.id, { ...sent, expectedVersion: override?.version ?? project.version })
-          : await projectApi.create(sent);
-        recovery.clear(recoveryKey);
+          : await projectApi.create(sent, workId);
+        recovery.clear(recoveryScope, workId);
+        // Other copies of exactly what was saved are out of date too.
+        const savedContent = serializeDraft(sent);
+        setSnapshots((items) => items.filter((item) => {
+          if (serializeDraft(item.draft) !== savedContent) return true;
+          recovery.remove(item.key);
+          return false;
+        }));
         const saved = toDraft(next);
         setProject(next);
         setBaseline(serializeDraft(saved));
@@ -138,8 +204,19 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
         if (!project) window.history.replaceState(null, "", `/admin/explore/${next.id}`);
         return next;
       } catch (error) {
-        recovery.write(recoveryKey, sent);
+        keepRecoveryCopy(draftRef.current);
         if (error instanceof ApiError) {
+          if (error.code === "already-saved" && !project) {
+            // Found the earlier save. Attach to it and let the administrator choose.
+            const existing = await projectApi.get(workId).catch(() => null);
+            if (existing) {
+              if (recovery.write(existing.id, workId, draftRef.current)) recovery.clear(NEW_PROJECT_SCOPE, workId);
+              setProject(existing);
+              setBaseline(serializeDraft(toDraft(existing)));
+              window.history.replaceState(null, "", `/admin/explore/${existing.id}`);
+              setDialog("conflict");
+            }
+          }
           if (error.code === "conflict") setDialog("conflict");
           const fields = Object.fromEntries(error.fields.map((field) => [field.path, field.message]));
           if (error.code === "slug-taken" || error.code === "slug-locked") fields.slug = error.message;
@@ -152,18 +229,52 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
         setBusy("");
       }
     },
-    [project, recoveryKey],
+    [project, recoveryScope, workId, keepRecoveryCopy],
   );
+
+  /** Uploads files left over from an import. Returns false if any did not arrive. */
+  const uploadPending = useCallback(async (target: ManagedProjectDetail): Promise<boolean> => {
+    const files = pendingFiles.current;
+    if (files.length === 0) return true;
+    setBusy("import");
+    const failures: string[] = [];
+    const failed: ImportPlan["assets"] = [];
+    const uploaded: ProjectAsset[] = [];
+    for (const [index, file] of files.entries()) {
+      setNotice(`Uploading file ${index + 1} of ${files.length}.`);
+      try {
+        uploaded.push(await projectApi.putAsset(target.id, file.path, file.bytes));
+      } catch (error) {
+        failed.push(file);
+        failures.push(`${file.path}: ${errorMessage(error)}`);
+      }
+    }
+    setPendingFiles(failed);
+    const paths = new Set(uploaded.map((asset) => asset.path));
+    setProject((current) => (current ? { ...current, assets: [...current.assets.filter((asset) => !paths.has(asset.path)), ...uploaded].sort((a, b) => a.path.localeCompare(b.path)) } : current));
+    setBusy("");
+    setNotice(`Project saved as a draft with ${uploaded.length} of ${files.length} imported files.`);
+    if (failures.length) {
+      setSaveError(`${failures.length} ${failures.length === 1 ? "file" : "files"} did not upload. Add them again under Files. ${failures.slice(0, 3).join(" ")}`);
+      setSection("files");
+    }
+    return failures.length === 0;
+  }, [setPendingFiles]);
+
+  const saveDraft = useCallback(async () => {
+    const saved = await save();
+    if (saved) await uploadPending(saved);
+  }, [save, uploadPending]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "s") return;
       event.preventDefault();
-      if (dirty && !busy && !readOnly) void save();
+      if (dirty && !busy && !readOnly) void saveDraft();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [dirty, busy, readOnly, save]);
+  }, [dirty, busy, readOnly, saveDraft]);
 
   const act = async (target: ManagedProjectDetail, action: ProjectAction, done: string) => {
     setBusy("action");
@@ -191,6 +302,10 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
       setDialog((current) => (current === "conflict" ? current : null));
       return;
     }
+    if (!(await uploadPending(target))) {
+      setDialog(null);
+      return;
+    }
     await act(target, { action: "publish", expectedVersion: target.version }, target.status === "published" ? "Changes published." : "Project published. It is now on Explore.");
   };
 
@@ -199,7 +314,8 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
     setBusy("action");
     try {
       await projectApi.remove(project.id, project.version);
-      recovery.clear(project.id);
+      recovery.list(project.id).forEach((snapshot) => recovery.remove(snapshot.key));
+      recovery.clear(project.id, workId);
       router.push("/admin/explore");
     } catch (error) {
       setSaveError(errorMessage(error));
@@ -213,29 +329,31 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
     const next = { ...imported, title: imported.title || draft.title, source: imported.source.html || imported.source.js ? imported.source : draft.source };
     setDraft(next);
     setContentRevision((value) => value + 1);
+    // Kept until they upload, so a failed save does not lose them.
+    setPendingFiles(files);
     if (files.length === 0) {
       setNotice("Imported into the editor. Save it as a draft to keep it.");
       return;
     }
     const created = await save({ draft: next });
-    if (!created) return;
-    setBusy("import");
-    const failures: string[] = [];
-    const assets: ProjectAsset[] = [];
-    for (const [index, file] of files.entries()) {
-      setNotice(`Uploading file ${index + 1} of ${files.length}.`);
-      try {
-        assets.push(await projectApi.putAsset(created.id, file.path, file.bytes));
-      } catch (error) {
-        failures.push(`${file.path}: ${errorMessage(error)}`);
+    if (created) await uploadPending(created);
+  };
+
+  /** Settles a conflict in favour of the stored copy, keeping this one recoverable. */
+  const loadSavedVersion = async (id: string) => {
+    setDialog(null);
+    try {
+      const saved = await projectApi.get(id);
+      const kept = recovery.write(id, workId, draftRef.current);
+      if (!kept) {
+        setSaveError("This browser could not keep a copy of your changes, so they were left in place. Copy them somewhere safe, then try again.");
+        return;
       }
-    }
-    setProject((current) => (current ? { ...current, assets: assets.sort((a, b) => a.path.localeCompare(b.path)) } : current));
-    setBusy("");
-    setNotice(`Project imported as a draft with ${assets.length} of ${files.length} files.`);
-    if (failures.length) {
-      setSaveError(`${failures.length} ${failures.length === 1 ? "file" : "files"} did not upload. Add them again under Files. ${failures.slice(0, 3).join(" ")}`);
-      setSection("files");
+      setSnapshots(recovery.list(id).filter((snapshot) => serializeDraft(snapshot.draft) !== serializeDraft(toDraft(saved))));
+      setWorkId(crypto.randomUUID());
+      show(saved);
+    } catch (error) {
+      setSaveError(errorMessage(error));
     }
   };
 
@@ -270,12 +388,12 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
 
   const isPublished = project?.status === "published";
   const canPublish = !readOnly && (dirty || !isPublished || project?.hasUnpublishedChanges);
-  const status = busy === "save" ? "Saving…" : busy === "import" ? notice : saveError ? "Not saved" : dirty ? "Unsaved changes" : project ? `Saved ${formatDateTime(project.updatedAt)}` : "Not saved yet";
+  const status = busy === "save" ? "Saving…" : busy === "import" ? notice : saveError && dirty ? "Not saved" : dirty ? "Unsaved changes" : project ? `Saved ${formatDateTime(project.updatedAt)}` : "Not saved yet";
   const publishIssues = serverIssues.length ? serverIssues : issues;
 
   return (
     <div className="space-y-4">
-      <Card padding="sm" className="sticky top-20 z-20">
+      <Card variant="elevated" padding="sm" className="sticky top-20 z-20">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1 basis-60">
             <div className="flex flex-wrap items-center gap-2">
@@ -297,7 +415,7 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
               <Button size="sm" loading={busy === "action"} onClick={() => void act(project, { action: "restore", expectedVersion: project.version }, "Project restored as a draft.")}>Restore as draft</Button>
             ) : (
               <>
-                <Button size="sm" variant="secondary" leftIcon={<Save className="h-4 w-4" aria-hidden />} loading={busy === "save"} disabled={!dirty || Boolean(busy)} onClick={() => void save()}>Save draft</Button>
+                <Button size="sm" variant="secondary" leftIcon={<Save className="h-4 w-4" aria-hidden />} loading={busy === "save"} disabled={!dirty || Boolean(busy)} onClick={() => void saveDraft()}>Save draft</Button>
                 <Button size="sm" leftIcon={<Send className="h-4 w-4" aria-hidden />} disabled={!canPublish || Boolean(busy)} onClick={() => { setServerIssues([]); setDialog("publish"); }}>{isPublished ? "Publish changes" : "Publish"}</Button>
               </>
             )}
@@ -306,21 +424,35 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
         {saveError ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <InlineError className="min-w-0 flex-1">{saveError}</InlineError>
-            {dirty ? <Button size="sm" variant="outline" disabled={Boolean(busy)} onClick={() => void save()}>Try saving again</Button> : null}
+            {dirty ? <Button size="sm" variant="outline" disabled={Boolean(busy)} onClick={() => void saveDraft()}>Try saving again</Button> : null}
           </div>
         ) : null}
+        {saveError && dirty && !recoveryFailed ? <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Your work is still here, and this browser has a recovery copy.{filesWaiting ? " The copy does not include imported files, so keep this tab open." : ""}</p> : null}
+        {recoveryFailed && dirty ? <p role="status" className="mt-2 text-sm font-semibold text-[var(--color-warning-text)]">This browser could not keep a recovery copy. Keep this tab open until your work is saved.</p> : null}
         {notice && !saveError ? <p role="status" className="mt-2 text-sm font-semibold text-[var(--color-success-text)]">{notice}</p> : null}
       </Card>
 
-      {recovered ? (
-        <Card padding="sm" className="flex flex-wrap items-center justify-between gap-3" role="region" aria-label="Recovered work">
-          <p className="min-w-0 flex-1 basis-72 text-sm leading-6 text-[var(--color-text-secondary)]">
-            This browser kept unsaved work on <strong dir="auto">{recovered.draft.title || "an untitled project"}</strong> from {formatDateTime(recovered.savedAt)}. It has not been saved to Darma.
-          </p>
-          <div className="flex gap-2">
-            <Button size="sm" onClick={() => { setDraft({ ...recovered.draft, slug: project?.slugLocked ? project.slug : recovered.draft.slug }); setContentRevision((value) => value + 1); setRecovered(null); }}>Bring it back</Button>
-            <Button size="sm" variant="outline" onClick={() => { recovery.clear(recoveryKey); setRecovered(null); }}>Discard it</Button>
-          </div>
+      {storageError && !project && !saveError ? <InlineError>{storageError}</InlineError> : null}
+
+      {snapshots.length > 0 ? (
+        <Card padding="sm" className="space-y-3" role="region" aria-label="Recovered work">
+          <p className="text-sm leading-6 text-[var(--color-text-secondary)]">This browser kept earlier work that was not saved to Darma. It is separate from what is in the editor now.</p>
+          <ul className="divide-y divide-[var(--color-border-default)]">
+            {snapshots.map((snapshot) => {
+              const label = `${snapshotName(snapshot)}, ${formatDateTime(snapshot.savedAt)}`;
+              return (
+                <li key={snapshot.key} className="flex flex-wrap items-center justify-between gap-3 py-2">
+                  <p className="min-w-0 flex-1 basis-60 text-sm leading-6 text-[var(--color-text-secondary)]">
+                    <strong dir="auto">{snapshotName(snapshot)}</strong>, {formatDateTime(snapshot.savedAt)}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button size="sm" variant="secondary" disabled={Boolean(busy) || readOnly} aria-label={`Bring it back: ${label}`} onClick={() => (dirty ? setDialog({ recover: snapshot }) : recover(snapshot))}>Bring it back</Button>
+                    <Button size="sm" variant="outline" disabled={Boolean(busy)} aria-label={`Discard it: ${label}`} onClick={() => setDialog({ discard: snapshot })}>Discard it</Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </Card>
       ) : null}
 
@@ -350,7 +482,7 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
             <Card padding="sm"><DetailsPanel draft={draft} onChange={change} assets={assets} slugLocked={project?.slugLocked ?? false} readOnly={readOnly} errors={fieldErrors} contentKey={`${editorKey}-${contentRevision}`} /></Card>
           ) : null}
           {section === "files" ? (
-            <Card padding="sm"><FilesPanel project={project} usedPaths={usedPaths} readOnly={readOnly} onChange={setAssets} onSaveFirst={() => void save()} saving={busy === "save"} /></Card>
+            <Card padding="sm"><FilesPanel project={project} usedPaths={usedPaths} readOnly={readOnly} onChange={setAssets} onSaveFirst={() => void saveDraft()} saving={busy === "save"} /></Card>
           ) : null}
           {section === "credits" ? (
             <Card padding="sm"><CreditsPanel attribution={draft.metadata.attribution} readOnly={readOnly} errors={fieldErrors} onChange={(attribution) => change({ metadata: { ...draft.metadata, attribution } })} /></Card>
@@ -424,7 +556,7 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
           cancelLabel="Keep editing"
           danger
           busy={Boolean(busy)}
-          extraAction={<Button size="sm" variant="outline" disabled={Boolean(busy)} onClick={() => { setDialog(null); recovery.clear(project.id); void projectApi.get(project.id).then(show, (error) => setSaveError(errorMessage(error))); }}>Load the saved version</Button>}
+          extraAction={<Button size="sm" variant="outline" disabled={Boolean(busy)} onClick={() => void loadSavedVersion(project.id)}>Load the saved version</Button>}
           onCancel={() => setDialog(null)}
           onConfirm={async () => {
             try {
@@ -438,7 +570,7 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
           }}
         >
           <p>Someone else, or another tab, saved this project after you opened it. Your changes are still here but have not been saved.</p>
-          <p>Loading the saved version discards your changes. Replacing it discards theirs.</p>
+          <p>Loading the saved version keeps your changes as a recovery copy in this browser. Replacing it discards theirs.</p>
         </ConfirmDialog>
       ) : null}
 
@@ -457,10 +589,20 @@ export function ProjectEditor({ projectId }: { projectId?: string }) {
           <p>The code, files and every published version of <strong dir="auto">{project.title}</strong> will be deleted. This cannot be undone. To hide it and keep it, archive it instead.</p>
         </ConfirmDialog>
       ) : null}
-      {dialog && typeof dialog === "object" && project ? (
+      {dialog && typeof dialog === "object" && "restoreRevision" in dialog && project ? (
         <ConfirmDialog title={`Copy version ${dialog.number} into the draft?`} confirmLabel="Copy into draft" danger={dirty} busy={Boolean(busy)} onCancel={() => setDialog(null)} onConfirm={() => void act(project, { action: "restore-revision", expectedVersion: project.version, revisionId: dialog.restoreRevision }, `Version ${dialog.number} copied into the draft. Publish to make it live.`)}>
           <p>This replaces the draft&apos;s details, code and files. Visitors see no change until you publish.</p>
           {dirty ? <p className="font-semibold">Your unsaved changes will be lost.</p> : null}
+        </ConfirmDialog>
+      ) : null}
+      {dialog && typeof dialog === "object" && "recover" in dialog ? (
+        <ConfirmDialog title="Replace what is in the editor?" confirmLabel="Bring it back" onCancel={() => setDialog(null)} onConfirm={() => recover(dialog.recover)}>
+          <p>This puts <strong dir="auto">{snapshotName(dialog.recover)}</strong> from {formatDateTime(dialog.recover.savedAt)} in the editor. Your current work, <strong dir="auto">{draft.title.trim() || "an untitled project"}</strong>, stays in this browser as a recovery copy.</p>
+        </ConfirmDialog>
+      ) : null}
+      {dialog && typeof dialog === "object" && "discard" in dialog ? (
+        <ConfirmDialog title="Discard this recovery copy?" confirmLabel="Discard it" danger onCancel={() => setDialog(null)} onConfirm={() => discard(dialog.discard)}>
+          <p>The copy of <strong dir="auto">{snapshotName(dialog.discard)}</strong> from {formatDateTime(dialog.discard.savedAt)} will be removed from this browser. This cannot be undone. What is in the editor now does not change.</p>
         </ConfirmDialog>
       ) : null}
       {guard.isLeaving ? (

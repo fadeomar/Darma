@@ -1,58 +1,33 @@
-# BMI Screening Studio
+# BMI Calculator
 
-A browser-only adult BMI and waist-to-height screening workspace with context checks, local history, validated project import, and portable reports.
+Adult BMI from height and weight. Everything runs in the browser.
 
-## Scope and safety
+## Files
 
-- BMI is calculated as `weightKg / (heightMetres ** 2)`.
-- Adult category keys remain `underweight`, `normal`, `overweight`, and `obese` for backward compatibility.
-- The UI presents the `normal` key as **Healthy weight**.
-- BMI categories are screening bands, not diagnoses.
-- Under-18 and pregnancy contexts block reliance on the standard adult interpretation.
-- Ages 18–19 receive a caution because some public-health tools continue BMI-for-age guidance through age 19.
-- Athlete/high-muscle context produces a warning because BMI does not directly measure body fat.
+- `bmi.ts`: formulas, CDC categories, conversions and display formatting.
+- `measurements.ts`: form state, number parsing, limits and validation.
+- `report.ts`: when adult categories apply, result wording, exports and file import.
+- `history.ts`: results saved in `localStorage`, on request only.
+- `sources.ts`: the public guidance the page cites.
+- `BmiCalculator.tsx` and the other components: the interface.
+- `scripts/qa/bmi-calculator.mjs` (`npm run qa:bmi`): browser checks in Chromium, Firefox and WebKit.
 
-## Phase 30 architecture
+## Rules worth knowing before you change something
 
-- `bmi.ts` — pure formulas, conversions, category helpers, history CSV, and broad measurement validation.
-- `studio.ts` — typed canonical configuration, snapshot calculation, applicability audit, import/export schema, summaries, Markdown, CSV, and methodology output.
-- `BmiCalculatorClient.tsx` — responsive UI, unit-preserving conversion, local history, import flow, and downloads.
-- `bmi.test.ts` — formula, boundary, conversion, validation, and history tests.
-- `studio.test.ts` — project schema, normalization, applicability, summary, and export tests.
+**Precision.** The category always comes from the full-precision BMI. One decimal is shown, or two (cut, not rounded) when one decimal would suggest the next category: 24.96 is not shown as 25.0. The reference weight range is rounded inwards, so both printed ends are inside the healthy weight category.
 
-## Project format
+**Units.** Pounds and inches are converted with exact SI factors, not 703. Each edit stores one exact value and mirrors it as text into the other system. Switching units only changes which text is visible, so it cannot drift.
 
-```json
-{
-  "schema": "darma.bmi-screening",
-  "version": 1,
-  "exportedAt": "ISO-8601 timestamp",
-  "config": {
-    "system": "metric",
-    "weightKg": 70,
-    "heightCm": 175,
-    "waistCm": 84,
-    "targetWeightKg": 76,
-    "age": 28,
-    "pregnant": false,
-    "athlete": false
-  },
-  "snapshot": {},
-  "disclaimer": "..."
-}
-```
+**Who it applies to.** CDC adult categories start at age 20. The NHS starts at 18. This tool follows CDC throughout. Under 20 or in pregnancy, the category, scale, reference range, waist guide and weight comparison are all withheld, on screen and in every export. If age is blank, the result says it assumes 20 or over.
 
-Imported data is normalized into broad technical bounds. The project format intentionally excludes browser history.
+**Waist-to-height.** Only the NHS and NICE "less than half your height" guide is used, and only when BMI is under 35. NICE also publishes finer bands (0.4, 0.5, 0.6), which are left out to keep the result simple.
 
-## Exports
+**Limits.** Height 50 to 300 cm, weight 10 to 700 kg, waist 20 to 400 cm, age 1 to 120. These catch slips and unit mix-ups. They are not a view on what is typical.
 
-- JSON project and calculated snapshot
-- Markdown screening report
-- One-row CSV snapshot
-- Print view
-- ZIP pack containing JSON, Markdown, CSV, methodology, and privacy README
-- Separate local-history CSV
+**Explicit calculation.** There is a button, not a live result, because half-typed numbers give alarming values. Any edit removes the old result.
 
-## Privacy
+**Privacy.** Inputs have no `name`, so an early form submission cannot put them in the URL. Age, pregnancy and muscle answers are never written to storage. Results without an adult category cannot be saved.
 
-All calculations and imports run locally. Downloaded files may contain personal measurements and should be handled accordingly.
+## Stored formats
+
+The storage key `darma:bmi-calculator:v1:history` and the file schema `darma.bmi-screening` version 1 are unchanged since the first release. Category keys stay `underweight`, `normal`, `overweight` and `obese` in files. In the file, `targetWeightKg` is the comparison weight and `athlete` is the muscle answer.

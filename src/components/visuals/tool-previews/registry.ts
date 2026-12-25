@@ -277,11 +277,10 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     family: "calc",
     inputs: [
       { label: "Height", value: "175 cm" },
-      { label: "Weight", value: "72 kg" },
-      { label: "Age", value: "31" },
+      { label: "Weight", value: "70 kg" },
     ],
-    result: { label: "Body mass index", value: "23.5", note: "Healthy range" },
-    scale: { min: "18.5", max: "30", pos: 43 },
+    result: { label: "Body mass index", value: "22.9", note: "Healthy weight category" },
+    scale: { min: "18.5", max: "30", pos: 38 },
   },
   "loan-calculator": {
     family: "calc",

@@ -55,6 +55,7 @@
     "qa:regressions": "node scripts/qa/browser-regressions.mjs",
     "qa:explore-collection": "node scripts/qa/explore-collection.mjs",
     "qa:primitives": "node scripts/qa/primitives.mjs",
+    "qa:bmi": "node scripts/qa/bmi-calculator.mjs",
     "perf:analyze": "next experimental-analyze --output",
     "perf:assets": "node scripts/performance/audit-assets.mjs"
   },

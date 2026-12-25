@@ -20,3 +20,5 @@ The audit combines the local sitemap, filesystem routes, published Explore recor
 Set `QA_SITEMAP` to a saved public sitemap to supplement the local inventory. Use `QA_FILTER` or `QA_CASE` with a regular expression for focused reruns. Set `QA_ORIGIN` for another loopback port, `QA_CHROMIUM` for an installed Chromium executable, and `QA_PHASE=before` against a clean baseline server for paired evidence. The Playwright scripts exit nonzero on a failed check. The audit writes its manifest and findings to the output directory, and the regression script writes scenario screenshots and JSON results.
 
 Run `QA_OUTPUT=/tmp/darma-primitives npm run qa:primitives` for a self-contained browser fixture of arena key ownership and short/long modal behaviors. This command starts a loopback fixture server and shuts it down on completion.
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:bmi` for the BMI calculator. It covers calculation, validation, saved results, files, privacy, layout and automated accessibility checks in Chromium, Firefox and WebKit (`npx playwright install firefox webkit`).

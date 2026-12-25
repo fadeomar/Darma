@@ -1,132 +1,117 @@
 import { describe, expect, it } from "vitest";
 import {
   bmiCategory,
-  bmiImperial,
-  bmiMetric,
-  cmToInches,
-  feetInchesToInches,
-  formatWeightDelta,
-  healthyWeightKg,
-  healthyWeightLb,
-  historyToCsv,
+  calculateBmi,
+  cmToFeetInches,
+  formatBmi,
+  formatHeight,
+  formatWaistRatio,
+  inchesToCm,
   kgToLb,
   lbToKg,
-  targetBmi,
-  validateMeasurementRange,
-  waistToHeightCategory,
+  obesityClass,
+  referenceWeightRange,
   waistToHeightRatio,
-  weightDeltaToHealthyRange,
 } from "./bmi";
 
-describe("bmiMetric", () => {
-  it("computes BMI from kg and cm", () => {
-    expect(bmiMetric(70, 175)).toBeCloseTo(22.86, 2);
-    expect(bmiMetric(90, 180)).toBeCloseTo(27.78, 2);
+describe("calculateBmi", () => {
+  it.each([
+    [175, 70, "22.9"],
+    [180, 80, "24.7"],
+    [160, 50, "19.5"],
+    [170, 90, "31.1"],
+    [200, 74, "18.5"],
+    [200, 100, "25.0"],
+    [200, 120, "30.0"],
+    [200, 140, "35.0"],
+    [200, 160, "40.0"],
+  ])("%d cm and %d kg is %s", (cm, kg, expected) => {
+    expect(formatBmi(calculateBmi(kg, cm))).toBe(expected);
   });
-  it("returns NaN for invalid input", () => {
-    expect(bmiMetric(70, 0)).toBeNaN();
-    expect(bmiMetric(0, 175)).toBeNaN();
+
+  it("matches the CDC pounds and inches formula within its rounding", () => {
+    const bmi = calculateBmi(lbToKg(154), inchesToCm(69));
+    expect(formatBmi(bmi)).toBe("22.7");
+    expect(Math.abs(bmi - (703 * 154) / 69 ** 2)).toBeLessThan(0.01);
+  });
+
+  it.each([[0, 175], [70, 0], [-70, 175], [Number.NaN, 175], [70, Number.POSITIVE_INFINITY]])(
+    "gives no result for %d kg and %d cm",
+    (kg, cm) => expect(calculateBmi(kg, cm)).toBeNaN(),
+  );
+});
+
+describe("categories", () => {
+  it.each([
+    [18.5, "underweight", "normal"],
+    [25, "normal", "overweight"],
+    [30, "overweight", "obese"],
+  ] as const)("changes exactly at %d", (limit, below, at) => {
+    expect(bmiCategory(limit - 1e-6)).toBe(below);
+    expect(bmiCategory(limit)).toBe(at);
+    expect(bmiCategory(limit + 1e-6)).toBe(at);
+  });
+
+  it("changes obesity class exactly at 30, 35 and 40", () => {
+    expect([29.999999, 30, 34.999999, 35, 39.999999, 40].map(obesityClass)).toEqual([null, 1, 1, 2, 2, 3]);
+  });
+
+  it("puts exact boundary weights in the right category at any height, in both unit systems", () => {
+    for (let cm = 120; cm <= 220; cm += 0.5) {
+      const area = (cm / 100) ** 2;
+      expect(bmiCategory(calculateBmi(18.5 * area, cm))).toBe("normal");
+      expect(bmiCategory(calculateBmi(25 * area, cm))).toBe("overweight");
+      expect(bmiCategory(calculateBmi(lbToKg(kgToLb(30 * area)), cm))).toBe("obese");
+    }
   });
 });
 
-describe("bmiImperial", () => {
-  it("computes BMI from pounds and inches", () => {
-    expect(bmiImperial(154, 69)).toBeCloseTo(22.74, 2);
+describe("display rounding", () => {
+  it("never shows a number that belongs to another category", () => {
+    for (let bmi = 10; bmi < 45; bmi = Number((bmi + 0.001).toFixed(3))) {
+      const shown = Number(formatBmi(bmi));
+      expect(bmiCategory(shown), `BMI ${bmi}`).toBe(bmiCategory(bmi));
+      expect(obesityClass(shown), `BMI ${bmi}`).toBe(obesityClass(bmi));
+    }
   });
-  it("agrees with the metric formula", () => {
-    const metric = bmiMetric(70, 175);
-    const imperial = bmiImperial(kgToLb(70), cmToInches(175));
-    expect(imperial).toBeCloseTo(metric, 2);
+
+  it("cuts to two decimals only next to a threshold", () => {
+    expect(formatBmi(24.96)).toBe("24.96");
+    expect(formatBmi(24.99)).toBe("24.99");
+    expect(formatBmi(24.999999999)).toBe("24.99");
+    expect(formatBmi(24.94)).toBe("24.9");
+    expect(formatBmi(25)).toBe("25.0");
+  });
+
+  it("does the same for the waist guide at 0.5", () => {
+    expect(formatWaistRatio(0.48)).toBe("0.48");
+    expect(formatWaistRatio(0.497)).toBe("0.497");
+    expect(formatWaistRatio(0.4999)).toBe("0.499");
+    expect(formatWaistRatio(waistToHeightRatio(87.5, 175))).toBe("0.50");
   });
 });
 
-describe("bmiCategory", () => {
-  it("maps the adult bands", () => {
-    expect(bmiCategory(17)).toBe("underweight");
-    expect(bmiCategory(22)).toBe("normal");
-    expect(bmiCategory(27)).toBe("overweight");
-    expect(bmiCategory(31)).toBe("obese");
+describe("referenceWeightRange", () => {
+  it("prints ends that are both inside the healthy weight category", () => {
+    for (let cm = 120; cm <= 220; cm += 1) {
+      const metric = referenceWeightRange(cm, "metric")!;
+      const imperial = referenceWeightRange(cm, "imperial")!;
+      const weights = [metric.min, metric.max, lbToKg(imperial.min), lbToKg(imperial.max)];
+      for (const kg of weights) expect(bmiCategory(calculateBmi(kg, cm))).toBe("normal");
+      expect(bmiCategory(calculateBmi(metric.min - 0.1, cm))).toBe("underweight");
+      expect(bmiCategory(calculateBmi(metric.max + 0.1, cm))).toBe("overweight");
+    }
   });
-  it("uses correct boundaries", () => {
-    expect(bmiCategory(18.5)).toBe("normal");
-    expect(bmiCategory(25)).toBe("overweight");
-    expect(bmiCategory(30)).toBe("obese");
-  });
-  it("returns null for invalid BMI", () => {
-    expect(bmiCategory(0)).toBeNull();
-    expect(bmiCategory(Number.NaN)).toBeNull();
+
+  it("excludes the weight that is exactly BMI 25", () => {
+    expect(referenceWeightRange(200, "metric")).toEqual({ min: 74, max: 99.9 });
+    expect(referenceWeightRange(175, "metric")).toEqual({ min: 56.7, max: 76.5 });
   });
 });
 
-describe("healthy ranges", () => {
-  it("returns the 18.5–24.9 range in kg", () => {
-    const range = healthyWeightKg(175)!;
-    expect(range.min).toBeCloseTo(56.66, 1);
-    expect(range.max).toBeCloseTo(76.26, 1);
-  });
-  it("returns the range in pounds", () => {
-    const range = healthyWeightLb(69)!;
-    expect(range.min).toBeGreaterThan(120);
-    expect(range.max).toBeLessThan(170);
-  });
-  it("computes delta to healthy range", () => {
-    expect(weightDeltaToHealthyRange(70, 175)?.direction).toBe("inside");
-    expect(weightDeltaToHealthyRange(50, 175)?.direction).toBe("below");
-    expect(weightDeltaToHealthyRange(90, 175)?.direction).toBe("above");
-    expect(
-      formatWeightDelta(weightDeltaToHealthyRange(90, 175), "metric"),
-    ).toContain("above");
-  });
-});
-
-describe("waist and target helpers", () => {
-  it("calculates waist-to-height ratio", () => {
-    expect(waistToHeightRatio(84, 175)).toBeCloseTo(0.48, 2);
-    expect(waistToHeightCategory(0.48)).toBe("healthy");
-    expect(waistToHeightCategory(0.53)).toBe("increased");
-    expect(waistToHeightCategory(0.62)).toBe("high");
-  });
-  it("calculates target BMI", () => {
-    expect(targetBmi(76, 175)).toBeCloseTo(24.82, 2);
-  });
-});
-
-describe("validation and exports", () => {
-  it("flags unusual ranges", () => {
-    expect(
-      validateMeasurementRange({
-        weightKg: 10,
-        heightCm: 300,
-        waistCm: 10,
-        age: 16,
-      }),
-    ).toHaveLength(3);
-  });
-  it("exports CSV", () => {
-    const csv = historyToCsv([
-      {
-        id: "1",
-        createdAt: "2026-07-01T00:00:00.000Z",
-        system: "metric",
-        bmi: 22.8,
-        category: "normal",
-        weight: 70,
-        weightUnit: "kg",
-        heightCm: 175,
-        waistToHeightRatio: 0.48,
-        targetBmi: 23,
-      },
-    ]);
-    expect(csv).toContain("date,unit_system,bmi");
-    expect(csv).toContain("normal");
-  });
-});
-
-describe("conversions", () => {
-  it("converts feet and inches to inches", () => {
-    expect(feetInchesToInches(5, 9)).toBe(69);
-  });
-  it("round-trips kg and lb", () => {
-    expect(kgToLb(lbToKg(154))).toBeCloseTo(154, 6);
+describe("feet and inches", () => {
+  it("never shows 12 inches", () => {
+    expect(formatHeight(182.8, "imperial")).toBe("6 ft 0 in");
+    for (let cm = 50; cm <= 300; cm += 0.1) expect(cmToFeetInches(cm).inches).toBeLessThan(12);
   });
 });

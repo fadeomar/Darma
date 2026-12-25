@@ -216,12 +216,15 @@ export default function SiteHeader() {
   return (
     <header className="darma-site-header sticky top-0 z-[var(--z-header)] border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)] backdrop-blur-xl" data-scrolled={scrolled}>
       <div className="mx-auto flex min-h-[72px] max-w-[var(--container-wide)] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Darma home">
-          <span className="darma-brand-mark transition group-hover:rotate-6 group-hover:scale-105 motion-reduce:transition-none">D</span>
+        <Link href="/" className="group flex shrink-0 items-center gap-3">
+          {/* The name comes from the visible words plus "home", so voice control can match what people see. */}
+          <span aria-hidden className="darma-brand-mark transition group-hover:rotate-6 group-hover:scale-105 motion-reduce:transition-none">D</span>
+          <span className="sr-only sm:hidden">Darma</span>
           <span className="hidden sm:block">
             <span className="block text-lg font-black leading-none tracking-[-0.04em] text-[var(--color-text-primary)]">Darma</span>
             <span className="mt-1 block font-mono text-xs font-bold uppercase tracking-[0.17em] text-[var(--color-text-tertiary)]">Tools • Games • Tech Atlas</span>
           </span>
+          <span className="sr-only"> home</span>
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">

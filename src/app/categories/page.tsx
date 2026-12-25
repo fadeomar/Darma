@@ -6,11 +6,14 @@ import PageSection from "@/components/ui/PageSection";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { Badge, Card } from "@/components/ui";
 import { getPublicTools } from "@/features/tools";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
   title: "Categories | Darma",
   description:
     "Browse Darma by category to find UI elements, text effects, games, canvas projects, backgrounds, loaders, apps, SVG ideas, and developer tools.",
+  alternates: { canonical: "/categories" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Categories", description: "Browse Darma projects and tools by topic.", url: absoluteUrl("/categories"), type: "website" },
 };
 
 export default function CategoriesPage() {
@@ -33,6 +36,7 @@ export default function CategoriesPage() {
     <div className="pb-16">
       <PageSection
         eyebrow="Categories"
+        headingLevel={1}
         title="Browse Darma by topic"
         description="Jump straight into the kind of projects or tools you need, from reusable UI pieces to generators, backgrounds, and creative visual experiments."
       >

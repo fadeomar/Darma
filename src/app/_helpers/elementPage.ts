@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import type { ManagedElementInfo } from "@/features/elements/domain/element";
 import { encodeAssetPath } from "@/features/explore-projects/domain/assets";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 type ElementLike = {
   id?: string | null;
@@ -56,7 +56,7 @@ export function buildElementMetadata(el: ElementLike): Metadata {
       description,
       type: "website",
       url: canonical,
-      ...(image ? { images: [{ url: image, alt: el.title ?? "" }] } : {}),
+      images: [image ? { url: image, alt: el.title ?? "" } : DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",

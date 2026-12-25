@@ -244,7 +244,8 @@ add("PDF-001-signature-pending", async (page) => {
 
 add("PDF-001-preview", async (page) => {
   await open(page, "samples");
-  await page.getByRole("button", { name: "Preview output page 2", exact: true }).click();
+  // From the keyboard: Safari does not focus buttons or links on a click.
+  await page.getByRole("button", { name: "Preview output page 2", exact: true }).press("Enter");
   await back(page);
   await leaveDialog(page).waitFor();
   await page.getByRole("button", { name: "Keep editing" }).click();
@@ -286,13 +287,17 @@ add("PDF-002-links", async (page) => {
   for (const [name, link] of targets) {
     await link.click();
     await leaveDialog(page).waitFor();
+    await page.keyboard.press("Escape");
+    await leaveDialog(page).waitFor({ state: "hidden" });
+    // Again from the keyboard: Safari does not focus links on a click.
+    await link.press("Enter");
+    await leaveDialog(page).waitFor();
     assert.equal(await page.locator("dialog[open]").count(), 1, name);
     await page.keyboard.press("Escape");
     await leaveDialog(page).waitFor({ state: "hidden" });
     assert.equal(new URL(page.url()).pathname, TOOL, name);
     assert.equal(await link.evaluate((node) => node === document.activeElement), true, `${name}: focus returns to the link`);
   }
-  // The keyboard takes the same path as a click.
   await targets[2][1].focus();
   await page.keyboard.press("Enter");
   await leaveDialog(page).waitFor();

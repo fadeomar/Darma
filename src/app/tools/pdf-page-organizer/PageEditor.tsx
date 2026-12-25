@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Check, ChevronLeft, ChevronRight, Highlighter, Layers, Minus, MousePointer2, PenLine, Plus, Redo2, Trash2, Type, Undo2, X } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { HighlightSettings, MarkActions, MarkList, TextSettings } from "./EditorPanels";
@@ -375,7 +375,7 @@ export function PageEditor({
 
   const dirty = Boolean(draft && !marks.includes(draft.mark));
   const unsavedDraft = dirty && !(draft!.isNew && isEmptyText(draft!.mark)) ? draft : null;
-  useEffect(() => {
+  useLayoutEffect(() => {
     onUnapplied(unsavedDraft || pending ? { draft: unsavedDraft, signature: pending } : null);
   }, [unsavedDraft, pending, onUnapplied]);
   useEffect(() => () => onUnapplied(null), [onUnapplied]);

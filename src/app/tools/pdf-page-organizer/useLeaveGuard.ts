@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { setNavigationBlocker } from "@/lib/navigationGuard";
 
@@ -22,10 +22,11 @@ export function useLeaveGuard(modified: boolean) {
   // The person has confirmed, and the next page is still loading.
   const leaving = useRef(false);
 
-  useEffect(() => { dirty.current = modified; });
+  // Layout effects, so there is no gap between a change showing and being protected.
+  useLayoutEffect(() => { dirty.current = modified; });
 
   // An extra entry for the same address gives Back somewhere to land first.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!modified || armed.current) return;
     if (!onGuardEntry()) window.history.pushState({ ...window.history.state, [GUARD]: true }, "");
     armed.current = true;

@@ -4,17 +4,17 @@ Updated: 25 December 2026.
 
 ## State
 
-- Pull requests 120, 121 and 122 are merged and live. Production was checked at `f97af29` on 25 December 2026: 38 new, updated and listing pages were correct, 122 internal links worked, and saved resources behaved as expected.
-- Interactive learning is on the branch `feat/atlas-interactive-learning`, which starts from `f97af29`. It is open for review as a pull request.
+- Pull requests 120, 121, 122 and 124 are merged and live. Production was checked at `8f85150` on 25 December 2026.
+- The automatic page check is on the branch `feat/seo-page-checks`, which starts from `8f85150`.
 
 ## Workstreams
 
 | Workstream | State |
 |---|---|
 | A. Resource recovery and saved resources | Live. See [RESOURCE-RECOVERY.md](RESOURCE-RECOVERY.md) |
-| B. Content from the package | First batch live. The 3 drafts that were on hold are written on the current branch. See [CONTENT-REVIEW-V15.md](CONTENT-REVIEW-V15.md) |
-| C. Interactive learning | Built and tested on the current branch. See [INTERACTIVE-LEARNING.md](INTERACTIVE-LEARNING.md) |
-| D. SEO release checks | Checked by hand for each batch. Still to do: an automatic check of built pages, and Search Console data |
+| B. Content from the package | First batch live. The 3 drafts that were on hold are live too. See [CONTENT-REVIEW-V15.md](CONTENT-REVIEW-V15.md) |
+| C. Interactive learning | Live. See [INTERACTIVE-LEARNING.md](INTERACTIVE-LEARNING.md) |
+| D. SEO release checks | Automatic page check built, on the current branch. See [SEO-PAGE-CHECK.md](SEO-PAGE-CHECK.md). Still to do: Search Console data |
 
 ## Where things are
 
@@ -32,12 +32,12 @@ Updated: 25 December 2026.
 
 ## Next
 
-1. Review the interactive learning pull request.
+1. Review the page check branch.
 2. Ask a second person to review all pages that say "Sources checked", starting with authentication, MCP, RAG, safe retries and accessibility.
 3. On another day, run `npm run resources:links` for the 10 links that could not be reached or have a certificate error.
 4. Open by hand the 25 links that refuse automated checks, and the NoCoffee extension page.
 5. Review the content of the 307 resources marked `review-needed`. All have a link result, but publisher, price and level are mostly unknown.
-6. Turn the built-page checks into a script (workstream D).
+6. Work through the 56 warnings from the page check, starting with the Explore descriptions.
 7. Submit the sitemap, then compare search data after about 28 days.
 
 ## Good to know

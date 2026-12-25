@@ -4,6 +4,7 @@ import {
   editHeightImperial,
   editQuantity,
   emptyForm,
+  formFromEarlyAnswers,
   formFromMeasurements,
   parseNumber,
   validateForm,
@@ -109,6 +110,18 @@ describe("switching units", () => {
     expect(editHeightCm("182.8")).toMatchObject({ feet: "6", inches: "0" });
     expect(editQuantity("weight", "154", "imperial").metric).toBe("69.9");
     expect(editQuantity("waist", "33", "imperial").metric).toBe("83.8");
+  });
+});
+
+describe("answers given before the page is interactive", () => {
+  const nothing = { text: {}, system: "metric" as const, pregnant: false, highMuscle: false };
+  it("are ignored when empty and rebuilt otherwise", () => {
+    expect(formFromEarlyAnswers(nothing)).toBeNull();
+    expect(formFromEarlyAnswers({ ...nothing, text: { height: "175", weight: "70" } })).toEqual(metric("175", "70"));
+    expect(formFromEarlyAnswers({ ...nothing, pregnant: true })?.pregnant).toBe(true);
+    expect(formFromEarlyAnswers({ ...nothing, text: { height: "175" }, system: "imperial" })).toMatchObject({
+      system: "imperial", height: { feet: "5", inches: "8.9" },
+    });
   });
 });
 

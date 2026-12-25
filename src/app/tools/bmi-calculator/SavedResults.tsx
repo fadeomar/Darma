@@ -137,7 +137,7 @@ export function SavedResults({
           aria-labelledby="bmi-delete-title"
           onDismiss={() => setConfirming(false)}
           initialFocus="[data-cancel]"
-          className="w-[min(26rem,calc(100vw-2rem))] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] p-5 text-[var(--color-text-primary)] backdrop:bg-black/50"
+          className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] p-5 text-[var(--color-text-primary)] backdrop:bg-black/50"
         >
           <h2 id="bmi-delete-title" className="text-lg font-bold">Delete all saved results?</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">

@@ -7,7 +7,7 @@ import { BMI_DISCLAIMER, categoryText, explainResult, explainWaist, formatRange,
 import { SOURCES } from "./sources";
 
 const linkClass =
-  "font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 focus-visible:shadow-[var(--focus-ring)]";
+  "font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 focus-visible:[box-shadow:var(--focus-ring)]";
 
 function Detail({ title, value, children }: { title: string; value: string; children: string }) {
   return (

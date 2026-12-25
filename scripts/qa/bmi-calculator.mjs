@@ -2,6 +2,7 @@
  * Browser checks for /tools/bmi-calculator. See scripts/qa/README.md.
  *
  *   QA_ORIGIN=http://127.0.0.1:3100 node scripts/qa/bmi-calculator.mjs
+ *   QA_CASE="fits 375" runs matching checks only.
  *   QA_BROWSERS=chromium,firefox,webkit (default: all three; a missing one fails)
  */
 import assert from "node:assert/strict";
@@ -23,6 +24,10 @@ const value = (page) => page.getByTestId("bmi-value");
 const category = (page) => page.getByTestId("bmi-category");
 const more = (page) => page.getByText("Add more detail (optional)").click();
 const text = async (locator) => (await locator.innerText()).trim();
+// React attaches this key to elements it controls.
+const isInteractive = () =>
+  Object.keys(document.querySelector("[data-field]") ?? {}).some((key) => key.startsWith("__reactProps"));
+const interactive = (page) => page.evaluate(isInteractive);
 async function calculate(page, cm = "175", kg = "70") {
   await height(page).fill(cm);
   await weight(page).fill(kg);
@@ -54,6 +59,26 @@ test("calculates with only a keyboard and moves focus to the result", async (pag
   assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ""), /Your BMI\s*22\.9\s*Healthy weight/);
 });
 
+test("keeps answers typed before scripts have loaded", async (page) => {
+  let release;
+  const typed = new Promise((done) => { release = done; });
+  await page.route(/_next\/static\/.*\.js/, async (route) => {
+    await typed;
+    await route.continue();
+  });
+  await page.goto(url, { waitUntil: "commit" });
+  await height(page).fill("175");
+  await weight(page).fill("70");
+  await more(page);
+  await page.getByLabel("I am pregnant").check();
+  assert.equal(await interactive(page), false);
+  release();
+  await page.waitForFunction(isInteractive);
+  await button(page, "Calculate BMI").click();
+  assert.equal(await text(value(page)), "22.9");
+  assert.equal(await text(category(page)), "Adult categories do not apply");
+}, { manual: true });
+
 test("keeps the category and displayed number consistent at a threshold", async (page) => {
   await calculate(page, "200", "99.85");
   assert.equal(await text(value(page)), "24.96");
@@ -79,6 +104,29 @@ test("explains mistakes, focuses the first one and shows no result", async (page
   assert.equal(await value(page).count(), 0);
 });
 
+test("shows a focus ring on every control, including fields with errors", async (page) => {
+  await more(page);
+  await button(page, "Calculate BMI").click();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("data-field") === "height");
+  const seen = [];
+  await page.getByRole("radio", { name: /Metric/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowLeft");
+  for (let i = 0; i < 12; i += 1) {
+    // Rings fade in, so wait for one instead of reading it straight away.
+    await page.waitForFunction(() => {
+      const node = document.activeElement;
+      const ring = (element) => element && /0px 0px 0px 4px/.test(getComputedStyle(element).boxShadow);
+      return ring(node) || ring(node?.nextElementSibling) || ring(node?.closest("label"));
+    }, undefined, { timeout: 2000 }).catch(async () => {
+      throw new Error(`No focus ring on ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 160))}`);
+    });
+    seen.push(await page.evaluate(() => document.activeElement?.getAttribute("data-field") ?? document.activeElement?.tagName));
+    if (i < 11) await page.keyboard.press("Tab");
+  }
+  for (const name of ["INPUT", "height", "weight", "age", "waist", "pregnant", "highMuscle", "otherWeight", "BUTTON"]) assert(seen.includes(name), name);
+});
+
 test("removes an old result as soon as a measurement changes", async (page) => {
   await calculate(page);
   await value(page).waitFor();
@@ -91,16 +139,16 @@ test("switches units repeatedly without changing the result", async (page) => {
   await calculate(page, "173.3", "68.45");
   const before = await text(value(page));
   for (let i = 0; i < 5; i += 1) {
-    await page.getByRole("radio", { name: /Imperial/ }).check({ force: true });
+    await page.getByRole("radio", { name: /Imperial/ }).check();
     assert.equal(await text(value(page)), before);
-    await page.getByRole("radio", { name: /Metric/ }).check({ force: true });
+    await page.getByRole("radio", { name: /Metric/ }).check();
   }
   assert.equal(await weight(page).inputValue(), "68.45");
   assert.equal(await height(page).inputValue(), "173.3");
 });
 
 test("accepts feet, inches and pounds", async (page) => {
-  await page.getByRole("radio", { name: /Imperial/ }).check({ force: true });
+  await page.getByRole("radio", { name: /Imperial/ }).check();
   await page.getByLabel("Height: feet").fill("5");
   await page.getByLabel("Inches", { exact: true }).fill("9");
   await page.getByLabel("Weight in pounds", { exact: true }).fill("154");
@@ -214,7 +262,7 @@ test("never sends measurements or puts them in the address or storage", async (p
   const sent = [];
   page.on("request", (request) => sent.push(`${request.url()} ${request.postData() ?? ""}`));
   await calculate(page, "187.31", "83.47");
-  await page.getByRole("radio", { name: /Imperial/ }).check({ force: true });
+  await page.getByRole("radio", { name: /Imperial/ }).check();
   await page.waitForTimeout(1500);
   const leaks = /187\.31|83\.47|23\.79|"?bmi"?[=:]\s*2/;
   assert.deepEqual(sent.filter((line) => leaks.test(decodeURIComponent(line))), []);
@@ -267,8 +315,8 @@ for (const theme of ["light", "dark"]) {
 let failed = 0;
 async function runBrowser(name) {
   const browser = await playwright[name].launch();
-  const queue = [...cases];
-  await Promise.all(Array.from({ length: 3 }, async () => {
+  const queue = cases.filter(({ name: title }) => !process.env.QA_CASE || new RegExp(process.env.QA_CASE).test(title));
+  await Promise.all(Array.from({ length: 2 }, async () => {
     for (let item = queue.shift(); item; item = queue.shift()) {
       const { theme = "light", viewport = { width: 1280, height: 900 } } = item.options;
       const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion: "reduce", acceptDownloads: true });
@@ -278,9 +326,10 @@ async function runBrowser(name) {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       try {
-        await page.goto(url, { waitUntil: "load", timeout: 60_000 });
-        // React attaches this key when the form is interactive.
-        await page.waitForFunction(() => Object.keys(document.querySelector("[data-field]") ?? {}).some((key) => key.startsWith("__reactProps")));
+        if (!item.options.manual) {
+          await page.goto(url, { waitUntil: "load", timeout: 60_000 });
+          await page.waitForFunction(isInteractive);
+        }
         await item.run(page);
         assert.deepEqual(errors, []);
         console.log(`PASS ${name}: ${item.name}`);
@@ -302,5 +351,5 @@ for (const [index, outcome] of outcomes.entries()) {
     console.log(`FAIL ${names[index]} did not run: ${String(outcome.reason).slice(0, 300)}`);
   }
 }
-console.log(failed ? `${failed} failed` : `All ${cases.length} checks passed in ${names.join(", ")}`);
+console.log(failed ? `${failed} failed` : `All checks passed in ${names.join(", ")}`);
 process.exitCode = failed ? 1 : 0;

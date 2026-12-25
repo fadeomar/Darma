@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { inchesToCm, lbToKg, type UnitSystem } from "./bmi";
@@ -15,8 +15,10 @@ import {
 import { MeasurementForm } from "./MeasurementForm";
 import {
   emptyForm,
+  formFromEarlyAnswers,
   formFromMeasurements,
   validateForm,
+  type EarlyAnswers,
   type FieldErrors,
   type FieldName,
   type FormState,
@@ -33,6 +35,20 @@ const EXAMPLE_SIZE: Record<UnitSystem, { heightCm: number; weightKg: number }> =
 };
 const FIELD_ORDER: FieldName[] = ["height", "feet", "inches", "weight", "age", "waist", "otherWeight"];
 const OPTIONAL_FIELDS: FieldName[] = ["age", "waist", "otherWeight"];
+
+/** Reads the server-rendered form, which people can use before scripts load. */
+function readEarlyAnswers(): EarlyAnswers | null {
+  if (typeof document === "undefined") return null;
+  const root = document.querySelector("[data-bmi-form]");
+  if (!root) return null;
+  const input = (name: string) => root.querySelector<HTMLInputElement>(`[data-field="${name}"]`);
+  return {
+    text: Object.fromEntries(FIELD_ORDER.map((name) => [name, input(name)?.value ?? ""])),
+    system: root.querySelector<HTMLInputElement>('input[type="radio"]:checked')?.value === "imperial" ? "imperial" : "metric",
+    pregnant: input("pregnant")?.checked ?? false,
+    highMuscle: input("highMuscle")?.checked ?? false,
+  };
+}
 
 type Result = { measurements: Measurements; example: boolean; saved: boolean; run: number };
 
@@ -51,6 +67,25 @@ export default function BmiCalculator() {
   const run = useRef(0);
 
   useEffect(() => setHistory(readHistory()), []);
+
+  // React resets inputs to their initial state when it takes over the page, so
+  // read them during the first render, before that happens, and put them back.
+  const [early] = useState(readEarlyAnswers);
+  // A layout effect, so nobody can submit in between.
+  useLayoutEffect(() => {
+    const now = readEarlyAnswers();
+    if (!early || !now) return;
+    // Covers typing in the moment between that first render and this effect.
+    const text = { ...early.text };
+    for (const name of FIELD_ORDER) text[name] = now.text[name] || early.text[name];
+    const restored = formFromEarlyAnswers({
+      text,
+      system: now.system === "imperial" ? "imperial" : early.system,
+      pregnant: now.pregnant || early.pregnant,
+      highMuscle: now.highMuscle || early.highMuscle,
+    });
+    if (restored) setForm(restored);
+  }, [early]);
 
   const assessment = useMemo(() => (result ? assess(result.measurements) : null), [result]);
   const resultRun = result?.run;

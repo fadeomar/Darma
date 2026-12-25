@@ -27,7 +27,7 @@ export function Disclosure({
         className,
       )}
     >
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-2.5 outline-none hover:bg-[var(--color-control-hover)] focus-visible:shadow-[var(--focus-ring)] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-2.5 outline-none hover:bg-[var(--color-control-hover)] focus-visible:[box-shadow:var(--focus-ring)] [&::-webkit-details-marker]:hidden">
         <span>
           <span className="block text-sm font-bold text-[var(--color-text-primary)]">{title}</span>
           {hint ? <span className="block text-xs leading-5 text-[var(--color-text-secondary)]">{hint}</span> : null}

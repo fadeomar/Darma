@@ -58,7 +58,7 @@ function Field({
           aria-describedby={describedBy || undefined}
           onChange={(event) => onChange(event.target.value)}
           className={cn(
-            "border-[var(--color-text-tertiary)] aria-[invalid=true]:focus:shadow-[var(--focus-ring)]",
+            "border-[var(--color-text-tertiary)] focus:![box-shadow:var(--focus-ring)]",
             unit && "pr-12",
           )}
         />
@@ -78,14 +78,15 @@ function Field({
   );
 }
 
-function Check({ checked, onChange, children }: { checked: boolean; onChange: (value: boolean) => void; children: ReactNode }) {
+function Check({ name, checked, onChange, children }: { name: "pregnant" | "highMuscle"; checked: boolean; onChange: (value: boolean) => void; children: ReactNode }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-[var(--color-text-primary)]">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-[var(--radius-sm)] text-sm has-[:focus-visible]:[box-shadow:var(--focus-ring)] text-[var(--color-text-primary)]">
       <input
         type="checkbox"
+        data-field={name}
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="h-5 w-5 shrink-0 accent-[var(--color-primary)] focus-visible:shadow-[var(--focus-ring)]"
+        className="h-5 w-5 shrink-0 accent-[var(--color-primary)]"
       />
       {children}
     </label>
@@ -135,21 +136,21 @@ export function MeasurementForm({
   });
 
   return (
-    <form ref={formRef} noValidate onSubmit={submit} aria-label="Your measurements" className="space-y-5">
+    <form ref={formRef} data-bmi-form noValidate onSubmit={submit} aria-label="Your measurements" className="space-y-5">
       <fieldset>
         <legend className="text-sm font-bold text-[var(--color-text-primary)]">Units</legend>
         <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-control-track)] p-1">
           {UNITS.map(({ value, label, detail }) => (
-            <label key={value} className="cursor-pointer">
+            <label key={value} className="relative cursor-pointer">
               <input
                 type="radio"
                 name={unitGroup}
                 value={value}
                 checked={system === value}
                 onChange={() => onSystemChange(value)}
-                className="peer sr-only"
+                className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
-              <span className="flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 rounded-[var(--radius-sm)] border border-transparent px-2 py-1 text-center text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-control-hover)] peer-checked:border-[var(--color-text-tertiary)] peer-checked:bg-[var(--color-surface-raised)] peer-checked:text-[var(--color-text-primary)] peer-focus-visible:shadow-[var(--focus-ring)]">
+              <span className="flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 rounded-[var(--radius-sm)] border border-transparent px-2 py-1 text-center text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-control-hover)] peer-checked:border-[var(--color-text-tertiary)] peer-checked:bg-[var(--color-surface-raised)] peer-checked:text-[var(--color-text-primary)] peer-focus:[box-shadow:var(--focus-ring)]">
                 <span className="font-bold">{label}</span>
                 <span className="text-xs">({detail})</span>
               </span>
@@ -218,10 +219,10 @@ export function MeasurementForm({
             />
           </div>
           <div>
-            <Check checked={form.pregnant} onChange={(pregnant) => onChange({ pregnant })}>
+            <Check name="pregnant" checked={form.pregnant} onChange={(pregnant) => onChange({ pregnant })}>
               I am pregnant
             </Check>
-            <Check checked={form.highMuscle} onChange={(highMuscle) => onChange({ highMuscle })}>
+            <Check name="highMuscle" checked={form.highMuscle} onChange={(highMuscle) => onChange({ highMuscle })}>
               I have a lot of muscle, for example from strength training
             </Check>
           </div>

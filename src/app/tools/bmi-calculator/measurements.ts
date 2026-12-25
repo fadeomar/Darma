@@ -210,6 +210,34 @@ export function validateForm(
   };
 }
 
+/** Answers read from the page itself, keyed by `data-field`. */
+export type EarlyAnswers = {
+  text: Partial<Record<FieldName, string>>;
+  system: UnitSystem;
+  pregnant: boolean;
+  highMuscle: boolean;
+};
+
+/**
+ * Rebuilds the form from answers given before the page became interactive.
+ * The server always sends metric fields, so the text is metric. Returns null
+ * when nothing was entered.
+ */
+export function formFromEarlyAnswers({ text, system, pregnant, highMuscle }: EarlyAnswers): FormState | null {
+  const typed = Object.values(text).some((value) => value);
+  if (!typed && system === "metric" && !pregnant && !highMuscle) return null;
+  return {
+    system,
+    height: editHeightCm(text.height ?? ""),
+    weight: editQuantity("weight", text.weight ?? "", "metric"),
+    waist: editQuantity("waist", text.waist ?? "", "metric"),
+    otherWeight: editQuantity("otherWeight", text.otherWeight ?? "", "metric"),
+    age: text.age ?? "",
+    pregnant,
+    highMuscle,
+  };
+}
+
 /** Fills the form from saved, imported or example measurements. */
 export function formFromMeasurements(m: Measurements): FormState {
   const quantity = (value: number | null, fromSi: (n: number) => number): Quantity =>

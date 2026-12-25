@@ -10,7 +10,7 @@ function Cite({ source, children }: { source: Source; children: ReactNode }) {
       href={source.href}
       target="_blank"
       rel="noreferrer"
-      className="font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 focus-visible:shadow-[var(--focus-ring)]"
+      className="font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 focus-visible:[box-shadow:var(--focus-ring)]"
     >
       {children}
     </a>

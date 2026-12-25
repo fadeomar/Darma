@@ -117,6 +117,8 @@ export function refreshPublishedProjects(): void {
   lastGood = [];
   revalidateTag(CATALOG_TAG, { expire: 0 });
   revalidatePath("/sitemap.xml");
+  revalidatePath("/api/search/index");
+  revalidatePath("/api/search/routes");
 }
 
 export function toPublicElement(project: PublishedProject, source: ProjectSource | null): Element {

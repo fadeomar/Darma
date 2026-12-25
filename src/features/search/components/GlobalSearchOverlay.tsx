@@ -1,13 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Clock3, Code2, Command, Gamepad2, Layers3, ListChecks, Search, Sparkles, Wrench, X } from "lucide-react";
-import { Badge } from "@/components/ui";
+import { ArrowRight, Clock3, Code2, Command, Gamepad2, Layers3, ListChecks, Loader2, Search, Sparkles, Wrench, X } from "lucide-react";
+import { Badge, Button, InlineError } from "@/components/ui";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import {
   CoreEmptyState,
   CoreSearchInput,
+  hasLegacyCoreActivity,
   migrateLegacyCoreActivity,
   recordCoreActivity,
   toCoreActivityRef,
@@ -17,6 +18,7 @@ import {
 } from "@/core";
 import { cn } from "@/lib/cn";
 import { guardedNavigation } from "@/lib/navigationGuard";
+import { loadSearchIndex, loadSearchRouteRefs } from "../lib/searchIndexClient";
 import { searchUnifiedEntities } from "../lib/unifiedSearchQuery";
 import "../styles/global-search.css";
 
@@ -27,10 +29,12 @@ type GlobalSearchContextValue = {
   isOpen: boolean;
 };
 
-type GlobalSearchProviderProps = {
+type SearchIndexState = {
+  status: "idle" | "loading" | "ready" | "error";
   entities: readonly CoreEntity[];
-  children: ReactNode;
 };
+
+const EMPTY_INDEX: SearchIndexState = { status: "idle", entities: [] };
 
 const GlobalSearchContext = createContext<GlobalSearchContextValue | null>(null);
 /* Recent *queries* stay search-specific; visited entities live in Core activity. */
@@ -128,11 +132,13 @@ function GlobalSearchResult({ entity, active, onSelect }: { entity: CoreEntity; 
   );
 }
 
-export function GlobalSearchProvider({ entities, children }: GlobalSearchProviderProps) {
+export function GlobalSearchProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { recent } = useCoreActivity();
   const [isOpen, setIsOpen] = useState(false);
+  const [{ status, entities }, setIndex] = useState<SearchIndexState>(EMPTY_INDEX);
+  const inputAreaRef = useRef<HTMLDivElement | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [recentQueries, setRecentQueries] = useState<string[]>([]);
@@ -144,9 +150,32 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
 
   useEffect(() => {
     setRecentQueries(readJsonArray<string>(RECENT_QUERIES_KEY).filter(Boolean).slice(0, 6));
-    // Import legacy history once before recording the current route.
-    migrateLegacyCoreActivity(entities);
-  }, [entities]);
+    // Only visitors with old history pay for the full index here, and only once.
+    if (hasLegacyCoreActivity()) {
+      // If this fails the old history stays in place and the next page retries.
+      loadSearchIndex().then(migrateLegacyCoreActivity, () => {});
+    } else {
+      migrateLegacyCoreActivity([]);
+    }
+  }, []);
+
+  const loadIndex = useCallback(() => {
+    setIndex((current) => (current.status === "ready" ? current : { ...EMPTY_INDEX, status: "loading" }));
+    loadSearchIndex().then(
+      (loaded) => setIndex({ status: "ready", entities: loaded }),
+      () => setIndex({ ...EMPTY_INDEX, status: "error" }),
+    );
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) loadIndex();
+  }, [isOpen, loadIndex]);
+
+  const retryLoad = () => {
+    // The retry button is about to unmount, so move focus before it is lost.
+    inputAreaRef.current?.querySelector("input")?.focus();
+    loadIndex();
+  };
 
   const recentEntities = useMemo(
     () =>
@@ -160,9 +189,16 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
   /* One `view` event per visited entity route; the store dedupes rapid repeats. */
   useEffect(() => {
     if (!pathname) return;
-    const match = entities.find((entity) => entity.href === pathname);
-    if (match) recordCoreActivity(toCoreActivityRef(match), "view");
-  }, [entities, pathname]);
+    const visitedAt = Date.now();
+    loadSearchRouteRefs().then(
+      (refs) => {
+        const match = refs.find((ref) => ref.href === pathname);
+        if (match) recordCoreActivity(match, "view", visitedAt);
+      },
+      // Recent activity is a convenience; the page works without it.
+      () => {},
+    );
+  }, [pathname]);
 
   const contextValue = useMemo(() => ({ open, close, toggle, isOpen }), [close, isOpen, open, toggle]);
 
@@ -254,6 +290,9 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
     }
   };
 
+  const trimmedQuery = query.trim();
+  const resultCount = `${results.length} result${results.length === 1 ? "" : "s"}`;
+
   const applyQuery = (value: string) => {
     setQuery(value);
     open();
@@ -289,7 +328,7 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
             </button>
           </div>
 
-          <div className="border-b border-[var(--color-border-subtle)] p-4 sm:p-5">
+          <div ref={inputAreaRef} className="border-b border-[var(--color-border-subtle)] p-4 sm:p-5">
             <CoreSearchInput value={query} onChange={setQuery} placeholder="Search tools, projects, workflows, games…" label="Search Darma" />
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--color-text-tertiary)]">
               <span className="rounded-[var(--radius-full)] border border-[var(--color-border-subtle)] px-2 py-1">{shortcutLabel}</span>
@@ -335,10 +374,23 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
               </section>
             ) : null}
 
-            {results.length ? (
+            {/* Always mounted: a live region has to exist before its text changes. */}
+            <div role="status" className={status === "loading" ? "flex min-h-64 items-center justify-center gap-2 text-sm font-semibold text-[var(--color-text-secondary)]" : "sr-only"}>
+              {status === "loading" ? <><Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />Loading search…</> : null}
+              {status === "ready" ? (trimmedQuery ? resultCount : "Search is ready") : null}
+            </div>
+
+            {status === "error" ? (
+              <div className="flex flex-col items-start gap-3">
+                <InlineError>Search could not load. Check your connection, then try again.</InlineError>
+                <Button variant="secondary" onClick={retryLoad}>Try again</Button>
+              </div>
+            ) : null}
+
+            {status === "ready" && results.length ? (
               <section aria-labelledby="global-search-results-title">
                 <h3 id="global-search-results-title" className="mb-2 text-xs font-black uppercase tracking-[0.12em] text-[var(--color-text-tertiary)]">
-                  {query.trim() ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Recommended jumps"}
+                  {trimmedQuery ? resultCount : "Recommended jumps"}
                 </h3>
                 <div className="space-y-2" role="listbox" aria-label="Darma search results">
                   {results.map((entity, index) => (
@@ -346,14 +398,16 @@ export function GlobalSearchProvider({ entities, children }: GlobalSearchProvide
                   ))}
                 </div>
               </section>
-            ) : (
+            ) : null}
+
+            {status === "ready" && !results.length ? (
               <CoreEmptyState
                 title="No matching Darma result"
                 description="Try a broader keyword like image, css, game, color, calculator, or puzzle."
                 actionLabel="Clear search"
                 onAction={() => setQuery("")}
               />
-            )}
+            ) : null}
           </div>
 
           <div className="flex flex-col gap-2 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-raised)] px-4 py-3 text-xs font-semibold text-[var(--color-text-tertiary)] sm:flex-row sm:items-center sm:justify-between sm:px-5">

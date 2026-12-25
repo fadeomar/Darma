@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Copy, Download, Eye, FileText, GripVertical, Move, Plus, RotateCcw, RotateCw, Trash2, Undo2 } from "lucide-react";
 import { closestCenter, DndContext, MouseSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
@@ -10,12 +10,19 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { cn } from "@/lib/cn";
 import { ModalDialog } from "@/components/ui/ModalDialog";
+import { LeaveDialog } from "./LeaveDialog";
 import { MovePagesDialog } from "./MovePagesDialog";
+import { PageEditor } from "./PageEditor";
+import { emptyHistory, pageHistory } from "./pageHistory";
 import { PdfPagePreview } from "./PdfPagePreview";
 import { movePageSelection, type PageDestination } from "./movePageSelection";
 import { PageThumbnail } from "./PageThumbnail";
 import { parsePageRange } from "./pageRange";
+import type { Signature } from "./SignaturePanel";
 import type { OrganizedPage } from "./pdfPages";
+import type { PageMark } from "./pageMarks";
+import { hasUnsavedChanges } from "./unsavedChanges";
+import { useLeaveGuard } from "./useLeaveGuard";
 
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_PAGES = 300;
@@ -65,7 +72,6 @@ function PageCard({
         type="button"
         disabled={disabled}
         aria-pressed={selected}
-        aria-label={`Output page ${position}, ${source.name}, source page ${page.index + 1}`}
         onClick={onToggle}
         className="block w-full min-w-0 rounded-xl p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:p-3"
       >
@@ -82,10 +88,15 @@ function PageCard({
         </span>
         <PageThumbnail document={source.preview} pageNumber={page.index + 1} rotation={page.rotation} />
         <span className="mt-2 flex min-w-0 items-center gap-1.5 text-xs text-[var(--color-text-primary)]">
-          <span className="shrink-0 rounded border border-[var(--color-border-default)] px-1 font-bold">{position}</span>
+          <span className="shrink-0 rounded border border-[var(--color-border-default)] px-1 font-bold"><span className="sr-only">Output page </span>{position}</span>
           <span className="min-w-0 truncate" title={`${source.name} · p${page.index + 1}`}>{source.name}</span>
           <span className="shrink-0 text-[var(--color-text-secondary)]">p{page.index + 1}</span>
         </span>
+        {page.marks?.length ? (
+          <span className="mt-1 block text-xs font-semibold text-[var(--color-primary-text-strong)]">
+            {page.marks.length} {page.marks.length === 1 ? "mark" : "marks"} added
+          </span>
+        ) : null}
       </button>
       <button
         type="button"
@@ -116,18 +127,44 @@ export default function PdfPageOrganizer() {
   const busy = useRef(false);
   const lifetime = useRef<AbortController | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
-  const [pages, setPages] = useState<OrganizedPage[]>([]);
-  const [history, setHistory] = useState<OrganizedPage[][]>([]);
+  const [{ past, present: pages, future }, dispatch] = useReducer(pageHistory, emptyHistory);
   const [selected, setSelected] = useState<string[]>([]);
   const [previewId, setPreviewId] = useState<string>();
-  const [mobilePreview, setMobilePreview] = useState(false);
+  const [dialog, setDialog] = useState<"preview" | "edit" | null>(null);
+  // Mark steps made since the editor opened, so its Undo never reaches back to page changes.
+  const [steps, setSteps] = useState({ done: 0, undone: 0 });
+  const [signatures, setSignatures] = useState<Signature[]>([]);
   const [moveDialog, setMoveDialog] = useState(false);
   const [range, setRange] = useState("");
   const [rangeError, setRangeError] = useState("");
   const [pending, setPending] = useState("");
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
+  // The last full arrangement that was downloaded. Selected-page exports do not count.
+  const [downloaded, setDownloaded] = useState<OrganizedPage[] | null>(null);
+  const [draftOpen, setDraftOpen] = useState(false);
+  const modified = draftOpen || hasUnsavedChanges(pages, sources.map((source) => ({ id: source.id, pageCount: source.pdf.getPageCount() })), downloaded);
+  const leaveGuard = useLeaveGuard(modified, () => {
+    // Closing the editor saves what is being typed, so a download includes it.
+    setDialog(null);
+    setMoveDialog(false);
+  });
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 5 } }));
+
+  const [viewport, setViewport] = useState<{ height: number; top: number }>();
+
+  useEffect(() => {
+    const visual = window.visualViewport;
+    if (dialog !== "edit" || !visual) return;
+    const fit = () => setViewport(visual.scale > 1.01 ? undefined : { height: visual.height, top: visual.offsetTop });
+    fit();
+    visual.addEventListener("resize", fit);
+    visual.addEventListener("scroll", fit);
+    return () => {
+      visual.removeEventListener("resize", fit);
+      visual.removeEventListener("scroll", fit);
+    };
+  }, [dialog]);
 
   useEffect(() => {
     const tasks = loadingTasks.current;
@@ -148,14 +185,22 @@ export default function PdfPageOrganizer() {
   const previewSource = previewPage && sourceById.get(previewPage.sourceId);
   const previewProps = previewPage && previewSource ? {
     document: previewSource.preview,
-    pageId: previewPage.id,
     pageNumber: previewPage.index + 1,
     rotation: previewPage.rotation,
     position: previewIndex + 1,
     total: pages.length,
     source: previewSource.name,
+    marks: previewPage.marks ?? [],
+    onEdit: openEditor,
     onStep: (offset: number) => setPreviewId(pages[previewIndex + offset]?.id),
   } : null;
+
+  function editMarks(update: (marks: PageMark[]) => PageMark[]) {
+    const id = previewPage?.id;
+    setSteps((current) => ({ done: current.done + 1, undone: 0 }));
+    dispatch({ type: "edit", update: (list) => list.map((page) => page.id === id ? { ...page, marks: update(page.marks ?? []) } : page) });
+    setStatus("Updated page marks.");
+  }
   const selectedPage = chosen.length === 1 ? chosen[0] : undefined;
   const selectedPosition = selectedPage ? pages.indexOf(selectedPage) : -1;
   const disabled = Boolean(pending);
@@ -175,13 +220,16 @@ export default function PdfPageOrganizer() {
     let totalPages = Math.max(
       sources.reduce((sum, source) => sum + source.pdf.getPageCount(), 0),
       pages.length,
-      ...history.map((previous) => previous.length),
+      ...past.map((previous) => previous.length),
+      ...future.map((next) => next.length),
     );
     try {
       const files = typeof inputFiles === "function" ? await inputFiles() : inputFiles;
-      const [{ PDFDocument, EncryptedPDFError }, { openPdfPreview }] = await Promise.all([
+      // The export code is fetched now too, so a download still works if the connection drops later.
+      const [{ PDFDocument }, { openPdfPreview }] = await Promise.all([
         import("pdf-lib"),
         import("./pdfPreview"),
+        import("./pdfPages"),
       ]);
 
       for (const file of files) {
@@ -222,9 +270,10 @@ export default function PdfPageOrganizer() {
             loadingTasks.current.delete(task);
             await task.destroy().catch(() => {});
           }
-          const passwordProtected = error instanceof EncryptedPDFError ||
-            (error instanceof Error && error.name === "PasswordException");
-          rejected.push(`${file.name}: ${passwordProtected ? "password-protected PDFs are unsupported." : "could not open this PDF."}`);
+          // pdf-lib's EncryptedPDFError fails `instanceof` in its published build, so match the message.
+          const passwordProtected = error instanceof Error &&
+            (error.name === "PasswordException" || /is encrypted/i.test(error.message));
+          rejected.push(`${file.name}: ${passwordProtected ? "encrypted or password-protected PDFs are unsupported." : "could not open this PDF."}`);
         }
       }
     } catch {
@@ -233,8 +282,7 @@ export default function PdfPageOrganizer() {
       busy.current = false;
       if (!signal.aborted && addedSources.length) {
         setSources((current) => [...current, ...addedSources]);
-        setPages((current) => [...current, ...addedPages]);
-        setHistory((current) => current.map((previous) => [...previous, ...addedPages]));
+        dispatch({ type: "append", pages: addedPages });
         setStatus(`Added ${addedPages.length} ${addedPages.length === 1 ? "page" : "pages"}.`);
       }
       if (!signal.aborted) {
@@ -246,8 +294,7 @@ export default function PdfPageOrganizer() {
 
   function applyEdit(next: OrganizedPage[], message: string) {
     if (next === pages) return;
-    setHistory((current) => [...current.slice(-39), pages]);
-    setPages(next);
+    dispatch({ type: "edit", update: () => next });
     setStatus(message);
   }
 
@@ -295,7 +342,12 @@ export default function PdfPageOrganizer() {
 
   function openPagePreview(pageId: string) {
     setPreviewId(pageId);
-    if (!window.matchMedia("(min-width: 80rem)").matches) setMobilePreview(true);
+    if (!window.matchMedia("(min-width: 80rem)").matches) setDialog("preview");
+  }
+
+  function openEditor() {
+    setSteps({ done: 0, undone: 0 });
+    setDialog("edit");
   }
 
   function duplicateSelected() {
@@ -316,10 +368,8 @@ export default function PdfPageOrganizer() {
   }
 
   function undo() {
-    const previous = history.at(-1);
-    if (!previous) return;
-    setPages(previous);
-    setHistory(history.slice(0, -1));
+    if (!past.length) return;
+    dispatch({ type: "undo" });
     setStatus("Undid the last page change.");
   }
 
@@ -335,9 +385,11 @@ export default function PdfPageOrganizer() {
       const bytes = await createOrganizedPdf(output, new Map(sources.map((source) => [source.id, source.pdf])));
       const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
       downloadBlobFile({ blob, filename: onlySelected ? "selected-pages.pdf" : "organized.pdf" });
-      setStatus(`Prepared a PDF with ${output.length} ${output.length === 1 ? "page" : "pages"}.`);
+      if (output.length === pages.length) setDownloaded(output);
+      const pictures = output.flatMap((page) => page.marks ?? []).filter((mark) => mark.kind === "text" && !mark.shaped).length;
+      setStatus(`Prepared a PDF with ${output.length} ${output.length === 1 ? "page" : "pages"}.${pictures ? ` ${pictures} text ${pictures === 1 ? "block was" : "blocks were"} saved as a picture and cannot be selected.` : ""}`);
     } catch {
-      setErrors(["The PDF could not be exported. Try a smaller selection of pages."]);
+      setErrors(["The PDF could not be exported. Try again, or export fewer pages."]);
     } finally {
       setPending("");
       busy.current = false;
@@ -346,7 +398,7 @@ export default function PdfPageOrganizer() {
 
   return (
     <section
-      aria-label="PDF organizer workspace"
+      aria-label="PDF Studio workspace"
       className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)]"
       onDragOver={(event) => {
         if (event.dataTransfer.types.includes("Files")) event.preventDefault();
@@ -390,9 +442,11 @@ export default function PdfPageOrganizer() {
           <div className="mb-3">
             <p role="status" className={cn("text-sm text-[var(--color-text-secondary)]", !pending && !status && "sr-only")}>{pending || status}</p>
             {errors.length > 0 && (
-              <ul role="alert" className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
-                {errors.map((error, index) => <li key={index}>{error}</li>)}
-              </ul>
+              <div role="alert">
+                <ul className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
+                  {errors.map((error, index) => <li key={index}>{error}</li>)}
+                </ul>
+              </div>
             )}
           </div>
           {pages.length === 0 ? (
@@ -406,7 +460,7 @@ export default function PdfPageOrganizer() {
                 const { createSamplePdfs } = await import("./samplePdfs");
                 return createSamplePdfs();
               })}>Try sample PDFs</button>}
-              {history.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>}
+              {past.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>}
             </div>
           ) : (
             <>
@@ -416,7 +470,7 @@ export default function PdfPageOrganizer() {
                   <p className="text-sm text-[var(--color-text-secondary)]">{pages.length} {pages.length === 1 ? "page" : "pages"} · {chosen.length} selected</p>
                 </div>
                 <div role="group" aria-label="Page actions" className="flex flex-wrap gap-1.5">
-                  <button type="button" className={secondary} disabled={disabled || !history.length} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>
+                  <button type="button" className={secondary} disabled={disabled || !past.length} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>
                   <button type="button" className={secondary} aria-label="Move page earlier" disabled={disabled || selectedPosition <= 0} onClick={() => moveSelected(-1)}><ArrowUp aria-hidden className="size-4" /> Earlier</button>
                   <button type="button" className={secondary} aria-label="Move page later" disabled={disabled || selectedPosition < 0 || selectedPosition >= pages.length - 1} onClick={() => moveSelected(1)}><ArrowDown aria-hidden className="size-4" /> Later</button>
                   <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => rotateSelected(-90)}><RotateCcw aria-hidden className="size-4" /> Rotate left</button>
@@ -493,22 +547,60 @@ export default function PdfPageOrganizer() {
           )}
         </div>
       </div>
+      {leaveGuard.target && (
+        <LeaveDialog
+          unsaved={modified}
+          canDownload={pages.length > 0}
+          busy={disabled}
+          error={errors[0]}
+          onStay={leaveGuard.stay}
+          onDownload={() => void exportPdf(false)}
+          onLeave={leaveGuard.leave}
+        />
+      )}
       {moveDialog && (
         <MovePagesDialog pages={pages} selection={selectedIds} onDismiss={() => setMoveDialog(false)} onMove={moveSelection} />
       )}
-      {mobilePreview && previewProps && (
+      {dialog && previewProps && previewPage && (
         <ModalDialog
-          aria-label="Full-page preview"
-          onDismiss={() => setMobilePreview(false)}
-          initialFocus='[aria-label="Close preview"]'
-          className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-[var(--color-surface-base)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-[var(--color-text-primary)] backdrop:bg-black/45"
+          // Remounting on a mode change moves focus to the new mode's main button.
+          key={dialog}
+          aria-label={dialog === "edit" ? "Page editor" : "Full-page preview"}
+          onDismiss={() => setDialog(null)}
+          initialFocus="[data-autofocus]"
+          style={dialog === "edit" ? viewport : undefined}
+          className={cn(
+            "fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-[var(--color-surface-base)] text-[var(--color-text-primary)] backdrop:bg-black/45",
+            dialog === "edit" ? "p-0" : "p-3 pb-[max(1rem,env(safe-area-inset-bottom))]",
+          )}
         >
-          <PdfPagePreview {...previewProps} onClose={() => setMobilePreview(false)} />
+          {dialog === "edit" ? (
+            <PageEditor
+              {...previewProps}
+              pageId={previewPage.id}
+              signatures={signatures}
+              onSignatures={setSignatures}
+              onMarks={editMarks}
+              canUndo={steps.done > 0 && past.length > 0}
+              canRedo={steps.undone > 0 && future.length > 0}
+              onUndo={() => {
+                setSteps(({ done, undone }) => ({ done: done - 1, undone: undone + 1 }));
+                dispatch({ type: "undo" });
+              }}
+              onRedo={() => {
+                setSteps(({ done, undone }) => ({ done: done + 1, undone: undone - 1 }));
+                dispatch({ type: "redo" });
+              }}
+              onClose={() => setDialog(null)}
+              onDraftChange={setDraftOpen}
+              visibleHeight={viewport?.height}
+            />
+          ) : <PdfPagePreview {...previewProps} onClose={() => setDialog(null)} />}
         </ModalDialog>
       )}
       {pages.length > 0 && (
         <footer className="sticky bottom-0 z-20 grid gap-2 rounded-b-xl border-t border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:items-center sm:justify-between sm:px-4">
-          <p className="hidden text-sm font-semibold sm:block">{pages.length} {pages.length === 1 ? "page" : "pages"} in output</p>
+          <p className={cn("text-sm font-semibold", !modified && "hidden sm:block")}>{pages.length} {pages.length === 1 ? "page" : "pages"} in output{modified && <span className="font-normal text-[var(--color-text-secondary)]"> · Changes not downloaded</span>}</p>
           <div className="flex flex-col-reverse gap-2 sm:flex-row">
             <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => void exportPdf(true)}>Export selected</button>
             <button type="button" className={primary} disabled={disabled} onClick={() => void exportPdf(false)}><Download aria-hidden className="size-4" /> Download PDF</button>

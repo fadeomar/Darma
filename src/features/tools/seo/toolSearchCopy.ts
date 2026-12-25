@@ -69,5 +69,6 @@ export const toolSearchCopy: Record<string, { title: string; description: string
   "spacebar-counter": { title: "Spacebar Counter & Speed Test", description: "Measure spacebar presses per second in timed or manual sessions, inspect timing gaps and compare runs on the same keyboard." },
   "reaction-time-test": { title: "Online Reaction Time Test", description: "Measure visual reaction times in milliseconds across configurable browser rounds. Review timing, false starts and device-dependent results." },
   "todo-list": { title: "Online To-Do List & Offline Task Manager", description: "Plan tasks in List, Table, Board, Week and Checklist views. Keep a browser-local workspace and export restorable project backups." },
+  "pdf-page-organizer": { title: "PDF Studio: Merge, Reorder & Extract PDF Pages", description: "Merge PDFs, reorder, rotate and extract pages, and add highlights, text or a visible signature. Files are processed in your browser." },
   "image-compressor-resizer": { title: "Online Image Compressor & Resizer", description: "Compress, resize and convert JPG, PNG or WebP images locally. Process individual images or batches of up to 20 and download ZIP files." },
 };

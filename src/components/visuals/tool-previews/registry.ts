@@ -27,6 +27,15 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     ],
     stat: { label: "Removed", value: "84 chars" },
   },
+  "pdf-page-organizer": {
+    family: "text",
+    op: "arrange",
+    inputLabel: "Files",
+    outputLabel: "New PDF",
+    input: [{ text: "report.pdf, 3 pages" }, { text: "receipts.pdf, 2 pages" }, { text: "blank page", tone: "strike" }],
+    output: [{ text: "«1» report, p1" }, { text: "«2» receipts, p2" }, { text: "«3» report, p3" }],
+    stat: { label: "Processed", value: "locally" },
+  },
   "base64-encoder-decoder": {
     family: "text",
     op: "encode",

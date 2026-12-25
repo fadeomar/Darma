@@ -8,6 +8,7 @@ import { getResourcesByIds } from "@/features/resources";
 import { getTechCareer } from "@/features/tech-careers";
 import { getWayOfWorking } from "@/features/ways-of-working";
 import { getTechnologiesBySlugs } from "@/features/technologies";
+import { LabBlock } from "@/features/learning-labs/components/LabBlock";
 import { CodeExample } from "@/features/technologies/components/CodeExample";
 import { RichText } from "@/features/technologies/components/RichText";
 import { TechnologyLinks } from "@/features/technologies/components/TechnologyLinks";
@@ -142,6 +143,7 @@ export function EditorialPageView({ page }: { page: EditorialPage }) {
                 <div className="space-y-5">{section.paragraphs.map((paragraph) => <p key={paragraph} className="text-base leading-8 text-[var(--color-text-secondary)]"><RichText text={paragraph} /></p>)}</div>
                 {section.bullets?.length ? <ul className="mt-6 grid gap-3 sm:grid-cols-2">{section.bullets.map((item) => <li key={item} className="flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 text-sm leading-6 text-[var(--color-text-secondary)]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary-text-strong)]" aria-hidden />{item}</li>)}</ul> : null}
                 {section.note ? <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-5 text-sm leading-7 text-[var(--color-text-primary)]"><strong>Keep in mind:</strong> <RichText text={section.note} /></div> : null}
+                {section.lab ? <div className="mt-6 min-w-0"><LabBlock lab={section.lab} /></div> : null}
                 {section.example ? <div className="mt-6 min-w-0"><CodeExample example={section.example} /></div> : null}
               </div>
             </div>

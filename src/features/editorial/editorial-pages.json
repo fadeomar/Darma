@@ -4506,6 +4506,10 @@
             "status": "ran",
             "note": "With Node.js 24.13 on 25 December 2026. It printed the note for its owner, then null twice. It shows the rule only, with no real sign-in or database."
           }
+        },
+        "lab": {
+          "type": "walkthrough",
+          "id": "record-permission"
         }
       },
       {
@@ -4852,7 +4856,11 @@
           "Tags and filters that wrap",
           "Pushing one item to the end of a row",
           "Stacking the parts of a single card"
-        ]
+        ],
+        "lab": {
+          "type": "practice",
+          "id": "flex-wrap"
+        }
       },
       {
         "id": "grid",
@@ -4866,7 +4874,11 @@
           "Forms where labels and fields line up",
           "Page regions such as a sidebar and main area",
           "Items that span more than one row or column"
-        ]
+        ],
+        "lab": {
+          "type": "practice",
+          "id": "grid-columns"
+        }
       },
       {
         "id": "together",
@@ -5081,7 +5093,11 @@
         "paragraphs": [
           "Suppose you list bookings for one venue from a given day, in date order. The venue is an exact match and the day is a range, so the index should hold the venue first and the day second. All rows for one venue then sit together, already sorted by day.",
           "Reverse the order and the same index helps much less, because each day mixes every venue. PostgreSQL describes the rule this way: exact matches on the leading columns, plus a range on the next one, limit how much of the index is read. Recent versions can sometimes skip a missing first column, but do not design around that."
-        ]
+        ],
+        "lab": {
+          "type": "walkthrough",
+          "id": "index-lookup"
+        }
       },
       {
         "id": "plan",
@@ -5258,7 +5274,11 @@
           "Send the same key with every retry",
           "Limit each key to the account that sent it",
           "Wait longer between attempts, and stop after a few"
-        ]
+        ],
+        "lab": {
+          "type": "walkthrough",
+          "id": "safe-retry"
+        }
       },
       {
         "id": "server",
@@ -5683,8 +5703,13 @@
           "Focus is always easy to see",
           "Tab follows the order of the page",
           "Every control can be used",
-          "Focus never gets stuck, and is not lost when something closes"
-        ]
+          "Focus never gets stuck, and is not lost when something closes",
+          "Areas that scroll can be scrolled without a mouse"
+        ],
+        "lab": {
+          "type": "practice",
+          "id": "visible-focus"
+        }
       },
       {
         "id": "zoom",
@@ -5808,6 +5833,614 @@
       "text": "Enter a text colour and a background to see the contrast ratio and whether it meets level AA.",
       "href": "/tools/contrast-checker",
       "label": "Open the contrast checker"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "fix-out-of-order-search-results",
+    "kind": "guide",
+    "title": "Out-of-Order Search Results: Fix the Race Condition",
+    "shortTitle": "Fix Out-of-Order Search Results",
+    "summary": "Why a live search can show answers for words you already deleted, and how to fix it with a request number, cancelling and a short wait. Try it in the page.",
+    "description": "A search box that updates as you type sends several requests, and the answers can come back in any order. This guide lets you cause the fault, then fix it, and covers what a screen reader user needs to hear.",
+    "primaryKeyword": "search race condition JavaScript",
+    "secondaryKeywords": [
+      "stale search results",
+      "AbortController search input",
+      "debounce vs abort",
+      "autocomplete results out of order"
+    ],
+    "searchIntent": "Help front-end developers stop old responses replacing newer ones in a live search.",
+    "audience": [
+      "Front-end developers",
+      "People building a search or filter",
+      "Quality engineers"
+    ],
+    "readingMinutes": 6,
+    "quickAnswer": "Give every search a number and show an answer only if its number is still the newest. That is the part that makes the results correct. Then cancel the older request with an AbortController to save work, and wait for a short pause in typing so that you send fewer requests. Cancelling and waiting help, but on their own they are easier to get wrong.",
+    "keyTakeaways": [
+      "Answers can arrive in a different order from the one you sent them in.",
+      "Waiting before each search makes the fault rarer. It does not remove it.",
+      "Say how many results there are, so people who cannot see the list know it changed."
+    ],
+    "sections": [
+      {
+        "id": "fault",
+        "title": "See the fault",
+        "paragraphs": [
+          "You type \"da\", then \"data\". Two requests leave. If the first is slower, its answer arrives last and replaces the right one. The box now says one thing and the list says another.",
+          "The fault is easy to miss, because on a fast connection the answers usually come back in order. It shows up on a train, on an old phone or when the server is busy. Use the example below to cause it every time."
+        ],
+        "lab": {
+          "type": "search-race"
+        }
+      },
+      {
+        "id": "number",
+        "title": "Number each search",
+        "paragraphs": [
+          "Keep a counter outside the search function. Each search takes the next number. When an answer arrives, compare its number with the newest one and do nothing if it is old.",
+          "This works whatever carries the request, including a library that cannot cancel. Apply the same check to errors, so that a failure from an old search does not hide good results."
+        ],
+        "note": "Clearing the box counts as a new search. Increase the number then too, or a late answer will fill a box that is empty."
+      },
+      {
+        "id": "cancel",
+        "title": "Cancel work nobody needs",
+        "paragraphs": [
+          "An `AbortController` tells the browser to stop a request. Pass its signal to `fetch`, and call `abort()` before you start the next search. The older request ends with an error, which you should expect and not show to anyone.",
+          "Cancelling saves data and battery for the visitor. It may not stop work that the server has already begun. Keep the number check as well, because an answer can already be in your code when you cancel."
+        ],
+        "example": {
+          "id": "create-search",
+          "title": "A search that ignores and cancels",
+          "explanation": "The `load` function stands in for a real request. The first search is slower, so without protection it would print last.",
+          "language": "javascript",
+          "code": "export function createSearch(load, show) {\n  let newest = 0;\n  let controller;\n\n  return async function search(query) {\n    const id = ++newest;\n    controller?.abort(); // Stop work nobody needs any more.\n    controller = new AbortController();\n    try {\n      const results = await load(query, controller.signal);\n      if (id === newest) show(query, results); // Ignore an answer that is out of date.\n    } catch (error) {\n      if (id === newest) show(query, null, error);\n    }\n  };\n}\n\n// A stand-in for fetch: the short search answers last.\nconst load = (query, signal) => new Promise((resolve, reject) => {\n  const timer = setTimeout(() => resolve([`Result for ${query}`]), query.length < 3 ? 300 : 50);\n  signal.addEventListener(\"abort\", () => { clearTimeout(timer); reject(signal.reason); });\n});\n\nconst search = createSearch(load, (query, results) => console.log(query, results));\nsearch(\"da\");\nsearch(\"data\"); // Prints only: data [ 'Result for data' ]",
+          "check": {
+            "status": "ran",
+            "note": "With Node.js 24.13 on 25 December 2026, as an .mjs file. It printed one line, for \"data\". It printed the same line with the cancelling removed, because the number check does that job alone. We did not test it against a real server."
+          }
+        }
+      },
+      {
+        "id": "wait",
+        "title": "Wait for a pause in typing",
+        "paragraphs": [
+          "Waiting a moment before you search is called debouncing. It cuts the number of requests, which helps your server and people who pay for data. A wait of about 200 to 300 milliseconds is a common starting point. Test it with your own search.",
+          "It does not fix the order. Someone who pauses, then types again, still sends two requests, and the first can still finish last."
+        ]
+      },
+      {
+        "id": "people",
+        "title": "Make it work for everyone",
+        "paragraphs": [
+          "Put a short message such as \"3 results\" in an element with `role=\"status\"`. A screen reader can then announce it without moving the person away from the box. Do not announce every result, and do not move focus to the list.",
+          "Show a clear message when nothing matches and a different one when the search fails, with a way to try again. If the search takes a while, say so in words as well as with a spinner."
+        ],
+        "bullets": [
+          "The box has a visible label",
+          "The number of results is announced",
+          "\"Nothing found\" and \"something went wrong\" are different messages",
+          "Everything works with only a keyboard"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "Test the order, not the speed",
+        "paragraphs": [
+          "Do not rely on a slow connection to find this fault. Write a test in which the first answer is made to arrive after the second, then check that the list matches the box. The example above can become that test with one more line.",
+          "Then try it by hand. In the network panel of your browser, slow the connection, type quickly and delete half of what you wrote. The list should always match what the box says."
+        ]
+      }
+    ],
+    "decisionFramework": [
+      {
+        "label": "You use plain fetch",
+        "guidance": "Use the number check and an AbortController together. It takes about ten lines."
+      },
+      {
+        "label": "You use a data library",
+        "guidance": "Check how it handles old answers. Many do this for you once each search has its own key."
+      },
+      {
+        "label": "You search a short list on the page",
+        "guidance": "You need none of this. Filter the list directly, because the answer is immediate."
+      },
+      {
+        "label": "Every search costs money",
+        "guidance": "Add a pause in typing and a minimum length, and keep the number check."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is debouncing enough to stop old results?",
+        "answer": "No. It makes the fault rarer, because fewer requests are sent. Two requests can still overlap when someone pauses and then goes on typing, so you need the number check as well."
+      },
+      {
+        "question": "Does AbortController stop the server?",
+        "answer": "It stops the browser waiting. The server may notice that the connection has closed, but many carry on and finish the work. Do not use it to undo something that changes data."
+      },
+      {
+        "question": "How do I do this in React?",
+        "answer": "Set a flag in the clean-up function of your effect and ignore the answer when the flag is set. The React documentation shows this pattern. You can also cancel the request in the same clean-up."
+      }
+    ],
+    "relatedPathSlugs": [
+      "frontend-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "frontend-developer",
+      "software-qa-engineer"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "react",
+      "rest",
+      "typescript"
+    ],
+    "resourceIds": [
+      "mdn-learn-web-development"
+    ],
+    "references": [
+      {
+        "name": "MDN: AbortController",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+        "type": "community"
+      },
+      {
+        "name": "React: fetching data with effects",
+        "url": "https://react.dev/reference/react/useEffect",
+        "type": "official"
+      },
+      {
+        "name": "W3C: understanding status messages",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+        "type": "standards"
+      }
+    ],
+    "cta": {
+      "title": "Test the rest of the journey",
+      "text": "A search box is one step. See how to check a whole journey by keyboard, at high zoom and with a screen reader.",
+      "href": "/guides/how-to-test-website-accessibility",
+      "label": "Run a first check"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "design-tokens-explained",
+    "kind": "guide",
+    "title": "Design Tokens Explained: Primitive and Semantic, With a Challenge",
+    "shortTitle": "Design Tokens Explained",
+    "summary": "What design tokens are, why components should use roles and not raw colours, and how to check both themes for contrast. Includes a hands-on challenge.",
+    "description": "Design tokens give names to choices such as colours and spacing, so that a design can change without editing every component. This guide explains the two layers that matter most and lets you fix a button in two themes.",
+    "primaryKeyword": "design tokens explained",
+    "secondaryKeywords": [
+      "primitive vs semantic tokens",
+      "design tokens CSS variables",
+      "dark mode design tokens",
+      "accessible colour tokens"
+    ],
+    "searchIntent": "Help designers and developers name tokens so that themes and accessibility stay manageable.",
+    "audience": [
+      "Designers building a system",
+      "Front-end developers",
+      "Small teams adding a dark theme"
+    ],
+    "readingMinutes": 6,
+    "quickAnswer": "A design token is a named design choice, such as a colour or a space. Use two layers. Primitive tokens name raw values, such as blue-700. Semantic tokens name a job, such as action or surface, and point to a primitive. Components use only the semantic ones. To add a dark theme you change what the jobs point to, and no component has to change.",
+    "keyTakeaways": [
+      "Name the job, not the look. \"action\" still makes sense when the button is no longer blue.",
+      "Every pair of text and background needs its own contrast check, in every theme.",
+      "Start with a few tokens you really use. A long list nobody understands helps no one."
+    ],
+    "sections": [
+      {
+        "id": "layers",
+        "title": "Two layers, two purposes",
+        "paragraphs": [
+          "Primitive tokens are the paint box. They list the colours and sizes you allow, and they say nothing about where to use them. Semantic tokens are the instructions. They say that the main button uses this colour and that its text uses that one.",
+          "Without the second layer, `blue-700` ends up in hundreds of places. In a dark theme some of those should become lighter and some should not, and nothing tells you which. With roles, that decision is made once."
+        ],
+        "bullets": [
+          "Primitive: blue-700, grey-50, space-4",
+          "Semantic: surface, text, action, on-action",
+          "Component: only when one part truly differs"
+        ]
+      },
+      {
+        "id": "css",
+        "title": "Write them as CSS custom properties",
+        "paragraphs": [
+          "CSS custom properties suit tokens well, because they can change while the page is open and pass down to everything inside. The example defines the raw colours, points four roles at them, then points the same roles elsewhere for dark mode.",
+          "Notice what is missing. The button has no rule for dark mode, because it never mentions a real colour."
+        ],
+        "example": {
+          "id": "theme-css",
+          "title": "One button, two themes",
+          "explanation": "Only the four roles change in dark mode. The transparent border becomes visible when someone uses forced colours.",
+          "language": "html",
+          "code": "<style>\n  :root {\n    --blue-700: #1d4ed8; --blue-300: #93c5fd;\n    --grey-50: #f9fafb; --grey-900: #111827;\n\n    --color-surface: var(--grey-50);\n    --color-text: var(--grey-900);\n    --color-action: var(--blue-700);\n    --color-on-action: var(--grey-50);\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --color-surface: var(--grey-900);\n      --color-text: var(--grey-50);\n      --color-action: var(--blue-300);\n      --color-on-action: var(--grey-900);\n    }\n  }\n  body { background: var(--color-surface); color: var(--color-text); }\n  .button { background: var(--color-action); color: var(--color-on-action); border: 2px solid transparent; padding: 0.75rem 1.25rem; }\n  .button:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; }\n</style>\n<button type=\"button\" class=\"button\">Confirm booking</button>",
+          "check": {
+            "status": "ran",
+            "note": "In a Chromium browser on 25 December 2026, in light and dark. The button colours changed with no change to the button rule. Its text measured 6.41 to 1 in light and 9.84 to 1 in dark."
+          }
+        }
+      },
+      {
+        "id": "challenge",
+        "title": "Try it: make both themes readable",
+        "paragraphs": [
+          "The button below starts with a mistake that is easy to make: one bright blue, used in both themes with white text. It looks fine at a glance and fails the check.",
+          "WCAG 2.2 asks for at least 4.5 to 1 for normal text and 3 to 1 for the parts of a control people need to see. Change what the roles point to until every line passes in both themes."
+        ],
+        "lab": {
+          "type": "tokens"
+        }
+      },
+      {
+        "id": "names",
+        "title": "Choose names that last",
+        "paragraphs": [
+          "Name a role after its purpose. \"danger\" survives a change from red to orange, and \"red-text\" does not. Give each background a partner for the text on it, such as `action` and `on-action`, so nobody has to guess which text colour is safe.",
+          "Write one line for each role that says when to use it and when not to. If two people would choose different tokens for the same job, the names need work, not the people."
+        ],
+        "note": "Never let colour carry the meaning alone. An error needs words or an icon as well as a danger colour."
+      },
+      {
+        "id": "share",
+        "title": "Share them between design and code",
+        "paragraphs": [
+          "Keep one source and create the rest from it. The Design Tokens Community Group publishes a file format for this, and its October 2025 version is described as stable. Check which parts your own tools support before you depend on it.",
+          "For a small product, one CSS file that both designers and developers can read may be all you need. Add a build step when a second platform, such as an app, has to share the same values."
+        ]
+      },
+      {
+        "id": "start",
+        "title": "Start small",
+        "paragraphs": [
+          "List the colours in your product today. You will probably find several that are nearly the same. Agree on a short set, name five or six roles and change one component to use them. Then do the next one.",
+          "Leave spacing, type and motion until the colours work. A half-finished system that covers everything is harder to use than a finished one that covers colour."
+        ]
+      }
+    ],
+    "decisionFramework": [
+      {
+        "label": "You have one theme and a few pages",
+        "guidance": "Use a handful of semantic custom properties. You can add a primitive layer when a second theme appears."
+      },
+      {
+        "label": "You are adding a dark theme",
+        "guidance": "Create roles first, move components to them, and only then choose the dark values."
+      },
+      {
+        "label": "You support several brands",
+        "guidance": "Keep the roles the same for all of them and give each brand its own primitives."
+      },
+      {
+        "label": "A web product and an app share a design",
+        "guidance": "Keep one token file and generate the values for each platform from it."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Are design tokens the same as CSS variables?",
+        "answer": "No. A token is the decision and its name. A CSS custom property is one way to store it. The same token can also become a value in an app or a design tool."
+      },
+      {
+        "question": "How many tokens do we need?",
+        "answer": "Fewer than you think. Many small products manage with ten to twenty roles for colour. Add a new one only when an existing name would be wrong, not when a shade looks slightly better."
+      },
+      {
+        "question": "Do tokens make a design accessible?",
+        "answer": "No. They make it easier to fix a problem everywhere at once, and just as easy to break it everywhere at once. Check contrast for each pair in each theme, and test the finished pages."
+      }
+    ],
+    "relatedPathSlugs": [
+      "ui-ux-product-design",
+      "frontend-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "product-designer",
+      "frontend-developer"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "tailwind-css",
+      "json"
+    ],
+    "resourceIds": [
+      "wcag-22-standard"
+    ],
+    "references": [
+      {
+        "name": "Design Tokens Community Group: format",
+        "url": "https://www.designtokens.org/tr/2025.10/format/",
+        "type": "standards"
+      },
+      {
+        "name": "MDN: using CSS custom properties",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+        "type": "community"
+      },
+      {
+        "name": "Material Design: design tokens",
+        "url": "https://m3.material.io/foundations/design-tokens",
+        "type": "official"
+      },
+      {
+        "name": "MDN: forced colours",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors",
+        "type": "community"
+      },
+      {
+        "name": "W3C: understanding contrast",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "type": "standards"
+      }
+    ],
+    "cta": {
+      "title": "Make a colour scale",
+      "text": "Turn one brand colour into a set of primitives, check the contrast and export them as CSS variables.",
+      "href": "/tools/color-shades",
+      "label": "Open the colour scale tool"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "rolling-vs-blue-green-deployment",
+    "kind": "comparison",
+    "title": "Rolling vs Blue-Green Deployment: How to Release Safely",
+    "shortTitle": "Rolling vs Blue-Green Deployment",
+    "summary": "How the two release methods behave when all goes well and when a new version fails, what each costs, and how to change a database safely under both.",
+    "description": "Rolling and blue-green releases both replace a running service without a planned break. This comparison follows each one step by step, including a failed release, and explains the database work that both depend on.",
+    "primaryKeyword": "rolling vs blue-green deployment",
+    "secondaryKeywords": [
+      "blue-green deployment explained",
+      "rolling update rollback",
+      "zero downtime database migration",
+      "expand and contract migration"
+    ],
+    "searchIntent": "Help small teams choose a release method and plan for a release that goes wrong.",
+    "audience": [
+      "Developers who release their own work",
+      "Small teams choosing a host",
+      "People learning DevOps"
+    ],
+    "readingMinutes": 7,
+    "quickAnswer": "A rolling release replaces copies a few at a time. It needs little extra capacity, but two versions serve people at once and undoing it takes time. A blue-green release prepares a full second copy and switches everyone together, so switching back is quick, but you pay for both. With either one, the old and new versions must be able to use the same database.",
+    "keyTakeaways": [
+      "Both methods run two versions close together, so data must suit both.",
+      "A readiness check must test what the service needs, not only that it has started.",
+      "Switching back restores the code. It does not undo what was written to the database."
+    ],
+    "sections": [
+      {
+        "id": "follow",
+        "title": "Follow both, step by step",
+        "paragraphs": [
+          "Choose a release below and move through it. Then look at the two that fail. The difference between the methods shows most clearly when something goes wrong.",
+          "A useful question for your own service is how many people would meet a fault before you noticed it. In a rolling release it starts with a few. In a blue-green release it is everyone, but for a shorter time if you switch back quickly."
+        ],
+        "lab": {
+          "type": "walkthrough",
+          "id": "release-strategies"
+        }
+      },
+      {
+        "id": "rolling",
+        "title": "When rolling fits",
+        "paragraphs": [
+          "Rolling is what many platforms do unless you say otherwise. In Kubernetes, a Deployment by default keeps at least 75% of the copies running and creates at most 25% extra. You get gradual change without paying for a second environment.",
+          "The price is a period when two versions answer requests. Someone can load a page from the new version and send its form to the old one. Keep each release small enough that the versions understand each other."
+        ]
+      },
+      {
+        "id": "blue-green",
+        "title": "When blue-green fits",
+        "paragraphs": [
+          "Blue-green suits a service where a short fault is costly and you want to test the real thing before people use it. You check the new environment at a private address, switch, and keep the old one until you are sure.",
+          "You need room for both and a way to move traffic in one step. Plan for what does not move by itself, such as open connections, uploads in progress, scheduled jobs and sessions held in memory."
+        ],
+        "bullets": [
+          "Scheduled jobs run in one environment only",
+          "Sessions are stored outside the application",
+          "Both environments have the same settings",
+          "Someone decides when the old one is removed"
+        ]
+      },
+      {
+        "id": "database",
+        "title": "Change the database in small steps",
+        "paragraphs": [
+          "Most painful releases involve the database, because there is usually only one. If the new version renames a column, the old version breaks at once, and so does your way back.",
+          "Split the change instead. First add the new column and leave the old one alone. Next, release code that writes both and reads the new one. Fill in older rows. Remove the old column in a later release, when no copy of the old version is left. This is often called expand and contract, or parallel change."
+        ],
+        "example": {
+          "id": "expand-contract",
+          "title": "Add a column without breaking version 1",
+          "explanation": "Both versions read every record after the change, including the one that version 2 wrote.",
+          "language": "python",
+          "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE people (id INTEGER PRIMARY KEY, name TEXT)\")\n\ndef version_1_reads():\n    return db.execute(\"SELECT name FROM people ORDER BY id\").fetchall()\n\n# Expand: add the new column. Version 1 does not know about it and still works.\ndb.execute(\"ALTER TABLE people ADD COLUMN preferred_name TEXT\")\ndb.execute(\"INSERT INTO people (name) VALUES ('Sample A')\")  # written by version 1\n\n# Version 2 writes both columns, so version 1 can read its records after a switch back.\ndb.execute(\"INSERT INTO people (name, preferred_name) VALUES ('Sample B', 'Sample B')\")\nprint(version_1_reads())\n\n# Version 2 reads the new column and falls back to the old one.\nprint(db.execute(\"SELECT coalesce(preferred_name, name) FROM people ORDER BY id\").fetchall())\n\n# Later: fill the gaps. Remove the old column only when no copy of version 1 is left.\ndb.execute(\"UPDATE people SET preferred_name = name WHERE preferred_name IS NULL\")\nprint(db.execute(\"SELECT count(*) FROM people WHERE preferred_name IS NULL\").fetchone()[0])",
+          "check": {
+            "status": "ran",
+            "note": "With Python 3.11 and SQLite 3.38.4 on 25 December 2026. It printed both names twice, then 0 rows left to fill. It does not show locks on a busy table, so test the same steps on a copy the size of your own."
+          }
+        }
+      },
+      {
+        "id": "checks",
+        "title": "Decide what ready means",
+        "paragraphs": [
+          "A readiness check tells the platform whether a copy may receive visitors. If it only confirms that the process has started, a version that cannot reach its database will still pass. Check the few things the service cannot work without.",
+          "Do not go too far. If the check fails whenever an outside service is slow, every copy can be removed at once, and a small problem becomes a full outage."
+        ]
+      },
+      {
+        "id": "back",
+        "title": "Practise going back",
+        "paragraphs": [
+          "Write down who can stop a release, what they look at and which command they run. Choose the signs in advance, such as errors rising above a set level for five minutes, so nobody has to argue during a fault.",
+          "Then practise on a quiet day with a version that fails on purpose. Time it. If going back takes twenty minutes and three people, that tells you more than any diagram."
+        ],
+        "note": "A new version may already have sent emails or taken payments. Going back does not reverse those, so plan how you would find and correct them."
+      }
+    ],
+    "comparisonTable": {
+      "columns": [
+        "Rolling",
+        "Blue-green"
+      ],
+      "rows": [
+        {
+          "label": "How people move over",
+          "values": [
+            "A few at a time",
+            "All together"
+          ]
+        },
+        {
+          "label": "Extra capacity",
+          "values": [
+            "Small",
+            "About double during the release"
+          ]
+        },
+        {
+          "label": "Two versions serving people",
+          "values": [
+            "Yes, during the release",
+            "Briefly, or not at all"
+          ]
+        },
+        {
+          "label": "Who meets a fault first",
+          "values": [
+            "A share of visitors",
+            "Everyone"
+          ]
+        },
+        {
+          "label": "Going back",
+          "values": [
+            "Roll the old version out again",
+            "Switch traffic back"
+          ]
+        },
+        {
+          "label": "Database",
+          "values": [
+            "Must suit both versions",
+            "Must suit both versions"
+          ]
+        }
+      ]
+    },
+    "decisionFramework": [
+      {
+        "label": "A small service on a managed host",
+        "guidance": "Use what the host provides, which is often close to one of these, and spend your time on checks and going back."
+      },
+      {
+        "label": "Little money for extra capacity",
+        "guidance": "Use rolling releases, keep them small and make the readiness check meaningful."
+      },
+      {
+        "label": "A fault would be very costly",
+        "guidance": "Use blue-green, test at the private address first and keep the old environment until the busiest period has passed."
+      },
+      {
+        "label": "A large database change",
+        "guidance": "Split it into several releases. Neither method will protect you from a change the old version cannot read."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is blue-green safer than rolling?",
+        "answer": "It makes going back quicker, but everyone meets a fault at the same moment. Which is safer depends on how fast you notice a problem and on whether your data still suits the old version."
+      },
+      {
+        "question": "How is a canary release different?",
+        "answer": "A canary sends a small, chosen share of visitors to the new version and waits while you compare results. A rolling release also starts small, but it normally keeps going unless a check fails."
+      },
+      {
+        "question": "Do we need Kubernetes for this?",
+        "answer": "No. Many managed hosts prepare a new version and move traffic to it for you. Read how your host does it, and check whether both versions can run at the same time."
+      }
+    ],
+    "relatedPathSlugs": [
+      "devops-web-developers",
+      "full-stack-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "devops-engineer",
+      "site-reliability-engineer",
+      "full-stack-developer"
+    ],
+    "relatedWaySlugs": [
+      "devops-lifecycle"
+    ],
+    "relatedTechnologySlugs": [
+      "kubernetes",
+      "docker",
+      "postgresql"
+    ],
+    "resourceIds": [
+      "postgresql-tutorial"
+    ],
+    "references": [
+      {
+        "name": "Kubernetes: Deployments",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+        "type": "official"
+      },
+      {
+        "name": "Kubernetes: readiness probes",
+        "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+        "type": "official"
+      },
+      {
+        "name": "AWS: blue/green deployments, schema changes",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/best-practices-for-managing-data-synchronization-and-schema-changes.html",
+        "type": "official"
+      },
+      {
+        "name": "Martin Fowler: blue-green deployment",
+        "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html",
+        "type": "community"
+      },
+      {
+        "name": "Parallel change",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html",
+        "type": "community"
+      }
+    ],
+    "cta": {
+      "title": "See the whole delivery system",
+      "text": "Releases are one part. The DevOps path covers builds, checks, containers and watching what happens afterwards.",
+      "href": "/learning-paths/devops-web-developers",
+      "label": "Open the DevOps path"
     }
   }
 ]

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { labSchema } from "@/features/learning-labs/schema";
 import { exampleSchema } from "@/features/technologies/schema";
 
 const personSchema = z.object({
@@ -15,6 +16,8 @@ const sectionSchema = z.object({
   note: z.string().min(30).optional(),
   /** Same rule as technology pages: say whether someone ran it, and what they saw. */
   example: exampleSchema.optional(),
+  /** One hands-on part for this section. Keep the explanation in the text, so the page still works without it. */
+  lab: labSchema.optional(),
 });
 
 const decisionItemSchema = z.object({

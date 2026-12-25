@@ -139,6 +139,37 @@ try {
     assert.equal(await player.getByRole("button", { name: "Start game", exact: true }).isHidden(), true);
   }, { width: 1440, height: 900 });
 
+  // The search index loads on demand, so people can press Enter before it arrives.
+  for (const [name, act, expected] of [
+    ["opens", async () => {}, "/tools/contrast-checker"],
+    ["edited", (page) => page.getByRole("searchbox", { name: "Search Darma" }).fill("css grid"), "/tools"],
+    ["closed", (page) => page.keyboard.press("Escape"), "/tools"],
+    ["failed", async () => {}, "/tools"],
+  ]) {
+    await check(`SEARCH-EARLY-ENTER-${name}`, "/tools", async (page, screenshot) => {
+      let release;
+      const held = new Promise((done) => { release = done; });
+      await page.route("**/api/search/index", async (route) => {
+        await held;
+        await (name === "failed" ? route.abort() : route.continue());
+      });
+      await page.getByRole("button", { name: "Open Darma command palette" }).press("Enter");
+      const search = page.getByRole("searchbox", { name: "Search Darma" });
+      await search.fill("contrast checker");
+      await search.press("Enter");
+      await page.getByText("The top result will open when it is ready.").waitFor();
+      if (name === "opens") await screenshot("waiting");
+      await act(page);
+      const settled = page.waitForEvent(name === "failed" ? "requestfailed" : "requestfinished", (request) => request.url().endsWith("/api/search/index"));
+      release();
+      await settled;
+      if (name === "opens") await page.waitForURL(`**${expected}`);
+      else await page.waitForTimeout(1000);
+      assert.equal(new URL(page.url()).pathname, expected);
+      if (name === "failed") await page.getByRole("button", { name: "Try again" }).waitFor();
+    }, { width: 1440, height: 900 });
+  }
+
   await check("QA-009", "/tools/spacebar-counter", async (page, screenshot) => {
     const arena = page.getByRole("application", { name: "Spacebar counter arena" });
     const manual = page.getByRole("button", { name: /manual|untimed/i }).first();

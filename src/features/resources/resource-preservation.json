@@ -1,0 +1,1191 @@
+[
+  {
+    "resourceId": "angular-io",
+    "originalUrl": "https://angular.io/guide/cheatsheet",
+    "sourceStatus": "replaced",
+    "decision": "successor",
+    "observation": "The page belongs to a replaced version. Not rechecked on 2026-12-25 because the request timed out.",
+    "archiveCapture": "2024-04-17",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "angular-official-docs",
+        "coverage": "same-project",
+        "note": "Documentation for current Angular versions."
+      }
+    ]
+  },
+  {
+    "resourceId": "animatopy-com",
+    "originalUrl": "https://animatopy.com",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "The domain exists but has no address record.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://sarthology.github.io/Animatopy",
+    "note": "Moved to the project page named in the author's repository.",
+    "upstream": {
+      "repository": "https://github.com/sarthology/Animatopy",
+      "revision": "60906a2ba2e8a6a6cd7d2d5d44558de3a044bcbd",
+      "license": "MIT",
+      "copyright": "2019 Animatopy",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "bouncejs-com",
+    "originalUrl": "https://bouncejs.com",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 200, but redirects in the browser to a parked page.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/tictail/bounce.js",
+    "note": "The website domain is now parked. The source is still in the original repository.",
+    "upstream": {
+      "repository": "https://github.com/tictail/bounce.js",
+      "revision": "a765dd6e48a4ecaa2f8d7716347182585e418096",
+      "license": "MIT",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "cdn-rawgit-com",
+    "originalUrl": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404 after redirecting to jsDelivr.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://mimic.etreacy.me",
+    "note": "RawGit has shut down. This is the author's own demo. The repository states no licence, so link to it and do not copy it.",
+    "upstream": {
+      "repository": "https://github.com/erictreacy/Mimic.css",
+      "revision": "039c4b660fa16b4b4ad4040c4edd3ec0d6668c35",
+      "redistribution": "not-granted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "css-circlegen-netlify-app",
+    "originalUrl": "https://css-circlegen.netlify.app",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "border-radius-generator",
+        "label": "CSS Border Radius Generator",
+        "coverage": "partial",
+        "note": "Set equal width and height, then a 50% radius."
+      }
+    ]
+  },
+  {
+    "resourceId": "css-triangle-com",
+    "originalUrl": "https://css-triangle.com",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "clip-path-generator",
+        "label": "CSS Clip Path Generator",
+        "coverage": "equivalent",
+        "note": "Has a triangle preset with draggable points."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssbgpatterns-com",
+    "originalUrl": "https://cssbgpatterns.com",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-26",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssfiltergenerator-com",
+    "originalUrl": "https://cssfiltergenerator.com",
+    "sourceStatus": "unreachable",
+    "decision": "alternative",
+    "observation": "The domain's name servers fail to answer (SERVFAIL).",
+    "archiveCapture": "2025-09-17",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-14",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssflexboxbuilder-com",
+    "originalUrl": "https://cssflexboxbuilder.com",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "flexbox-generator",
+        "label": "CSS Flexbox Generator",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssfontstack-com",
+    "originalUrl": "https://www.cssfontstack.com",
+    "sourceStatus": "unreachable",
+    "decision": "partial-alternative",
+    "observation": "Its hosting record no longer resolves. It worked on 2026-10-21, so this may be temporary.",
+    "archiveCapture": "2026-10-21",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "external",
+        "url": "https://modernfontstacks.com",
+        "label": "Modern Font Stacks",
+        "coverage": "partial",
+        "note": "Gives font stacks to copy, but not the usage figures CSS Font Stack listed."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssgrid-area-generator-netlify-app",
+    "originalUrl": "https://cssgrid-area-generator.netlify.app",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "css-grid-generator",
+        "label": "CSS Grid Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "grid-layoutit-com",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssmenumaker-com",
+    "originalUrl": "https://cssmenumaker.com",
+    "sourceStatus": "parked",
+    "decision": "alternative",
+    "observation": "Redirects to a domain-for-sale page.",
+    "archiveCapture": "2020-12-31",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-18",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssmeshgradient-com",
+    "originalUrl": "https://cssmeshgradient.com",
+    "sourceStatus": "no-dns",
+    "decision": "partial-alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "animated-background-generator",
+        "label": "Animated Background Generator",
+        "coverage": "partial",
+        "note": "Includes mesh-style gradients, but not free placement of every colour point."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssnoise-com",
+    "originalUrl": "https://cssnoise.com",
+    "sourceStatus": "parked",
+    "decision": "partial-alternative",
+    "observation": "Returns 200, but redirects in the browser to a domain-for-sale page.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "glassmorphism-generator",
+        "label": "Glassmorphism Generator",
+        "coverage": "partial",
+        "note": "Can add a dot-pattern texture to a glass panel, not true noise."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-12",
+    "originalUrl": "https://www.cssportal.com/css-transition-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cubic-bezier-com",
+        "coverage": "partial",
+        "note": "Covers easing curves, not the full transition rule."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-15",
+    "originalUrl": "https://www.cssportal.com/css-text-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssgenerator-org",
+        "coverage": "partial",
+        "note": "Text shadow only."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-16",
+    "originalUrl": "https://www.cssportal.com/css-layout-generator",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://www.cssportal.com/layout-generator",
+    "note": "Same publisher and tool, at the address listed in the site's own sitemap.",
+    "alternatives": []
+  },
+  {
+    "resourceId": "cssportal-com-20",
+    "originalUrl": "https://www.cssportal.com/css-shape-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "clip-path-generator",
+        "label": "CSS Clip Path Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-13",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-21",
+    "originalUrl": "https://www.cssportal.com/css-wave-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "getwaves-io",
+        "coverage": "equivalent",
+        "note": "Exports SVG."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-23",
+    "originalUrl": "https://www.cssportal.com/css-neumorphism-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "neumorphic-css-generator",
+        "label": "Neumorphic CSS Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "neumorphism-io",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-24",
+    "originalUrl": "https://www.cssportal.com/css-arrow-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "clip-path-generator",
+        "label": "CSS Clip Path Generator",
+        "coverage": "equivalent",
+        "note": "Has arrow presets in four directions."
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssarrowplease-com",
+        "coverage": "equivalent",
+        "note": "For boxes with an arrow on one edge."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-25",
+    "originalUrl": "https://www.cssportal.com/css-blob-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "border-radius-generator",
+        "label": "CSS Border Radius Generator",
+        "coverage": "equivalent",
+        "note": "Has a blob mode."
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "blobmaker-app",
+        "coverage": "equivalent",
+        "note": "Exports SVG."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-27",
+    "originalUrl": "https://www.cssportal.com/css-noise-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "glassmorphism-generator",
+        "label": "Glassmorphism Generator",
+        "coverage": "partial",
+        "note": "Can add a dot-pattern texture to a glass panel, not true noise."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-28",
+    "originalUrl": "https://www.cssportal.com/css-circle-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "border-radius-generator",
+        "label": "CSS Border Radius Generator",
+        "coverage": "partial",
+        "note": "Set equal width and height, then a 50% radius."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-29",
+    "originalUrl": "https://www.cssportal.com/css-polygon-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "clip-path-generator",
+        "label": "CSS Clip Path Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "css-generators-com",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-30",
+    "originalUrl": "https://www.cssportal.com/css-keyframe-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-2",
+        "coverage": "equivalent",
+        "note": "The same publisher's keyframe generator."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-33",
+    "originalUrl": "https://www.cssportal.com/css-spinners-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "css-loaders",
+        "label": "CSS Loaders",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-32",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-34",
+    "originalUrl": "https://www.cssportal.com/css-mesh-gradient-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "animated-background-generator",
+        "label": "Animated Background Generator",
+        "coverage": "partial",
+        "note": "Includes mesh-style gradients, but not free placement of every colour point."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-35",
+    "originalUrl": "https://www.cssportal.com/css-divider-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "shapedivider-app",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "wweb-dev",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-37",
+    "originalUrl": "https://www.cssportal.com/css-fancy-text-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-31",
+        "coverage": "partial",
+        "note": "Gradient text only."
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssgenerator-org",
+        "coverage": "partial",
+        "note": "Text shadow only."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-38",
+    "originalUrl": "https://www.cssportal.com/css-wave-animation-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "css-generators-com-2",
+        "coverage": "partial",
+        "note": "Makes wavy shapes. You add the movement yourself."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-39",
+    "originalUrl": "https://www.cssportal.com/css-glass-effect-generator",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "glassmorphism-generator",
+        "label": "Glassmorphism Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-22",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-5",
+    "originalUrl": "https://www.cssportal.com/fancy-text-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-31",
+        "coverage": "partial",
+        "note": "Gradient text only."
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "cssgenerator-org",
+        "coverage": "partial",
+        "note": "Text shadow only."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-8",
+    "originalUrl": "https://www.cssportal.com/css-border-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "border-radius-generator",
+        "label": "CSS Border Radius Generator",
+        "coverage": "partial",
+        "note": "Covers corners, not border style or width."
+      }
+    ]
+  },
+  {
+    "resourceId": "cssportal-com-9",
+    "originalUrl": "https://www.cssportal.com/css-box-generator",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "box-shadows-generator",
+        "label": "CSS Box Shadow Generator",
+        "coverage": "partial",
+        "note": "Covers shadows, not borders or padding."
+      }
+    ]
+  },
+  {
+    "resourceId": "daveceddia-com",
+    "originalUrl": "https://daveceddia.com/react-cheat-sheet",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "react-official-learn",
+        "coverage": "partial",
+        "note": "The official React course, not a one-page summary."
+      }
+    ]
+  },
+  {
+    "resourceId": "flexbox-dev",
+    "originalUrl": "https://flexbox.dev",
+    "sourceStatus": "unreachable",
+    "decision": "alternative",
+    "observation": "The domain's name servers fail to answer (SERVFAIL).",
+    "archiveCapture": "2021-02-21",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "flexbox-generator",
+        "label": "CSS Flexbox Generator",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-10",
+    "originalUrl": "https://github.com/jmchurch/CSSynth",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "jeremyckahn-github-io",
+        "coverage": "partial",
+        "note": "A visual tool for building CSS animations."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-11",
+    "originalUrl": "https://github.com/waitanimate/waitanimate",
+    "sourceStatus": "not-found",
+    "decision": "successor",
+    "observation": "Returns 404.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "waitanimate-wstone-uk",
+        "coverage": "same-project",
+        "note": "The tool's own website."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-16",
+    "originalUrl": "https://github.com/cameronsamuels/gfx",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "css-transform-generator",
+        "label": "CSS Transform Generator",
+        "coverage": "partial",
+        "note": "Covers 3D transforms, not scripted animation."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-20",
+    "originalUrl": "https://github.com/robin-dela/hoverboard",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "github-com-17",
+        "coverage": "equivalent",
+        "note": "WebGL image hover effects by the same developer."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-22",
+    "originalUrl": "https://github.com/graycart/hoverify",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "ianlunn-github-io",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-23",
+    "originalUrl": "https://github.com/tachyons-css/tachyons-animate",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/anater/tachyons-animate",
+    "note": "The listed owner was wrong or has gone. This is the project of the same name and purpose.",
+    "upstream": {
+      "repository": "https://github.com/anater/tachyons-animate",
+      "revision": "b58f119dd7f5a5f77359679c340a74068401cf25",
+      "license": "ISC",
+      "copyright": "2017 Andrew Nater",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "github-com-26",
+    "originalUrl": "https://github.com/robin-dela/hover-animation",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "github-com-17",
+        "coverage": "partial",
+        "note": "Image hover effects by the same developer."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-27",
+    "originalUrl": "https://github.com/lmgonzalves/twist",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "animejs-com",
+        "coverage": "partial",
+        "note": "A general JavaScript animation library."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-29",
+    "originalUrl": "https://github.com/e-oj/Tsunami",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "animejs-com",
+        "coverage": "partial",
+        "note": "A general JavaScript animation library."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-4",
+    "originalUrl": "https://github.com/GeekLaunch/animatelo",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/gibbok/animatelo",
+    "note": "The listed owner was wrong or has gone. This is the project of the same name and purpose.",
+    "upstream": {
+      "repository": "https://github.com/gibbok/animatelo",
+      "revision": "2d5be1772838de275072be444180c572e1722aac",
+      "license": "MIT",
+      "copyright": "2016 Simone Poggiali",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "github-com-5",
+    "originalUrl": "https://github.com/madebywild/shift.css",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "animate-style",
+        "coverage": "partial",
+        "note": "Also a CSS animation library, with a different set of effects."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-6",
+    "originalUrl": "https://github.com/colingrady/saffron",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "animate-style",
+        "coverage": "partial",
+        "note": "Also a CSS animation library, with a different set of effects."
+      }
+    ]
+  },
+  {
+    "resourceId": "github-com-9",
+    "originalUrl": "https://github.com/jeremyckahn/rocket",
+    "sourceStatus": "not-found",
+    "decision": "partial-alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "github-com-19",
+        "coverage": "partial",
+        "note": "A JavaScript animation engine by the same developer."
+      }
+    ]
+  },
+  {
+    "resourceId": "greensock-com",
+    "originalUrl": "https://greensock.com/tweenmax",
+    "sourceStatus": "replaced",
+    "decision": "successor",
+    "observation": "Redirects to a 404 page on gsap.com.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "gsap-com",
+        "coverage": "same-project",
+        "note": "GSAP 3 combined TweenMax and TweenLite into one library."
+      }
+    ]
+  },
+  {
+    "resourceId": "greensock-com-2",
+    "originalUrl": "https://greensock.com/tweenlite",
+    "sourceStatus": "replaced",
+    "decision": "successor",
+    "observation": "Redirects to gsap.com, where the page is missing.",
+    "archiveCapture": "2024-09-13",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "gsap-com",
+        "coverage": "same-project",
+        "note": "GSAP 3 combined TweenMax and TweenLite into one library."
+      }
+    ]
+  },
+  {
+    "resourceId": "layoutit-com",
+    "originalUrl": "https://www.layoutit.com/grid",
+    "sourceStatus": "moved",
+    "decision": "successor",
+    "observation": "Returns 404 after redirecting to layoutit.com.",
+    "archiveCapture": "2024-10-02",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "grid-layoutit-com",
+        "coverage": "same-project",
+        "note": "The same tool at its new address."
+      }
+    ]
+  },
+  {
+    "resourceId": "n3r4zzurr0-github-io",
+    "originalUrl": "https://n3r4zzurr0.github.io/Three-Dots",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://nzbin.github.io/three-dots",
+    "note": "The listed owner was wrong or has gone. This is the project of the same name and purpose.",
+    "upstream": {
+      "repository": "https://github.com/nzbin/three-dots",
+      "revision": "d6d6f51af17e015ecadf21f76ce4af081a44b3de",
+      "license": "MIT",
+      "copyright": "2018 Zongbin",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "palettable-io",
+    "originalUrl": "https://www.palettable.io",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "Its hosting record no longer resolves.",
+    "archiveCapture": "2024-07-28",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "darma-tool",
+        "toolId": "color-palette-generator",
+        "label": "Color Palette Generator",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "colormind-io",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "scrollbar-generator-netlify-app",
+    "originalUrl": "https://scrollbar-generator.netlify.app",
+    "sourceStatus": "not-found",
+    "decision": "alternative",
+    "observation": "Returns 404.",
+    "archiveCapture": "2023-12-08",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-19",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "shakrmedia-github-io",
+    "originalUrl": "https://shakrmedia.github.io/tuesday",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "2026-11-21",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/haegyung/tuesday",
+    "note": "The company page and repository have gone. This copy keeps the original licence and copyright notice, and has not changed since 2015.",
+    "upstream": {
+      "repository": "https://github.com/haegyung/tuesday",
+      "revision": "4e6f739ede8caffc7b236fae1717645b2deace56",
+      "license": "MIT",
+      "copyright": "2015 Shakr Media Co., Ltd.",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "snapsvg-io",
+    "originalUrl": "https://snapsvg.io",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "The HTTPS certificate is for another host. The page loads only over HTTP.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/adobe-webplatform/Snap.svg",
+    "note": "The website has no valid HTTPS certificate, so this points to the publisher's repository.",
+    "upstream": {
+      "repository": "https://github.com/adobe-webplatform/Snap.svg",
+      "revision": "c8e483c9694517e24b282f8f59f985629f4994ce",
+      "license": "Apache-2.0",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "tenon-io",
+    "originalUrl": "https://tenon.io",
+    "sourceStatus": "retired",
+    "decision": "alternative",
+    "observation": "Redirects to the publisher's retirement notice.",
+    "archiveCapture": "2023-07-16",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "deque-com",
+        "coverage": "equivalent"
+      },
+      {
+        "kind": "catalog",
+        "resourceId": "accessibilityinsights-io",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "tholman-com",
+    "originalUrl": "https://tholman.com/obnoxious.css",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "Returns 404.",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://tholman.com/obnoxious",
+    "note": "The demo is on the same site at a different address, given in the author's repository.",
+    "upstream": {
+      "repository": "https://github.com/tholman/obnoxious.css",
+      "revision": "efccba04b49c092412048bf19e5d0f6db5955d6b",
+      "license": "MIT",
+      "copyright": "2017 Tim Holman",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "txtgradient-com",
+    "originalUrl": "https://txtgradient.com",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "none-found",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "cssportal-com-31",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "varvy-com",
+    "originalUrl": "https://varvy.com",
+    "sourceStatus": "no-dns",
+    "decision": "partial-alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "developers-google-com-2",
+        "coverage": "partial",
+        "note": "Covers speed, basic SEO and mobile checks."
+      }
+    ]
+  },
+  {
+    "resourceId": "vivify-mk",
+    "originalUrl": "https://vivify.mk",
+    "sourceStatus": "moved",
+    "decision": "restored",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "restoredUrl": "https://github.com/Martz90/vivify",
+    "note": "The website has gone. The source is still in the author's repository.",
+    "upstream": {
+      "repository": "https://github.com/Martz90/vivify",
+      "revision": "a919e54b1fc542ddf3b7dc55667df4c92d7bef05",
+      "license": "MIT",
+      "copyright": "2017 Martin Knize",
+      "redistribution": "permitted"
+    },
+    "alternatives": []
+  },
+  {
+    "resourceId": "vov-cssanimation-io",
+    "originalUrl": "https://vov.cssanimation.io",
+    "sourceStatus": "no-dns",
+    "decision": "alternative",
+    "observation": "The domain does not exist (NXDOMAIN from an independent DNS service).",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "animate-style",
+        "coverage": "equivalent"
+      }
+    ]
+  },
+  {
+    "resourceId": "vuejs-org",
+    "originalUrl": "https://vuejs.org/v2/guide/index.html",
+    "sourceStatus": "replaced",
+    "decision": "successor",
+    "observation": "The page covers Vue 2, which is no longer supported. Not rechecked on 2026-12-25 because the request timed out.",
+    "archiveCapture": "not-checked",
+    "checkedAt": "2026-12-25T00:00:00.000Z",
+    "alternatives": [
+      {
+        "kind": "catalog",
+        "resourceId": "vue-official-guide",
+        "coverage": "same-project",
+        "note": "Documentation for the current Vue version."
+      }
+    ]
+  }
+]

@@ -18,14 +18,14 @@
   "Duplicate": 2,
   "Excellent": 189,
   "Good but needs enrichment": 33,
-  "Incomplete": 279,
-  "Outdated": 64,
-  "Thin content": 28
+  "Incomplete": 285,
+  "Outdated": 57,
+  "Thin content": 29
  },
  "priorities": {
   "P1": 44,
-  "P2": 301,
-  "none": 250
+  "P2": 308,
+  "none": 243
  },
  "byType": {
   "technology": {
@@ -67,9 +67,9 @@
   "resource": {
    "Excellent": 38,
    "Good but needs enrichment": 1,
-   "Incomplete": 269,
-   "Outdated": 64,
-   "Thin content": 28
+   "Incomplete": 275,
+   "Outdated": 57,
+   "Thin content": 29
   }
  },
  "entries": [
@@ -3276,13 +3276,13 @@
    "id": "github-com-4",
    "name": "Animatelo",
    "category": "Animation & Effects",
-   "url": "https://github.com/GeekLaunch/animatelo",
-   "words": 7,
+   "url": "https://github.com/gibbok/animatelo",
+   "words": 13,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -3328,13 +3328,13 @@
    "id": "animatopy-com",
    "name": "Animatopy",
    "category": "Animation & Effects",
-   "url": "https://animatopy.com",
-   "words": 7,
+   "url": "https://sarthology.github.io/Animatopy",
+   "words": 13,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Domain no longer resolves (two checks on 2026-12-24)."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -3536,13 +3536,13 @@
    "id": "bouncejs-com",
    "name": "Bounce.js",
    "category": "Animation & Effects",
-   "url": "https://bouncejs.com",
+   "url": "https://github.com/tictail/bounce.js",
    "words": 11,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-25",
    "classification": "Incomplete",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -4215,10 +4215,10 @@
    "url": "https://cssnoise.com",
    "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-25",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. Returns 200, but redirects in the browser to a domain-for-sale page."
   },
   {
    "type": "resource",
@@ -4446,13 +4446,13 @@
    "id": "cssportal-com-16",
    "name": "CSS Portal Layout Generator",
    "category": "Layout & CSS Generators",
-   "url": "https://www.cssportal.com/css-layout-generator",
-   "words": 29,
+   "url": "https://www.cssportal.com/layout-generator",
+   "words": 15,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: price, publisher, level"
   },
   {
    "type": "resource",
@@ -4592,10 +4592,10 @@
    "url": "https://www.cssportal.com/css-spinners-generator",
    "words": 11,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-25",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. Returns 404."
   },
   {
    "type": "resource",
@@ -6019,13 +6019,13 @@
    "id": "cdn-rawgit-com",
    "name": "Mimic CSS",
    "category": "Animation & Effects",
-   "url": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html",
-   "words": 8,
+   "url": "https://mimic.etreacy.me",
+   "words": 11,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Thin content",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: price, publisher, level"
   },
   {
    "type": "resource",
@@ -6201,13 +6201,13 @@
    "id": "tholman-com",
    "name": "Obnoxious.css",
    "category": "Animation & Effects",
-   "url": "https://tholman.com/obnoxious.css",
-   "words": 10,
+   "url": "https://tholman.com/obnoxious",
+   "words": 24,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -6994,10 +6994,10 @@
    "id": "snapsvg-io",
    "name": "Snap.svg",
    "category": "Animation & Effects",
-   "url": "https://snapsvg.io",
+   "url": "https://github.com/adobe-webplatform/Snap.svg",
    "words": 9,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-25",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -7163,13 +7163,13 @@
    "id": "github-com-23",
    "name": "Tachyons Animate",
    "category": "Animation & Effects",
-   "url": "https://github.com/tachyons-css/tachyons-animate",
-   "words": 8,
+   "url": "https://github.com/anater/tachyons-animate",
+   "words": 17,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -7228,13 +7228,13 @@
    "id": "n3r4zzurr0-github-io",
    "name": "Three Dots",
    "category": "Animation & Effects",
-   "url": "https://n3r4zzurr0.github.io/Three-Dots",
-   "words": 9,
+   "url": "https://nzbin.github.io/three-dots",
+   "words": 10,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -7319,13 +7319,13 @@
    "id": "shakrmedia-github-io",
    "name": "Tuesday",
    "category": "Animation & Effects",
-   "url": "https://shakrmedia.github.io/tuesday",
-   "words": 10,
+   "url": "https://github.com/haegyung/tuesday",
+   "words": 11,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Returned 404 on two separate checks on 2026-12-24."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",
@@ -7553,13 +7553,13 @@
    "id": "vivify-mk",
    "name": "Vivify",
    "category": "Animation & Effects",
-   "url": "https://vivify.mk",
-   "words": 10,
+   "url": "https://github.com/Martz90/vivify",
+   "words": 11,
    "references": 1,
-   "reviewed": "2026-12-24",
-   "classification": "Outdated",
-   "priority": "none",
-   "reason": "Hidden from visitors. Domain no longer resolves (two checks on 2026-12-24)."
+   "reviewed": "2026-12-25",
+   "classification": "Incomplete",
+   "priority": "P2",
+   "reason": "Never reviewed; not known: publisher, level"
   },
   {
    "type": "resource",

@@ -804,9 +804,9 @@
     "id": "github-com-4",
     "slug": "github-com-4",
     "name": "Animatelo",
-    "url": "https://github.com/GeekLaunch/animatelo",
+    "url": "https://github.com/gibbok/animatelo",
     "domain": "github.com",
-    "summary": "A JavaScript animation library inspired by Animate.css.",
+    "summary": "Animate.css effects rebuilt for the browser Web Animations API, for use from JavaScript.",
     "categories": [
       "Animation & Effects"
     ],
@@ -816,23 +816,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://github.com/logo.png",
-      "faviconUrl": "https://github.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://github.com/GeekLaunch/animatelo"
+        "https://github.com/gibbok/animatelo"
       ]
     }
   },
@@ -946,9 +944,9 @@
     "id": "animatopy-com",
     "slug": "animatopy-com",
     "name": "Animatopy",
-    "url": "https://animatopy.com",
-    "domain": "animatopy.com",
-    "summary": "Simplifies adding animations with ready-to-use code snippets.",
+    "url": "https://sarthology.github.io/Animatopy",
+    "domain": "sarthology.github.io",
+    "summary": "Copy ready-made CSS animation snippets, based on Animate.css, without adding the whole library.",
     "categories": [
       "Animation & Effects"
     ],
@@ -958,23 +956,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://animatopy.com/logo.png",
-      "faviconUrl": "https://animatopy.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved to the project page named in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://animatopy.com/"
+        "https://sarthology.github.io/Animatopy/"
       ]
     }
   },
@@ -1510,9 +1506,9 @@
     "id": "bouncejs-com",
     "slug": "bouncejs-com",
     "name": "Bounce.js",
-    "url": "https://bouncejs.com",
-    "domain": "bouncejs.com",
-    "summary": "A tool and JS library for creating bouncy CSS3 keyframe animations.",
+    "url": "https://github.com/tictail/bounce.js",
+    "domain": "github.com",
+    "summary": "A tool and JavaScript library for making bouncy CSS keyframe animations.",
     "categories": [
       "Animation & Effects"
     ],
@@ -1522,22 +1518,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://bouncejs.com/logo.png",
-      "faviconUrl": "https://bouncejs.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website domain is now parked. The source is still in the original repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "http://bouncejs.com/"
+        "https://github.com/tictail/bounce.js"
       ]
     }
   },
@@ -3407,8 +3402,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 200, but redirects in the browser to a domain-for-sale page."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4042,9 +4038,9 @@
     "id": "cssportal-com-16",
     "slug": "cssportal-com-16",
     "name": "CSS Portal Layout Generator",
-    "url": "https://www.cssportal.com/css-layout-generator",
+    "url": "https://www.cssportal.com/layout-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Layout Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Build a page layout with semantic HTML and CSS, preview it, then download the code.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4059,19 +4055,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://www.cssportal.com/logo.png",
-      "faviconUrl": "https://www.cssportal.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Same publisher and tool, at the address listed in the site's own sitemap."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-layout-generator/"
+        "https://www.cssportal.com/layout-generator/"
       ]
     }
   },
@@ -4466,8 +4460,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 404."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -8293,36 +8288,34 @@
     "id": "cdn-rawgit-com",
     "slug": "cdn-rawgit-com",
     "name": "Mimic CSS",
-    "url": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html",
-    "domain": "cdn.rawgit.com",
-    "summary": "A CSS animations library with basic transition effects.",
+    "url": "https://mimic.etreacy.me",
+    "domain": "mimic.etreacy.me",
+    "summary": "A CSS animation library with a live demo of each effect.",
     "categories": [
       "Animation & Effects"
     ],
     "tags": [
-      "documentation",
+      "tool",
       "Animation and Effects",
       "CSS"
     ],
-    "resourceType": "documentation",
+    "resourceType": "tool",
     "levels": [],
     "pricing": "unknown",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/logo.png",
-      "faviconUrl": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "RawGit has shut down. This is the author's own demo. The repository states no licence, so link to it and do not copy it."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html"
+        "https://mimic.etreacy.me"
       ]
     }
   },
@@ -8785,9 +8778,9 @@
     "id": "tholman-com",
     "slug": "tholman-com",
     "name": "Obnoxious.css",
-    "url": "https://tholman.com/obnoxious.css",
+    "url": "https://tholman.com/obnoxious",
     "domain": "tholman.com",
-    "summary": "A CSS library with quirky animations like shake and twist.",
+    "summary": "A deliberately over-the-top set of CSS animations such as shake and twist. Strong motion can make some people ill, so use it with care.",
     "categories": [
       "Animation & Effects"
     ],
@@ -8798,23 +8791,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://tholman.com/logo.png",
-      "faviconUrl": "https://tholman.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The demo is on the same site at a different address, given in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://tholman.com/obnoxious.css/"
+        "https://tholman.com/obnoxious"
       ]
     }
   },
@@ -10794,9 +10785,9 @@
     "id": "snapsvg-io",
     "slug": "snapsvg-io",
     "name": "Snap.svg",
-    "url": "https://snapsvg.io",
-    "domain": "snapsvg.io",
-    "summary": "A JavaScript library for animating and manipulating SVG content.",
+    "url": "https://github.com/adobe-webplatform/Snap.svg",
+    "domain": "github.com",
+    "summary": "A JavaScript library for creating and animating SVG graphics.",
     "categories": [
       "Animation & Effects"
     ],
@@ -10807,22 +10798,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://snapsvg.io/logo.png",
-      "faviconUrl": "https://snapsvg.io/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has no valid HTTPS certificate, so this points to the publisher's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "http://snapsvg.io/"
+        "https://github.com/adobe-webplatform/Snap.svg"
       ]
     }
   },
@@ -11251,9 +11241,9 @@
     "id": "github-com-23",
     "slug": "github-com-23",
     "name": "Tachyons Animate",
-    "url": "https://github.com/tachyons-css/tachyons-animate",
+    "url": "https://github.com/anater/tachyons-animate",
     "domain": "github.com",
-    "summary": "A CSS animation extension for the Tachyons framework.",
+    "summary": "Single-purpose CSS classes that control animation timing, direction and repeats. It has no keyframes of its own.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11263,23 +11253,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://github.com/logo.png",
-      "faviconUrl": "https://github.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://github.com/tachyons-css/tachyons-animate"
+        "https://github.com/anater/tachyons-animate"
       ]
     }
   },
@@ -11393,9 +11381,9 @@
     "id": "n3r4zzurr0-github-io",
     "slug": "n3r4zzurr0-github-io",
     "name": "Three Dots",
-    "url": "https://n3r4zzurr0.github.io/Three-Dots",
-    "domain": "n3r4zzurr0.github.io",
-    "summary": "A small set of CSS animations for loading indicators.",
+    "url": "https://nzbin.github.io/three-dots",
+    "domain": "nzbin.github.io",
+    "summary": "CSS loading animations, each made with a single HTML element.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11405,23 +11393,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://n3r4zzurr0.github.io/Three-Dots/logo.png",
-      "faviconUrl": "https://n3r4zzurr0.github.io/Three-Dots/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://n3r4zzurr0.github.io/Three-Dots/"
+        "https://nzbin.github.io/three-dots/"
       ]
     }
   },
@@ -11640,9 +11626,9 @@
     "id": "shakrmedia-github-io",
     "slug": "shakrmedia-github-io",
     "name": "Tuesday",
-    "url": "https://shakrmedia.github.io/tuesday",
-    "domain": "shakrmedia.github.io",
-    "summary": "A CSS animation library for smooth entrance and exit effects.",
+    "url": "https://github.com/haegyung/tuesday",
+    "domain": "github.com",
+    "summary": "A small CSS animation library with restrained entrance and exit effects.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11652,23 +11638,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://shakrmedia.github.io/tuesday/logo.png",
-      "faviconUrl": "https://shakrmedia.github.io/tuesday/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Returned 404 on two separate checks on 2026-12-24."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The company page and repository have gone. This copy keeps the original licence and copyright notice, and has not changed since 2015."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://shakrmedia.github.io/tuesday/"
+        "https://github.com/haegyung/tuesday"
       ]
     }
   },
@@ -12247,9 +12231,9 @@
     "id": "vivify-mk",
     "slug": "vivify-mk",
     "name": "Vivify",
-    "url": "https://vivify.mk",
-    "domain": "vivify.mk",
-    "summary": "A CSS animation library with a variety of entrance effects.",
+    "url": "https://github.com/Martz90/vivify",
+    "domain": "github.com",
+    "summary": "A free CSS animation library with entrance, exit and attention effects.",
     "categories": [
       "Animation & Effects"
     ],
@@ -12259,23 +12243,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://vivify.mk/logo.png",
-      "faviconUrl": "https://vivify.mk/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
-      "status": "archived",
-      "lastChecked": "2026-12-24T00:00:00.000Z",
-      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has gone. The source is still in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://vivify.mk/"
+        "https://github.com/Martz90/vivify"
       ]
     }
   },

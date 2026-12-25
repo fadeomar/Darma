@@ -44,5 +44,6 @@ Change `lastReviewed` only when someone has checked the entry again. Never updat
 |---|---|
 | `npm run technologies:audit` | Duplicates, broken links between entries, dates, sources, sitemap, search and style |
 | `npm run atlas:quality` | All Atlas audits, including the one above |
+| `npm run resources:links` | Opens active catalogue links that are due a check, spots parked domains and saves the results, so the next run continues |
 | `npm run atlas:links` | Opens every catalogue link and every cited source. `--scope=resources` checks only the catalogue. `--user-agent=...` changes how it introduces itself |
 | `npm run atlas:inventory` | Rebuilds the inventory and warns about overdue reviews |

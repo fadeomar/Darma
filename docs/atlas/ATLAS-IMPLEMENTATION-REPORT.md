@@ -23,7 +23,7 @@ Date: 24 December 2026. Branch: `feat/atlas-content-expansion`, from `main` at 5
 
 ## Decisions to check in review
 
-1. **Archiving hides resources.** The 59 dead links failed two automated checks, by returning "not found" or having no working domain. The governance rules ask for human review, so please scan the archived list. To restore one, remove its `review` block in `resource-overrides.json` and run `npm run resources:build`. A visitor who saved an archived resource will no longer see it.
+1. **Archiving hides resources.** The 59 dead links failed two automated checks, by returning "not found" or having no working domain. The governance rules ask for human review, so please scan the archived list. To restore one, remove its `review` block in `resource-overrides.json` and run `npm run resources:build`. A visitor who saved an archived resource now sees it under "Saved, but no longer available", with alternatives. See [RESOURCE-RECOVERY.md](RESOURCE-RECOVERY.md).
 2. **New pages say "Sources checked".** No second person has reviewed them. The editorial policy page now explains this label.
 3. **Two shared components changed.** The section menu has stronger contrast, and the figures strip in page headers can be reached by keyboard. Tools and games use these too.
 

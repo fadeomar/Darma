@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { editorButton } from "./editorStyles";
 import { framePoints, rotationAngle, type MarkSurface, type PageBox } from "./pageMarks";
 
-export type ZoomSetting = { mode: "width" | "page" } | { mode: "custom"; scale: number };
+/** `factor` magnifies the fit, so pages of different sizes keep the same relative zoom. */
+export type ZoomSetting = { mode: "width" | "page"; factor?: number } | { mode: "custom"; scale: number };
 
 export type ViewSurface = MarkSurface & {
   /** Page size in PDF points as shown, and the CSS pixels drawn per point. */
@@ -20,12 +21,14 @@ const PADDING = 20;
 
 /** A scrollable PDF page. Children are laid over the page in the same box. */
 export function PageView({
-  document, pageNumber, rotation, zoom, label, onSurface, onBackgroundClick, children,
+  document, pageNumber, rotation, zoom, holdFit = false, label, onSurface, onBackgroundClick, children,
 }: {
   document: PDFDocumentProxy;
   pageNumber: number;
   rotation: number;
   zoom: ZoomSetting;
+  /** Keeps the fitted zoom while a sheet or keyboard covers part of the view. */
+  holdFit?: boolean;
   label: string;
   onSurface?: (surface: ViewSurface | null) => void;
   onBackgroundClick?: () => void;
@@ -34,6 +37,7 @@ export function PageView({
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const hold = useRef(holdFit);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failed, setFailed] = useState("");
   const [drawn, setDrawn] = useState("");
@@ -41,14 +45,18 @@ export function PageView({
   const key = `${pageNumber}/${rotation}/${attempt}`;
   const current = loaded?.key === key ? loaded : null;
 
+  useLayoutEffect(() => { hold.current = holdFit; });
+
   useEffect(() => {
     const element = stage.current;
     if (!element) return;
     // The border box ignores scrollbars, so fitting cannot feed back into itself.
-    const observer = new ResizeObserver(([entry]) => setSize({
-      width: Math.floor(entry.borderBoxSize[0].inlineSize),
-      height: Math.floor(entry.borderBoxSize[0].blockSize),
-    }));
+    const observer = new ResizeObserver(([entry]) => {
+      const width = Math.floor(entry.borderBoxSize[0].inlineSize);
+      const height = Math.floor(entry.borderBoxSize[0].blockSize);
+      const held = hold.current;
+      setSize((current) => held && current.width === width ? current : { width, height });
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
@@ -70,11 +78,23 @@ export function PageView({
     const points = framePoints(current.box, current.angle);
     const byWidth = Math.max(0.05, (size.width - PADDING * 2 - 16) / points.width);
     const byHeight = Math.max(0.05, (size.height - PADDING * 2) / points.height);
-    const scale = zoom.mode === "custom" ? zoom.scale : zoom.mode === "width" ? byWidth : Math.min(byWidth, byHeight);
+    const scale = zoom.mode === "custom" ? zoom.scale : (zoom.mode === "width" ? byWidth : Math.min(byWidth, byHeight)) * (zoom.factor ?? 1);
     surface = { angle: current.angle, box: current.box, aspect: points.width / points.height, ...points, scale };
   }
   const scale = surface?.scale ?? 0;
   const angle = surface?.angle ?? 0;
+
+  // Zooms around the middle of the view instead of the top-left corner.
+  const lastScale = useRef(0);
+  useLayoutEffect(() => {
+    const element = stage.current;
+    const previous = lastScale.current;
+    lastScale.current = scale;
+    if (!element || !previous || !scale || previous === scale) return;
+    const { scrollLeft, scrollTop, clientWidth, clientHeight } = element;
+    const ratio = scale / previous;
+    element.scrollTo((scrollLeft + clientWidth / 2) * ratio - clientWidth / 2, (scrollTop + clientHeight / 2) * ratio - clientHeight / 2);
+  }, [scale]);
 
   const report = useRef(onSurface);
   useEffect(() => { report.current = onSurface; });

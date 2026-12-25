@@ -1,18 +1,17 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { GlobalSearchProvider } from "@/features/search/components/GlobalSearchOverlay";
 import { RouteMotion } from "@/components/motion";
 import { isStandaloneToolRoute } from "./standaloneToolRoute";
 
 export default function SiteFrame({
-  children, header, footer, entities,
+  children, header, footer,
 }: {
   children: ReactNode;
   header: ReactNode;
   footer: ReactNode;
-  entities: ComponentProps<typeof GlobalSearchProvider>["entities"];
 }) {
   const pathname = usePathname();
 
@@ -22,7 +21,7 @@ export default function SiteFrame({
   }
 
   return (
-    <GlobalSearchProvider entities={entities}>
+    <GlobalSearchProvider>
       <a href="#main-content" className="darma-skip-link">Skip to main content</a>
       <div className="flex min-h-screen flex-col bg-[var(--color-app-bg)] text-[var(--color-text-primary)]">
         {header}

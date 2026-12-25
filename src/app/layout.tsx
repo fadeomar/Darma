@@ -4,11 +4,10 @@ import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import AnalyticsRouteTracker from "@/components/analytics/AnalyticsRouteTracker";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
-import SiteHeader from "@/components/navigation/SiteHeader";
+import SiteHeader, { SiteHeaderFallback } from "@/components/navigation/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteFooterGate from "@/components/layout/SiteFooterGate";
 import SiteFrame from "@/components/layout/SiteFrame";
-import { getUnifiedSearchEntities } from "@/features/search/lib";
 import { absoluteUrl, getSiteUrl } from "@/features/tools/seo";
 
 const googleVerification =
@@ -60,7 +59,6 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const cookieStore = await cookies();
   const theme = cookieStore.get("theme")?.value || "light";
-  const searchEntities = await getUnifiedSearchEntities();
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -95,8 +93,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <SiteFrame
-          entities={searchEntities}
-          header={<Suspense fallback={null}><SiteHeader /></Suspense>}
+          header={<Suspense fallback={<SiteHeaderFallback />}><SiteHeader /></Suspense>}
           footer={<SiteFooterGate><SiteFooter /></SiteFooterGate>}
         >
           {children}

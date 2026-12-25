@@ -26,6 +26,8 @@ Each draft was compared with the current guides, comparisons, technology pages, 
 
 ## Hold
 
+Update: all three were written later the same day, as `/guides/fix-out-of-order-search-results`, `/guides/design-tokens-explained` and `/comparisons/rolling-vs-blue-green-deployment`. Parts of the rejected drafts were also reused. See [INTERACTIVE-LEARNING.md](INTERACTIVE-LEARNING.md).
+
 | Draft | Why it is worth doing | What it needs first |
 |---|---|---|
 | `frontend` (search that ignores old results) | Nothing on Darma covers it | A tested component, and a decision on workstream C's search lab |

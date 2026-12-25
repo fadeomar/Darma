@@ -8,14 +8,14 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
-  title: "Editorial Policy — how Darma researches and reviews technology content",
+  title: "Editorial Policy: How Darma Researches and Reviews Content",
   description:
     "Read how Darma selects sources, writes guides, handles comparisons, records review dates, corrects mistakes, and keeps its open-source technology reference accountable.",
   alternates: { canonical: "/editorial-policy" },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Darma Editorial Policy",
     description: "How Darma researches, reviews, cites, updates, and corrects technology content.",
     url: absoluteUrl("/editorial-policy"),
@@ -28,7 +28,7 @@ const STEPS = [
   ["Research", "Prefer primary references", "Official documentation, standards bodies, framework maintainers, and original research come first. Community sources are labelled when they add useful context."],
   ["Explain", "Write an original explanation", "Darma connects definitions to projects, constraints, mistakes, alternatives, and next actions instead of copying documentation or publishing a directory of links."],
   ["Validate", "Check every connection", "Learning paths, careers, methods, glossary terms, and resources must resolve to existing records and must not contradict connected content."],
-  ["Review", "Review before publication", "A separate technical review checks claims, source quality, comparison balance, structure, accessibility, metadata, and internal links."],
+  ["Review", "Review, and say what has been reviewed", "A page marked Reviewed has had a separate technical review of its claims, sources, balance, structure, accessibility and links. A page marked Sources checked is still waiting for that second person."],
   ["Correct", "Record updates and corrections", "Pages expose their modified date. Significant corrections are made in the repository, and outdated sources can be reported through structured contribution forms."],
 ] as const;
 
@@ -40,7 +40,7 @@ export default function EditorialPolicyPage() {
     description: metadata.description,
     url: absoluteUrl("/editorial-policy"),
     about: { "@type": "Organization", name: "Darma", url: absoluteUrl("/") },
-    dateModified: "2026-07-30",
+    dateModified: "2026-12-24",
   };
 
   return (

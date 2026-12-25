@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, GitBranch, Route, ShieldCheck } from "lucide-react";
 import { PortalHero } from "@/components/portals";
 import { Badge, Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getLearningPathLinksByResourceId, getLearningPaths } from "@/features/learning-paths";
 import { getTechCareerLinksByResourceId, getTechCareers } from "@/features/tech-careers";
 import { getWayLinksByResourceId, getWaysOfWorking } from "@/features/ways-of-working";
@@ -20,11 +20,11 @@ import type { ResourceExplorerInitialFilters } from "@/features/resources/compon
 import { getResourceHubs } from "@/features/editorial";
 
 const BASE_METADATA: Metadata = {
-  title: "Developer Resources | curated docs, tools, courses, and design references",
+  title: "Developer Resources: Docs, Tools and Courses | Darma",
   description: "Search Darma's curated technical library for official documentation, courses, tutorials, generators, accessibility references, design assets, JavaScript tools, and practical resources.",
   keywords: ["developer resources", "web development resources", "JavaScript learning resources", "frontend developer tools", "design resources", "programming references"],
   alternates: { canonical: "/resources" },
-  openGraph: { title: "Darma Developer Resource Explorer", description: "A searchable reference library connected to practical technology learning paths.", url: absoluteUrl("/resources"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Developer Resource Explorer", description: "A searchable reference library connected to practical technology learning paths.", url: absoluteUrl("/resources"), type: "website" },
 };
 
 type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };

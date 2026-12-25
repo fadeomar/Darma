@@ -1,0 +1,92 @@
+{
+  "glossary-term:backlog": {
+    "classification": "Duplicate",
+    "priority": "P2",
+    "reason": "Overlaps with product-backlog. Merge, or explain the difference in both"
+  },
+  "glossary-term:continuous-integration": {
+    "classification": "Duplicate",
+    "priority": "P2",
+    "reason": "Overlaps with ci-cd. Keep separate only if each links to the other and explains why"
+  },
+  "resource:regexr-com": {
+    "classification": "Outdated",
+    "priority": "P1",
+    "reason": "Its site said it was temporarily offline on 24 December 2026. Recheck, then archive if it has not returned"
+  },
+  "resource:adobe-com": {
+    "classification": "Outdated",
+    "priority": "P2",
+    "reason": "Adobe XD receives no new features. Consider archiving"
+  },
+  "resource:letteringjs-com": {
+    "classification": "Outdated",
+    "priority": "P2",
+    "reason": "Old jQuery plugin. Consider archiving"
+  },
+  "resource:colorsafe-co": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:bennettfeely-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:snapsvg-io": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:keyframes-app": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:brumm-af": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:cssanimate-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:cheatography-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:glassmorphism-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:squircley-app": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:spritejs-org": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:placekitten-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:imageholdr-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  },
+  "resource:es6console-com": {
+    "classification": "Incomplete",
+    "priority": "P1",
+    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
+  }
+}

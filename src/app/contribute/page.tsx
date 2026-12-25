@@ -19,14 +19,14 @@ import { getLearningPaths } from "@/features/learning-paths";
 import { getResourceCatalog } from "@/features/resources";
 import { getGlossaryTerms } from "@/features/tech-glossary";
 import { getTechCareers } from "@/features/tech-careers";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getWaysOfWorking } from "@/features/ways-of-working";
 
 const REPO = "https://github.com/fadeomar/Darma";
 const ISSUE_BASE = `${REPO}/issues/new?template=`;
 
 export const metadata: Metadata = {
-  title: "Contribute to Darma — improve resources, paths, careers, and workflows",
+  title: "Contribute to Darma: Improve the Open Tech Atlas",
   description:
     "Help maintain the open-source Darma Tech Atlas by suggesting trustworthy resources, correcting outdated content, improving learning paths, or contributing reviewed code.",
   keywords: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "technical content governance",
   ],
   alternates: { canonical: "/contribute" },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Contribute to the Darma Tech Atlas",
     description: "A structured contribution flow for trustworthy technical resources and practical learning content.",
     url: absoluteUrl("/contribute"),

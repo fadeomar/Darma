@@ -37,8 +37,8 @@ describe("Bridge Master search metadata", () => {
     expect(JSON.stringify(content.guide)).toContain(`until you reach ${TUNING.rampScore} points`);
   });
 
-  it("dates its sitemap entry from the content, not the original catalogue", () => {
-    const entry = sitemap().find((item) => item.url.endsWith("/games/bridge-master"));
+  it("dates its sitemap entry from the content, not the original catalogue", async () => {
+    const entry = (await sitemap()).find((item) => item.url.endsWith("/games/bridge-master"));
     expect(entry?.lastModified).toBe(content.updatedAt);
   });
 

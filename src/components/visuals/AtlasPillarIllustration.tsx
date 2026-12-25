@@ -18,6 +18,7 @@
  */
 
 export type AtlasPillarConcept =
+  | "technologies"
   | "resources"
   | "learning-paths"
   | "pathfinder"
@@ -31,6 +32,7 @@ export type AtlasPillarConcept =
 
 /** Section href -> illustration concept. */
 export const ATLAS_PILLAR_CONCEPTS: Record<string, AtlasPillarConcept> = {
+  "/technologies": "technologies",
   "/resources": "resources",
   "/learning-paths": "learning-paths",
   "/career-pathfinder": "pathfinder",
@@ -45,6 +47,23 @@ export const ATLAS_PILLAR_CONCEPTS: Record<string, AtlasPillarConcept> = {
 
 export function resolveAtlasConcept(href: string): AtlasPillarConcept | null {
   return ATLAS_PILLAR_CONCEPTS[href] ?? null;
+}
+
+/* Layers of a system, with one layer opened to show its parts. */
+function TechnologiesIllustration() {
+  return (
+    <div className="atlas-ill atlas-ill-tech">
+      <div className="atlas-ill-layers">
+        <span className="atlas-ill-layer" />
+        <span className="atlas-ill-layer is-open"><em>Stack</em></span>
+        <span className="atlas-ill-layer" />
+      </div>
+      <span className="atlas-ill-flow" />
+      <div className="atlas-ill-parts">
+        <span /><span /><span /><span />
+      </div>
+    </div>
+  );
 }
 
 /* Sources are catalogued, reviewed, then connected onward. */
@@ -300,6 +319,7 @@ function ComparisonsIllustration() {
 }
 
 const ILLUSTRATIONS: Record<AtlasPillarConcept, () => React.ReactElement> = {
+  technologies: TechnologiesIllustration,
   resources: ResourcesIllustration,
   "learning-paths": LearningPathsIllustration,
   pathfinder: PathfinderIllustration,

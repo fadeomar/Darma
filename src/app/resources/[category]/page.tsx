@@ -7,7 +7,7 @@ import { getEditorialPage, getResourceHub, getResourceHubs } from "@/features/ed
 import { getLearningPath } from "@/features/learning-paths";
 import { getResourceCatalog } from "@/features/resources";
 import { ResourceLogo } from "@/features/resources/components";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 type Props = { params: Promise<{ category: string }> };
 export function generateStaticParams() { return getResourceHubs().map((hub) => ({ category: hub.slug })); }
@@ -20,7 +20,7 @@ function resourcesForHub(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params; const hub = getResourceHub(category); if (!hub) return {};
-  return { title: `${hub.title} — curated docs, courses, and tools | Darma`, description: hub.summary, keywords: [...hub.tagTerms, `${hub.shortTitle} resources`, "developer resources"], alternates: { canonical: `/resources/${hub.slug}` }, openGraph: { title: hub.title, description: hub.summary, url: absoluteUrl(`/resources/${hub.slug}`), type: "website" }, twitter: { card: "summary_large_image", title: hub.title, description: hub.summary } };
+  return { title: `${hub.title} | Darma`, description: hub.summary, keywords: [...hub.tagTerms, `${hub.shortTitle} resources`, "developer resources"], alternates: { canonical: `/resources/${hub.slug}` }, openGraph: { images: [DEFAULT_OG_IMAGE], title: hub.title, description: hub.summary, url: absoluteUrl(`/resources/${hub.slug}`), type: "website" }, twitter: { card: "summary_large_image", title: hub.title, description: hub.summary } };
 }
 
 export default async function ResourceHubPage({ params }: Props) {

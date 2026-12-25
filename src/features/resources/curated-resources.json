@@ -218,7 +218,7 @@
     "id": "nodejs-official-learn",
     "slug": "nodejs-official-learn",
     "name": "Learn Node.js",
-    "url": "https://nodejs.org/en/learn",
+    "url": "https://nodejs.org/learn",
     "domain": "nodejs.org",
     "summary": "Official learning material for the Node.js runtime, modules, asynchronous work, command-line tools, servers, and APIs.",
     "categories": [
@@ -254,7 +254,7 @@
     "source": {
       "importedFrom": "src/features/resources/curated-resources.json",
       "originalUrls": [
-        "https://nodejs.org/en/learn"
+        "https://nodejs.org/learn"
       ]
     }
   },
@@ -562,7 +562,7 @@
     "id": "docker-get-started",
     "slug": "docker-get-started",
     "name": "Docker Get Started",
-    "url": "https://docs.docker.com/get-started/",
+    "url": "https://docs.docker.com/learn/",
     "domain": "docs.docker.com",
     "summary": "Official beginner guidance and a practical workshop for containers, images, Dockerfiles, registries, Compose, and delivery workflows.",
     "categories": [
@@ -596,7 +596,7 @@
     "source": {
       "importedFrom": "src/features/resources/curated-resources.json",
       "originalUrls": [
-        "https://docs.docker.com/get-started/"
+        "https://docs.docker.com/learn/"
       ]
     }
   },
@@ -858,7 +858,7 @@
     "id": "owasp-web-security-guide",
     "slug": "owasp-web-security-guide",
     "name": "OWASP Web Security Testing Guide",
-    "url": "https://owasp.org/www-project-web-security-testing-guide/",
+    "url": "https://owasp.org/projects/web-security-testing-guide",
     "domain": "owasp.org",
     "summary": "A project-maintained guide for assessing authentication, authorization, sessions, input handling, APIs, configuration, and client security.",
     "categories": [
@@ -893,7 +893,7 @@
     "source": {
       "importedFrom": "src/features/resources/curated-resources.json",
       "originalUrls": [
-        "https://owasp.org/www-project-web-security-testing-guide/"
+        "https://owasp.org/projects/web-security-testing-guide"
       ]
     }
   },
@@ -1275,7 +1275,7 @@
     "id": "gitlab-job-description-library",
     "slug": "gitlab-job-description-library",
     "name": "GitLab Job Description Library",
-    "url": "https://handbook.gitlab.com/job-families/",
+    "url": "https://handbook.gitlab.com/job-description-library/",
     "domain": "handbook.gitlab.com",
     "summary": "A public library of role descriptions and career ladders from a large distributed technology organization.",
     "categories": [
@@ -1309,7 +1309,7 @@
     "source": {
       "importedFrom": "src/features/resources/curated-resources.json",
       "originalUrls": [
-        "https://handbook.gitlab.com/job-families/"
+        "https://handbook.gitlab.com/job-description-library/"
       ]
     }
   },
@@ -1570,7 +1570,7 @@
     "id": "owasp-top-10-2025",
     "slug": "owasp-top-10-2025",
     "name": "OWASP Top 10:2025",
-    "url": "https://owasp.org/Top10/2025/",
+    "url": "https://top10.owasp.org/2025/",
     "domain": "owasp.org",
     "summary": "The current OWASP awareness document for the most critical web application security risks, including modern software supply-chain and design concerns.",
     "categories": [
@@ -1604,7 +1604,7 @@
     "source": {
       "importedFrom": "src/features/resources/curated-resources.json",
       "originalUrls": [
-        "https://owasp.org/Top10/2025/"
+        "https://top10.owasp.org/2025/"
       ]
     }
   },

@@ -6,6 +6,7 @@ import { getTechCareers } from "@/features/tech-careers";
 import { getDeliveryFlow, getTeamModels } from "@/features/tech-teams";
 import { getWaysOfWorking } from "@/features/ways-of-working";
 import { getEditorialPages, getResourceHubs } from "@/features/editorial";
+import { getTechnologies, getTechnologyCategoryLabel } from "@/features/technologies";
 
 const searchHref = (name: string) => `/resources?q=${encodeURIComponent(name)}`;
 
@@ -118,6 +119,22 @@ export function getAtlasSearchEntities(): CoreEntity[] {
   }));
 
 
+  // Every entity here is sent to the browser on every page, so keep these small.
+  const technologies: CoreEntity[] = getTechnologies().map((item) => ({
+    id: `atlas-technology-${item.slug}`,
+    slug: `atlas-technology-${item.slug}`,
+    kind: "learning",
+    title: item.name,
+    description: item.summary,
+    href: `/technologies/${item.slug}`,
+    status: "live",
+    categories: ["Technologies", getTechnologyCategoryLabel(item.category)],
+    tags: [item.kind],
+    keywords: item.seo.keywords,
+    featured: item.featured,
+    updatedAt: item.updatedAt,
+  }));
+
   const editorial: CoreEntity[] = getEditorialPages().map((page) => ({
     id: `atlas-editorial-${page.slug}`,
     slug: `atlas-editorial-${page.slug}`,
@@ -190,5 +207,5 @@ export function getAtlasSearchEntities(): CoreEntity[] {
     },
   ];
 
-  return [...atlasPages, ...editorial, ...resourceHubs, ...learningPaths, ...careers, ...ways, ...teamModels, ...deliveryStages, ...glossary, ...resources];
+  return [...atlasPages, ...technologies, ...editorial, ...resourceHubs, ...learningPaths, ...careers, ...ways, ...teamModels, ...deliveryStages, ...glossary, ...resources];
 }

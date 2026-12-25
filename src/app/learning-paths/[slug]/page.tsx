@@ -10,6 +10,8 @@ import { LearningPathCard, LearningPathTimeline } from "@/features/learning-path
 import { getResourcesByIds } from "@/features/resources";
 import { getTechCareers } from "@/features/tech-careers";
 import { CareerCard } from "@/features/tech-careers/components";
+import { getTechnologiesRelatedTo } from "@/features/technologies";
+import { TechnologyLinks } from "@/features/technologies/components/TechnologyLinks";
 
 type LearningPathPageProps = { params: Promise<{ slug: string }> };
 
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: LearningPathPageProps): Promi
     keywords: path.tags,
     alternates: { canonical: `/learning-paths/${path.slug}` },
     openGraph: { title: `${path.title} Learning Path`, description: path.summary, url: absoluteUrl(`/learning-paths/${path.slug}`), type: "article" },
+    twitter: { card: "summary_large_image", title: `${path.title} Learning Path`, description: path.summary },
   };
 }
 
@@ -73,6 +76,8 @@ export default async function LearningPathPage({ params }: LearningPathPageProps
   const nextPaths = path.recommendedNext.map((nextSlug) => getLearningPath(nextSlug)).filter((item): item is LearningPath => Boolean(item));
   const relatedCareers = getTechCareers().filter((career) => career.learningPathSlugs.includes(path.slug));
 
+  const technologies = getTechnologiesRelatedTo("paths", path.slug);
+
   return (
     <div className="pb-16">
       {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} /> : null}
@@ -114,6 +119,7 @@ export default async function LearningPathPage({ params }: LearningPathPageProps
           { id: "path-stages", label: "Stages" },
           { id: "final-project", label: "Final project" },
           { id: "path-references", label: "References" },
+          ...(technologies.length ? [{ id: "related-technologies", label: "Technologies" }] : []),
           ...(relatedCareers.length ? [{ id: "related-careers", label: "Careers" }] : []),
           ...(nextPaths.length ? [{ id: "next-paths", label: "Continue" }] : []),
         ] satisfies DetailSectionNavItem[]}
@@ -127,6 +133,8 @@ export default async function LearningPathPage({ params }: LearningPathPageProps
       <section id="final-project" className="mx-auto max-w-[var(--container-wide)] scroll-mt-28 px-4 pb-10 sm:px-6 lg:px-8"><Card padding="lg" className="border-[var(--color-primary-border)]"><div className="flex items-center gap-2 text-[var(--color-primary-text-strong)]"><Flag className="h-5 w-5" aria-hidden /><span className="font-mono text-xs font-bold uppercase tracking-[0.14em]">Final project</span></div><h2 className="mt-3 text-3xl font-black text-[var(--color-text-primary)]">{path.finalProject.title}</h2><p className="mt-3 max-w-4xl text-base leading-7 text-[var(--color-text-secondary)]">{path.finalProject.brief}</p><ul className="mt-5 grid gap-2 md:grid-cols-2">{path.finalProject.deliverables.map((deliverable) => <li key={deliverable} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary-text-strong)]" aria-hidden />{deliverable}</li>)}</ul></Card></section>
 
       <section id="path-references" className="mx-auto max-w-[var(--container-wide)] scroll-mt-28 px-4 pb-10 sm:px-6 lg:px-8"><Card padding="lg"><h2 className="text-xl font-black text-[var(--color-text-primary)]">Primary references used to shape this path</h2><p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">These links provide official or project-maintained foundations. Darma adds the ordering, checkpoints, projects, and cross-topic guidance.</p><div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{path.references.map((reference) => <Link key={reference.url} href={reference.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] p-4 text-sm font-bold text-[var(--color-text-primary)] transition hover:border-[var(--color-primary-border)] hover:text-[var(--color-primary-text-strong)]">{reference.name}<ExternalLink className="h-4 w-4 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></Link>)}</div></Card></section>
+
+      <TechnologyLinks technologies={technologies} title="Technologies you will meet on this path" />
 
       {relatedCareers.length ? <section id="related-careers" className="mx-auto max-w-[var(--container-wide)] scroll-mt-28 px-4 pb-10 sm:px-6 lg:px-8"><Badge variant="soft">Where these skills are used</Badge><h2 className="mt-3 text-3xl font-black text-[var(--color-text-primary)]">Technology careers connected to this path</h2><p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--color-text-secondary)]">Open a role guide to understand its daily work, responsibilities, collaborators, deliverables, and evidence of growing seniority.</p><div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{relatedCareers.map((career) => <CareerCard key={career.slug} career={career} />)}</div></section> : null}
 

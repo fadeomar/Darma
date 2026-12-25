@@ -462,12 +462,12 @@ export function GlobalSearchButton({
         "inline-flex items-center justify-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-border-strong)] hover:shadow focus-visible:shadow-[var(--focus-ring)] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         className,
       )}
-      aria-label="Open Darma command palette"
+      aria-keyshortcuts="Control+K Meta+K"
     >
       <Search className="h-4 w-4" aria-hidden />
-      <span>{compact ? "Search" : "Search Darma"}</span>
+      <span>Search{compact ? <span className="sr-only"> Darma</span> : " Darma"}</span>
       {showShortcut ? (
-        <span className={`${compact ? "hidden xl:inline-flex" : "inline-flex"} rounded-[var(--radius-full)] bg-[var(--color-control-track)] px-2 py-0.5 text-xs text-[var(--color-text-tertiary)]`}>{shortcutLabel}</span>
+        <span aria-hidden className={`${compact ? "hidden xl:inline-flex" : "inline-flex"} rounded-[var(--radius-full)] bg-[var(--color-control-track)] px-2 py-0.5 text-xs text-[var(--color-text-tertiary)]`}>{shortcutLabel}</span>
       ) : null}
     </button>
   );

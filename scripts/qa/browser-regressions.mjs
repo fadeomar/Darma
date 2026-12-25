@@ -77,14 +77,14 @@ async function modalChecks(page, { opener, panel, initialFocus, screenshot, open
 
 try {
   await check("QA-001", "/", async (page, screenshot) => {
-    const opener = page.getByRole("button", { name: "Open Darma command palette" });
+    const opener = page.getByRole("button", { name: "Search Darma", exact: true });
     await opener.click();
     const search = page.getByRole("searchbox", { name: "Search Darma" });
     await search.fill("css");
     const close = page.getByRole("button", { name: "Close search", exact: true });
     await close.press("Enter");
     await page.waitForFunction(() => !document.querySelector(".global-search-panel"));
-    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open Darma command palette" || location.pathname !== "/", undefined, { timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-keyshortcuts") === "Control+K Meta+K" || location.pathname !== "/", undefined, { timeout: 5000 }).catch(() => {});
     await screenshot("after-enter-on-close");
     assert.equal(new URL(page.url()).pathname, "/");
     assert.equal(await active(page, opener), true);
@@ -96,7 +96,7 @@ try {
   }, { width: 1440, height: 900 });
 
   await check("QA-001-escape", "/", async (page, screenshot) => {
-    const opener = page.getByRole("button", { name: "Open Darma command palette" });
+    const opener = page.getByRole("button", { name: "Search Darma", exact: true });
     await opener.click();
     const search = page.getByRole("searchbox", { name: "Search Darma" });
     await search.fill("contrast checker");
@@ -123,7 +123,7 @@ try {
 
   await check("QA-003", "/games/tetris", async (page, screenshot) => {
     await page.locator(".darma-game-experience__player").waitFor();
-    const searchTrigger = page.getByRole("button", { name: "Open Darma command palette" });
+    const searchTrigger = page.getByRole("button", { name: "Search Darma", exact: true });
     await searchTrigger.press("Enter");
     await screenshot("header-enter");
     const search = page.getByRole("searchbox", { name: "Search Darma" });
@@ -153,7 +153,7 @@ try {
         await held;
         await (name === "failed" ? route.abort() : route.continue());
       });
-      await page.getByRole("button", { name: "Open Darma command palette" }).press("Enter");
+      await page.getByRole("button", { name: "Search Darma", exact: true }).press("Enter");
       const search = page.getByRole("searchbox", { name: "Search Darma" });
       await search.fill("contrast checker");
       await search.press("Enter");

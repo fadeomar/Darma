@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function Article() {
   return (
     <div className="prose prose-slate max-w-none dark:prose-invert">
@@ -8,7 +9,7 @@ export default function Article() {
 
       <h2>When to use Flexbox instead of CSS Grid</h2>
       <p>
-        Use Flexbox when the layout is mainly one-dimensional: a row or a column. Use CSS Grid when rows and columns both need strong placement control. A common production pattern is to use Grid for the page structure and Flexbox inside each component.
+        Use Flexbox when the layout is mainly one-dimensional: a row or a column. Use CSS Grid when rows and columns both need strong placement control. A common production pattern is to use Grid for the page structure and Flexbox inside each component. <Link href="/comparisons/css-grid-vs-flexbox">Compare Grid and Flexbox with a working example</Link>.
       </p>
 
       <h2>Main axis vs cross axis</h2>

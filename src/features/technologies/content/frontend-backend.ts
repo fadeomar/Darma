@@ -365,7 +365,7 @@ export default async function GuidePage({ params }: Props) {
       paths: ["web-foundations", "frontend-javascript"],
       careers: ["frontend-developer", "product-designer"],
       terms: ["design-system", "accessibility"],
-      editorial: ["frontend-developer-roadmap"],
+      editorial: ["css-grid-vs-flexbox", "frontend-developer-roadmap"],
     },
     seo: { title: "Tailwind CSS explained: benefits, limits, mistakes", keywords: ["what is Tailwind CSS", "Tailwind vs CSS", "Tailwind dynamic class names", "Tailwind browser support"] },
     ...reviewedOn("2026-12-24", "2027-06-24", "P1"),

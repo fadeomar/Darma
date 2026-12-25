@@ -4400,7 +4400,7 @@
   },
   {
     "publishedAt": "2026-12-24T00:00:00.000Z",
-    "updatedAt": "2026-12-24T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
     "author": {
       "name": "Darma Editorial Team",
       "role": "Open-source technology education maintainers",
@@ -4434,7 +4434,7 @@
       "Small teams building a service",
       "Product owners reviewing risk"
     ],
-    "readingMinutes": 8,
+    "readingMinutes": 9,
     "quickAnswer": "First ask whether people need an account at all. If they do, use a maintained library or service, not your own code. Offer passkeys alongside one familiar method, such as an email link or a password with a second step. For staff, use your organisation's single sign-on. Design recovery before launch, because that is where people get locked out and attackers get in.",
     "keyTakeaways": [
       "The safest account is the one you did not make someone create.",
@@ -4488,6 +4488,25 @@
           "Whatever you use, issue a new session at sign-in, end it at sign-out, and ask again before sensitive changes such as a new email address."
         ],
         "note": "A JWT is signed, not hidden. Anyone who has one can read it, so never put private details inside."
+      },
+      {
+        "id": "permission",
+        "title": "Then check permission for each record",
+        "paragraphs": [
+          "Signing in shows who someone is. It does not show what they may see. If changing a number in the address opens the record of another person, sign-in did its job and the service still failed. OWASP lists this first among API security risks.",
+          "Check on the server every time a record is read, changed or deleted, and refuse unless a rule allows it. Hiding a button is not a check. Give the same answer for \"not yours\" and \"does not exist\", so nobody can discover which records are real."
+        ],
+        "example": {
+          "id": "own-notes",
+          "title": "Return a note only to its owner",
+          "explanation": "The function compares the owner with the signed-in account. Both failures give the same result.",
+          "language": "javascript",
+          "code": "const notes = new Map([[\"note-1\", { ownerId: \"account-a\", text: \"Draft agenda\" }]]);\n\n// accountId must come from the server's session, never from the request body or the address.\nfunction getOwnNote(accountId, noteId) {\n  const note = notes.get(noteId);\n  return note && note.ownerId === accountId ? note : null;\n}\n\nconsole.log(getOwnNote(\"account-a\", \"note-1\")?.text); // Draft agenda\nconsole.log(getOwnNote(\"account-b\", \"note-1\")); // null, so answer 404\nconsole.log(getOwnNote(\"account-b\", \"note-9\")); // null, the same answer",
+          "check": {
+            "status": "ran",
+            "note": "With Node.js 24.13 on 25 December 2026. It printed the note for its owner, then null twice. It shows the rule only, with no real sign-in or database."
+          }
+        }
       },
       {
         "id": "recovery",
@@ -4569,6 +4588,16 @@
       {
         "name": "passkeys.dev: what are passkeys?",
         "url": "https://passkeys.dev/docs/intro/what-are-passkeys/",
+        "type": "community"
+      },
+      {
+        "name": "OWASP: authorization cheat sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "type": "community"
+      },
+      {
+        "name": "OWASP API security: object level authorization",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
         "type": "community"
       }
     ],
@@ -4765,6 +4794,1020 @@
       "text": "Five questions that settle the most lasting part of a stack, with a sensible default.",
       "href": "/guides/choosing-a-database-for-a-web-app",
       "label": "Read the database guide"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "css-grid-vs-flexbox",
+    "kind": "comparison",
+    "title": "CSS Grid vs Flexbox: How to Choose, With a Working Example",
+    "shortTitle": "CSS Grid vs Flexbox",
+    "summary": "Use Grid when rows and columns must line up, and Flexbox when items share out space along one line. Includes a tested card layout that uses both.",
+    "description": "Grid and Flexbox solve different layout problems, and most pages use both. This comparison gives you one question to ask, a card layout you can copy, and the accessibility checks that matter for either.",
+    "primaryKeyword": "CSS grid vs flexbox",
+    "secondaryKeywords": [
+      "when to use CSS grid",
+      "when to use flexbox",
+      "flexbox or grid for cards",
+      "responsive card layout CSS"
+    ],
+    "searchIntent": "Help people who write CSS decide which layout method fits a part of a page.",
+    "audience": [
+      "People learning CSS",
+      "Front-end developers",
+      "Designers who write CSS"
+    ],
+    "readingMinutes": 6,
+    "quickAnswer": "Ask whether items must line up in one direction or two. If a row should simply share out its space, such as a toolbar or a set of tags, use Flexbox. If columns must stay lined up from one row to the next, such as cards or a form, use Grid. It is normal to put a Flexbox layout inside each Grid cell.",
+    "keyTakeaways": [
+      "Flexbox works along one line at a time. Grid controls rows and columns together.",
+      "A wrapped Flexbox row knows nothing about the row above it, so columns can drift.",
+      "Neither one should change the order in which people read or tab through the page."
+    ],
+    "sections": [
+      {
+        "id": "question",
+        "title": "Start with one question",
+        "paragraphs": [
+          "Draw the layout as boxes, then add lines between them. If you only need lines in one direction, Flexbox is enough. If you need lines both ways, and boxes must sit against both, use Grid.",
+          "A second question helps when you are unsure. Should the content decide the size, or should the layout? Flexbox starts from the size of each item and shares out what is left. Grid starts from the tracks you define and places items into them."
+        ]
+      },
+      {
+        "id": "flexbox",
+        "title": "Where Flexbox fits",
+        "paragraphs": [
+          "Flexbox suits a row of buttons, a line of tags, or a heading with a link pushed to the far side. Items can grow, shrink and wrap, and you do not need to know how many there will be.",
+          "When items wrap, each line is worked out separately. A last line with two items will not line up with a line of three above it unless you fix the widths. If that bothers you, the layout probably wants Grid."
+        ],
+        "bullets": [
+          "Toolbars and button groups",
+          "Tags and filters that wrap",
+          "Pushing one item to the end of a row",
+          "Stacking the parts of a single card"
+        ]
+      },
+      {
+        "id": "grid",
+        "title": "Where Grid fits",
+        "paragraphs": [
+          "Grid suits card lists, forms with labels in one column, and the main regions of a page. The columns belong to the container, so every row uses the same ones.",
+          "You can also let the browser work out how many columns fit. The example below does this without a media query. The `min(100%, 14rem)` part stops a column being wider than a very narrow screen."
+        ],
+        "bullets": [
+          "Lists of cards with equal columns",
+          "Forms where labels and fields line up",
+          "Page regions such as a sidebar and main area",
+          "Items that span more than one row or column"
+        ]
+      },
+      {
+        "id": "together",
+        "title": "Use both: a card list",
+        "paragraphs": [
+          "Here Grid makes the columns and Flexbox arranges each card. The automatic top margin pushes every link to the bottom of its card, so the links line up even when the text is different lengths.",
+          "Resize the window to see the columns change from three to one. No media query is needed, because the columns respond to the space the list has."
+        ],
+        "example": {
+          "id": "card-list",
+          "title": "A card list that uses both",
+          "explanation": "Grid sets the columns. Flexbox stacks each card and `margin-top: auto` moves the link to the bottom.",
+          "language": "html",
+          "code": "<style>\n  .topics { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }\n  .topic { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; overflow-wrap: anywhere; }\n  .topic a { margin-top: auto; }\n</style>\n<ul class=\"topics\" role=\"list\">\n  <li class=\"topic\"><h2>Housing</h2><p>Your rights when you rent.</p><a href=\"#housing\">Read about housing</a></li>\n  <li class=\"topic\"><h2>Work</h2><p>Contracts, pay and time off, with examples for shift workers.</p><a href=\"#work\">Read about work</a></li>\n  <li class=\"topic\"><h2>Health</h2><p>How to register with a doctor.</p><a href=\"#health\">Read about health</a></li>\n</ul>",
+          "check": {
+            "status": "ran",
+            "note": "In a Chromium browser on 25 December 2026. At 1,280 pixels the three links lined up. At 320 pixels the cards became one column with no sideways scrolling."
+          }
+        }
+      },
+      {
+        "id": "accessibility",
+        "title": "Check reading order and narrow screens",
+        "paragraphs": [
+          "Both methods can move items visually without changing the HTML. Someone using a keyboard or a screen reader still follows the HTML order, so the page can seem to jump around. Put the HTML in the right order first, and avoid `order` and `row-reverse` for content that has a sequence.",
+          "WCAG 2.2 asks that content works at a width of 320 CSS pixels without scrolling in two directions, with exceptions such as data tables. That is the same as zooming a 1,280 pixel window to 400%. Test with long words and larger text, not only with tidy sample content."
+        ],
+        "note": "Flex and grid items will not shrink below their longest word by default. Setting `min-width: 0` and `overflow-wrap: anywhere` prevents most sideways scrolling."
+      }
+    ],
+    "comparisonTable": {
+      "columns": [
+        "Flexbox",
+        "CSS Grid"
+      ],
+      "rows": [
+        {
+          "label": "Works in",
+          "values": [
+            "One direction at a time",
+            "Rows and columns together"
+          ]
+        },
+        {
+          "label": "Sizing starts from",
+          "values": [
+            "The content of each item",
+            "The tracks set on the container"
+          ]
+        },
+        {
+          "label": "When items wrap",
+          "values": [
+            "Each line is separate",
+            "Every row shares the same columns"
+          ]
+        },
+        {
+          "label": "Good for",
+          "values": [
+            "Toolbars, tags, the inside of a card",
+            "Card lists, forms, page regions"
+          ]
+        },
+        {
+          "label": "Watch for",
+          "values": [
+            "Uneven last lines",
+            "Fixed track sizes that overflow on phones"
+          ]
+        }
+      ]
+    },
+    "decisionFramework": [
+      {
+        "label": "One row or column of controls",
+        "guidance": "Use Flexbox, and allow it to wrap so that larger text still fits."
+      },
+      {
+        "label": "Cards that must line up",
+        "guidance": "Use Grid with automatic columns, then Flexbox inside each card."
+      },
+      {
+        "label": "A form with labels beside fields",
+        "guidance": "Use Grid on wide screens and a single column on narrow ones."
+      },
+      {
+        "label": "Still not sure",
+        "guidance": "Build it with Grid first. If you never needed the second direction, switch to Flexbox."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is CSS Grid replacing Flexbox?",
+        "answer": "No. They were designed for different jobs and work well together. A Grid layout with Flexbox inside each cell is a common and sensible pattern."
+      },
+      {
+        "question": "Which one is better for responsive design?",
+        "answer": "Both can respond to space. Grid can add or remove whole columns with one rule, while Flexbox lets items wrap and stretch. Choose by the layout, then test at 320 pixels wide."
+      },
+      {
+        "question": "Should I learn Flexbox or Grid first?",
+        "answer": "Start with Flexbox if you mostly build small parts of a page, because there is less to learn before it is useful. Move to Grid as soon as you need columns that line up."
+      }
+    ],
+    "relatedPathSlugs": [
+      "web-foundations",
+      "frontend-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "frontend-developer",
+      "product-designer"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "tailwind-css"
+    ],
+    "resourceIds": [
+      "flexboxfroggy-com",
+      "cssgridgarden-com"
+    ],
+    "references": [
+      {
+        "name": "MDN: grid and other layout methods",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods",
+        "type": "community"
+      },
+      {
+        "name": "MDN: basic concepts of flexbox",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts",
+        "type": "community"
+      },
+      {
+        "name": "W3C: understanding reflow",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "type": "standards"
+      },
+      {
+        "name": "W3C: understanding meaningful sequence",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+        "type": "standards"
+      }
+    ],
+    "cta": {
+      "title": "Try a layout on real content",
+      "text": "Build a grid, change the gaps and columns, then copy the CSS. The Flexbox generator is there for single rows.",
+      "href": "/tools/css-grid-generator",
+      "label": "Open the Grid generator"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "database-indexes-explained",
+    "kind": "guide",
+    "title": "Database Indexes Explained: When to Add One and How to Check",
+    "shortTitle": "Database Indexes Explained",
+    "summary": "What an index does, how to choose its columns and order, what it costs, and how to read a query plan to see whether the database really uses it.",
+    "description": "An index can turn a slow page into a quick one, or add cost for nothing. This guide shows how to start from a real query, choose the columns, read the plan and decide whether the index has earned its place.",
+    "primaryKeyword": "database indexes explained",
+    "secondaryKeywords": [
+      "when to add a database index",
+      "composite index column order",
+      "how to read a query plan",
+      "why is my SQL query slow"
+    ],
+    "searchIntent": "Teach developers to add a useful index and prove that it helps.",
+    "audience": [
+      "Back-end and full-stack developers",
+      "People learning SQL",
+      "Small teams with a slow page"
+    ],
+    "readingMinutes": 7,
+    "quickAnswer": "An index is a sorted copy of some columns that lets the database find rows without reading the whole table. Add one for a query you have measured, not for every column. Put columns you match exactly first, then the one you sort by or search as a range. Then read the query plan to confirm the database uses it.",
+    "keyTakeaways": [
+      "Start from a slow query and its plan, not from a list of columns.",
+      "Column order decides which queries an index can help.",
+      "Every index takes up space and makes adding and changing rows slower."
+    ],
+    "sections": [
+      {
+        "id": "what",
+        "title": "What an index does",
+        "paragraphs": [
+          "Without an index, the database reads every row and keeps the ones that match. This is called a full scan. With an index, it can go straight to the matching part, much as you would use the index of a book.",
+          "A full scan is not always a fault. For a small table, or a query that returns most of the rows, reading everything can be the cheapest route. The database makes that choice each time, using what it knows about your data."
+        ]
+      },
+      {
+        "id": "measure",
+        "title": "Start from a real query",
+        "paragraphs": [
+          "Find the request that is slow, then find the query behind it. Many slow pages turn out to run the same small query hundreds of times, and an index will not fix that.",
+          "Use realistic amounts of data. A table of fifty rows hides every problem. Create invented records that match the size and spread of the real ones, and never copy real personal data to a test machine."
+        ],
+        "bullets": [
+          "Which page or task is slow, and for whom?",
+          "Which query takes the time, and how often does it run?",
+          "How many rows does it read, and how many does it return?",
+          "What would be quick enough?"
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Choose the columns and their order",
+        "paragraphs": [
+          "Suppose you list bookings for one venue from a given day, in date order. The venue is an exact match and the day is a range, so the index should hold the venue first and the day second. All rows for one venue then sit together, already sorted by day.",
+          "Reverse the order and the same index helps much less, because each day mixes every venue. PostgreSQL describes the rule this way: exact matches on the leading columns, plus a range on the next one, limit how much of the index is read. Recent versions can sometimes skip a missing first column, but do not design around that."
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "Read the plan before and after",
+        "paragraphs": [
+          "Ask the database how it will run the query. The command is `EXPLAIN` in PostgreSQL and MySQL, and `EXPLAIN QUERY PLAN` in SQLite. The example uses SQLite because it comes with Python, so you can run it without installing a database.",
+          "Look for two changes. The word `SCAN` becomes `SEARCH`, and the separate sorting step disappears because the index is already in order. The last line confirms that the results are the same."
+        ],
+        "example": {
+          "id": "read-the-plan",
+          "title": "See an index change the plan",
+          "explanation": "The script makes 10,000 invented bookings, prints the plan, adds an index and prints the plan again.",
+          "language": "python",
+          "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE bookings (id INTEGER PRIMARY KEY, venue_id INTEGER, day INTEGER)\")\ndb.executemany(\"INSERT INTO bookings VALUES (?, ?, ?)\", ((i, i % 100, i % 365) for i in range(10_000)))\n\nquery = \"SELECT id, day FROM bookings WHERE venue_id = ? AND day >= ? ORDER BY day, id\"\n\ndef plan():\n    return [row[3] for row in db.execute(\"EXPLAIN QUERY PLAN \" + query, (12, 200))]\n\nbefore = db.execute(query, (12, 200)).fetchall()\nprint(plan())\n\ndb.execute(\"CREATE INDEX bookings_venue_day ON bookings (venue_id, day)\")\nprint(plan())\nprint(before == db.execute(query, (12, 200)).fetchall())",
+          "check": {
+            "status": "ran",
+            "note": "With Python 3.11 and SQLite 3.38.4 on 25 December 2026. The first plan was a full scan with a separate sort. The second searched the new index with no sort, and the last line printed True. It does not measure speed."
+          }
+        },
+        "note": "In PostgreSQL, `EXPLAIN ANALYZE` really runs the query. Do not use it on an UPDATE or DELETE unless you wrap it in a transaction and roll it back."
+      },
+      {
+        "id": "cost",
+        "title": "Count the cost",
+        "paragraphs": [
+          "The database must update every index when a row is added, removed or has an indexed column changed. On a table with constant writes, several unused indexes can slow the whole service.",
+          "Check for overlap too. An index on venue and day already covers most searches by venue alone, so a second index on venue may add nothing. Keep a note of which query each index is for, and remove those that no longer have one."
+        ]
+      },
+      {
+        "id": "practice",
+        "title": "Practise on your own query",
+        "paragraphs": [
+          "Change the example so that one venue holds 9,000 of the 10,000 bookings, then ask for that venue. Compare its plan with a small venue. Next, swap the two columns in the index and see what changes.",
+          "Then try it on a real problem. Write down the plan and the time before, add one index, and write down both again. If nothing improved, remove it. That record is also good evidence for a portfolio or a review."
+        ]
+      }
+    ],
+    "decisionFramework": [
+      {
+        "label": "A slow query returns a few rows",
+        "guidance": "Add an index that matches its exact filters first, then its range or sort column."
+      },
+      {
+        "label": "A query returns most of the table",
+        "guidance": "Leave it as a scan. Return fewer rows, or prepare a summary in advance."
+      },
+      {
+        "label": "The same query runs many times",
+        "guidance": "Fix the code so that it asks once. An index will only hide the problem."
+      },
+      {
+        "label": "The table has constant writes",
+        "guidance": "Test how long adding rows takes with and without the index before you keep it."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I index every column?",
+        "answer": "No. Each index takes space and slows down writes, and most would never be used. Add an index for a query you have measured, and check the plan afterwards."
+      },
+      {
+        "question": "Why is the database ignoring my index?",
+        "answer": "It may expect to return so many rows that a scan is cheaper, or the column order may not match your filter. Using a function on the column, such as lower(email), also prevents an ordinary index on that column from helping."
+      },
+      {
+        "question": "Do primary keys need an index?",
+        "answer": "Databases such as PostgreSQL create one for a primary key and for a unique rule. PostgreSQL does not create one for a foreign key column, so check those yourself."
+      }
+    ],
+    "relatedPathSlugs": [
+      "full-stack-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "backend-developer",
+      "data-engineer",
+      "full-stack-developer"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "postgresql",
+      "sqlite"
+    ],
+    "resourceIds": [
+      "postgresql-tutorial"
+    ],
+    "references": [
+      {
+        "name": "PostgreSQL: introduction to indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+        "type": "official"
+      },
+      {
+        "name": "PostgreSQL: multicolumn indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+        "type": "official"
+      },
+      {
+        "name": "PostgreSQL: using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "type": "official"
+      },
+      {
+        "name": "SQLite: EXPLAIN QUERY PLAN",
+        "url": "https://www.sqlite.org/eqp.html",
+        "type": "official"
+      },
+      {
+        "name": "Use The Index, Luke: concatenated keys",
+        "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+        "type": "community"
+      }
+    ],
+    "cta": {
+      "title": "Learn the database behind the plan",
+      "text": "See what PostgreSQL is good at, when to avoid it and how to take the first steps.",
+      "href": "/technologies/postgresql",
+      "label": "Read about PostgreSQL"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "idempotency-keys-for-safe-retries",
+    "kind": "guide",
+    "title": "Idempotency Keys: How to Make API Writes Safe to Retry",
+    "shortTitle": "Idempotency Keys for Safe API Retries",
+    "summary": "How to stop a retry creating a second booking or payment: keys, request fingerprints and one database transaction, with a small example you can run.",
+    "description": "When a connection drops, the sender cannot tell whether the work was done. This guide explains how to make a retry safe, both for API requests and for background jobs, and shows where simple versions go wrong.",
+    "primaryKeyword": "idempotency keys",
+    "secondaryKeywords": [
+      "prevent duplicate API requests",
+      "safe API retries",
+      "idempotent POST request",
+      "duplicate background jobs"
+    ],
+    "searchIntent": "Show developers how to prevent duplicate bookings, payments and messages when requests are retried.",
+    "audience": [
+      "Back-end and full-stack developers",
+      "Teams that take bookings or payments",
+      "People reviewing an API design"
+    ],
+    "readingMinutes": 7,
+    "quickAnswer": "Ask the sender to create one unique key for each action and to send the same key with every retry. On the server, save the key and the new record in one database transaction, with a unique rule on the key. When the key appears again, return the first result. Refuse it if the request has changed.",
+    "keyTakeaways": [
+      "A missing response does not mean the work failed. The sender cannot know.",
+      "The key and the new record must be saved together, or a crash can separate them.",
+      "Background jobs need the same care, because a queue can deliver a job twice."
+    ],
+    "sections": [
+      {
+        "id": "problem",
+        "title": "Why retries create duplicates",
+        "paragraphs": [
+          "Someone books a place on a train with a weak signal. The server saves the booking, but the reply never arrives. The app tries again, and now there are two bookings. Nobody made a mistake.",
+          "A request is idempotent when sending it several times has the same intended effect as sending it once. The HTTP standard defines PUT and DELETE that way. POST is not, and it is what most forms and payments use, so you have to add the protection yourself."
+        ]
+      },
+      {
+        "id": "key",
+        "title": "Give each action a key",
+        "paragraphs": [
+          "The sender creates a random key when the person presses the button, and keeps it for every retry of that action. A new key for each attempt defeats the purpose. A new booking gets a new key.",
+          "Do not put an email address, a name or a reference number in the key, because keys end up in logs. A random identifier is enough."
+        ],
+        "bullets": [
+          "Create the key once for each action, before the first attempt",
+          "Send the same key with every retry",
+          "Limit each key to the account that sent it",
+          "Wait longer between attempts, and stop after a few"
+        ]
+      },
+      {
+        "id": "server",
+        "title": "Save the key and the result together",
+        "paragraphs": [
+          "The server looks for the key. If it is new, the server makes the booking and records the key in the same transaction, so either both are saved or neither is. If the key is already there, the server returns the first booking.",
+          "It also saves a fingerprint of the request. If the same key arrives with different details, something is wrong with the sender, so the server refuses instead of guessing."
+        ],
+        "example": {
+          "id": "safe-booking",
+          "title": "A booking that is safe to retry",
+          "explanation": "The second call is a retry with the same key. It returns the first booking and the total stays at one.",
+          "language": "javascript",
+          "code": "import { createHash } from \"node:crypto\";\nimport { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(`\n  CREATE TABLE bookings (id INTEGER PRIMARY KEY, place TEXT NOT NULL);\n  CREATE TABLE requests (\n    account TEXT, key TEXT, fingerprint TEXT NOT NULL, booking_id INTEGER NOT NULL,\n    PRIMARY KEY (account, key)\n  );\n`);\n\nfunction createBooking(account, key, body) {\n  const fingerprint = createHash(\"sha256\").update(JSON.stringify(body)).digest(\"hex\");\n  db.exec(\"BEGIN IMMEDIATE\");\n  try {\n    const seen = db.prepare(\"SELECT * FROM requests WHERE account = ? AND key = ?\").get(account, key);\n    if (seen && seen.fingerprint !== fingerprint) throw new Error(\"Key already used for a different request\");\n    const id = seen?.booking_id\n      ?? Number(db.prepare(\"INSERT INTO bookings (place) VALUES (?)\").run(body.place).lastInsertRowid);\n    if (!seen) db.prepare(\"INSERT INTO requests VALUES (?, ?, ?, ?)\").run(account, key, fingerprint, id);\n    db.exec(\"COMMIT\");\n    return id;\n  } catch (error) {\n    db.exec(\"ROLLBACK\");\n    throw error;\n  }\n}\n\nconsole.log(createBooking(\"account-1\", \"key-a\", { place: \"Workshop\" })); // 1\nconsole.log(createBooking(\"account-1\", \"key-a\", { place: \"Workshop\" })); // 1, the retry\nconsole.log(db.prepare(\"SELECT count(*) AS total FROM bookings\").get().total); // 1",
+          "check": {
+            "status": "ran",
+            "note": "With Node.js 24.13 on 25 December 2026, as an .mjs file. It printed 1, 1 and 1. Reusing the key with different details was refused, and the same key from another account made a new booking. We did not test requests arriving at the same moment."
+          }
+        }
+      },
+      {
+        "id": "same-time",
+        "title": "Plan for two requests at once",
+        "paragraphs": [
+          "A common mistake is to look for the key, find nothing and then insert the record, without a unique rule in the database. Two requests can both look before either one writes. The primary key on the account and key together is what stops that.",
+          "With PostgreSQL or MySQL, expect the second insert to wait or fail. Catch that error, read the saved result and return it. Test this by sending the same request twice at the same time, because testing one after the other will not show the fault."
+        ],
+        "note": "This covers work inside your own database. If you also call a payment provider or send an email, pass a key to that service too, if it accepts one. A rollback cannot undo an email."
+      },
+      {
+        "id": "jobs",
+        "title": "Treat background jobs the same way",
+        "paragraphs": [
+          "A queue moves slow work out of the request, such as sending a confirmation. A worker can finish the job and crash before it says so. The queue then delivers the job again. RabbitMQ tells you to expect this and to handle messages so that repeats do no harm.",
+          "Give each job an identifier and record it with the result. If saving a booking must always lead to a message, write the message to a table in the same transaction and send it from there. This is called the transactional outbox pattern."
+        ]
+      },
+      {
+        "id": "keep",
+        "title": "Decide how long to keep keys",
+        "paragraphs": [
+          "Keep keys for longer than any sender will go on retrying. As one example, Stripe removes keys for its first API version once they are at least 24 hours old, and treats a later repeat as a new request. Write your own limit in the documentation.",
+          "Delete old keys on a schedule and store as little as you can with them. An identifier for the result is usually enough, so there is no need to keep a full copy of what the person sent."
+        ]
+      }
+    ],
+    "decisionFramework": [
+      {
+        "label": "The request only reads data",
+        "guidance": "You do not need a key. Reading twice does no harm, so an ordinary retry is fine."
+      },
+      {
+        "label": "The request sets a known value",
+        "guidance": "Use PUT with the full value. Repeating it leaves the same result."
+      },
+      {
+        "label": "The request creates something",
+        "guidance": "Use a key with a unique rule and one transaction, especially for money, bookings and messages."
+      },
+      {
+        "label": "Another company does the work",
+        "guidance": "Send your key to that service if it supports one, and record its reference beside your own."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is disabling the submit button enough?",
+        "answer": "No. It stops some double clicks, but it does nothing when a connection drops, a tab is reloaded or the app retries by itself. Treat it as a small help, not the protection."
+      },
+      {
+        "question": "Which status code should a repeated request get?",
+        "answer": "Many services return the original response, so the sender needs no special case. If the key was used with different details, return a clear error such as 422 or 409 and explain it in your documentation."
+      },
+      {
+        "question": "Is there a standard header for idempotency keys?",
+        "answer": "Many services use a header called Idempotency-Key, but details such as how long keys last differ. Check the documentation of each service you call."
+      }
+    ],
+    "relatedPathSlugs": [
+      "full-stack-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "backend-developer",
+      "full-stack-developer",
+      "site-reliability-engineer"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "rest",
+      "postgresql",
+      "nodejs"
+    ],
+    "resourceIds": [
+      "owasp-web-security-guide"
+    ],
+    "references": [
+      {
+        "name": "RFC 9110: HTTP semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "type": "standards"
+      },
+      {
+        "name": "Stripe: idempotent requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "type": "official"
+      },
+      {
+        "name": "RabbitMQ: reliability guide",
+        "url": "https://www.rabbitmq.com/docs/reliability",
+        "type": "official"
+      },
+      {
+        "name": "AWS: transactional outbox pattern",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+        "type": "official"
+      }
+    ],
+    "cta": {
+      "title": "Create a test key",
+      "text": "The UUID generator makes random identifiers in your browser. Use one as a key while you test retries.",
+      "href": "/tools/uuid-generator",
+      "label": "Open the UUID generator"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "unit-vs-integration-vs-end-to-end-tests",
+    "kind": "comparison",
+    "title": "Unit vs Integration vs End-to-End Tests: What Each One Catches",
+    "shortTitle": "Unit vs Integration vs End-to-End Tests",
+    "summary": "What each kind of test can and cannot catch, how to spread a small budget between them, and a worked plan for a checkout with a failed payment.",
+    "description": "Tests are most useful when each one guards against a fault you would mind having. This comparison explains what the three levels can see, what they miss, and how to choose a small set for a real journey.",
+    "primaryKeyword": "unit vs integration vs end-to-end tests",
+    "secondaryKeywords": [
+      "difference between unit and integration tests",
+      "how many end-to-end tests",
+      "testing pyramid explained",
+      "what to test first"
+    ],
+    "searchIntent": "Help small teams decide which kinds of automated test to write first.",
+    "audience": [
+      "Developers starting with tests",
+      "Small product teams",
+      "Quality engineers"
+    ],
+    "readingMinutes": 7,
+    "quickAnswer": "Unit tests check one piece of logic and run quickly. Integration tests check that parts work together, such as your code and a real database. End-to-end tests use the product in a browser, as a person would. Choose by risk: units for rules, integration for data and permissions, and a few end-to-end tests for journeys you cannot afford to break.",
+    "keyTakeaways": [
+      "Choose the cheapest test that would have caught the fault.",
+      "There is no correct ratio. Use the faults you really get as your guide.",
+      "Automated tests do not replace trying the product with people."
+    ],
+    "sections": [
+      {
+        "id": "unit",
+        "title": "Unit tests: check a rule",
+        "paragraphs": [
+          "A unit test calls one function and checks the answer. It suits anything with rules, such as totals, dates, eligibility and validation. It runs in milliseconds, so you can cover awkward cases such as zero, empty and very large values.",
+          "It cannot tell you that the button is connected, that the database accepts the record or that the page makes sense. A product can pass a thousand unit tests and still not work."
+        ],
+        "example": {
+          "id": "basket-total",
+          "title": "Two unit tests for a basket total",
+          "explanation": "Money is held as whole pence, because decimal fractions such as 0.1 are not exact in JavaScript.",
+          "language": "javascript",
+          "code": "import assert from \"node:assert/strict\";\nimport { test } from \"node:test\";\n\nfunction basketTotal(lines) {\n  return lines.reduce((sum, { pence, quantity }) => {\n    if (!Number.isInteger(pence) || pence < 0) throw new Error(\"Price must be whole pence\");\n    if (!Number.isInteger(quantity) || quantity < 1) throw new Error(\"Quantity must be 1 or more\");\n    return sum + pence * quantity;\n  }, 0);\n}\n\ntest(\"adds up whole pence\", () => {\n  assert.equal(basketTotal([{ pence: 1999, quantity: 3 }, { pence: 10, quantity: 1 }]), 6007);\n});\n\ntest(\"rejects a quantity of zero\", () => {\n  assert.throws(() => basketTotal([{ pence: 1999, quantity: 0 }]), /Quantity/);\n});",
+          "check": {
+            "status": "ran",
+            "note": "With Node.js 24.13 on 25 December 2026, using node --test. Both tests passed."
+          }
+        }
+      },
+      {
+        "id": "integration",
+        "title": "Integration tests: check the joins",
+        "paragraphs": [
+          "An integration test runs several real parts together. Typical examples are saving a record to a test database, checking that one account cannot read the records of another, or confirming that a failed payment leaves no order behind.",
+          "Use the same type of database as the live service, because replacing it with a stand-in hides the faults you are looking for. Do replace services you do not control, such as a payment provider, and check their real behaviour separately in their test mode."
+        ]
+      },
+      {
+        "id": "e2e",
+        "title": "End-to-end tests: check the journey",
+        "paragraphs": [
+          "An end-to-end test opens a browser and completes a task. It is the only one of the three that sees the whole product, including navigation, scripts and settings. It is also the slowest, and the hardest to diagnose when it fails.",
+          "Look for things a person can see, such as a button with a given name, and not for a CSS class. Playwright gives the same advice. A test that finds controls by role and name also fails when a control loses its accessible name, which is worth knowing."
+        ],
+        "bullets": [
+          "Keep them for journeys you cannot afford to break",
+          "Give each test its own invented data",
+          "Wait for a visible result, not a fixed time",
+          "Fix or remove a test that fails at random"
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "A worked plan for a checkout",
+        "paragraphs": [
+          "Take a checkout where the payment can be declined. Unit tests cover the total, discounts and invalid quantities. Integration tests cover a declined payment that creates no order, a repeated payment message that creates only one, and an account that cannot open the order of another.",
+          "Two end-to-end tests are enough to start: one person pays successfully, and one has a card declined, sees a clear message and tries again. The second matters more than it looks, because error messages are often the least tested part of a service."
+        ],
+        "note": "Automated checks find only some accessibility problems. Complete the same journey by keyboard and with a screen reader before release."
+      },
+      {
+        "id": "ratio",
+        "title": "Do not chase a ratio",
+        "paragraphs": [
+          "You will see pyramids, trophies and other shapes that suggest how many of each to write. They are useful for discussion, but they reflect the products their authors worked on. A calculator needs mostly unit tests. A site that joins three services needs more integration tests.",
+          "Look back at the last ten faults people reported. For each, ask which test would have caught it at the lowest cost. That list tells you what to write next, and it is easier to explain to a manager than a coverage percentage."
+        ]
+      }
+    ],
+    "comparisonTable": {
+      "columns": [
+        "Unit",
+        "Integration",
+        "End-to-end"
+      ],
+      "rows": [
+        {
+          "label": "Checks",
+          "values": [
+            "One rule or function",
+            "Several parts working together",
+            "A whole journey in a browser"
+          ]
+        },
+        {
+          "label": "Speed",
+          "values": [
+            "Fastest",
+            "Slower, needs services such as a database",
+            "Slowest, needs the whole product"
+          ]
+        },
+        {
+          "label": "Finds",
+          "values": [
+            "Wrong sums and missed edge cases",
+            "Data, permission and connection faults",
+            "Broken journeys and settings"
+          ]
+        },
+        {
+          "label": "Misses",
+          "values": [
+            "Anything between the parts",
+            "Problems only visible in a browser",
+            "The exact cause, and most edge cases"
+          ]
+        },
+        {
+          "label": "When it fails",
+          "values": [
+            "You know which rule broke",
+            "You know which join broke",
+            "You know that something broke"
+          ]
+        }
+      ]
+    },
+    "decisionFramework": [
+      {
+        "label": "You have no tests yet",
+        "guidance": "Write one end-to-end test for the most important journey, then unit tests for the riskiest rules."
+      },
+      {
+        "label": "Most faults involve data or permissions",
+        "guidance": "Add integration tests with a real test database and at least two accounts."
+      },
+      {
+        "label": "End-to-end tests are slow or fail at random",
+        "guidance": "Move detailed cases down to unit or integration tests and keep only whole journeys."
+      },
+      {
+        "label": "You are changing old code without tests",
+        "guidance": "Record what it does now with a few integration tests before you change it."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How many end-to-end tests should we have?",
+        "answer": "Few enough that they run before every release and nobody ignores a failure. For a small product, that often means one for each journey that would cause real harm or cost if it broke."
+      },
+      {
+        "question": "Is 100% code coverage a good target?",
+        "answer": "It shows which lines ran, not whether the result was checked. Use coverage to find code that nothing tests, then decide whether that code matters."
+      },
+      {
+        "question": "Are component tests unit or integration tests?",
+        "answer": "It depends on what they include. A test that shows a form and uses it as a person would sits between the two. The name matters less than knowing what the test would catch."
+      }
+    ],
+    "relatedPathSlugs": [
+      "frontend-javascript",
+      "full-stack-javascript"
+    ],
+    "relatedCareerSlugs": [
+      "software-qa-engineer",
+      "frontend-developer",
+      "full-stack-developer"
+    ],
+    "relatedWaySlugs": [
+      "extreme-programming"
+    ],
+    "relatedTechnologySlugs": [
+      "playwright",
+      "nodejs"
+    ],
+    "resourceIds": [
+      "playwright-docs",
+      "vitest-guide",
+      "testing-library-docs"
+    ],
+    "references": [
+      {
+        "name": "Playwright: best practices",
+        "url": "https://playwright.dev/docs/best-practices",
+        "type": "official"
+      },
+      {
+        "name": "Testing Library: guiding principles",
+        "url": "https://testing-library.com/docs/guiding-principles/",
+        "type": "official"
+      },
+      {
+        "name": "web.dev: find a testing strategy that fits",
+        "url": "https://web.dev/articles/ta-strategies",
+        "type": "community"
+      },
+      {
+        "name": "The practical test pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+        "type": "community"
+      }
+    ],
+    "cta": {
+      "title": "Write the first journey test",
+      "text": "See how Playwright works, when to avoid it and a first example to run.",
+      "href": "/technologies/playwright",
+      "label": "Read about Playwright"
+    }
+  },
+  {
+    "publishedAt": "2026-12-25T00:00:00.000Z",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "author": {
+      "name": "Darma Editorial Team",
+      "role": "Open-source technology education maintainers",
+      "href": "/about#maintainers"
+    },
+    "featured": false,
+    "slug": "how-to-test-website-accessibility",
+    "kind": "guide",
+    "title": "How to Test a Website for Accessibility: A First Check",
+    "shortTitle": "How to Test Website Accessibility",
+    "summary": "A practical first check for one journey: automated scan, keyboard, zoom, names, contrast and a screen reader, with what each step can and cannot tell you.",
+    "description": "You do not need to be a specialist to find serious barriers. This guide takes one real journey through six checks, shows how to report what you find, and is clear about what a first check cannot prove.",
+    "primaryKeyword": "how to test website accessibility",
+    "secondaryKeywords": [
+      "manual accessibility testing",
+      "keyboard accessibility test",
+      "accessibility testing checklist",
+      "screen reader testing for beginners"
+    ],
+    "searchIntent": "Give people without specialist training a reliable first accessibility check.",
+    "audience": [
+      "Developers and designers",
+      "Content editors and product owners",
+      "Charities checking work from a supplier"
+    ],
+    "readingMinutes": 8,
+    "quickAnswer": "Choose one journey that matters, such as sending an enquiry. Run an automated scan, then complete the journey using only a keyboard. Repeat it at 400% zoom, check the names of controls and the contrast of text, and listen to it with a screen reader. Write down what stopped you. This finds barriers, but it does not prove that a site is accessible.",
+    "keyTakeaways": [
+      "Test a whole journey, not only the home page.",
+      "A clean automated scan does not mean that people can use the page.",
+      "A first check is a start. Testing with disabled people tells you what it misses."
+    ],
+    "sections": [
+      {
+        "id": "journey",
+        "title": "Choose one journey",
+        "paragraphs": [
+          "Pick something people come to do, such as finding opening times, booking a place or making a donation. Follow it from the first page to the final message, including the error you get when a field is empty.",
+          "Write down the browser, the device and the date. Results change with each release, and a note without them is hard to act on later."
+        ]
+      },
+      {
+        "id": "scan",
+        "title": "Run an automated scan first",
+        "paragraphs": [
+          "A tool such as axe or WAVE finds faults that software can detect, including missing form labels and low contrast. It takes a minute for each page, so use it to clear the obvious problems first.",
+          "It cannot tell whether a description makes sense, whether the order is logical or whether an error message helps. The UK Government Service Manual says to do both automated and manual testing, because you will miss some issues with automated testing alone."
+        ]
+      },
+      {
+        "id": "keyboard",
+        "title": "Complete the journey by keyboard",
+        "paragraphs": [
+          "Put the mouse away. Press Tab to move forward and Shift and Tab to go back. Use Enter for links, and Enter or Space for buttons. You should always be able to see where you are, reach everything and leave anything you open.",
+          "A menu that opens and closes is a good test. The example uses a real button, tells assistive technology whether it is open, and keeps the hidden links out of the Tab order."
+        ],
+        "example": {
+          "id": "sections-button",
+          "title": "A button that shows and hides links",
+          "explanation": "A native `button` already works with Enter and Space. The script only changes what is shown and the `aria-expanded` value.",
+          "language": "html",
+          "code": "<button type=\"button\" id=\"toggle\" aria-expanded=\"false\" aria-controls=\"sections\">Sections</button>\n<ul id=\"sections\" hidden>\n  <li><a href=\"#opening-times\">Opening times</a></li>\n  <li><a href=\"#getting-here\">Getting here</a></li>\n</ul>\n<script>\n  const toggle = document.querySelector(\"#toggle\");\n  const sections = document.querySelector(\"#sections\");\n  toggle.addEventListener(\"click\", () => {\n    const open = toggle.getAttribute(\"aria-expanded\") === \"true\";\n    toggle.setAttribute(\"aria-expanded\", String(!open));\n    sections.hidden = open;\n  });\n</script>",
+          "check": {
+            "status": "ran",
+            "note": "In a Chromium browser on 25 December 2026. Enter opened the list, Tab moved to the first link and Space closed it. We did not test it with a screen reader."
+          }
+        },
+        "bullets": [
+          "Focus is always easy to see",
+          "Tab follows the order of the page",
+          "Every control can be used",
+          "Focus never gets stuck, and is not lost when something closes"
+        ]
+      },
+      {
+        "id": "zoom",
+        "title": "Zoom in and look at the text",
+        "paragraphs": [
+          "Set the browser window to 1,280 pixels wide and zoom to 400%. The page should become one column, with nothing cut off and no need to scroll sideways to read. Many people browse this way every day.",
+          "Then check contrast. WCAG 2.2 level AA asks for at least 4.5 to 1 for normal text and 3 to 1 for large text. Buttons and links should be at least 24 by 24 CSS pixels, with some exceptions, and larger is kinder to anyone with a tremor or a moving bus."
+        ]
+      },
+      {
+        "id": "screen-reader",
+        "title": "Listen with a screen reader",
+        "paragraphs": [
+          "VoiceOver comes with Apple devices, TalkBack with many Android phones, and NVDA is free for Windows. Learn how to start it, stop it, move to the next heading and move to the next control. That is enough for a first check.",
+          "Listen to the page title, the headings and the name of each control. A button announced only as \"button\" is a barrier. So is a form error that appears on screen and is never announced. Expect to be slow at first, and do not judge the page by your own speed."
+        ],
+        "note": "Using a screen reader for an hour does not show you what it is like to rely on one. Pay disabled people for their time to test your service, and act on what they tell you."
+      },
+      {
+        "id": "report",
+        "title": "Report what you find",
+        "paragraphs": [
+          "Describe the barrier, not only the rule. \"I could not choose a date with the keyboard, so I could not book\" is easier to act on than a list of rule numbers. Add the steps, what you expected and what happened.",
+          "Fix first whatever stops someone finishing the journey, then test that journey again. A first check does not support a claim that a site meets WCAG. For that you need a full audit against every criterion that applies."
+        ],
+        "bullets": [
+          "The page, browser, device and date",
+          "The steps to repeat it",
+          "What happened, and what should happen",
+          "Who it affects, and whether it blocks the task"
+        ]
+      }
+    ],
+    "decisionFramework": [
+      {
+        "label": "You have ten minutes",
+        "guidance": "Complete one journey by keyboard. It needs no tools and quickly shows serious barriers."
+      },
+      {
+        "label": "You are accepting work from a supplier",
+        "guidance": "Ask for their test notes, then repeat the keyboard, zoom and screen reader checks yourself."
+      },
+      {
+        "label": "You must publish an accessibility statement",
+        "guidance": "Arrange a full audit. A first check is not enough evidence for a public claim."
+      },
+      {
+        "label": "You are still designing",
+        "guidance": "Check contrast, focus order and names in the design. Changes cost less before anything is built."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a tool make my website accessible automatically?",
+        "answer": "No. A scan finds some faults, and a person still has to fix them and check the rest. Be wary of any add-on that promises full compliance without changes to the site itself."
+      },
+      {
+        "question": "Which screen reader should I start with?",
+        "answer": "Use the one already on your device, or NVDA on Windows. Later, test the combinations your visitors use, because browsers and screen readers can behave differently together."
+      },
+      {
+        "question": "How often should we test?",
+        "answer": "Test the main journeys before each release that changes them, and include a keyboard check whenever a new component is built. Finding a barrier early costs far less than rebuilding later."
+      }
+    ],
+    "relatedPathSlugs": [
+      "web-foundations",
+      "frontend-javascript",
+      "ui-ux-product-design"
+    ],
+    "relatedCareerSlugs": [
+      "frontend-developer",
+      "product-designer",
+      "software-qa-engineer",
+      "ux-researcher"
+    ],
+    "relatedWaySlugs": [],
+    "relatedTechnologySlugs": [
+      "playwright"
+    ],
+    "resourceIds": [
+      "wcag-22-standard",
+      "w3c-wai-tutorials",
+      "accessibilityinsights-io",
+      "wave-webaim-org"
+    ],
+    "references": [
+      {
+        "name": "W3C: easy checks, a first review",
+        "url": "https://www.w3.org/WAI/test-evaluate/preliminary/",
+        "type": "standards"
+      },
+      {
+        "name": "GOV.UK Service Manual: testing for accessibility",
+        "url": "https://www.gov.uk/service-manual/technology/testing-for-accessibility",
+        "type": "official"
+      },
+      {
+        "name": "W3C: disclosure pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+        "type": "standards"
+      },
+      {
+        "name": "W3C: understanding contrast",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "type": "standards"
+      },
+      {
+        "name": "W3C: understanding target size",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+        "type": "standards"
+      },
+      {
+        "name": "W3C: understanding reflow",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "type": "standards"
+      }
+    ],
+    "cta": {
+      "title": "Check your colours now",
+      "text": "Enter a text colour and a background to see the contrast ratio and whether it meets level AA.",
+      "href": "/tools/contrast-checker",
+      "label": "Open the contrast checker"
     }
   }
 ]

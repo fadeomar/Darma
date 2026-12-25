@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { exampleSchema } from "@/features/technologies/schema";
 
 const personSchema = z.object({
   name: z.string().min(1),
@@ -12,6 +13,8 @@ const sectionSchema = z.object({
   paragraphs: z.array(z.string().min(60)).min(1),
   bullets: z.array(z.string().min(12)).optional(),
   note: z.string().min(30).optional(),
+  /** Same rule as technology pages: say whether someone ran it, and what they saw. */
+  example: exampleSchema.optional(),
 });
 
 const decisionItemSchema = z.object({

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Copy, Download, Eye, FileText, GripVertical, Move, Plus, RotateCcw, RotateCw, Trash2, Undo2 } from "lucide-react";
 import { closestCenter, DndContext, MouseSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import { LeaveDialog } from "./LeaveDialog";
 import { MovePagesDialog } from "./MovePagesDialog";
-import { PageEditor } from "./PageEditor";
+import { PageEditor, type Unapplied } from "./PageEditor";
 import { emptyHistory, pageHistory } from "./pageHistory";
 import { PdfPagePreview } from "./PdfPagePreview";
 import { movePageSelection, type PageDestination } from "./movePageSelection";
@@ -20,7 +20,7 @@ import { PageThumbnail } from "./PageThumbnail";
 import { parsePageRange } from "./pageRange";
 import type { Signature } from "./SignaturePanel";
 import type { OrganizedPage } from "./pdfPages";
-import type { PageMark } from "./pageMarks";
+import { applyDraft, type PageMark } from "./pageMarks";
 import { hasUnsavedChanges } from "./unsavedChanges";
 import { useLeaveGuard } from "./useLeaveGuard";
 
@@ -37,6 +37,10 @@ type Source = {
   pdf: PDFDocument;
   preview: PDFDocumentProxy;
 };
+
+function sameUnapplied(a: Unapplied | null, b: Unapplied | null) {
+  return a?.draft?.mark === b?.draft?.mark && a?.signature === b?.signature;
+}
 
 function PageCard({
   page, source, position, selected, previewed, disabled, onToggle, onPreview,
@@ -73,7 +77,7 @@ function PageCard({
         disabled={disabled}
         aria-pressed={selected}
         onClick={onToggle}
-        className="block w-full min-w-0 rounded-xl p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:p-3"
+        className="block w-full min-w-0 scroll-mb-40 scroll-mt-28 rounded-xl p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] sm:p-3"
       >
         <span
           aria-hidden="true"
@@ -104,7 +108,7 @@ function PageCard({
         title={`Preview page ${position}`}
         disabled={disabled}
         onClick={onPreview}
-        className="ml-auto flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[var(--color-text-secondary)] enabled:hover:bg-[var(--color-control-hover)]"
+        className="ml-auto flex min-h-11 scroll-mb-40 scroll-mt-28 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[var(--color-text-secondary)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--color-primary)] enabled:hover:bg-[var(--color-control-hover)]"
       >
         <Eye aria-hidden className="size-4" /> Preview
       </button>
@@ -142,13 +146,22 @@ export default function PdfPageOrganizer() {
   const [errors, setErrors] = useState<string[]>([]);
   // The last full arrangement that was downloaded. Selected-page exports do not count.
   const [downloaded, setDownloaded] = useState<OrganizedPage[] | null>(null);
-  const [draftOpen, setDraftOpen] = useState(false);
-  const modified = draftOpen || hasUnsavedChanges(pages, sources.map((source) => ({ id: source.id, pageCount: source.pdf.getPageCount() })), downloaded);
-  const leaveGuard = useLeaveGuard(modified, () => {
-    // Closing the editor saves what is being typed, so a download includes it.
-    setDialog(null);
-    setMoveDialog(false);
-  });
+  const [exportFailed, setExportFailed] = useState(false);
+  // Work open in the editor stays there when people are asked about leaving. A
+  // download includes it without applying it, so nothing changes underneath them.
+  const unapplied = useRef<Unapplied | null>(null);
+  const downloadedUnapplied = useRef<Unapplied | null>(null);
+  const [open, setOpen] = useState({ draft: false, signature: false, downloaded: false });
+  const trackUnapplied = useCallback((next: Unapplied | null) => {
+    unapplied.current = next;
+    const state = { draft: Boolean(next?.draft), signature: Boolean(next?.signature), downloaded: Boolean(next) && sameUnapplied(next, downloadedUnapplied.current) };
+    // Typing reports every keystroke; only a change of state needs a render.
+    setOpen((current) => current.draft === state.draft && current.signature === state.signature && current.downloaded === state.downloaded ? current : state);
+  }, []);
+  const pageChanges = hasUnsavedChanges(pages, sources.map((source) => ({ id: source.id, pageCount: source.pdf.getPageCount() })), downloaded);
+  // A downloaded draft is in `downloaded` but not in `pages`, so only the flag can tell.
+  const modified = open.draft ? !open.downloaded : pageChanges || (open.signature && !open.downloaded);
+  const leaveGuard = useLeaveGuard(modified);
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 5 } }));
 
   const [viewport, setViewport] = useState<{ height: number; top: number }>();
@@ -374,21 +387,31 @@ export default function PdfPageOrganizer() {
   }
 
   async function exportPdf(onlySelected: boolean) {
-    const output = onlySelected ? chosen : pages;
+    const extra = onlySelected ? null : unapplied.current;
+    const draft = extra?.draft;
+    const output = onlySelected ? chosen : !draft ? pages : pages.map((page) =>
+      page.id === previewPage?.id ? { ...page, marks: applyDraft(page.marks ?? [], draft) } : page);
     if (busy.current || !output.length) return;
     busy.current = true;
     setPending("Preparing PDF…");
     setStatus("");
     setErrors([]);
+    setExportFailed(false);
     try {
       const { createOrganizedPdf } = await import("./pdfPages");
       const bytes = await createOrganizedPdf(output, new Map(sources.map((source) => [source.id, source.pdf])));
       const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
       downloadBlobFile({ blob, filename: onlySelected ? "selected-pages.pdf" : "organized.pdf" });
-      if (output.length === pages.length) setDownloaded(output);
+      if (output.length === pages.length) {
+        setDownloaded(output);
+        downloadedUnapplied.current = extra;
+        // Compares with what is open now, in case it changed during the export.
+        trackUnapplied(unapplied.current);
+      }
       const pictures = output.flatMap((page) => page.marks ?? []).filter((mark) => mark.kind === "text" && !mark.shaped).length;
       setStatus(`Prepared a PDF with ${output.length} ${output.length === 1 ? "page" : "pages"}.${pictures ? ` ${pictures} text ${pictures === 1 ? "block was" : "blocks were"} saved as a picture and cannot be selected.` : ""}`);
     } catch {
+      setExportFailed(true);
       setErrors(["The PDF could not be exported. Try again, or export fewer pages."]);
     } finally {
       setPending("");
@@ -421,8 +444,8 @@ export default function PdfPageOrganizer() {
           void addFiles(files);
         }}
       />
-      <div className="grid lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <aside className="border-b border-[var(--color-border-default)] p-3 sm:p-4 lg:border-b-0 lg:border-r">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <aside className="min-w-0 border-b border-[var(--color-border-default)] p-3 sm:p-4 lg:border-b-0 lg:border-r">
           <h2 className="sr-only text-base font-bold lg:not-sr-only">Files</h2>
           {sources.length > 0 && (
             <ul className="mb-3 flex max-h-40 flex-wrap gap-x-4 gap-y-1 overflow-y-auto lg:mt-3 lg:grid lg:max-h-64">
@@ -552,8 +575,15 @@ export default function PdfPageOrganizer() {
           unsaved={modified}
           canDownload={pages.length > 0}
           busy={disabled}
-          error={errors[0]}
-          onStay={leaveGuard.stay}
+          note={[
+            open.draft && "The change you have not applied yet will be in the download.",
+            open.signature && "The signature you have not placed yet will not be in the download.",
+          ].filter(Boolean).join(" ")}
+          error={exportFailed ? errors[0] : undefined}
+          onStay={() => {
+            setExportFailed(false);
+            leaveGuard.stay();
+          }}
           onDownload={() => void exportPdf(false)}
           onLeave={leaveGuard.leave}
         />
@@ -592,18 +622,18 @@ export default function PdfPageOrganizer() {
                 dispatch({ type: "redo" });
               }}
               onClose={() => setDialog(null)}
-              onDraftChange={setDraftOpen}
+              onUnapplied={trackUnapplied}
               visibleHeight={viewport?.height}
             />
           ) : <PdfPagePreview {...previewProps} onClose={() => setDialog(null)} />}
         </ModalDialog>
       )}
       {pages.length > 0 && (
-        <footer className="sticky bottom-0 z-20 grid gap-2 rounded-b-xl border-t border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:items-center sm:justify-between sm:px-4">
-          <p className={cn("text-sm font-semibold", !modified && "hidden sm:block")}>{pages.length} {pages.length === 1 ? "page" : "pages"} in output{modified && <span className="font-normal text-[var(--color-text-secondary)]"> · Changes not downloaded</span>}</p>
-          <div className="flex flex-col-reverse gap-2 sm:flex-row">
-            <button type="button" className={secondary} disabled={disabled || !chosen.length} onClick={() => void exportPdf(true)}>Export selected</button>
-            <button type="button" className={primary} disabled={disabled} onClick={() => void exportPdf(false)}><Download aria-hidden className="size-4" /> Download PDF</button>
+        <footer className="sticky bottom-0 z-20 grid gap-2 rounded-b-xl border-t border-[var(--color-border-default)] bg-[var(--color-surface-base)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex sm:items-center sm:justify-between sm:px-4">
+          <p className={cn("text-xs font-semibold sm:text-sm", !modified && "hidden sm:block")}>{pages.length} {pages.length === 1 ? "page" : "pages"} in output{modified && <span className="font-normal text-[var(--color-text-secondary)]"> · Changes not downloaded</span>}</p>
+          <div className="grid grid-cols-2 gap-2 sm:flex">
+            <button type="button" className={cn(secondary, "px-2 leading-tight sm:px-3")} disabled={disabled || !chosen.length} onClick={() => void exportPdf(true)}>Export selected{chosen.length > 0 && ` (${chosen.length})`}</button>
+            <button type="button" className={cn(primary, "px-2 leading-tight sm:px-3")} disabled={disabled} onClick={() => void exportPdf(false)}><Download aria-hidden className="hidden size-4 sm:block" /> Download all pages</button>
           </div>
         </footer>
       )}

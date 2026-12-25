@@ -4,20 +4,22 @@ import { useState, type ReactNode, type Ref } from "react";
 import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Highlighter, Minus, PenLine, Plus, Trash2, Type } from "lucide-react";
 import { editorButton, editorDanger, editorHint, editorInput, editorPrimary, pressed } from "./editorStyles";
 import { markName } from "./markNames";
-import { HIGHLIGHT_COLORS, TEXT_COLORS, type PageMark, type Point, type TextStyle } from "./pageMarks";
+import { HIGHLIGHT_COLORS, isEmptyText, TEXT_COLORS, type PageMark, type Point, type TextStyle } from "./pageMarks";
 
 const STEP = 0.01;
 
-export function Swatches({ label, colors, value, onChange }: {
+export function Swatches({ label, inline, colors, value, onChange }: {
   label: string;
+  /** Label beside the colours, for short sheets. */
+  inline?: boolean;
   colors: ReadonlyArray<{ name: string; value: string }>;
   value: string;
   onChange: (value: string) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="grid grid-cols-1 gap-1">
+    <div role="group" aria-label={label} className={inline ? "flex flex-wrap items-center justify-between gap-x-2 gap-y-1" : "grid grid-cols-1 gap-1"}>
       <span aria-hidden="true" className="text-sm font-bold">{label}</span>
-      <div className="flex flex-wrap gap-2">
+      <div className={`flex flex-wrap ${inline ? "gap-1.5" : "gap-2"}`}>
         {colors.map((color) => (
           <button key={color.value} type="button" aria-label={color.name} title={color.name} aria-pressed={value === color.value} className={`${editorButton} ${pressed} size-11 px-0`} onClick={() => onChange(color.value)}>
             <span aria-hidden="true" className={`grid size-6 place-items-center rounded-full border border-[#6b7280] text-xs font-black ${value === color.value ? "ring-2 ring-[var(--color-text-primary)] ring-offset-1" : ""}`} style={{ background: color.value }} />
@@ -48,23 +50,26 @@ export function HighlightSettings({ color, opacity, onColor, onOpacity, onOpacit
   );
 }
 
-export function TextSettings({ style, textareaRef, onChange, onDone, onCancel }: {
+export function TextSettings({ style, compact, textareaRef, onChange, onDone, onCancel }: {
   style: TextStyle;
+  /** Fits the main controls into a phone sheet without hiding the page. */
+  compact?: boolean;
   textareaRef: Ref<HTMLTextAreaElement>;
   onChange: (patch: Partial<TextStyle>) => void;
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const hint = <p className={editorHint}>This adds new text on top of the page. It does not change the text already in the PDF.</p>;
   return (
     <>
       <label className="grid gap-1 text-sm font-bold">
-        Text
-        <textarea ref={textareaRef} className={`${editorInput} min-h-20 resize-y py-2 font-normal`} rows={3} dir="auto" maxLength={1000} value={style.text}
+        <span className={compact ? "sr-only" : ""}>Text</span>
+        <textarea ref={textareaRef} className={`${editorInput} ${compact ? "min-h-16" : "min-h-20"} resize-y py-2 font-normal`} rows={compact ? 2 : 3} dir="auto" maxLength={1000} value={style.text}
           onChange={(event) => onChange({ text: event.currentTarget.value })} />
       </label>
       <div className="grid grid-cols-[1fr_auto] items-end gap-2">
         <label className="grid gap-1 text-sm font-bold">
-          Size
+          <span className={compact ? "sr-only" : ""}>Size</span>
           <select className={editorInput} value={style.fontSize} onChange={(event) => onChange({ fontSize: Number(event.currentTarget.value) })}>
             {[...new Set([8, 10, 12, 14, 18, 24, 32, 48, 64, style.fontSize])].sort((a, b) => a - b).map((size) => <option key={size} value={size}>{size} pt</option>)}
           </select>
@@ -77,12 +82,13 @@ export function TextSettings({ style, textareaRef, onChange, onDone, onCancel }:
           ))}
         </div>
       </div>
-      <Swatches label="Text colour" colors={TEXT_COLORS} value={style.color} onChange={(color) => onChange({ color })} />
-      <p className={editorHint}>This adds new text on top of the page. It does not change the text already in the PDF.</p>
+      <Swatches label="Text colour" inline={compact} colors={TEXT_COLORS} value={style.color} onChange={(color) => onChange({ color })} />
+      {!compact && hint}
       <div className="sticky -bottom-2 z-10 -mx-1 grid grid-cols-2 gap-2 bg-[var(--color-surface-base)] px-1 py-2">
         <button type="button" className={editorButton} onClick={onCancel}>Cancel changes</button>
         <button type="button" className={editorPrimary} onClick={onDone}>Apply text</button>
       </div>
+      {compact && hint}
     </>
   );
 }
@@ -103,7 +109,7 @@ export function MarkActions({ mark, onMove, onResize, onStretch, onDuplicate, on
   return (
     <div className="grid gap-2 border-t border-[var(--color-border-default)] pt-3">
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className={editorButton} onClick={onDuplicate}><Copy aria-hidden className="size-4" /> Duplicate</button>
+        <button type="button" className={editorButton} aria-disabled={isEmptyText(mark)} onClick={onDuplicate}><Copy aria-hidden className="size-4" /> Duplicate</button>
         <button type="button" className={editorDanger} onClick={onRemove}><Trash2 aria-hidden className="size-4" /> Remove</button>
       </div>
       <button type="button" aria-expanded={open} className={editorButton} onClick={() => setOpen(!open)}>Position and size {open ? "▴" : "▾"}</button>

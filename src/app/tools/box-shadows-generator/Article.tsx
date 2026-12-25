@@ -78,6 +78,10 @@ export default function Article() {
       </div>
 
       <p>
+        Do not let a shadow be the only edge of a button or card. Browsers remove box shadows when someone uses forced colours, such as a Windows contrast theme. Add a border, which can be transparent, so the edge is still there.
+      </p>
+
+      <p>
         When the result is ready, export it as a CSS declaration, CSS variable, Tailwind extension, React style object, or token JSON so the same elevation can be reused consistently across the product.
       </p>
     </div>

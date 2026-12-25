@@ -1,3 +1,5 @@
+import { LabBlock } from "@/features/learning-labs/components/LabBlock";
+
 export default function Article() {
   return (
     <div className="prose prose-slate max-w-none dark:prose-invert">
@@ -40,6 +42,10 @@ export default function Article() {
       <p>
         Transforms animate smoothly because browsers can handle them efficiently. Strong movement, zooming, or 3D rotation can still be uncomfortable for some users, so production exports should include a <code>prefers-reduced-motion</code> fallback.
       </p>
+
+      <div className="not-prose my-6">
+        <LabBlock lab={{ type: "practice", id: "less-motion" }} />
+      </div>
 
       <h2>Transform vs layout positioning</h2>
       <p>

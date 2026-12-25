@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { CATEGORY_LABELS, type GameDefinition } from "../domain/game";
 import { getGameSeoContent } from "./gameSeoContent";
 
@@ -18,6 +18,7 @@ export function buildGamesDirectoryMetadata(): Metadata {
       description: GAMES_DESCRIPTION,
       url,
       type: "website",
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary",
@@ -56,7 +57,8 @@ export function buildGameMetadata(game: GameDefinition): Metadata {
       description: game.seoDescription,
       url,
       type: "website",
-      ...(image ? { siteName: "Darma", images: [image] } : {}),
+      ...(image ? { siteName: "Darma" } : {}),
+      images: [image ?? DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",

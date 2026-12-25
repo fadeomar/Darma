@@ -58,6 +58,12 @@ export default function Article() {
         complex silhouettes, or reusable vector artwork, reach for the SVG Path Editor instead.
       </p>
 
+      <h2>Keep buttons and links whole</h2>
+      <p>
+        Clipping also cuts the area people can click and the focus outline that keyboard users follow. Clip a
+        decorative layer or an image inside the control, and leave the button or link itself unclipped.
+      </p>
+
       <h2>Privacy</h2>
       <p>
         Everything runs in your browser. Images you load are decoded locally and never uploaded, and exported

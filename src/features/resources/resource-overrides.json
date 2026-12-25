@@ -714,9 +714,6 @@
   "https://www.modularscale.com": {
     "summary": "Calculate a set of font sizes that share one ratio, to give a page a consistent rhythm."
   },
-  "https://www.notion.so": {
-    "summary": "Keep notes, documents and simple databases in one shared workspace. Think about who can see a page before adding personal details."
-  },
   "https://parceljs.org": {
     "summary": "A build tool that bundles a website with little or no configuration."
   },
@@ -779,9 +776,6 @@
   },
   "https://webpack.js.org": {
     "summary": "Bundles JavaScript and other files for the browser. Very configurable and still common in established projects."
-  },
-  "https://www.myfonts.com/WhatTheFont": {
-    "summary": "Upload a picture of some lettering and get suggestions for the font used."
   },
   "https://angular.io/guide/cheatsheet": {
     "featured": false,
@@ -910,6 +904,61 @@
       "status": "archived",
       "lastChecked": "2026-12-25T00:00:00.000Z",
       "notes": "Returns 200, but redirects in the browser to a domain-for-sale page."
+    }
+  },
+  "https://developer.chrome.com/docs/lighthouse/overview": {
+    "idDomain": "developers.google.com",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developers.google.com/web/tools/lighthouse, redirects here."
+    }
+  },
+  "https://pagespeed.web.dev": {
+    "idDomain": "developers.google.com",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developers.google.com/speed/pagespeed/insights, redirects here."
+    }
+  },
+  "https://www.notion.com": {
+    "summary": "Keep notes, documents and simple databases in one shared workspace. Think about who can see a page before adding personal details.",
+    "idDomain": "notion.so",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://www.notion.so, redirects here."
+    }
+  },
+  "https://rstacruz.github.io/jquery.transit": {
+    "idDomain": "ricostacruz.com",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://ricostacruz.com/jquery.transit, redirects here."
+    }
+  },
+  "https://github.com/webpack/webpack-bundle-analyzer": {
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://github.com/webpack-contrib/webpack-bundle-analyzer, redirects here."
+    }
+  },
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet": {
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet, redirects here."
+    }
+  },
+  "https://www.myfonts.com/pages/whatthefont": {
+    "summary": "Upload a picture of some lettering and get suggestions for the font used.",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://www.myfonts.com/WhatTheFont, redirects here."
     }
   }
 }

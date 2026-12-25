@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function ColorShadesArticle() {
   return (
     <article className="prose prose-lg max-w-4xl mx-auto py-12 px-6 bg-[var(--color-surface-base)] rounded-xl shadow-lg">
@@ -208,7 +209,8 @@ export default function ColorShadesArticle() {
           familiar 50&ndash;900 token shape used by many design systems, while eleven
           steps add a 950 endpoint for very dark surfaces and borders. More steps are
           useful only when each token has a clear semantic role; otherwise they add
-          maintenance without improving the interface.
+          maintenance without improving the interface.{" "}
+          <Link href="/guides/design-tokens-explained" className="font-semibold underline underline-offset-4">See how roles work in two themes</Link>.
         </p>
       </section>
 

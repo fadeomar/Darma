@@ -7967,34 +7967,33 @@
     "id": "developers-google-com",
     "slug": "developers-google-com",
     "name": "Lighthouse",
-    "url": "https://developers.google.com/web/tools/lighthouse",
-    "domain": "developers.google.com",
+    "url": "https://developer.chrome.com/docs/lighthouse/overview",
+    "domain": "developer.chrome.com",
     "summary": "Open-source auditing tool for performance, SEO, accessibility, and best practices. Integrated into Chrome DevTools.",
     "categories": [
       "Accessibility & Optimization"
     ],
     "tags": [
-      "tool",
+      "documentation",
       "Accessibility and Optimization"
     ],
-    "resourceType": "tool",
+    "resourceType": "documentation",
     "levels": [],
     "pricing": "unknown",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://developers.google.com/web/images/lighthouse-logo.png",
-      "faviconUrl": "https://developers.google.com/web/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developers.google.com/web/tools/lighthouse, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://developers.google.com/web/tools/lighthouse"
+        "https://developer.chrome.com/docs/lighthouse/overview"
       ]
     }
   },
@@ -8182,7 +8181,7 @@
     "id": "developer-mozilla-org-2",
     "slug": "developer-mozilla-org-2",
     "name": "MDN HTML Cheat Sheet",
-    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
     "domain": "developer.mozilla.org",
     "summary": "A quick reference guide with ready-to-use HTML code snippets and best practices, designed to help you solve common HTML issues.",
     "categories": [
@@ -8199,18 +8198,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://developer.mozilla.org/static/img/mdn-logo-sm.png",
-      "faviconUrl": "https://developer.mozilla.org/static/img/favicon144.png",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet"
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet"
       ]
     }
   },
@@ -8743,8 +8741,8 @@
     "id": "notion-so",
     "slug": "notion-so",
     "name": "Notion",
-    "url": "https://www.notion.so",
-    "domain": "notion.so",
+    "url": "https://www.notion.com",
+    "domain": "notion.com",
     "summary": "Keep notes, documents and simple databases in one shared workspace. Think about who can see a page before adding personal details.",
     "categories": [
       "Productivity & Collaboration"
@@ -8759,18 +8757,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://www.notion.so/logo.png",
-      "faviconUrl": "https://www.notion.so/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://www.notion.so, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.notion.so"
+        "https://www.notion.com"
       ]
     }
   },
@@ -9023,8 +9020,8 @@
     "id": "developers-google-com-2",
     "slug": "developers-google-com-2",
     "name": "PageSpeed Insights",
-    "url": "https://developers.google.com/speed/pagespeed/insights",
-    "domain": "developers.google.com",
+    "url": "https://pagespeed.web.dev",
+    "domain": "pagespeed.web.dev",
     "summary": "Measures page performance on mobile and desktop. Suggests fixes for slow-loading resources.",
     "categories": [
       "Accessibility & Optimization"
@@ -9039,18 +9036,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://developers.google.com/speed/images/psi-logo.png",
-      "faviconUrl": "https://developers.google.com/speed/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://developers.google.com/speed/pagespeed/insights, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://developers.google.com/speed/pagespeed/insights"
+        "https://pagespeed.web.dev"
       ]
     }
   },
@@ -11520,8 +11516,8 @@
     "id": "ricostacruz-com",
     "slug": "ricostacruz-com",
     "name": "Transition.js",
-    "url": "https://ricostacruz.com/jquery.transit",
-    "domain": "ricostacruz.com",
+    "url": "https://rstacruz.github.io/jquery.transit",
+    "domain": "rstacruz.github.io",
     "summary": "A JavaScript library for smooth CSS3 transitions and animations.",
     "categories": [
       "Animation & Effects"
@@ -11536,18 +11532,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://ricostacruz.com/logo.png",
-      "faviconUrl": "https://ricostacruz.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://ricostacruz.com/jquery.transit, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://ricostacruz.com/jquery.transit/"
+        "https://rstacruz.github.io/jquery.transit"
       ]
     }
   },
@@ -12655,7 +12650,7 @@
     "id": "github-com-31",
     "slug": "github-com-31",
     "name": "Webpack Bundle Analyzer",
-    "url": "https://github.com/webpack-contrib/webpack-bundle-analyzer",
+    "url": "https://github.com/webpack/webpack-bundle-analyzer",
     "domain": "github.com",
     "summary": "Visualizes JavaScript bundle sizes to identify optimization opportunities.",
     "categories": [
@@ -12671,18 +12666,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://webpack.js.org/logo.png",
-      "faviconUrl": "https://github.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://github.com/webpack-contrib/webpack-bundle-analyzer, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://github.com/webpack-contrib/webpack-bundle-analyzer"
+        "https://github.com/webpack/webpack-bundle-analyzer"
       ]
     }
   },
@@ -12725,7 +12719,7 @@
     "id": "myfonts-com",
     "slug": "myfonts-com",
     "name": "WhatTheFont",
-    "url": "https://www.myfonts.com/WhatTheFont",
+    "url": "https://www.myfonts.com/pages/whatthefont",
     "domain": "myfonts.com",
     "summary": "Upload a picture of some lettering and get suggestions for the font used.",
     "categories": [
@@ -12741,18 +12735,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://www.myfonts.com/logo.png",
-      "faviconUrl": "https://www.myfonts.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved. The old address, https://www.myfonts.com/WhatTheFont, redirects here."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.myfonts.com/WhatTheFont"
+        "https://www.myfonts.com/pages/whatthefont"
       ]
     }
   },

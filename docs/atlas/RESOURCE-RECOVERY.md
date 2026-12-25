@@ -54,7 +54,7 @@ Vivify and Tuesday no longer have a working demo page, so they are the best cand
 - 11 records have no archive history: seven lookups were refused for too many requests, and four were not tried. They say `not-checked`.
 - 8 active links could not be reached and 2 have a certificate error. See `resource-link-evidence.json`. They need a check on another day.
 - 25 active links refuse automated checks. They need a person with a browser.
-- 20 active links redirect. They work, but the addresses should be reviewed. The NoCoffee extension page looks removed.
+- 20 active links redirected. Seven were corrected with the same ids. The rest are language or landing page redirects, would duplicate another record, or need a person to decide. The NoCoffee extension page looks removed and needs checking in Chrome.
 - About 300 active records still need a content review: a working link does not make a record verified.
 
 ## Commands

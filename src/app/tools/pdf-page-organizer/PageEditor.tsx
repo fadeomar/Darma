@@ -11,14 +11,15 @@ import { shapeText, unsupportedCharacters } from "./textLayout";
 import { DEFAULT_HIGHLIGHT, MarkLayer, type MarkAction } from "./MarkLayer";
 import { markName } from "./markNames";
 import {
-  findFreeRect, framePoints, HIGHLIGHT_COLORS, moveOnScreen, rectInFrame, resizeByHandle, TEXT_COLORS,
-  type MarkOf, type MarkRect, type PageMark, type Point, type TextStyle,
+  applyDraft, findFreeRect, framePoints, HIGHLIGHT_COLORS, isEmptyText, moveOnScreen, rectInFrame, resizeByHandle, TEXT_COLORS,
+  type MarkDraft, type MarkOf, type MarkRect, type PageMark, type Point, type TextStyle,
 } from "./pageMarks";
 import { PageView, type ViewSurface, type ZoomSetting } from "./PageView";
 import { SignaturePanel, type Signature } from "./SignaturePanel";
 
 type Tool = "select" | "highlight" | "text" | "signature";
-type Draft = { mark: PageMark; isNew: boolean };
+/** Work in the editor that is not on the page yet. */
+export type Unapplied = { draft: MarkDraft | null; signature: Signature | null };
 
 const TOOLS = [
   { id: "select", label: "Select", icon: MousePointer2 },
@@ -65,7 +66,7 @@ function withText(mark: MarkOf<"text">, patch: Partial<TextStyle>): MarkOf<"text
 
 export function PageEditor({
   document, pageId, pageNumber, rotation, position, total, source, marks, signatures,
-  canUndo, canRedo, visibleHeight, onDraftChange, onMarks, onSignatures, onUndo, onRedo, onStep, onClose,
+  canUndo, canRedo, visibleHeight, onUnapplied, onMarks, onSignatures, onUndo, onRedo, onStep, onClose,
 }: {
   document: PDFDocumentProxy;
   pageId: string;
@@ -80,8 +81,8 @@ export function PageEditor({
   canRedo: boolean;
   /** Height left above an on-screen keyboard. */
   visibleHeight?: number;
-  /** Reports typing or adjusting that is not yet written to the page. */
-  onDraftChange?: (unsaved: boolean) => void;
+  /** Reports typing, adjusting or placing that is not yet written to the page. */
+  onUnapplied: (unapplied: Unapplied | null) => void;
   /** Each call is one history step. Calls made together apply in order. */
   onMarks: (update: (marks: PageMark[]) => PageMark[]) => void;
   onSignatures: (signatures: Signature[]) => void;
@@ -95,7 +96,7 @@ export function PageEditor({
   const [surface, setSurface] = useState<ViewSurface | null>(null);
   const [zoom, setZoom] = useState<ZoomSetting>(() => ({ mode: window.matchMedia(WIDE).matches ? "page" : "width" }));
   const [selectedId, setSelectedId] = useState("");
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [draft, setDraft] = useState<MarkDraft | null>(null);
   const [pending, setPending] = useState<Signature | null>(null);
   const [sheet, setSheet] = useState<"panel" | "list" | null>(null);
   const [listOpen, setListOpen] = useState(true);
@@ -113,6 +114,8 @@ export function PageEditor({
     ? draft.isNew ? [...marks, draft.mark] : marks.map((mark) => mark.id === draft.mark.id ? draft.mark : mark)
     : marks;
   const selected = shown.find((mark) => mark.id === selectedId);
+  // A new text box with nothing in it is not a mark yet.
+  const counted = draft?.isNew && isEmptyText(draft.mark) ? marks : shown;
   const full = shown.length >= MAX_MARKS;
 
   useEffect(() => {
@@ -126,14 +129,15 @@ export function PageEditor({
     if (focusText) textarea.current?.focus();
   }, [focusText]);
 
-  // Keep the selection in view when a sheet or the keyboard shrinks the page.
+  // Keep the selection in view when it grows, or a sheet or the keyboard shrinks the page.
+  const { width: selectedWidth = 0, height: selectedHeight = 0 } = selected?.rect ?? {};
   useEffect(() => {
     if (!selectedId) return;
     const timer = window.setTimeout(() => {
       root.current?.querySelector(`[data-mark-id="${selectedId}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
     }, 80);
     return () => window.clearTimeout(timer);
-  }, [selectedId, sheet, surface?.scale]);
+  }, [selectedId, selectedWidth, selectedHeight, sheet, visibleHeight, surface?.scale]);
 
   // Focus moves into a sheet when it opens, so keyboard users land in it.
   useEffect(() => {
@@ -158,13 +162,11 @@ export function PageEditor({
     if (!draft) return;
     const { mark, isNew } = draft;
     setDraft(null);
-    if (mark.kind === "text" && !mark.text.trim()) {
-      if (!isNew) onMarks((list) => list.filter((entry) => entry.id !== mark.id));
-      if (selectedId === mark.id) setSelectedId("");
-      return;
-    }
-    if (isNew) onMarks((list) => [...list, mark]);
-    else if (marks.find((entry) => entry.id === mark.id) !== mark) onMarks((list) => list.map((entry) => entry.id === mark.id ? mark : entry));
+    const empty = isEmptyText(mark);
+    if (empty && selectedId === mark.id) setSelectedId("");
+    if (isNew ? empty : marks.includes(mark)) return;
+    onMarks((list) => applyDraft(list, draft));
+    if (empty) announce("Removed the empty text. Undo restores it.");
   }
 
   function select(id: string) {
@@ -265,7 +267,7 @@ export function PageEditor({
 
   function duplicate(id: string) {
     const mark = shown.find((entry) => entry.id === id);
-    if (!mark || !surface || full) return;
+    if (!mark || !surface || full || isEmptyText(mark)) return;
     const onScreen = rectInFrame(mark, surface.angle);
     const free = findFreeRect({ width: onScreen.width, height: onScreen.height }, shown.map((entry) => rectInFrame(entry, surface.angle)), { x: onScreen.x, y: onScreen.y + onScreen.height + 0.02 });
     add({ ...mark, id: crypto.randomUUID(), rect: rectInFrame({ angle: surface.angle, rect: free }, mark.angle) });
@@ -352,28 +354,41 @@ export function PageEditor({
 
   function undo() {
     // An unapplied change is the most recent thing done, so Undo discards it first.
-    if (draft && (draft.isNew ? draft.mark.kind === "text" && draft.mark.text : marks.find((entry) => entry.id === draft.mark.id) !== draft.mark)) setDraft(null);
-    else if (canUndo) {
+    if (dirty) {
+      setDraft(null);
+      if (draft!.isNew) {
+        setSelectedId("");
+        if (!wide) setSheet(null);
+      }
+    } else if (canUndo) {
       setDraft(null);
       onUndo();
     }
   }
 
-  const dirty = Boolean(draft && marks.find((entry) => entry.id === draft.mark.id) !== draft.mark);
-  const unsaved = dirty && !(draft?.isNew && draft.mark.kind === "text" && !draft.mark.text.trim());
+  // Redoing over an unapplied change would throw that change away.
+  function redo() {
+    if (!canRedo || dirty) return;
+    setDraft(null);
+    onRedo();
+  }
+
+  const dirty = Boolean(draft && !marks.includes(draft.mark));
+  const unsavedDraft = dirty && !(draft!.isNew && isEmptyText(draft!.mark)) ? draft : null;
   useEffect(() => {
-    onDraftChange?.(unsaved);
-    return () => onDraftChange?.(false);
-  }, [unsaved, onDraftChange]);
+    onUnapplied(unsavedDraft || pending ? { draft: unsavedDraft, signature: pending } : null);
+  }, [unsavedDraft, pending, onUnapplied]);
+  useEffect(() => () => onUnapplied(null), [onUnapplied]);
   // Typing with a keyboard up, or a very short screen: give the room to the page and sheet.
-  const cramped = !wide && (visibleHeight ?? Number.POSITIVE_INFINITY) < 520;
+  const room = visibleHeight ?? Number.POSITIVE_INFINITY;
+  const cramped = !wide && room < 520;
   const percent = surface ? Math.round(surface.scale * 100) : 100;
   const zoomBy = (factor: number) => setZoom({ mode: "custom", scale: Math.max(0.25, Math.min(4, (surface?.scale ?? 1) * factor)) });
 
   const undoRedo = (
     <div className="flex gap-1">
       <button type="button" aria-label="Undo" title="Undo (Ctrl+Z)" className={editorButton} aria-disabled={!canUndo && !dirty} onClick={undo}><Undo2 aria-hidden className="size-4" /></button>
-      <button type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" className={editorButton} aria-disabled={!canRedo} onClick={() => { if (canRedo) { setDraft(null); onRedo(); } }}><Redo2 aria-hidden className="size-4" /></button>
+      <button type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" className={editorButton} aria-disabled={!canRedo || dirty} onClick={redo}><Redo2 aria-hidden className="size-4" /></button>
     </div>
   );
   const pageNav = (
@@ -432,8 +447,8 @@ export function PageEditor({
             The fonts here cannot write <span dir="auto">{selected.unsupported.slice(0, 8).join(" ")}</span>. This text will be saved as a picture, so it cannot be selected, searched or read aloud.
           </p>
         )}
-        <TextSettings style={selected} textareaRef={textarea} onChange={editText}
-          onDone={() => { commit(); if (!wide) setSheet(null); if (!selected.text.trim()) setSelectedId(""); announce("Text applied."); }}
+        <TextSettings style={selected} compact={!wide} textareaRef={textarea} onChange={editText}
+          onDone={() => { commit(); if (!wide) setSheet(null); if (!isEmptyText(selected)) announce("Text applied."); }}
           onCancel={() => { setDraft(null); if (draft?.isNew) setSelectedId(""); if (!wide) setSheet(null); }} />
         {actions}
       </div>
@@ -493,7 +508,7 @@ export function PageEditor({
 
   const list = (
     <MarkList
-      marks={shown}
+      marks={counted}
       selectedId={selectedId}
       onSelect={(id) => {
         setTool("select");
@@ -523,7 +538,7 @@ export function PageEditor({
         } else if (!typing && (event.ctrlKey || event.metaKey)) {
           const key = event.key.toLowerCase();
           if (key === "z" && !event.shiftKey) undo();
-          else if ((key === "z" && event.shiftKey) || key === "y") { if (canRedo) onRedo(); }
+          else if ((key === "z" && event.shiftKey) || key === "y") redo();
           else return;
           event.preventDefault();
         }
@@ -555,6 +570,8 @@ export function PageEditor({
           pageNumber={pageNumber}
           rotation={rotation}
           zoom={zoom}
+          // Opening a sheet or keyboard covers the page; it should not shrink it too.
+          holdFit={!wide && (Boolean(sheet) || cramped)}
           label={`PDF page ${position} of ${total}`}
           onSurface={setSurface}
           onBackgroundClick={() => select("")}
@@ -564,6 +581,7 @@ export function PageEditor({
               key={pageId}
               marks={shown}
               angle={view.angle}
+              size={{ width: view.width * view.scale, height: view.height * view.scale }}
               selectedId={selectedId}
               drawing={tool === "highlight" && !full}
               placing={((tool === "text" && fontState === "ready") || Boolean(pending)) && !full}
@@ -588,7 +606,7 @@ export function PageEditor({
               {full && <p className="text-sm">This page has {MAX_MARKS} marks. Remove one to add another.</p>}
             </div>
             <div className="border-t border-[var(--color-border-default)] p-3">
-              <h3><button type="button" aria-expanded={listOpen} className={`${editorButton} w-full justify-between`} onClick={() => setListOpen(!listOpen)}>Marks on this page ({shown.length}) <span aria-hidden="true">{listOpen ? "▴" : "▾"}</span></button></h3>
+              <h3><button type="button" aria-expanded={listOpen} className={`${editorButton} w-full justify-between`} onClick={() => setListOpen(!listOpen)}>Marks on this page ({counted.length}) <span aria-hidden="true">{listOpen ? "▴" : "▾"}</span></button></h3>
               {listOpen && <div className="mt-2">{list}</div>}
             </div>
           </aside>
@@ -599,7 +617,7 @@ export function PageEditor({
           {sheet ? (
             <section aria-label={sheet === "list" ? "Marks on this page" : panelTitle} className={`flex ${sheet === "panel" && tool === "signature" ? "max-h-[min(calc(var(--editor-height)*0.66),30rem)]" : "max-h-[min(calc(var(--editor-height)*0.46),24rem)]"} min-h-32 flex-col [@media(max-height:34rem)_and_(min-width:40rem)]:max-h-none [@media(max-height:34rem)_and_(min-width:40rem)]:flex-1 rounded-t-2xl border-t border-[var(--color-border-strong)] bg-[var(--color-surface-base)] shadow-[0_-6px_16px_rgba(0,0,0,0.12)]`}>
               <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-1">
-                <h3 className="text-sm font-bold">{sheet === "list" ? `Marks on this page (${shown.length})` : panelTitle}</h3>
+                <h3 className="text-sm font-bold">{sheet === "list" ? `Marks on this page (${counted.length})` : panelTitle}</h3>
                 <button type="button" aria-label="Close panel" className={editorButton} onClick={closeSheet}><X aria-hidden className="size-4" /></button>
               </div>
               <div data-sheet-body className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-2 pt-1">
@@ -626,11 +644,11 @@ export function PageEditor({
               )}
             </div>
           )}
-          <div className={`border-t border-[var(--color-border-default)] px-1 py-1 ${sheet && cramped ? "hidden" : ""}`}>{zoomControls}</div>
+          <div className={`border-t border-[var(--color-border-default)] px-1 py-1 ${sheet && room < 720 ? "hidden" : ""}`}>{zoomControls}</div>
           <div role="toolbar" aria-label="Editing tools" className={`${sheet && cramped ? "hidden" : "grid"} grid-cols-5 gap-1 border-t border-[var(--color-border-default)] p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]`}>
             {toolButtons}
             <button type="button" aria-expanded={sheet === "list"} className={`${editorButton} min-w-0 flex-col gap-0.5 px-1 py-1.5 text-xs`} onClick={() => sheet === "list" ? closeSheet() : (commit(), openSheet("list"))}>
-              <Layers aria-hidden className="size-5" /> Marks {shown.length || ""}
+              <Layers aria-hidden className="size-5" /> Marks {counted.length || ""}
             </button>
           </div>
         </div>

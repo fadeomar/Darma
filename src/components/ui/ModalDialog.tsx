@@ -16,12 +16,19 @@ export function ModalDialog({ onDismiss, initialFocus, onKeyDown, onClick, ...pr
     const dialog = ref.current;
     if (!dialog) return;
     const overflow = document.body.style.overflow;
+    // Closing returns focus here, but Chromium moves the caret to the start.
+    const opener = document.activeElement;
+    const field = opener instanceof HTMLTextAreaElement || opener instanceof HTMLInputElement ? opener : null;
+    const caret = field && field.selectionStart !== null
+      ? [field.selectionStart, field.selectionEnd, field.selectionDirection ?? undefined] as const
+      : null;
     dialog.showModal();
     if (initialFocus) dialog.querySelector<HTMLElement>(initialFocus)?.focus();
     document.body.style.overflow = "hidden";
 
     return () => {
       dialog.close();
+      if (field && caret && document.activeElement === field) field.setSelectionRange(...caret);
       document.body.style.overflow = overflow;
     };
   }, [initialFocus]);
@@ -33,6 +40,11 @@ export function ModalDialog({ onDismiss, initialFocus, onKeyDown, onClick, ...pr
       onCancel={(event) => {
         event.preventDefault();
         onDismiss();
+      }}
+      onClose={(event) => {
+        // Browsers may skip `cancel` on a repeated Escape and close the dialog
+        // themselves. Without this it would vanish while still counted as open.
+        if (!event.currentTarget.open) onDismiss();
       }}
       onClick={(event) => {
         onClick?.(event);

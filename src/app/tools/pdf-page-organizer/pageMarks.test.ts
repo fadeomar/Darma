@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findFreeRect, rectFromPoints, resizeByHandle, moveMarkRect, moveOnScreen, pdfMarkPlacement, rectInFrame, rotatePoint, type MarkRect, type PageMark } from "./pageMarks";
+import { applyDraft, findFreeRect, rectFromPoints, resizeByHandle, moveMarkRect, moveOnScreen, pdfMarkPlacement, rectInFrame, rotatePoint, type MarkRect, type PageMark } from "./pageMarks";
 
 const mark: PageMark = {
   id: "sample",
@@ -10,6 +10,23 @@ const mark: PageMark = {
   box: [15, 25, 215, 425],
   rect: { x: 0.25, y: 0.25, width: 0.25, height: 0.125 },
 };
+
+describe("applying a draft", () => {
+  const text = (value: string, id = "t"): PageMark => ({
+    id, kind: "text", text: value, fontSize: 14, color: "#121826", align: "left", png: "", label: value,
+    angle: 0, box: [0, 0, 200, 400], rect: { x: 0, y: 0, width: 0.25, height: 0.05 },
+  });
+
+  it("adds a new mark last and replaces a changed one in place", () => {
+    expect(applyDraft([mark], { mark: text("New"), isNew: true })).toEqual([mark, text("New")]);
+    expect(applyDraft([text("Old"), mark], { mark: text("Changed"), isNew: false })).toEqual([text("Changed"), mark]);
+  });
+
+  it("never keeps an empty text box", () => {
+    expect(applyDraft([mark], { mark: text("  "), isNew: true })).toEqual([mark]);
+    expect(applyDraft([mark, text("Old")], { mark: text(""), isNew: false })).toEqual([mark]);
+  });
+});
 
 describe("PDF mark geometry", () => {
   it("maps the visible crop and the screen's top-left origin into PDF coordinates", () => {

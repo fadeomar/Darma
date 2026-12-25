@@ -24,7 +24,6 @@ export function PdfPagePreview({
   onClose?: () => void;
 }) {
   const [zoom, setZoom] = useState(1);
-  const [fit, setFit] = useState(1);
   const caption = `Page ${position} of ${total}`;
 
   return (
@@ -42,7 +41,8 @@ export function PdfPagePreview({
         <button type="button" aria-label="Previous preview page" className={editorButton} disabled={position <= 1} onClick={() => onStep(-1)}><ChevronLeft aria-hidden className="size-4" /></button>
         <button type="button" aria-label="Next preview page" className={editorButton} disabled={position >= total} onClick={() => onStep(1)}><ChevronRight aria-hidden className="size-4" /></button>
         <button type="button" aria-label="Zoom out" className={editorButton} disabled={zoom <= 0.5} onClick={() => setZoom(zoom - 0.25)}><Minus aria-hidden className="size-4" /></button>
-        <button type="button" aria-label="Zoom in" className={editorButton} disabled={zoom >= 2} onClick={() => setZoom(zoom + 0.25)}><Plus aria-hidden className="size-4" /></button>
+        <button type="button" aria-label="Zoom in" className={editorButton} disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.25)}><Plus aria-hidden className="size-4" /></button>
+        <button type="button" aria-label="Fit width" title="Fit width" className={editorButton} disabled={zoom === 1} onClick={() => setZoom(1)}>Fit</button>
         <button type="button" className={`${editorPrimary} ml-auto`} onClick={onEdit}><PenLine aria-hidden className="size-4" /> Edit page</button>
       </div>
       <div className="flex min-h-0 flex-1 overflow-hidden rounded-lg border border-[var(--color-border-default)]">
@@ -50,9 +50,8 @@ export function PdfPagePreview({
           document={document}
           pageNumber={pageNumber}
           rotation={rotation}
-          zoom={zoom === 1 ? { mode: "width" } : { mode: "custom", scale: fit * zoom }}
+          zoom={{ mode: "width", factor: zoom }}
           label={`PDF preview, ${caption}`}
-          onSurface={(surface) => { if (surface && zoom === 1) setFit(surface.scale); }}
         >
           {(surface) => <MarkShapes marks={marks} angle={surface.angle} />}
         </PageView>

@@ -105,7 +105,17 @@
             "Design tokens",
             "No overflow"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Line up cards with Grid",
+            "href": "/comparisons/css-grid-vs-flexbox#grid"
+          },
+          {
+            "title": "Let tags wrap with Flexbox",
+            "href": "/comparisons/css-grid-vs-flexbox#flexbox"
+          }
+        ]
       },
       {
         "id": "responsive-accessible",
@@ -133,7 +143,13 @@
             "Keyboard-complete UI",
             "Responsive media"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Bring back a missing focus outline",
+            "href": "/guides/how-to-test-website-accessibility#keyboard"
+          }
+        ]
       },
       {
         "id": "javascript-basics",
@@ -161,7 +177,13 @@
             "Local persistence",
             "Empty states"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Take apart a multi-step workshop form",
+            "href": "/elements/multi-step-workshop-form"
+          }
+        ]
       },
       {
         "id": "git-and-publish",
@@ -362,7 +384,13 @@
             "State boundary map",
             "Error handling"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Make an old search answer win, then fix it",
+            "href": "/guides/fix-out-of-order-search-results#fault"
+          }
+        ]
       },
       {
         "id": "testing-quality",
@@ -390,7 +418,13 @@
             "End-to-end flow",
             "Accessibility checks"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Plan the tests for a checkout",
+            "href": "/comparisons/unit-vs-integration-vs-end-to-end-tests#plan"
+          }
+        ]
       },
       {
         "id": "performance-deployment",
@@ -539,7 +573,13 @@
             "Validated endpoints",
             "Pagination"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Follow a booking when the reply is lost",
+            "href": "/guides/idempotency-keys-for-safe-retries#key"
+          }
+        ]
       },
       {
         "id": "data-sql",
@@ -566,7 +606,13 @@
             "Migrations",
             "Seed command"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Follow one query with three indexes",
+            "href": "/guides/database-indexes-explained#order"
+          }
+        ]
       },
       {
         "id": "auth-security",
@@ -593,7 +639,13 @@
             "Protected actions",
             "Security notes"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Follow a request through both checks",
+            "href": "/guides/choosing-authentication-for-a-web-app#permission"
+          }
+        ]
       },
       {
         "id": "next-full-stack",
@@ -1075,7 +1127,13 @@
             "Component library",
             "State docs"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Fix a button in two themes",
+            "href": "/guides/design-tokens-explained#challenge"
+          }
+        ]
       },
       {
         "id": "handoff-case-study",
@@ -1304,7 +1362,13 @@
             "Health endpoint",
             "Verification checklist"
           ]
-        }
+        },
+        "practice": [
+          {
+            "title": "Follow a release that goes wrong",
+            "href": "/comparisons/rolling-vs-blue-green-deployment#follow"
+          }
+        ]
       },
       {
         "id": "security-incidents",

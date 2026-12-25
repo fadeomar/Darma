@@ -124,7 +124,7 @@
     "url": "https://bennettfeely.com/clippy",
     "result": "insecure",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:09.180Z",
+    "checkedAt": "2026-12-25T15:38:59.437Z",
     "error": "ERR_TLS_CERT_ALTNAME_INVALID"
   },
   "bitbucket-org": {
@@ -185,7 +185,7 @@
     "url": "https://brumm.af/shadows",
     "result": "unreachable",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:22.986Z",
+    "checkedAt": "2026-12-25T15:39:02.869Z",
     "error": "ECONNRESET"
   },
   "bundlephobia-com": {
@@ -222,7 +222,7 @@
     "url": "https://cheatography.com",
     "result": "unreachable",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:27.063Z",
+    "checkedAt": "2026-12-25T15:39:19.109Z",
     "error": "UND_ERR_CONNECT_TIMEOUT"
   },
   "checkbot-io": {
@@ -296,7 +296,7 @@
     "url": "https://colorsafe.co",
     "result": "insecure",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:09.229Z",
+    "checkedAt": "2026-12-25T15:39:01.661Z",
     "error": "ERR_TLS_CERT_ALTNAME_INVALID"
   },
   "colorzilla-com": {
@@ -351,7 +351,7 @@
     "url": "https://cssanimate.com",
     "result": "unreachable",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:25.435Z",
+    "checkedAt": "2026-12-25T15:39:07.137Z",
     "error": "ECONNREFUSED"
   },
   "cssarrowplease-com": {
@@ -596,11 +596,10 @@
     "finalUrl": "https://developer.mozilla.org/en-US/"
   },
   "developer-mozilla-org-2": {
-    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet",
-    "result": "redirected",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:41:14.202Z",
-    "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet"
+    "checkedAt": "2026-12-25T15:38:58.255Z"
   },
   "developer-mozilla-org-3": {
     "url": "https://developer.mozilla.org/en-US/docs/Learn",
@@ -610,18 +609,16 @@
     "finalUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
   },
   "developers-google-com": {
-    "url": "https://developers.google.com/web/tools/lighthouse",
-    "result": "redirected",
+    "url": "https://developer.chrome.com/docs/lighthouse/overview",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:41:17.640Z",
-    "finalUrl": "https://developer.chrome.com/docs/lighthouse/overview/"
+    "checkedAt": "2026-12-25T15:38:58.739Z"
   },
   "developers-google-com-2": {
-    "url": "https://developers.google.com/speed/pagespeed/insights",
-    "result": "redirected",
+    "url": "https://pagespeed.web.dev",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:41:14.951Z",
-    "finalUrl": "https://pagespeed.web.dev/?utm_source=psi&utm_medium=redirect"
+    "checkedAt": "2026-12-25T15:38:59.317Z"
   },
   "devhints-io": {
     "url": "https://devhints.io",
@@ -928,11 +925,10 @@
     "checkedAt": "2026-12-25T10:40:45.608Z"
   },
   "github-com-31": {
-    "url": "https://github.com/webpack-contrib/webpack-bundle-analyzer",
-    "result": "redirected",
+    "url": "https://github.com/webpack/webpack-bundle-analyzer",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:55:31.524Z",
-    "finalUrl": "https://github.com/webpack/webpack-bundle-analyzer"
+    "checkedAt": "2026-12-25T15:39:02.280Z"
   },
   "github-com-32": {
     "url": "https://github.com",
@@ -987,7 +983,7 @@
     "url": "https://glassmorphism.com",
     "result": "unreachable",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:35.639Z",
+    "checkedAt": "2026-12-25T15:39:19.109Z",
     "error": "UND_ERR_CONNECT_TIMEOUT"
   },
   "gradient-animator-com": {
@@ -1096,7 +1092,7 @@
     "url": "https://imageholdr.com",
     "result": "unreachable",
     "status": 526,
-    "checkedAt": "2026-12-25T10:55:19.530Z"
+    "checkedAt": "2026-12-25T15:39:00.995Z"
   },
   "imageoptim-com": {
     "url": "https://imageoptim.com",
@@ -1329,11 +1325,10 @@
     "checkedAt": "2026-12-25T10:40:34.462Z"
   },
   "myfonts-com": {
-    "url": "https://www.myfonts.com/WhatTheFont",
-    "result": "redirected",
+    "url": "https://www.myfonts.com/pages/whatthefont",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:46:21.893Z",
-    "finalUrl": "https://www.myfonts.com/pages/whatthefont"
+    "checkedAt": "2026-12-25T15:39:01.772Z"
   },
   "n3r4zzurr0-github-io": {
     "url": "https://nzbin.github.io/three-dots",
@@ -1378,11 +1373,10 @@
     "checkedAt": "2026-12-25T10:46:17.556Z"
   },
   "notion-so": {
-    "url": "https://www.notion.so",
-    "result": "redirected",
+    "url": "https://www.notion.com",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:41:16.929Z",
-    "finalUrl": "https://www.notion.com/"
+    "checkedAt": "2026-12-25T15:38:58.278Z"
   },
   "oframe-github-io": {
     "url": "https://oframe.github.io/ogl",
@@ -1503,7 +1497,7 @@
     "url": "https://placekitten.com",
     "result": "unreachable",
     "status": 521,
-    "checkedAt": "2026-12-25T10:55:20.352Z"
+    "checkedAt": "2026-12-25T15:39:00.318Z"
   },
   "playwright-docs": {
     "url": "https://playwright.dev/docs/intro",
@@ -1602,11 +1596,10 @@
     "checkedAt": "2026-12-25T10:41:20.211Z"
   },
   "ricostacruz-com": {
-    "url": "https://ricostacruz.com/jquery.transit",
-    "result": "redirected",
+    "url": "https://rstacruz.github.io/jquery.transit",
+    "result": "ok",
     "status": 200,
-    "checkedAt": "2026-12-25T10:45:57.764Z",
-    "finalUrl": "https://rstacruz.github.io/jquery.transit/"
+    "checkedAt": "2026-12-25T15:39:01.579Z"
   },
   "roughjs-com": {
     "url": "https://roughjs.com",
@@ -1750,13 +1743,13 @@
     "url": "https://spritejs.org",
     "result": "unreachable",
     "status": 520,
-    "checkedAt": "2026-12-25T10:55:23.550Z"
+    "checkedAt": "2026-12-25T15:39:01.701Z"
   },
   "squircley-app": {
     "url": "https://squircley.app",
     "result": "unreachable",
     "status": null,
-    "checkedAt": "2026-12-25T10:55:42.220Z",
+    "checkedAt": "2026-12-25T15:39:21.125Z",
     "error": "UND_ERR_CONNECT_TIMEOUT"
   },
   "squizlabs-github-io": {

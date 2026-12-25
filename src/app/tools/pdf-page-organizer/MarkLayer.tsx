@@ -15,6 +15,8 @@ type Gesture =
 const CORNERS: Handle[] = [{ x: -1, y: -1 }, { x: 1, y: -1 }, { x: -1, y: 1 }, { x: 1, y: 1 }];
 const EDGES: Handle[] = [{ x: 0, y: -1 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 1, y: 0 }];
 const SLOP = 4;
+// Below this many pixels, handles on opposite sides would collide or hide the mark.
+const ROOMY = 40;
 // Both bundled fonts use 1000 units per em.
 const UNITS = 1000;
 export const DEFAULT_HIGHLIGHT = { width: 0.3, height: 0.028 };
@@ -48,10 +50,12 @@ export function MarkShapes({ marks, angle }: { marks: PageMark[]; angle: number 
 }
 
 export function MarkLayer({
-  marks, angle, selectedId, drawing, placing, keepRatio, highlight, onSelect, onCommit, onCreateHighlight, onPlace, onAction,
+  marks, angle, size, selectedId, drawing, placing, keepRatio, highlight, onSelect, onCommit, onCreateHighlight, onPlace, onAction,
 }: {
   marks: PageMark[];
   angle: number;
+  /** Page size on screen, in pixels. */
+  size: { width: number; height: number };
   selectedId: string;
   /** Dragging on empty page draws a highlight. */
   drawing: boolean;
@@ -182,7 +186,14 @@ export function MarkLayer({
       {shown.map((mark, index) => {
         const rect = rectInFrame(mark, angle);
         const selected = mark.id === selectedId;
-        const handles = !selected ? [] : mark.kind === "highlight" || (mark.kind === "signature" && !keepRatio) ? [...CORNERS, ...EDGES] : CORNERS;
+        const width = rect.width * size.width;
+        const height = rect.height * size.height;
+        const free = mark.kind === "highlight" || (mark.kind === "signature" && !keepRatio);
+        // Edge handles only where they fit between the corners, which always work.
+        const handles = !selected ? [] : [...CORNERS, ...(free ? EDGES.filter((edge) => (edge.x ? height : width) >= ROOMY) : [])];
+        // Small marks get extra room to grab. Not while adding, when a tap means something else.
+        const target = selected ? 44 : 24;
+        const pad = { x: Math.max(0, (target - width) / 2), y: Math.max(0, (target - height) / 2) };
         return (
           <div
             key={mark.id}
@@ -191,7 +202,7 @@ export function MarkLayer({
             tabIndex={0}
             aria-pressed={selected}
             aria-label={`${index + 1}. ${markName(mark)}. Arrow keys move, plus and minus resize, Enter edits, Delete removes.`}
-            className={`absolute cursor-move select-none ${selected ? "touch-none" : ""} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b57d0] ${selected ? "z-10 shadow-[0_0_0_2px_#b9441a,0_0_0_4px_#fff,0_0_0_5.5px_#111]" : "hover:shadow-[0_0_0_1px_#b9441a,0_0_0_2px_#fff]"} ${mark.kind === "text" && !mark.png && !mark.shaped ? "border border-dashed border-[#b9441a] bg-white/70" : ""}`}
+            className={`absolute cursor-move select-none scroll-m-6 ${selected ? "touch-none" : ""} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b57d0] ${selected ? "z-10 shadow-[0_0_0_2px_#b9441a,0_0_0_4px_#fff,0_0_0_5.5px_#111]" : "hover:shadow-[0_0_0_1px_#b9441a,0_0_0_2px_#fff]"} ${mark.kind === "text" && !mark.png && !mark.shaped ? "border border-dashed border-[#b9441a] bg-white/70" : ""}`}
             style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }}
             onFocus={() => { if (!gesture.current && !selected) onSelect(mark.id); }}
             // A tap selects; a swipe scrolls and never gets here.
@@ -207,18 +218,25 @@ export function MarkLayer({
               onSelect(mark.id);
             }}
           >
-            {handles.map((handle) => (
+            {!drawing && !placing && (pad.x > 0 || pad.y > 0) && <span aria-hidden="true" className="absolute" style={{ inset: `${-pad.y}px ${-pad.x}px` }} />}
+            {handles.map((handle) => {
+              // The touch area sits outside the mark. Only a sliver overlaps, and none on small marks.
+              const inset = { x: width >= ROOMY ? 4 : 0, y: height >= ROOMY ? 4 : 0 };
+              const side = (at: number, overlap: number) => at < 0 ? `calc(-100% + ${overlap}px)` : at > 0 ? `${-overlap}px` : "-50%";
+              const near = (at: number) => at < 0 ? "end" : at > 0 ? "start" : "center";
+              return (
               // Pointer only. The panel's size buttons and + / - are the alternatives.
               <span
                 key={`${handle.x},${handle.y}`}
                 data-handle={`${handle.x},${handle.y}`}
                 aria-hidden="true"
-                className="absolute grid size-6 touch-none place-items-center [@media(pointer:coarse)]:size-8"
+                className="absolute grid size-6 touch-none p-0.5 [@media(pointer:coarse)]:size-8"
                 style={{
-                  // Centred slightly outside the mark, leaving its middle free to drag.
-                  left: `calc(${(handle.x + 1) * 50}% + ${handle.x * 6}px)`,
-                  top: `calc(${(handle.y + 1) * 50}% + ${handle.y * 6}px)`,
-                  transform: "translate(-50%, -50%)",
+                  left: `${(handle.x + 1) * 50}%`,
+                  top: `${(handle.y + 1) * 50}%`,
+                  transform: `translate(${side(handle.x, inset.x)}, ${side(handle.y, inset.y)})`,
+                  justifyItems: near(handle.x),
+                  alignItems: near(handle.y),
                   cursor: !handle.x ? "ns-resize" : !handle.y ? "ew-resize" : handle.x === handle.y ? "nwse-resize" : "nesw-resize",
                 }}
                 onPointerDown={(event) => {
@@ -227,9 +245,10 @@ export function MarkLayer({
                   start(event, { type: "resize", pointerId: event.pointerId, start: point(event), mark: marks.find((entry) => entry.id === mark.id)!, handle });
                 }}
               >
-                <span className={`block border-2 border-[#b9441a] bg-white shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#111] ${handle.x && handle.y ? "size-3 rounded-full" : handle.x ? "h-4 w-2 rounded-sm" : "h-2 w-4 rounded-sm"}`} />
+                <span className={`block border-2 border-[#b9441a] bg-white ${width < ROOMY || height < ROOMY ? "shadow-[0_0_0_1px_#fff,0_0_0_2px_#111]" : "shadow-[0_0_0_2px_#fff,0_0_0_3.5px_#111]"} ${handle.x && handle.y ? `${width < ROOMY || height < ROOMY ? "size-2" : "size-3"} rounded-full` : handle.x ? "h-4 w-2 rounded-sm" : "h-2 w-4 rounded-sm"}`} />
               </span>
-            ))}
+              );
+            })}
           </div>
         );
       })}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { setNavigationBlocker } from "@/lib/navigationGuard";
 
@@ -10,41 +10,37 @@ const onGuardEntry = () => Boolean(window.history.state?.[GUARD]);
 /**
  * Holds reload, close, in-app links and browser Back while there is unsaved work.
  * Reload and close can only show the browser's own prompt, and some mobile
- * browsers show none.
+ * browsers show none. Asking changes nothing else on the page, so choosing to
+ * stay returns people to exactly what they were doing.
  */
-export function useLeaveGuard(modified: boolean, onPrompt: () => void) {
+export function useLeaveGuard(modified: boolean) {
   const router = useRouter();
   const [target, setTarget] = useState<LeaveTarget | null>(null);
   const dirty = useRef(modified);
   const armed = useRef(false);
   const hasPrevious = useRef(false);
-  const prompt = useRef(onPrompt);
+  // The person has confirmed, and the next page is still loading.
+  const leaving = useRef(false);
 
-  useEffect(() => {
-    dirty.current = modified;
-    prompt.current = onPrompt;
-  });
+  // Layout effects, so there is no gap between a change showing and being protected.
+  useLayoutEffect(() => { dirty.current = modified; });
 
   // An extra entry for the same address gives Back somewhere to land first.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!modified || armed.current) return;
-    hasPrevious.current = window.history.length > 1;
     if (!onGuardEntry()) window.history.pushState({ ...window.history.state, [GUARD]: true }, "");
     armed.current = true;
   }, [modified]);
 
   useEffect(() => {
-    const ask = (next: LeaveTarget) => {
-      prompt.current();
-      setTarget(next);
-    };
+    const blocked = () => dirty.current && !leaving.current;
     const beforeUnload = (event: BeforeUnloadEvent) => {
-      if (!dirty.current) return;
+      if (!blocked()) return;
       event.preventDefault();
       event.returnValue = "";
     };
     const click = (event: MouseEvent) => {
-      if (!dirty.current || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!blocked() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href, window.location.href);
@@ -53,13 +49,17 @@ export function useLeaveGuard(modified: boolean, onPrompt: () => void) {
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       event.preventDefault();
       event.stopPropagation();
-      ask({ href: url.pathname + url.search + url.hash });
+      setTarget({ href: url.pathname + url.search + url.hash });
     };
-    const popState = () => {
+    const popState = (event: PopStateEvent) => {
       if (!armed.current || onGuardEntry()) return;
+      // Following a link to a place on this page also lands here, with no state.
+      if (!event.state) return;
       if (dirty.current) {
         window.history.pushState({ ...window.history.state, [GUARD]: true }, "");
-        ask({ back: true });
+        // Pushing dropped any forward entries, so the length now counts back from here.
+        hasPrevious.current = window.history.length > 2;
+        setTarget({ back: true });
       } else {
         // Nothing to lose: finish the Back the person asked for.
         armed.current = false;
@@ -72,7 +72,7 @@ export function useLeaveGuard(modified: boolean, onPrompt: () => void) {
     window.addEventListener("click", click, true);
     window.addEventListener("popstate", popState);
     const release = setNavigationBlocker((href) => {
-      if (dirty.current) ask({ href });
+      if (blocked()) setTarget({ href });
       else router.push(href);
     });
     return () => {
@@ -85,7 +85,12 @@ export function useLeaveGuard(modified: boolean, onPrompt: () => void) {
 
   function leave() {
     if (!target) return;
-    dirty.current = false;
+    leaving.current = true;
+    // If the next page never arrives, protect the work again.
+    window.setTimeout(() => {
+      leaving.current = false;
+      armed.current = onGuardEntry();
+    }, 10_000);
     const wasArmed = armed.current;
     armed.current = false;
     setTarget(null);

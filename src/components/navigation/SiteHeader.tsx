@@ -89,6 +89,15 @@ const NAV_HREFS = [
   ...ATLAS_LINKS.map((item) => item.href),
 ];
 
+/** Holds the header's space while it streams in, so the page below never moves. */
+export function SiteHeaderFallback() {
+  return (
+    <div aria-hidden className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-overlay)]">
+      <div className="min-h-[72px]" />
+    </div>
+  );
+}
+
 export default function SiteHeader() {
   const pathname = usePathname();
   const [atlasOpen, setAtlasOpen] = useState(false);

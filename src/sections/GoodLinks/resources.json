@@ -88,9 +88,7 @@
       },
       {
         "name": "MDN HTML Cheat Sheet",
-        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet",
-        "favIcon": "https://developer.mozilla.org/static/img/favicon144.png",
-        "logo": "https://developer.mozilla.org/static/img/mdn-logo-sm.png",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
         "about": "A quick reference guide with ready-to-use HTML code snippets and best practices, designed to help you solve common HTML issues.."
       },
       {
@@ -1581,9 +1579,7 @@
       },
       {
         "name": "Transition.js",
-        "url": "https://ricostacruz.com/jquery.transit/",
-        "favIcon": "https://ricostacruz.com/favicon.ico",
-        "logo": "https://ricostacruz.com/logo.png",
+        "url": "https://rstacruz.github.io/jquery.transit",
         "about": "A JavaScript library for smooth CSS3 transitions and animations."
       },
       {
@@ -1839,9 +1835,7 @@
       },
       {
         "name": "WhatTheFont",
-        "url": "https://www.myfonts.com/WhatTheFont",
-        "favIcon": "https://www.myfonts.com/favicon.ico",
-        "logo": "https://www.myfonts.com/logo.png"
+        "url": "https://www.myfonts.com/pages/whatthefont"
       },
       {
         "name": "Font Squirrel",
@@ -1906,9 +1900,7 @@
       },
       {
         "name": "Lighthouse",
-        "url": "https://developers.google.com/web/tools/lighthouse",
-        "favIcon": "https://developers.google.com/web/favicon.ico",
-        "logo": "https://developers.google.com/web/images/lighthouse-logo.png",
+        "url": "https://developer.chrome.com/docs/lighthouse/overview",
         "about": "Open-source auditing tool for performance, SEO, accessibility, and best practices. Integrated into Chrome DevTools."
       },
       {
@@ -1948,9 +1940,7 @@
       },
       {
         "name": "PageSpeed Insights",
-        "url": "https://developers.google.com/speed/pagespeed/insights",
-        "favIcon": "https://developers.google.com/speed/favicon.ico",
-        "logo": "https://developers.google.com/speed/images/psi-logo.png",
+        "url": "https://pagespeed.web.dev",
         "about": "Measures page performance on mobile and desktop. Suggests fixes for slow-loading resources."
       },
       {
@@ -2116,9 +2106,7 @@
       },
       {
         "name": "Webpack Bundle Analyzer",
-        "url": "https://github.com/webpack-contrib/webpack-bundle-analyzer",
-        "favIcon": "https://github.com/favicon.ico",
-        "logo": "https://webpack.js.org/logo.png",
+        "url": "https://github.com/webpack/webpack-bundle-analyzer",
         "about": "Visualizes JavaScript bundle sizes to identify optimization opportunities."
       },
       {
@@ -2519,9 +2507,7 @@
       },
       {
         "name": "Notion",
-        "url": "https://www.notion.so",
-        "favIcon": "https://www.notion.so/favicon.ico",
-        "logo": "https://www.notion.so/logo.png"
+        "url": "https://www.notion.com"
       },
       {
         "name": "Slack",

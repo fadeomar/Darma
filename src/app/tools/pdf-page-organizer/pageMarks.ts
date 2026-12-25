@@ -20,6 +20,19 @@ export type PageMark = MarkPosition & (
 
 export type MarkOf<Kind extends PageMark["kind"]> = Extract<PageMark, { kind: Kind }>;
 
+/** A mark being added or changed that is not written to the page yet. */
+export type MarkDraft = { mark: PageMark; isNew: boolean };
+
+export function isEmptyText(mark: PageMark) {
+  return mark.kind === "text" && !mark.text.trim();
+}
+
+/** The page's marks once a draft is applied. Text left empty is not kept. */
+export function applyDraft(marks: PageMark[], { mark, isNew }: MarkDraft): PageMark[] {
+  if (isEmptyText(mark)) return isNew ? marks : marks.filter((entry) => entry.id !== mark.id);
+  return isNew ? [...marks, mark] : marks.map((entry) => entry.id === mark.id ? mark : entry);
+}
+
 export const HIGHLIGHT_COLORS = [
   { name: "Yellow", value: "#ffd100" },
   { name: "Green", value: "#5ddb6e" },

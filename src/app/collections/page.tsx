@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, Compass } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
@@ -9,6 +10,8 @@ import "@/features/collections/styles/collections-theme.css";
 export const metadata: Metadata = {
   title: "Collections | Darma",
   description: "Explore Darma collections: tools, games, templates, AI, resources, learning, and future open-source sections.",
+  alternates: { canonical: "/collections" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Collections", description: "The main sections of Darma, and what is planned next.", url: absoluteUrl("/collections"), type: "website" },
 };
 
 export default function CollectionsPage() {

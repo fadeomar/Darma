@@ -1,9 +1,11 @@
+import { randomUUID } from "node:crypto";
+
 import { NextRequest, NextResponse } from "next/server";
 import type { z } from "zod";
 
 import { assertAdminApi } from "@/lib/auth/guards";
 import { parseJsonBody } from "@/shared/http/validation";
-import { ProjectError } from "./errors";
+import { ProjectError, toStorageError } from "./errors";
 
 /** Room for the 1 MB source limit after JSON escaping. */
 const MAX_JSON_BYTES = 4 * 1024 * 1024;
@@ -42,8 +44,17 @@ export async function withAdmin(
     if (error instanceof ProjectError) {
       return NextResponse.json({ error: error.message, code: error.code, issues: error.issues }, { status: error.status });
     }
-    console.error("[explore] Admin request failed:", error);
-    return NextResponse.json({ error: "Something went wrong on the server. Nothing was changed. Try again." }, { status: 500 });
+    // The reference ties what the administrator sees to this log line.
+    const reference = randomUUID().slice(0, 8);
+    console.error(`[explore] Admin request failed (reference ${reference}):`, error);
+    const storage = toStorageError(error);
+    return NextResponse.json(
+      {
+        error: `${storage?.message ?? "Something unexpected went wrong on the server, so the change is not confirmed. You can try again safely."} Reference: ${reference}.`,
+        code: storage?.code ?? "unexpected",
+      },
+      { status: storage?.status ?? 500 },
+    );
   }
 }
 

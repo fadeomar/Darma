@@ -4,6 +4,7 @@ import type { CatalogEntrySource, ManagedProjectDetail, ProjectAsset } from "../
 import type { ManagementPage } from "../server/managementList";
 
 const BASE = "/api/admin/explore";
+const TIMEOUT_MS = 60_000;
 
 /** A failed request, with a message that can be shown as it is. */
 export class ApiError extends Error {
@@ -23,18 +24,24 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${BASE}${path}`, init);
+    response = await fetch(`${BASE}${path}`, init?.signal ? init : { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
-    throw new ApiError("Darma could not be reached. Check your connection and try again.", 0);
+    if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new ApiError("Darma took too long to answer, so the change is not confirmed. You can try again safely.", 0, "timeout");
+    }
+    throw new ApiError("Darma could not be reached. Check your connection and try again.", 0, "network");
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 401) {
       throw new ApiError("You have been signed out. Sign in again in another tab, then retry here.", 401);
     }
+    if (response.status === 413 && !body?.error) throw new ApiError("This is too large to send. Move large images or data into Files.", 413, "too-large");
     throw new ApiError(body?.error ?? `The server returned an error (${response.status}).`, response.status, body?.code, body?.issues, body?.fields);
   }
+  // A sign-in page or a cut-off answer is not proof that anything was saved.
+  if (!body) throw new ApiError("Darma sent an answer that could not be read, so the change is not confirmed. You can try again safely.", response.status, "unreadable");
   return body as T;
 }
 
@@ -49,7 +56,9 @@ const project = (id: string) => `/projects/${encodeURIComponent(id)}`;
 export const projectApi = {
   list: (query: string, signal?: AbortSignal) => request<ManagementPage>(`/projects?${query}`, { signal }),
   get: (id: string) => request<ManagedProjectDetail>(project(id)),
-  create: (input: ProjectCreateInput) => request<ManagedProjectDetail>("/projects", json("POST", input)),
+  status: () => request<{ ok: true }>("/status"),
+  /** Reuse the id when retrying, so one project is never saved twice. */
+  create: (input: ProjectCreateInput, id: string) => request<ManagedProjectDetail>("/projects", json("POST", { ...input, id })),
   update: (id: string, input: ProjectUpdateInput) => request<ManagedProjectDetail>(project(id), json("PUT", input)),
   act: (id: string, action: ProjectAction) => request<ManagedProjectDetail>(`${project(id)}/actions`, json("POST", action)),
   duplicate: (source: CatalogEntrySource, id: string) =>

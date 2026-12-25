@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { projectCreateSchema, type ProjectCreateInput } from "@/features/explore-projects/domain/schemas";
+import { projectCreateRequestSchema, type ProjectCreateRequest } from "@/features/explore-projects/domain/schemas";
 import { parseAdminJson, withAdmin } from "@/features/explore-projects/server/http";
 import { bundledToEntry, managedToEntry, parseManagementQuery, queryEntries } from "@/features/explore-projects/server/managementList";
 import { parseMetadata } from "@/features/explore-projects/server/projectService";
@@ -31,9 +31,10 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   return withAdmin(request, async (user) => {
-    const { data, response } = await parseAdminJson(request, projectCreateSchema);
+    const { data, response } = await parseAdminJson(request, projectCreateRequestSchema);
     if (response) return response;
-    const project = await getExploreProjectService().create(data as ProjectCreateInput, user.id);
+    const { id, ...input } = data as ProjectCreateRequest;
+    const project = await getExploreProjectService().create(input, user.id, id);
     return NextResponse.json(project, { status: 201 });
   });
 }

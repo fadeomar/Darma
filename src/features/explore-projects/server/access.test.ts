@@ -20,6 +20,7 @@ import * as actions from "@/app/api/admin/explore/projects/[id]/actions/route";
 import * as assets from "@/app/api/admin/explore/projects/[id]/assets/route";
 import * as duplicate from "@/app/api/admin/explore/projects/duplicate/route";
 import * as projects from "@/app/api/admin/explore/projects/route";
+import * as status from "@/app/api/admin/explore/status/route";
 import * as users from "@/app/api/users/route";
 import { AUTH_COOKIE } from "@/lib/auth/constants";
 import { signAuthToken, verifyAuthToken } from "@/lib/auth/jwt";
@@ -35,14 +36,14 @@ const request = (method: string, headers: Record<string, string> = {}) =>
   new NextRequest("https://darma.test/api", { method, headers: { host: "darma.test", ...headers } });
 
 type Handler = (request: NextRequest, context: { params: Promise<Record<string, string>> }) => Promise<Response>;
-const endpoints = Object.entries({ projects, project, actions, assets, duplicate, preview, users }).flatMap(([name, module]) =>
+const endpoints = Object.entries({ projects, project, actions, assets, duplicate, preview, status, users }).flatMap(([name, module]) =>
   Object.entries(module as Record<string, unknown>)
     .filter(([method]) => ["GET", "POST", "PUT", "PATCH", "DELETE"].includes(method))
     .map(([method, handler]) => [`${method} ${name}`, method, handler as Handler] as const),
 );
 
 describe("management endpoints", () => {
-  it("covers every endpoint", () => expect(endpoints).toHaveLength(11));
+  it("covers every endpoint", () => expect(endpoints).toHaveLength(12));
 
   it.each(endpoints)("%s turns away visitors, members and forged sessions", async (_name, method, handler) => {
     const token = (role: string) => signAuthToken({ sid: "s", uid: 1, role }, 60);

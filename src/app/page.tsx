@@ -55,7 +55,7 @@ const trustItems: Array<{ symbol: DarmaSymbolName; title: string; description: s
 
 const FEATURED_TOOL_IDS = ["css-gradient-generator", "json-formatter", "gpa-calculator", "image-compressor-resizer"];
 
-export default function LandingPage() {
+export default async function LandingPage() {
   const publicTools = getPublicTools();
   const featuredTools = FEATURED_TOOL_IDS.map((id) => publicTools.find((tool) => tool.id === id)).filter(Boolean);
   const guides = getEditorialPagesByKind("guide");
@@ -64,7 +64,7 @@ export default function LandingPage() {
   const resources = getResourceCatalog();
   const games = getGames();
   const featuredGames = games.filter((game) => game.featured || game.popular).slice(0, 3);
-  const discoveryEntities = getUnifiedSearchEntities();
+  const discoveryEntities = await getUnifiedSearchEntities();
   const popularDiscovery = selectPopularDiscoveryEntities(discoveryEntities, 8, ["tool", "game", "project", "workflow"]);
   const improvedDiscovery = selectRecentlyImprovedEntities(discoveryEntities, 6);
 

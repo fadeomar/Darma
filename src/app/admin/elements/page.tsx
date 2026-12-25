@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import categoriesData from "@/data/category.json";
 import type { ElementDTO } from "@/features/elements/dto/element.dto";
 import ElementList from "../ElementList";
@@ -430,6 +431,11 @@ export default function ElementsPage() {
           </h1>
           <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
             Create, edit, preview, and soft-delete reusable Darma elements.
+          </p>
+          <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
+            To add something to the public Explore page, use{" "}
+            <Link href="/admin/explore/new" className="font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-2">Add Project</Link>
+            {" "}instead. Changes made here only appear after they are exported to the bundled catalog and deployed.
           </p>
         </div>
         <Button onClick={toggleView} variant={showCreateForm ? "outline" : "primary"}>

@@ -7,6 +7,7 @@ import { getDiscoveryRecommendations } from "@/features/discovery/server/getDisc
 import { toElementCoreEntity } from "@/features/elements/lib/elementCoreAdapter";
 import { getPublicElementByIdDTO } from "@/server/services/element.service";
 import {
+  buildElementJsonLd,
   buildElementMetadata,
   buildNotFoundMetadata,
 } from "@/app/_helpers/elementPage";
@@ -35,10 +36,17 @@ export default async function ElementByIdPage({
   const element = await getPublicElementByIdDTO(id);
   if (!element) notFound();
 
-  const recommendations = getDiscoveryRecommendations(toElementCoreEntity(element), {
+  const recommendations = await getDiscoveryRecommendations(toElementCoreEntity(element), {
     limit: 6,
     kinds: ["tool", "workflow", "project"],
   });
 
-  return <ElementPreviewShell element={element} recommendations={recommendations} />;
+  const jsonLd = buildElementJsonLd(element);
+
+  return (
+    <>
+      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
+      <ElementPreviewShell element={element} recommendations={recommendations} />
+    </>
+  );
 }

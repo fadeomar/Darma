@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "./sitemap";
 import { getLoaderHubPath, LOADER_HUB_SLUGS } from "./tools/css-loaders/loader-hubs";
 
-const entries = sitemap();
+const entries = await sitemap();
 const urls = entries.map((entry) => entry.url);
 
 describe("sitemap", () => {

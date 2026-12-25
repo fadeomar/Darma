@@ -37,7 +37,10 @@ const STATIC_ROUTES: Array<{ route: string; modified: Date; priority: number; fr
   { route: "/about", modified: ATLAS_DATE, priority: 0.8, frequency: "monthly" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Publishing refreshes this at once; the interval covers other deployments.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((item) => ({ url: absoluteUrl(item.route), lastModified: item.modified, changeFrequency: item.frequency, priority: item.priority }));
   const toolEntries: MetadataRoute.Sitemap = getPublicTools().map((tool) => ({
     url: absoluteUrl(tool.href),
@@ -68,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * never reach it, so they can never reach the sitemap either.
    */
   const discoveryEntries: MetadataRoute.Sitemap = coreDiscoverySitemapEntries(
-    getUnifiedSearchEntities(),
+    await getUnifiedSearchEntities(),
     ["project", "workflow"],
     ORIGINAL_CONTENT_DATE,
   ).map((entry) => ({ ...entry, url: absoluteUrl(entry.url) }));

@@ -9,26 +9,39 @@ import { toolWorkflows } from "@/features/tools/workflows";
 import { toWorkflowCoreEntities } from "@/features/tools/workflows/workflowCoreAdapter";
 import { getAtlasSearchEntities } from "./atlasSearchAdapter";
 
-export function getUnifiedSearchEntities(): CoreEntity[] {
-  const toolEntities = toToolCoreEntities(getPublicTools());
-  const gameEntities = toGameCoreEntities(getGames().filter((game) => (game.visibility ?? "public") === "public"));
-  const projectEntities = getElementCoreEntities();
-  const workflowEntities = toWorkflowCoreEntities(toolWorkflows);
-  const collectionEntities = getCollectionCoreEntities();
-  const atlasEntities = getAtlasSearchEntities();
+/** Everything built from code. It cannot change while the server runs. */
+let staticEntities: { before: CoreEntity[]; after: CoreEntity[] } | null = null;
 
-  return [...toolEntities, ...gameEntities, ...projectEntities, ...workflowEntities, ...collectionEntities, ...atlasEntities];
+function getStaticEntities() {
+  staticEntities ??= {
+    before: [
+      ...toToolCoreEntities(getPublicTools()),
+      ...toGameCoreEntities(getGames().filter((game) => (game.visibility ?? "public") === "public")),
+    ],
+    after: [
+      ...toWorkflowCoreEntities(toolWorkflows),
+      ...getCollectionCoreEntities(),
+      ...getAtlasSearchEntities(),
+    ],
+  };
+  return staticEntities;
 }
 
-export function createUnifiedSearchRegistry(): CoreRegistry<CoreEntity> {
+/** Explore projects can change at any time, so they are read on every call. */
+export async function getUnifiedSearchEntities(): Promise<CoreEntity[]> {
+  const { before, after } = getStaticEntities();
+  return [...before, ...(await getElementCoreEntities()), ...after];
+}
+
+export async function createUnifiedSearchRegistry(): Promise<CoreRegistry<CoreEntity>> {
   return {
     id: "unified-search",
     title: "Darma Unified Search",
     description: "Search-ready registry combining Tools, Games, Explore projects, Workflows, Collections, Resources, and the Tech Atlas.",
-    items: getUnifiedSearchEntities(),
+    items: await getUnifiedSearchEntities(),
   };
 }
 
-export function createUnifiedSearchIndex() {
-  return createCoreRegistryIndex([createUnifiedSearchRegistry()]);
+export async function createUnifiedSearchIndex() {
+  return createCoreRegistryIndex([await createUnifiedSearchRegistry()]);
 }

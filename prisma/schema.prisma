@@ -54,3 +54,90 @@ model Session {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// ── Explore Project Manager ───────────────────────────────────────────────
+// Admin-managed Explore projects. Bundled projects stay in content/explorer
+// (and the legacy "Element" table); these tables never copy or replace them.
+
+enum ExploreProjectStatus {
+  draft
+  published
+  archived
+}
+
+// The row holds the private working copy. What visitors see is always the
+// revision named by publishedRevisionId, so saving never changes a live page.
+model ExploreProject {
+  id     String               @id @default(cuid())
+  slug   String               @unique
+  title  String
+  status ExploreProjectStatus @default(draft)
+
+  metadata Json
+  source   Json
+
+  // Optimistic concurrency: every accepted write increments this.
+  version               Int     @default(1)
+  hasUnpublishedChanges Boolean @default(true)
+
+  publishedRevisionId String?   @unique
+  firstPublishedAt    DateTime?
+  publishedAt         DateTime?
+
+  createdById Int?
+  updatedById Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  revisions ExploreProjectRevision[]
+  assets    ExploreProjectAsset[]
+
+  @@index([status])
+}
+
+// Immutable snapshot written by each publish.
+model ExploreProjectRevision {
+  id        String         @id @default(cuid())
+  projectId String
+  project   ExploreProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  number    Int
+
+  slug     String
+  title    String
+  metadata Json
+  source   Json
+
+  createdById Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([projectId, number])
+}
+
+// Content-addressed file bytes, shared by drafts, revisions and duplicates.
+model ExploreAssetBlob {
+  sha256    String   @id
+  data      Bytes
+  size      Int
+  createdAt DateTime @default(now())
+
+  assets ExploreProjectAsset[]
+}
+
+model ExploreProjectAsset {
+  id        String         @id @default(cuid())
+  projectId String
+  project   ExploreProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  // "draft" for the working copy, otherwise the owning revision id.
+  scope    String
+  path     String
+  mimeType String
+  size     Int
+  sha256   String
+  blob     ExploreAssetBlob @relation(fields: [sha256], references: [sha256], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@unique([projectId, scope, path])
+  @@index([sha256])
+}

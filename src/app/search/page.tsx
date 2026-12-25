@@ -18,5 +18,5 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q } = await searchParams;
   const initialQuery = Array.isArray(q) ? q[0] ?? "" : q ?? "";
 
-  return <UnifiedSearchClient entities={getUnifiedSearchEntities()} initialQuery={initialQuery} />;
+  return <UnifiedSearchClient entities={await getUnifiedSearchEntities()} initialQuery={initialQuery} />;
 }

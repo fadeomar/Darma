@@ -1,5 +1,8 @@
 // src/app/_helpers/elementPage.ts
 import type { Metadata } from "next";
+import type { ManagedElementInfo } from "@/features/elements/domain/element";
+import { encodeAssetPath } from "@/features/explore-projects/domain/assets";
+import { absoluteUrl } from "@/features/tools/seo";
 
 type ElementLike = {
   id?: string | null;
@@ -7,7 +10,16 @@ type ElementLike = {
   title?: string | null;
   shortDescription?: string | null;
   description?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+  tags?: string[];
+  managed?: ManagedElementInfo;
 };
+
+function getThumbnailUrl(el: ElementLike): string | null {
+  if (!el.managed?.thumbnail) return null;
+  return absoluteUrl(`${el.managed.contentBasePath}${encodeAssetPath(el.managed.thumbnail)}`);
+}
 
 export function getElementSeoDescription(el: ElementLike) {
   return (
@@ -31,6 +43,7 @@ export function buildElementMetadata(el: ElementLike): Metadata {
   const title = el.title ? `${el.title} | Darma` : "Element | Darma";
   const description = getElementSeoDescription(el);
   const canonical = getElementCanonicalPath(el);
+  const image = getThumbnailUrl(el);
 
   return {
     title,
@@ -43,8 +56,38 @@ export function buildElementMetadata(el: ElementLike): Metadata {
       description,
       type: "website",
       url: canonical,
+      ...(image ? { images: [{ url: image, alt: el.title ?? "" }] } : {}),
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title,
+      description,
+      ...(image ? { images: [image] } : {}),
     },
   };
+}
+
+/** Structured data for a managed project. Bundled records do not hold enough detail for it. */
+export function buildElementJsonLd(el: ElementLike): string | null {
+  if (!el.managed) return null;
+  const { attribution, technologies } = el.managed;
+  const image = getThumbnailUrl(el);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: el.title,
+    description: getElementSeoDescription(el),
+    url: absoluteUrl(getElementCanonicalPath(el)),
+    datePublished: el.createdAt,
+    dateModified: el.updatedAt,
+    ...(technologies.length ? { programmingLanguage: technologies } : {}),
+    ...(el.tags?.length ? { keywords: el.tags.join(", ") } : {}),
+    ...(attribution?.author ? { author: { "@type": "Person", name: attribution.author } } : {}),
+    ...(attribution?.sourceUrl ? { isBasedOn: attribution.sourceUrl } : {}),
+    ...(attribution?.license && attribution.license !== "unknown" ? { license: attribution.license } : {}),
+    ...(image ? { image } : {}),
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export function buildNotFoundMetadata(): Metadata {

@@ -90,6 +90,15 @@ describe("activity persistence and legacy migration", () => {
     expect(store.getCoreActivitySnapshot().events.filter((event) => event.entityKind === "game")).toHaveLength(1);
   });
 
+  it("asks for the full entity list only while legacy history is waiting", async () => {
+    const fresh = await createStore();
+    expect(fresh.store.hasLegacyCoreActivity()).toBe(false);
+    const { store } = await createStore({ [legacyKey]: JSON.stringify({ playCounts: { [game.slug]: 25 } }) });
+    expect(store.hasLegacyCoreActivity()).toBe(true);
+    store.migrateLegacyCoreActivity([game]);
+    expect(store.hasLegacyCoreActivity()).toBe(false);
+  });
+
   it("keeps cumulative counts when the rolling event history is trimmed", async () => {
     const { store } = await createStore();
     for (let i = 0; i < 220; i++) store.recordCoreActivity(store.toCoreActivityRef(game), "play", i * 31_000);
@@ -111,6 +120,7 @@ describe("activity persistence and legacy migration", () => {
     expect(() => {
       store.getCoreActivitySnapshot();
       store.subscribeCoreActivity(() => {});
+      store.hasLegacyCoreActivity();
       store.migrateLegacyCoreActivity([game]);
       store.toggleCoreFavorite(store.toCoreActivityRef(game));
       store.recordCoreActivity(store.toCoreActivityRef(game), "play");

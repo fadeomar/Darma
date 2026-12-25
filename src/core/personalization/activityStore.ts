@@ -220,6 +220,21 @@ export function clearCoreActivityKinds(kinds: readonly CoreEntityKind[]) {
   persist({ ...memoryState, events: memoryState.events.filter((event) => !removed.has(event.entityKind)), favorites, entities, playCounts });
 }
 
+/**
+ * Whether this visitor still has pre-v2 history to import. Only then does the
+ * migration need the full entity list; everyone else can migrate with none.
+ */
+export function hasLegacyCoreActivity() {
+  if (!canUseStorage()) return false;
+  ensureHydrated();
+  if (memoryState.legacyMigrated) return false;
+  try {
+    return [LEGACY_SEARCH_RECENTS_KEY, LEGACY_GAMES_ACTIVITY_KEY].some((key) => window.localStorage.getItem(key) !== null);
+  } catch {
+    return false;
+  }
+}
+
 export function migrateLegacyCoreActivity(entities: readonly CoreEntity[]) {
   if (!canUseStorage()) return;
   ensureHydrated();

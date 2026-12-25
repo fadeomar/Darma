@@ -9,6 +9,7 @@ import {
   BriefcaseBusiness,
   ChevronDown,
   Compass,
+  Cpu,
   GitCompareArrows,
   HeartHandshake,
   Layers3,
@@ -41,6 +42,7 @@ const PRIMARY_NAV = [
 const PRIMARY_NAV_LEADING = 4;
 
 const ATLAS_LINKS = [
+  { href: "/technologies", label: "Technologies", text: "What each one is for, its limits, and first steps", icon: Cpu },
   { href: "/resources", label: "Resources", text: "Cataloged references and official documentation", icon: Library },
   { href: "/learning-paths", label: "Learning paths", text: "Ordered stages, projects, and progress", icon: Route },
   { href: "/career-pathfinder", label: "Career Pathfinder", text: "Match your interests with practical roles", icon: Compass },

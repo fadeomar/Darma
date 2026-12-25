@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ATLAS-001",
+    "priority": "P1",
+    "type": "review",
+    "title": "Second-person review of 20 technologies, 5 comparisons and 3 guides",
+    "note": "They show as Sources checked until someone does this"
+  },
+  {
+    "id": "ATLAS-002",
+    "priority": "P1",
+    "type": "review",
+    "title": "Review the visible resources that have never been reviewed, featured ones first",
+    "note": "300 of 339. Price, publisher and level are often unknown"
+  },
+  {
+    "id": "ATLAS-003",
+    "priority": "P1",
+    "type": "fix",
+    "title": "Open the 13 unreachable resources by hand, and recheck RegExr",
+    "note": "Automated checks cannot settle these"
+  },
+  {
+    "id": "ATLAS-004",
+    "priority": "P1",
+    "type": "career",
+    "title": "Learning path for data engineers",
+    "note": "A role with no path"
+  },
+  {
+    "id": "ATLAS-005",
+    "priority": "P1",
+    "type": "career",
+    "title": "Learning path for security engineers",
+    "note": "A role with no path"
+  },
+  {
+    "id": "ATLAS-006",
+    "priority": "P1",
+    "type": "career",
+    "title": "Learning path for product and project managers",
+    "note": "Could serve two or three roles together"
+  },
+  {
+    "id": "ATLAS-007",
+    "priority": "P1",
+    "type": "technology",
+    "title": "Vite",
+    "note": "Widely used and already part of the frontend path"
+  },
+  {
+    "id": "ATLAS-008",
+    "priority": "P1",
+    "type": "technology",
+    "title": "GitHub Actions",
+    "note": "Careers and DevOps content refer to CI without a page on it"
+  },
+  {
+    "id": "ATLAS-009",
+    "priority": "P1",
+    "type": "technology",
+    "title": "OAuth and OpenID Connect",
+    "note": "The authentication guide needs a deeper page. The OAuth 2.1 draft is still changing"
+  },
+  {
+    "id": "ATLAS-010",
+    "priority": "P1",
+    "type": "technology",
+    "title": "Vue",
+    "note": "The main comparison covers it, but it has no page"
+  },
+  {
+    "id": "ATLAS-011",
+    "priority": "P1",
+    "type": "check",
+    "title": "Run the Docker, Kubernetes, MongoDB, Next.js, REST and Playwright examples",
+    "note": "Labelled as not run"
+  },
+  {
+    "id": "ATLAS-012",
+    "priority": "P2",
+    "type": "technology",
+    "title": "FastAPI",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-013",
+    "priority": "P2",
+    "type": "technology",
+    "title": "Django",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-014",
+    "priority": "P2",
+    "type": "technology",
+    "title": "HTML and CSS",
+    "note": "Avoid repeating MDN. Focus on accessible patterns"
+  },
+  {
+    "id": "ATLAS-015",
+    "priority": "P2",
+    "type": "technology",
+    "title": "Prisma",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-016",
+    "priority": "P2",
+    "type": "technology",
+    "title": "Vitest",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-017",
+    "priority": "P2",
+    "type": "technology",
+    "title": "Terraform or OpenTofu",
+    "note": "Licence history needs care"
+  },
+  {
+    "id": "ATLAS-018",
+    "priority": "P2",
+    "type": "technology",
+    "title": "WebAssembly",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-019",
+    "priority": "P2",
+    "type": "technology",
+    "title": "Passkeys and WebAuthn",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-020",
+    "priority": "P2",
+    "type": "guide",
+    "title": "Deploying a small web application",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-021",
+    "priority": "P2",
+    "type": "guide",
+    "title": "Building an application that uses a language model",
+    "note": "Include privacy and cost"
+  },
+  {
+    "id": "ATLAS-022",
+    "priority": "P2",
+    "type": "comparison",
+    "title": "Vite vs webpack",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-023",
+    "priority": "P2",
+    "type": "glossary",
+    "title": "Settle backlog and product-backlog, and CI/CD and continuous-integration",
+    "note": "Merge, or explain the difference"
+  },
+  {
+    "id": "ATLAS-024",
+    "priority": "P2",
+    "type": "fix",
+    "title": "Add sources to six team models",
+    "note": ""
+  },
+  {
+    "id": "ATLAS-025",
+    "priority": "P2",
+    "type": "fix",
+    "title": "Make the shared header link and search button names match their visible text",
+    "note": "WCAG 2.5.3. Affects the whole site, so it was left out of this change"
+  },
+  {
+    "id": "ATLAS-026",
+    "priority": "P2",
+    "type": "performance",
+    "title": "Send less search data with every page",
+    "note": "Every page carries the whole search index, so pages are about 1 MB before compression"
+  },
+  {
+    "id": "ATLAS-027",
+    "priority": "P2",
+    "type": "performance",
+    "title": "Allow Atlas pages to be static",
+    "note": "The root layout reads a theme cookie, which makes every page dynamic"
+  }
+]

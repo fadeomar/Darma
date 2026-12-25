@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpenText, BriefcaseBusiness, Compass, GitBranch, HeartHandshake, Library, Network, Route, Search } from "lucide-react";
+import { ArrowRight, BookOpenText, BriefcaseBusiness, Compass, Cpu, GitBranch, HeartHandshake, Library, Network, Route, Search } from "lucide-react";
 import { MotionSection } from "@/components/motion";
 import { PortalHero } from "@/components/portals";
 import { Badge, Card } from "@/components/ui";
@@ -10,16 +10,17 @@ import { getResourceCatalog, getResourceGovernanceSummary } from "@/features/res
 import { getGlossaryTerms } from "@/features/tech-glossary";
 import { getTechCareers } from "@/features/tech-careers";
 import { getTeamModels } from "@/features/tech-teams";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getWaysOfWorking } from "@/features/ways-of-working";
 import { getEditorialPagesByKind } from "@/features/editorial";
+import { getTechnologies } from "@/features/technologies";
 
 export const metadata: Metadata = {
-  title: "Darma Tech Atlas | resources, learning paths, careers, teams, and workflows",
+  title: "Darma Tech Atlas: Technologies, Careers and Learning Paths",
   description: "A free open-source technology reference connecting cataloged resources, practical learning paths, career roles, ways of working, team structures, and technical vocabulary.",
   keywords: ["technology reference", "developer resources", "technology careers", "learning paths", "software methodologies", "technology glossary", "tech team structure"],
   alternates: { canonical: "/tech-atlas" },
-  openGraph: { title: "Darma Tech Atlas", description: "Find a resource, follow a path, understand a role, compare a workflow, or learn how a technology company works.", url: absoluteUrl("/tech-atlas"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Tech Atlas", description: "Find a resource, follow a path, understand a role, compare a workflow, or learn how a technology company works.", url: absoluteUrl("/tech-atlas"), type: "website" },
 };
 
 export default function TechAtlasPage() {
@@ -32,11 +33,13 @@ export default function TechAtlasPage() {
   const teams = getTeamModels();
   const guides = getEditorialPagesByKind("guide");
   const comparisons = getEditorialPagesByKind("comparison");
+  const technologies = getTechnologies();
   const sections = [
+    { href: "/technologies", icon: Cpu, eyebrow: `${technologies.length} technologies`, title: "Technologies", text: "Find out what a language, framework, database or tool is for, how it works, where it falls short, and how to take the first steps.", cta: "Understand a technology", accent: "{ }" },
     { href: "/resources", icon: Library, eyebrow: `${resources.length} references`, title: "Resource Explorer", text: "Search official documentation, courses, design references, generators, developer tools, and community resources by task and context.", cta: "Find a resource", accent: "✦" },
     { href: "/learning-paths", icon: Route, eyebrow: `${paths.length} structured paths`, title: "Learning Paths", text: "Move from foundations to practical projects through ordered stages, checkpoints, verified sources, and portfolio-ready outcomes.", cta: "Choose a learning path", accent: "↗" },
     { href: "/career-pathfinder", icon: Compass, eyebrow: "Interactive discovery", title: "Career Pathfinder", text: "Answer six practical questions, explore three strong starting directions, and open the role guides and learning paths behind them.", cta: "Try the Pathfinder", accent: "◎" },
-    { href: "/guides", icon: BookOpenText, eyebrow: `${guides.length} reviewed guides`, title: "Practical Guides", text: "Follow rich roadmaps for web, frontend, full stack, mobile, UI/UX, DevOps, technology careers, and development methodologies.", cta: "Read the guides", accent: "⌁" },
+    { href: "/guides", icon: BookOpenText, eyebrow: `${guides.length} practical guides`, title: "Practical Guides", text: "Follow rich roadmaps for web, frontend, full stack, mobile, UI/UX, DevOps, technology careers, and development methodologies.", cta: "Read the guides", accent: "⌁" },
     { href: "/comparisons", icon: GitBranch, eyebrow: `${comparisons.length} decision pages`, title: "Technology Comparisons", text: "Compare roles, frameworks, career levels, mobile stacks, design disciplines, and ways of working through real constraints.", cta: "Compare choices", accent: "⇄" },
     { href: "/tech-careers", icon: BriefcaseBusiness, eyebrow: `${careers.length} role guides`, title: "Tech Careers", text: "Understand daily work, deliverables, skills, collaborators, misconceptions, and how responsibility grows from junior to senior.", cta: "Explore careers", accent: "◈" },
     { href: "/ways-of-working", icon: GitBranch, eyebrow: `${ways.length} approaches`, title: "Ways of Working", text: "Compare Agile, Scrum, Kanban, Waterfall, DevOps, Double Diamond, Shape Up, and other systems through their actual operating logic.", cta: "Compare workflows", accent: "∞" },
@@ -54,7 +57,7 @@ export default function TechAtlasPage() {
         eyebrow="The connected Darma Tech Atlas"
         badges={["Open reference", "No account required"]}
         title="Understand technology as a connected system, not a collection of isolated pages."
-        description="See what to learn, where to verify it, which roles use it, and how teams organise the work — all connected."
+        description="See what to learn, where to verify it, which roles use it, and how teams organise the work. Every part links to the next."
         actions={[
           { href: "/resources", label: "Search the resource catalog", icon: "search", tone: "primary" },
           { href: "/career-pathfinder", label: "Find a career direction", icon: "atlas", tone: "secondary" },
@@ -62,8 +65,8 @@ export default function TechAtlasPage() {
         ]}
         metrics={[
           { value: resourceGovernance.total, label: "cataloged references" },
+          { value: technologies.length, label: "technologies explained" },
           { value: careers.length, label: "career guides" },
-          { value: ways.length, label: "working methods" },
           { value: terms.length, label: "connected terms" },
         ]}
         signals={[

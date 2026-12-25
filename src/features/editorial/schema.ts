@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { exampleSchema } from "@/features/technologies/schema";
 
 const personSchema = z.object({
   name: z.string().min(1),
@@ -12,6 +13,8 @@ const sectionSchema = z.object({
   paragraphs: z.array(z.string().min(60)).min(1),
   bullets: z.array(z.string().min(12)).optional(),
   note: z.string().min(30).optional(),
+  /** Same rule as technology pages: say whether someone ran it, and what they saw. */
+  example: exampleSchema.optional(),
 });
 
 const decisionItemSchema = z.object({
@@ -47,7 +50,8 @@ export const editorialPageSchema = z.object({
   publishedAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
   author: personSchema,
-  reviewer: personSchema,
+  /** Set only after someone other than the author has reviewed the page. The page shows the difference. */
+  reviewer: personSchema.optional(),
   featured: z.boolean(),
   quickAnswer: z.string().min(120),
   keyTakeaways: z.array(z.string().min(25)).min(3),
@@ -58,6 +62,7 @@ export const editorialPageSchema = z.object({
   relatedPathSlugs: z.array(z.string().min(1)),
   relatedCareerSlugs: z.array(z.string().min(1)),
   relatedWaySlugs: z.array(z.string().min(1)),
+  relatedTechnologySlugs: z.array(z.string().min(1)).default([]),
   resourceIds: z.array(z.string().min(1)).min(1),
   references: z.array(z.object({
     name: z.string().min(1),

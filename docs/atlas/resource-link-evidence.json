@@ -1,0 +1,2105 @@
+{
+  "9elements-github-io": {
+    "url": "https://9elements.github.io/fancy-border-radius",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:07.363Z"
+  },
+  "a11yproject-com": {
+    "url": "https://a11yproject.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:31.839Z"
+  },
+  "accessibilityinsights-io": {
+    "url": "https://accessibilityinsights.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:19.613Z"
+  },
+  "achecker-ca": {
+    "url": "https://achecker.ca",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:13.503Z"
+  },
+  "adobe-com": {
+    "url": "https://www.adobe.com/products/xd.html",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:17.171Z",
+    "finalUrl": "https://helpx.adobe.com/xd/desktop.html"
+  },
+  "agile-manifesto": {
+    "url": "https://agilemanifesto.org/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:31.216Z"
+  },
+  "ahrefs-com": {
+    "url": "https://ahrefs.com/site-audit",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:13.976Z"
+  },
+  "angular-official-docs": {
+    "url": "https://angular.dev/overview",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:39.257Z"
+  },
+  "anijs-github-io": {
+    "url": "https://anijs.github.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:07.761Z"
+  },
+  "animate-style": {
+    "url": "https://animate.style",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:07.671Z"
+  },
+  "animation-kaustubhmenon-com": {
+    "url": "https://animation.kaustubhmenon.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:10.619Z"
+  },
+  "animatopy-com": {
+    "url": "https://sarthology.github.io/Animatopy",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:06.347Z"
+  },
+  "animejs-com": {
+    "url": "https://animejs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:07.423Z"
+  },
+  "animista-net": {
+    "url": "https://animista.net",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:19.881Z"
+  },
+  "animxyz-com": {
+    "url": "https://animxyz.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:27.126Z"
+  },
+  "babeljs-io": {
+    "url": "https://babeljs.io/repl",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:11.165Z"
+  },
+  "baconmockup-com": {
+    "url": "https://baconmockup.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:12.966Z"
+  },
+  "barba-js-org": {
+    "url": "https://barba.js.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:13.908Z"
+  },
+  "basecamp-shape-up": {
+    "url": "https://basecamp.com/shapeup",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:32.824Z"
+  },
+  "beautifier-io": {
+    "url": "https://beautifier.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:14.992Z"
+  },
+  "bennettfeely-com": {
+    "url": "https://bennettfeely.com/clippy",
+    "result": "insecure",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:09.180Z",
+    "error": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  "bitbucket-org": {
+    "url": "https://bitbucket.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:27.412Z"
+  },
+  "blobmaker-app": {
+    "url": "https://www.blobmaker.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:19.040Z"
+  },
+  "blog-miguelgrinberg-com": {
+    "url": "https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:23.792Z"
+  },
+  "bootstrap-cheatsheet-themeselection-com": {
+    "url": "https://bootstrap-cheatsheet.themeselection.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:26.978Z"
+  },
+  "border-radius-com": {
+    "url": "https://border-radius.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:28.472Z"
+  },
+  "bouncejs-com": {
+    "url": "https://github.com/tictail/bounce.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:12.479Z"
+  },
+  "box-shadow-dev": {
+    "url": "https://box-shadow.dev",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:26.663Z"
+  },
+  "boxy-svg-com": {
+    "url": "https://boxy-svg.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:26.756Z"
+  },
+  "brm-io": {
+    "url": "https://brm.io/matter-js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:12.979Z"
+  },
+  "brumm-af": {
+    "url": "https://brumm.af/shadows",
+    "result": "unreachable",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:22.986Z",
+    "error": "ECONNRESET"
+  },
+  "bundlephobia-com": {
+    "url": "https://bundlephobia.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:23.613Z"
+  },
+  "calibreapp-com": {
+    "url": "https://calibreapp.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:31.354Z"
+  },
+  "caniuse-com": {
+    "url": "https://caniuse.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:21.381Z"
+  },
+  "canva-com": {
+    "url": "https://www.canva.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:33.414Z"
+  },
+  "cdn-rawgit-com": {
+    "url": "https://mimic.etreacy.me",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:17.710Z"
+  },
+  "cheatography-com": {
+    "url": "https://cheatography.com",
+    "result": "unreachable",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:27.063Z",
+    "error": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "checkbot-io": {
+    "url": "https://www.checkbot.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:33.828Z"
+  },
+  "chrome-google-com": {
+    "url": "https://chrome.google.com/webstore/detail/nocoffee/jjeeggmbnhckmgdhmgdckeigabjfbddl",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:30.607Z",
+    "finalUrl": "https://chromewebstore.google.com/detail/empty-title/jjeeggmbnhckmgdhmgdckeigabjfbddl"
+  },
+  "cloudinary-com": {
+    "url": "https://cloudinary.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:28.630Z"
+  },
+  "codecademy-com": {
+    "url": "https://www.codecademy.com/catalog/subject/web-development",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:08.979Z"
+  },
+  "codepen-io": {
+    "url": "https://codepen.io",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:36.059Z"
+  },
+  "codesandbox-io": {
+    "url": "https://codesandbox.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:05.691Z"
+  },
+  "color-a11y-com": {
+    "url": "https://color.a11y.com",
+    "result": "blocked",
+    "status": 429,
+    "checkedAt": "2026-12-25T10:45:13.759Z"
+  },
+  "color-adobe-com": {
+    "url": "https://color.adobe.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:11.904Z"
+  },
+  "colorbox-io": {
+    "url": "https://colorbox.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:30.023Z"
+  },
+  "colorhunt-co": {
+    "url": "https://colorhunt.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:31.334Z"
+  },
+  "colormind-io": {
+    "url": "https://colormind.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:16.754Z"
+  },
+  "colorsafe-co": {
+    "url": "https://colorsafe.co",
+    "result": "insecure",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:09.229Z",
+    "error": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  "colorzilla-com": {
+    "url": "https://www.colorzilla.com/gradient-editor",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:23.759Z"
+  },
+  "coolors-co": {
+    "url": "https://coolors.co/gradient-maker",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:32.051Z"
+  },
+  "coolors-co-2": {
+    "url": "https://coolors.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:04.981Z"
+  },
+  "core-web-vitals-learning": {
+    "url": "https://web.dev/explore/learn-core-web-vitals",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:37.894Z"
+  },
+  "css-generators-com": {
+    "url": "https://css-generators.com/polygon-shape",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:17.504Z"
+  },
+  "css-generators-com-2": {
+    "url": "https://css-generators.com/wavy-shapes",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:42.452Z"
+  },
+  "css-spritegen-com": {
+    "url": "https://css.spritegen.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:42.093Z"
+  },
+  "css-tricks-com": {
+    "url": "https://css-tricks.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:14.393Z"
+  },
+  "cssanimate-com": {
+    "url": "https://cssanimate.com",
+    "result": "unreachable",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:25.435Z",
+    "error": "ECONNREFUSED"
+  },
+  "cssarrowplease-com": {
+    "url": "https://cssarrowplease.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:43.489Z"
+  },
+  "cssbuttongenerator-com": {
+    "url": "https://cssbuttongenerator.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:21.150Z"
+  },
+  "cssgenerator-org": {
+    "url": "https://cssgenerator.org/text-shadow-css-generator.html",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:43.173Z"
+  },
+  "cssgradient-io": {
+    "url": "https://cssgradient.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:44.049Z"
+  },
+  "cssgradienttext-com": {
+    "url": "https://cssgradienttext.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:28.444Z"
+  },
+  "cssgrid-generator-netlify-app": {
+    "url": "https://cssgrid-generator.netlify.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:31.280Z"
+  },
+  "cssgridgarden-com": {
+    "url": "https://cssgridgarden.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:33.439Z"
+  },
+  "cssgridplayground-com": {
+    "url": "https://cssgridplayground.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:22.386Z"
+  },
+  "cssloaders-github-io": {
+    "url": "https://cssloaders.github.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:35.631Z"
+  },
+  "cssmatic-com": {
+    "url": "https://www.cssmatic.com/box-shadow",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:24.584Z"
+  },
+  "cssmatic-com-2": {
+    "url": "https://www.cssmatic.com/gradient-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:05.419Z"
+  },
+  "cssminifier-com": {
+    "url": "https://cssminifier.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:41.551Z"
+  },
+  "cssportal-com": {
+    "url": "https://www.cssportal.com/css-flexbox-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:20.939Z"
+  },
+  "cssportal-com-10": {
+    "url": "https://www.cssportal.com/css-gradient-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.134Z"
+  },
+  "cssportal-com-11": {
+    "url": "https://www.cssportal.com/css-box-shadow-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.709Z"
+  },
+  "cssportal-com-13": {
+    "url": "https://www.cssportal.com/css-clip-path-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:45.865Z"
+  },
+  "cssportal-com-14": {
+    "url": "https://www.cssportal.com/css-image-filter-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:06.494Z"
+  },
+  "cssportal-com-16": {
+    "url": "https://www.cssportal.com/layout-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:13.026Z"
+  },
+  "cssportal-com-17": {
+    "url": "https://www.cssportal.com/css-button-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:22.459Z"
+  },
+  "cssportal-com-18": {
+    "url": "https://www.cssportal.com/css-menu-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.790Z"
+  },
+  "cssportal-com-19": {
+    "url": "https://www.cssportal.com/css-scrollbar-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.884Z"
+  },
+  "cssportal-com-2": {
+    "url": "https://www.cssportal.com/css-animation-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:34.142Z"
+  },
+  "cssportal-com-22": {
+    "url": "https://www.cssportal.com/css-glassmorphism-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:13.554Z"
+  },
+  "cssportal-com-26": {
+    "url": "https://www.cssportal.com/css-pattern-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.322Z"
+  },
+  "cssportal-com-3": {
+    "url": "https://www.cssportal.com/css-column-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:11.957Z"
+  },
+  "cssportal-com-31": {
+    "url": "https://www.cssportal.com/css-text-gradient-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.255Z"
+  },
+  "cssportal-com-32": {
+    "url": "https://www.cssportal.com/css-loader-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:18.354Z"
+  },
+  "cssportal-com-36": {
+    "url": "https://www.cssportal.com/css-sprite-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.821Z"
+  },
+  "cssportal-com-4": {
+    "url": "https://www.cssportal.com/css-3d-transform-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:20.066Z"
+  },
+  "cssportal-com-6": {
+    "url": "https://www.cssportal.com/css-tooltip-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:19.541Z"
+  },
+  "cssportal-com-7": {
+    "url": "https://www.cssportal.com/css-ribbon-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:18.847Z"
+  },
+  "cssreference-io": {
+    "url": "https://cssreference.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:40.678Z"
+  },
+  "cubic-bezier-com": {
+    "url": "https://cubic-bezier.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:44.022Z"
+  },
+  "curtainsjs-com": {
+    "url": "https://www.curtainsjs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:46.691Z"
+  },
+  "deque-com": {
+    "url": "https://www.deque.com/axe",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:21.186Z"
+  },
+  "dequeuniversity-com": {
+    "url": "https://dequeuniversity.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:03.999Z"
+  },
+  "design-council-double-diamond": {
+    "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:31.692Z"
+  },
+  "dev-to": {
+    "url": "https://dev.to",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:45.449Z"
+  },
+  "developer-chrome-com": {
+    "url": "https://developer.chrome.com/docs/devtools",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:30.019Z"
+  },
+  "developer-mozilla-org": {
+    "url": "https://developer.mozilla.org",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:06.200Z",
+    "finalUrl": "https://developer.mozilla.org/en-US/"
+  },
+  "developer-mozilla-org-2": {
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Solve_HTML_problems/Cheatsheet",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.202Z",
+    "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet"
+  },
+  "developer-mozilla-org-3": {
+    "url": "https://developer.mozilla.org/en-US/docs/Learn",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.543Z",
+    "finalUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  },
+  "developers-google-com": {
+    "url": "https://developers.google.com/web/tools/lighthouse",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.640Z",
+    "finalUrl": "https://developer.chrome.com/docs/lighthouse/overview/"
+  },
+  "developers-google-com-2": {
+    "url": "https://developers.google.com/speed/pagespeed/insights",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.951Z",
+    "finalUrl": "https://pagespeed.web.dev/?utm_source=psi&utm_medium=redirect"
+  },
+  "devhints-io": {
+    "url": "https://devhints.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:03.372Z"
+  },
+  "dicebear-com": {
+    "url": "https://www.dicebear.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:51.293Z"
+  },
+  "digitalocean-com": {
+    "url": "https://www.digitalocean.com/community/tutorials",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:52.317Z"
+  },
+  "dixonandmoe-com": {
+    "url": "https://dixonandmoe.com/rellax",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:39.648Z"
+  },
+  "dnschecker-org": {
+    "url": "https://dnschecker.org",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:03.270Z"
+  },
+  "docker-get-started": {
+    "url": "https://docs.docker.com/learn/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:22.526Z"
+  },
+  "docs-djangoproject-com": {
+    "url": "https://docs.djangoproject.com/en/stable",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:30.612Z",
+    "finalUrl": "https://docs.djangoproject.com/en/6.1/"
+  },
+  "doodad-dev": {
+    "url": "https://doodad.dev/pattern-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:57.920Z"
+  },
+  "dora-capabilities": {
+    "url": "https://dora.dev/capabilities/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:35.433Z"
+  },
+  "dynamicsjs-com": {
+    "url": "https://dynamicsjs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:04.682Z"
+  },
+  "education-github-com": {
+    "url": "https://education.github.com/git-cheat-sheet-education.pdf",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:09.955Z"
+  },
+  "elrumordelaluz-github-io": {
+    "url": "https://elrumordelaluz.github.io/csshake",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:24.459Z"
+  },
+  "es6console-com": {
+    "url": "https://es6console.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:02.355Z"
+  },
+  "eu-ui-avatars-com": {
+    "url": "https://eu.ui-avatars.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:03.937Z"
+  },
+  "expo-get-started": {
+    "url": "https://docs.expo.dev/get-started/introduction/",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:20.058Z",
+    "finalUrl": "https://docs.expo.dev/get-started/create-a-project/"
+  },
+  "feathericons-com": {
+    "url": "https://feathericons.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:04.373Z"
+  },
+  "figma-com": {
+    "url": "https://www.figma.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:04.602Z"
+  },
+  "figma-design-beginners": {
+    "url": "https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:22.820Z"
+  },
+  "flareact-com": {
+    "url": "https://flareact.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:04.977Z"
+  },
+  "flexboxfroggy-com": {
+    "url": "https://flexboxfroggy.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:31.317Z"
+  },
+  "fluid-typography-netlify-app": {
+    "url": "https://fluid-typography.netlify.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:03.650Z"
+  },
+  "flutter-official-docs": {
+    "url": "https://docs.flutter.dev/get-started/fundamentals",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:19.840Z",
+    "finalUrl": "https://docs.flutter.dev/learn/pathway"
+  },
+  "fontawesome-com": {
+    "url": "https://fontawesome.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:07.613Z"
+  },
+  "fontjoy-com": {
+    "url": "https://fontjoy.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:06.255Z"
+  },
+  "fontpair-co": {
+    "url": "https://fontpair.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:04.700Z"
+  },
+  "fonts-google-com": {
+    "url": "https://fonts.google.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:06.548Z"
+  },
+  "fontsquirrel-com": {
+    "url": "https://www.fontsquirrel.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:04.302Z"
+  },
+  "fpoimg-com": {
+    "url": "https://fpoimg.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:05.976Z"
+  },
+  "framer-com": {
+    "url": "https://www.framer.com/motion",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:07.069Z",
+    "finalUrl": "https://motion.dev/"
+  },
+  "freecodecamp-org": {
+    "url": "https://www.freecodecamp.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:10.040Z"
+  },
+  "getstark-co": {
+    "url": "https://www.getstark.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:53.711Z"
+  },
+  "getwaves-io": {
+    "url": "https://getwaves.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:46.139Z"
+  },
+  "git-tower-com": {
+    "url": "https://www.git-tower.com/blog/git-cheat-sheet",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:01.989Z"
+  },
+  "github-actions-docs": {
+    "url": "https://docs.github.com/en/actions",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:26.372Z"
+  },
+  "github-com": {
+    "url": "https://github.com/logeshpaul/Frontend-Cheat-Sheets",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:11.623Z"
+  },
+  "github-com-12": {
+    "url": "https://github.com/christinecha/choreographer-js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:13.239Z"
+  },
+  "github-com-13": {
+    "url": "https://github.com/uxebu/bonsai",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:08.993Z"
+  },
+  "github-com-14": {
+    "url": "https://github.com/lvivski/animatic",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:10.838Z"
+  },
+  "github-com-15": {
+    "url": "https://github.com/visionmedia/move.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:19.991Z"
+  },
+  "github-com-17": {
+    "url": "https://github.com/robin-dela/hover-effect",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.764Z"
+  },
+  "github-com-18": {
+    "url": "https://github.com/CodeByZach/pace",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:22.047Z"
+  },
+  "github-com-19": {
+    "url": "https://github.com/jeremyckahn/shifty",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:20.879Z"
+  },
+  "github-com-2": {
+    "url": "https://github.com/iamismile/web-dev-resources",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:04.714Z"
+  },
+  "github-com-21": {
+    "url": "https://github.com/robinparisi/tingle",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:01.550Z"
+  },
+  "github-com-23": {
+    "url": "https://github.com/anater/tachyons-animate",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:23.402Z"
+  },
+  "github-com-24": {
+    "url": "https://github.com/mojs/mojs.github.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:18.729Z"
+  },
+  "github-com-25": {
+    "url": "https://github.com/alexfoxy/lax.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.839Z"
+  },
+  "github-com-28": {
+    "url": "https://github.com/veltman/flubber",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:08.073Z"
+  },
+  "github-com-3": {
+    "url": "https://github.com/julianshapiro/velocity",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:59.886Z"
+  },
+  "github-com-30": {
+    "url": "https://github.com/addyosmani/critical",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:45.608Z"
+  },
+  "github-com-31": {
+    "url": "https://github.com/webpack-contrib/webpack-bundle-analyzer",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:31.524Z",
+    "finalUrl": "https://github.com/webpack/webpack-bundle-analyzer"
+  },
+  "github-com-32": {
+    "url": "https://github.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.439Z"
+  },
+  "github-com-4": {
+    "url": "https://github.com/gibbok/animatelo",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:07.957Z"
+  },
+  "github-com-7": {
+    "url": "https://github.com/ThrivingKings/animo.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:35.516Z"
+  },
+  "github-com-8": {
+    "url": "https://github.com/bendc/animateplus",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:10.395Z"
+  },
+  "github-get-started": {
+    "url": "https://docs.github.com/en/get-started",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:21.277Z"
+  },
+  "gitlab-com": {
+    "url": "https://gitlab.com",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:09.232Z",
+    "finalUrl": "https://about.gitlab.com/"
+  },
+  "gitlab-job-description-library": {
+    "url": "https://handbook.gitlab.com/job-description-library/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:36.258Z"
+  },
+  "glassgenerator-netlify-app": {
+    "url": "https://glassgenerator.netlify.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:44.323Z"
+  },
+  "glassmorphism-com": {
+    "url": "https://glassmorphism.com",
+    "result": "unreachable",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:35.639Z",
+    "error": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "gradient-animator-com": {
+    "url": "https://www.gradient-animator.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:31.940Z"
+  },
+  "gradienthunt-com": {
+    "url": "https://gradienthunt.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:05.189Z"
+  },
+  "gravatar-com": {
+    "url": "https://gravatar.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:07.369Z"
+  },
+  "grid-layoutit-com": {
+    "url": "https://grid.layoutit.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:12.300Z"
+  },
+  "grtcalculator-com": {
+    "url": "https://grtcalculator.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.653Z"
+  },
+  "gsap-com": {
+    "url": "https://gsap.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:06.747Z"
+  },
+  "gtmetrix-com": {
+    "url": "https://gtmetrix.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:05.835Z"
+  },
+  "guides-emberjs-com": {
+    "url": "https://guides.emberjs.com/release",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:15.319Z"
+  },
+  "haikei-app": {
+    "url": "https://haikei.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:08.312Z"
+  },
+  "hemingwayapp-com": {
+    "url": "https://hemingwayapp.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:09.986Z"
+  },
+  "heroicons-com": {
+    "url": "https://heroicons.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:06.964Z"
+  },
+  "howlerjs-com": {
+    "url": "https://howlerjs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:07.439Z"
+  },
+  "htmlreference-io": {
+    "url": "https://htmlreference.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:09.022Z"
+  },
+  "http3check-net": {
+    "url": "https://http3check.net",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:08.275Z"
+  },
+  "ianlunn-github-io": {
+    "url": "https://ianlunn.github.io/Hover",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.982Z"
+  },
+  "icons8-com": {
+    "url": "https://icons8.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:08.206Z"
+  },
+  "ilovecoding-org": {
+    "url": "https://ilovecoding.org/blog/htmlcss-cheatsheet",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:09.493Z"
+  },
+  "imageholdr-com": {
+    "url": "https://imageholdr.com",
+    "result": "unreachable",
+    "status": 526,
+    "checkedAt": "2026-12-25T10:55:19.530Z"
+  },
+  "imageoptim-com": {
+    "url": "https://imageoptim.com",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.234Z",
+    "finalUrl": "https://imageoptim.com/api"
+  },
+  "ionic-io": {
+    "url": "https://ionic.io/ionicons",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.306Z"
+  },
+  "jakearchibald-github-io": {
+    "url": "https://jakearchibald.github.io/svgomg",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:06.649Z"
+  },
+  "javascript-info": {
+    "url": "https://javascript.info",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.471Z"
+  },
+  "jeremyckahn-github-io": {
+    "url": "https://jeremyckahn.github.io/stylie",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:51.279Z"
+  },
+  "jonsuh-com": {
+    "url": "https://jonsuh.com/hamburgers",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.521Z"
+  },
+  "jsbin-com": {
+    "url": "https://jsbin.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:10.387Z"
+  },
+  "jscompress-com": {
+    "url": "https://jscompress.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.606Z"
+  },
+  "jsfiddle-net": {
+    "url": "https://jsfiddle.net",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.328Z"
+  },
+  "jsonplaceholder-typicode-com": {
+    "url": "https://jsonplaceholder.typicode.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:11.842Z"
+  },
+  "kanban-guide": {
+    "url": "https://kanbanguides.org/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:31.168Z"
+  },
+  "keyframes-app": {
+    "url": "https://keyframes.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:16.541Z"
+  },
+  "konvajs-org": {
+    "url": "https://konvajs.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.848Z"
+  },
+  "kristofferandreasen-github-io": {
+    "url": "https://kristofferandreasen.github.io/wickedCSS",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:14.519Z"
+  },
+  "layout-bradwoods-io": {
+    "url": "https://layout.bradwoods.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:36.401Z"
+  },
+  "lean-thinking-practice": {
+    "url": "https://www.lean.org/explore-lean/what-is-lean-thinking/",
+    "result": "blocked",
+    "status": 401,
+    "checkedAt": "2026-12-25T10:46:35.887Z"
+  },
+  "letteringjs-com": {
+    "url": "https://letteringjs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.873Z"
+  },
+  "loading-io": {
+    "url": "https://loading.io/css",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:42.150Z"
+  },
+  "loading-io-2": {
+    "url": "https://loading.io",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:10.548Z"
+  },
+  "lottiefiles-com": {
+    "url": "https://lottiefiles.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:11.804Z"
+  },
+  "material-io": {
+    "url": "https://fonts.google.com/icons",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:11.745Z"
+  },
+  "mattboldt-com": {
+    "url": "https://mattboldt.com/demos/typed-js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:59.063Z"
+  },
+  "matthew-wagerfield-com": {
+    "url": "https://matthew.wagerfield.com/parallax",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:18.425Z"
+  },
+  "matthewlein-com": {
+    "url": "https://matthewlein.com/tools/ceaser",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:36.324Z"
+  },
+  "matthewlein-com-2": {
+    "url": "https://matthewlein.com/ceaser",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:34.681Z",
+    "finalUrl": "https://matthewlein.com/tools/ceaser"
+  },
+  "maxwellito-github-io": {
+    "url": "https://maxwellito.github.io/vivus",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:00.932Z"
+  },
+  "mciastek-github-io": {
+    "url": "https://mciastek.github.io/sal",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:30.725Z"
+  },
+  "mdn-frontend-curriculum": {
+    "url": "https://developer.mozilla.org/en-US/curriculum/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:14.984Z"
+  },
+  "mdn-learn-web-development": {
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:15.252Z"
+  },
+  "michalsnik-github-io": {
+    "url": "https://michalsnik.github.io/aos",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:12.189Z"
+  },
+  "minimamente-com": {
+    "url": "https://www.minimamente.com/project/magic",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.527Z"
+  },
+  "miro-com": {
+    "url": "https://miro.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.715Z"
+  },
+  "modularscale-com": {
+    "url": "https://www.modularscale.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.193Z"
+  },
+  "mojs-github-io": {
+    "url": "https://mojs.github.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:25.223Z"
+  },
+  "motion-dev": {
+    "url": "https://motion.dev",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:12.557Z"
+  },
+  "motionia-netlify-app": {
+    "url": "https://motionia.netlify.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:15.509Z"
+  },
+  "moz-com": {
+    "url": "https://moz.com/link-explorer",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.187Z"
+  },
+  "mycolor-space": {
+    "url": "https://mycolor.space",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:34.462Z"
+  },
+  "myfonts-com": {
+    "url": "https://www.myfonts.com/WhatTheFont",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:21.893Z",
+    "finalUrl": "https://www.myfonts.com/pages/whatthefont"
+  },
+  "n3r4zzurr0-github-io": {
+    "url": "https://nzbin.github.io/three-dots",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:23.776Z"
+  },
+  "naver-github-io": {
+    "url": "https://naver.github.io/egjs",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:26.073Z"
+  },
+  "neumorphism-io": {
+    "url": "https://neumorphism.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.864Z"
+  },
+  "newrelic-com": {
+    "url": "https://newrelic.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:15.640Z"
+  },
+  "news-ycombinator-com": {
+    "url": "https://news.ycombinator.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:11.398Z"
+  },
+  "nextjs-official-docs": {
+    "url": "https://nextjs.org/docs/app/getting-started",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:26.979Z"
+  },
+  "nodejs-official-learn": {
+    "url": "https://nodejs.org/learn",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:17.556Z"
+  },
+  "notion-so": {
+    "url": "https://www.notion.so",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.929Z",
+    "finalUrl": "https://www.notion.com/"
+  },
+  "oframe-github-io": {
+    "url": "https://oframe.github.io/ogl",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.502Z"
+  },
+  "onet-software-developers": {
+    "url": "https://www.onetonline.org/link/summary/15-1252.00",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:07.066Z"
+  },
+  "openclassrooms-com": {
+    "url": "https://openclassrooms.com",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.988Z",
+    "finalUrl": "https://openclassrooms.edu/en/"
+  },
+  "overapi-com": {
+    "url": "https://overapi.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:15.012Z"
+  },
+  "owasp-top-10-2025": {
+    "url": "https://top10.owasp.org/2025/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:37.157Z"
+  },
+  "owasp-web-security-guide": {
+    "url": "https://owasp.org/projects/web-security-testing-guide",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:37.509Z"
+  },
+  "p5js-org": {
+    "url": "https://p5js.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.286Z"
+  },
+  "pa11y-org": {
+    "url": "https://pa11y.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.968Z"
+  },
+  "paperjs-org": {
+    "url": "https://paperjs.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:15.483Z"
+  },
+  "parceljs-org": {
+    "url": "https://parceljs.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:21.566Z"
+  },
+  "pattern-monster": {
+    "url": "https://pattern.monster",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:12.332Z"
+  },
+  "patternify-com": {
+    "url": "https://www.patternify.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:19.576Z"
+  },
+  "perfbuddy-com": {
+    "url": "https://perfbuddy.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.279Z"
+  },
+  "pexels-com": {
+    "url": "https://www.pexels.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:15.615Z"
+  },
+  "picsum-photos": {
+    "url": "https://picsum.photos",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:05.759Z"
+  },
+  "pigment-shapefactory-co": {
+    "url": "https://pigment.shapefactory.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.392Z"
+  },
+  "pixijs-com": {
+    "url": "https://pixijs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.939Z"
+  },
+  "placehold-co": {
+    "url": "https://placehold.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:16.811Z"
+  },
+  "placehold-jp": {
+    "url": "https://placehold.jp",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:20.661Z"
+  },
+  "placekitten-com": {
+    "url": "https://placekitten.com",
+    "result": "unreachable",
+    "status": 521,
+    "checkedAt": "2026-12-25T10:55:20.352Z"
+  },
+  "playwright-docs": {
+    "url": "https://playwright.dev/docs/intro",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:26.327Z"
+  },
+  "popmotion-io": {
+    "url": "https://popmotion.io",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:17.367Z"
+  },
+  "postgresql-tutorial": {
+    "url": "https://www.postgresql.org/docs/current/tutorial.html",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:27.172Z"
+  },
+  "prisma-orm-docs": {
+    "url": "https://www.prisma.io/docs/orm",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:32.144Z"
+  },
+  "pro-git-book": {
+    "url": "https://git-scm.com/book/en/v2",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:17.542Z"
+  },
+  "producthunt-com": {
+    "url": "https://www.producthunt.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:16.641Z"
+  },
+  "purgecss-com": {
+    "url": "https://purgecss.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:22.752Z"
+  },
+  "purifycss-online": {
+    "url": "https://purifycss.online",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:18.903Z"
+  },
+  "react-native-official-docs": {
+    "url": "https://reactnative.dev/docs/getting-started",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:19.131Z"
+  },
+  "react-official-learn": {
+    "url": "https://react.dev/learn",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:20.877Z"
+  },
+  "react-spring-dev": {
+    "url": "https://react-spring.dev",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:21.138Z"
+  },
+  "reactcommunity-org": {
+    "url": "https://reactcommunity.org/react-transition-group",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:24.182Z"
+  },
+  "readable-com": {
+    "url": "https://readable.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:19.020Z"
+  },
+  "regexr-com": {
+    "url": "https://regexr.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:21.184Z"
+  },
+  "remove-bg": {
+    "url": "https://www.remove.bg",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:45:31.536Z"
+  },
+  "replit-com": {
+    "url": "https://replit.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:20.211Z"
+  },
+  "ricostacruz-com": {
+    "url": "https://ricostacruz.com/jquery.transit",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:57.764Z",
+    "finalUrl": "https://rstacruz.github.io/jquery.transit/"
+  },
+  "roughjs-com": {
+    "url": "https://roughjs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:20.016Z"
+  },
+  "sarcadass-github-io": {
+    "url": "https://sarcadass.github.io/granim.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:08.061Z"
+  },
+  "sass-lang-com": {
+    "url": "https://sass-lang.com/guide",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:19.935Z"
+  },
+  "scrimba-com": {
+    "url": "https://scrimba.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:22.020Z"
+  },
+  "scrollmagic-io": {
+    "url": "https://scrollmagic.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:22.994Z"
+  },
+  "scrollrevealjs-org": {
+    "url": "https://scrollrevealjs.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:22.756Z"
+  },
+  "scrum-guide": {
+    "url": "https://scrumguides.org/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:31.157Z"
+  },
+  "securityheaders-com": {
+    "url": "https://securityheaders.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:24.891Z"
+  },
+  "semrush-com": {
+    "url": "https://www.semrush.com/siteaudit",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:33.594Z"
+  },
+  "seotesteronline-com": {
+    "url": "https://seotesteronline.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:33.732Z"
+  },
+  "sfia-responsibility-levels": {
+    "url": "https://sfia-online.org/en/sfia-9/responsibilities",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:41.405Z"
+  },
+  "shakrmedia-github-io": {
+    "url": "https://github.com/haegyung/tuesday",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:24.865Z"
+  },
+  "shapedivider-app": {
+    "url": "https://shapedivider.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:23.174Z"
+  },
+  "shecodes-io": {
+    "url": "https://www.shecodes.io/cheatsheets",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:29.885Z"
+  },
+  "silktide-com": {
+    "url": "https://silktide.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:40.496Z"
+  },
+  "sitepoint-com": {
+    "url": "https://www.sitepoint.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:41:29.509Z"
+  },
+  "sitespeed-io": {
+    "url": "https://www.sitespeed.io",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:29.852Z"
+  },
+  "skeleton-elements-nolimits4web-com": {
+    "url": "https://skeleton-elements.nolimits4web.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:29.919Z"
+  },
+  "sketch-com": {
+    "url": "https://www.sketch.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:31.349Z"
+  },
+  "slack-com": {
+    "url": "https://slack.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:32.244Z"
+  },
+  "smashingmagazine-com": {
+    "url": "https://www.smashingmagazine.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:37.879Z"
+  },
+  "snapsvg-io": {
+    "url": "https://github.com/adobe-webplatform/Snap.svg",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:21.478Z"
+  },
+  "speedcurve-com": {
+    "url": "https://speedcurve.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:37.313Z"
+  },
+  "spritejs-org": {
+    "url": "https://spritejs.org",
+    "result": "unreachable",
+    "status": 520,
+    "checkedAt": "2026-12-25T10:55:23.550Z"
+  },
+  "squircley-app": {
+    "url": "https://squircley.app",
+    "result": "unreachable",
+    "status": null,
+    "checkedAt": "2026-12-25T10:55:42.220Z",
+    "error": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  "squizlabs-github-io": {
+    "url": "https://squizlabs.github.io/HTML_CodeSniffer",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:10.701Z"
+  },
+  "squoosh-app": {
+    "url": "https://squoosh.app",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:39.934Z"
+  },
+  "ssllabs-com": {
+    "url": "https://www.ssllabs.com/ssltest",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:43.675Z"
+  },
+  "stackblitz-com": {
+    "url": "https://stackblitz.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:42.495Z"
+  },
+  "stackoverflow-com": {
+    "url": "https://stackoverflow.com",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:45:42.547Z"
+  },
+  "storyset-com": {
+    "url": "https://storyset.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:42.658Z"
+  },
+  "svelte-dev": {
+    "url": "https://svelte.dev/docs",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:53.861Z"
+  },
+  "team-topologies-key-concepts": {
+    "url": "https://teamtopologies.com/key-concepts",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:37.571Z"
+  },
+  "testing-library-docs": {
+    "url": "https://testing-library.com/docs/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:22.904Z"
+  },
+  "textanim-com": {
+    "url": "https://textanim.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:44.965Z"
+  },
+  "theatrejs-com": {
+    "url": "https://www.theatrejs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:51.528Z"
+  },
+  "thednp-github-io": {
+    "url": "https://thednp.github.io/kute.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.871Z"
+  },
+  "theodinproject-com": {
+    "url": "https://www.theodinproject.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:07.129Z"
+  },
+  "tholman-com": {
+    "url": "https://tholman.com/obnoxious",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:21.928Z"
+  },
+  "threejs-org": {
+    "url": "https://threejs.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:52.009Z"
+  },
+  "tinypng-com": {
+    "url": "https://tinypng.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:54.573Z"
+  },
+  "tools-keycdn-com": {
+    "url": "https://tools.keycdn.com/brotli-test",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:24.872Z"
+  },
+  "tools-pingdom-com": {
+    "url": "https://tools.pingdom.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:17.855Z"
+  },
+  "trello-com": {
+    "url": "https://trello.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:56.486Z"
+  },
+  "two-js-org": {
+    "url": "https://two.js.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:54.293Z"
+  },
+  "tympanus-net": {
+    "url": "https://tympanus.net/codrops/css_reference",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:40:43.896Z"
+  },
+  "typescale-com": {
+    "url": "https://typescale.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:56.767Z"
+  },
+  "typescript-handbook": {
+    "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:22.354Z"
+  },
+  "uigradients-com": {
+    "url": "https://uigradients.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:56.728Z"
+  },
+  "una-im": {
+    "url": "https://github.com/una/CSSgram",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:05.149Z"
+  },
+  "undraw-co": {
+    "url": "https://undraw.co",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:57.738Z"
+  },
+  "unsplash-com": {
+    "url": "https://unsplash.com",
+    "result": "blocked",
+    "status": 401,
+    "checkedAt": "2026-12-25T10:45:59.881Z"
+  },
+  "userway-org": {
+    "url": "https://userway.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:58.574Z"
+  },
+  "v-fonts-com": {
+    "url": "https://v-fonts.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:23.676Z"
+  },
+  "validator-ampproject-org": {
+    "url": "https://validator.ampproject.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:06.096Z"
+  },
+  "vantajs-com": {
+    "url": "https://www.vantajs.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:03.477Z"
+  },
+  "vectr-com": {
+    "url": "https://vectr.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:02.927Z"
+  },
+  "via-placeholder-com": {
+    "url": "https://via.placeholder.com",
+    "result": "redirected",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:27.890Z",
+    "finalUrl": "https://tools.placeholder.com/images"
+  },
+  "vincentgarreau-com": {
+    "url": "https://vincentgarreau.com/particles.js",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:27.879Z"
+  },
+  "vitest-guide": {
+    "url": "https://vitest.dev/guide/",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:34.417Z"
+  },
+  "vivify-mk": {
+    "url": "https://github.com/Martz90/vivify",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:25.758Z"
+  },
+  "vue-official-guide": {
+    "url": "https://vuejs.org/guide/introduction.html",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:33.232Z"
+  },
+  "vuejs-org-2": {
+    "url": "https://vuejs.org/guide/built-ins/transition.html",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:13.126Z"
+  },
+  "w3c-wai-tutorials": {
+    "url": "https://www.w3.org/WAI/tutorials/",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:46:22.035Z"
+  },
+  "w3schools-com": {
+    "url": "https://www.w3schools.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:01.118Z"
+  },
+  "waitanimate-wstone-uk": {
+    "url": "https://waitanimate.wstone.uk",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:55:25.721Z"
+  },
+  "wave-webaim-org": {
+    "url": "https://wave.webaim.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:01.896Z"
+  },
+  "wcag-22-standard": {
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:46:36.816Z"
+  },
+  "web-dev-learn": {
+    "url": "https://web.dev/learn",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:17.648Z"
+  },
+  "web-platform-baseline-2026": {
+    "url": "https://web.dev/baseline/2026",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:38.548Z"
+  },
+  "webaim-org": {
+    "url": "https://webaim.org/resources/contrastchecker",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:33.178Z"
+  },
+  "webgradients-com": {
+    "url": "https://webgradients.com",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:12.901Z"
+  },
+  "webkul-github-io": {
+    "url": "https://webkul.github.io/micron",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:14.643Z"
+  },
+  "webpack-js-org": {
+    "url": "https://webpack.js.org",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:12.225Z"
+  },
+  "webpagetest-org": {
+    "url": "https://www.webpagetest.org",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:46:10.499Z"
+  },
+  "wordpress-org": {
+    "url": "https://wordpress.org/plugins/wp-accessibility",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:22.848Z"
+  },
+  "wowjs-uk": {
+    "url": "https://wowjs.uk",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:13.005Z"
+  },
+  "wweb-dev": {
+    "url": "https://wweb.dev/resources/css-separator-generator",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:40:41.978Z"
+  },
+  "xsgames-co": {
+    "url": "https://xsgames.co/animatiss",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:45:16.017Z"
+  },
+  "yellowlab-tools": {
+    "url": "https://yellowlab.tools",
+    "result": "blocked",
+    "status": 403,
+    "checkedAt": "2026-12-25T10:46:13.054Z"
+  },
+  "zurb-com": {
+    "url": "https://zurb.com/playground/motion-ui",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:41:13.873Z"
+  },
+  "zzz-dog": {
+    "url": "https://zzz.dog",
+    "result": "ok",
+    "status": 200,
+    "checkedAt": "2026-12-25T10:46:15.733Z"
+  }
+}

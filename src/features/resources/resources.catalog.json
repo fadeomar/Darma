@@ -56,7 +56,7 @@
     "name": "Coolors",
     "url": "https://coolors.co",
     "domain": "coolors.co",
-    "summary": "Coolors is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Generate colour palettes one press at a time, lock the colours you like, and export or share the result.",
     "categories": [
       "Color & Gradient Tools",
       "Design Resources"
@@ -193,7 +193,7 @@
     "name": "Google Fonts",
     "url": "https://fonts.google.com",
     "domain": "fonts.google.com",
-    "summary": "Google Fonts is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A library of open-source font families you can preview, download, or load on a website.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -522,7 +522,7 @@
     "name": "Adobe Color",
     "url": "https://color.adobe.com",
     "domain": "color.adobe.com",
-    "summary": "Adobe Color is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Build colour palettes from harmony rules or an image, and browse palettes other people have made.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -558,7 +558,7 @@
     "name": "Adobe XD",
     "url": "https://www.adobe.com/products/xd.html",
     "domain": "adobe.com",
-    "summary": "Adobe XD is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Help pages for Adobe XD, a design and prototyping application. Adobe no longer develops new features for it, so choose another tool for new work.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -683,8 +683,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Replaced by angular.dev. The curated Angular documentation entry covers it."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -803,9 +804,9 @@
     "id": "github-com-4",
     "slug": "github-com-4",
     "name": "Animatelo",
-    "url": "https://github.com/GeekLaunch/animatelo",
+    "url": "https://github.com/gibbok/animatelo",
     "domain": "github.com",
-    "summary": "A JavaScript animation library inspired by Animate.css.",
+    "summary": "Animate.css effects rebuilt for the browser Web Animations API, for use from JavaScript.",
     "categories": [
       "Animation & Effects"
     ],
@@ -815,22 +816,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://github.com/logo.png",
-      "faviconUrl": "https://github.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://github.com/GeekLaunch/animatelo"
+        "https://github.com/gibbok/animatelo"
       ]
     }
   },
@@ -944,9 +944,9 @@
     "id": "animatopy-com",
     "slug": "animatopy-com",
     "name": "Animatopy",
-    "url": "https://animatopy.com",
-    "domain": "animatopy.com",
-    "summary": "Simplifies adding animations with ready-to-use code snippets.",
+    "url": "https://sarthology.github.io/Animatopy",
+    "domain": "sarthology.github.io",
+    "summary": "Copy ready-made CSS animation snippets, based on Animate.css, without adding the whole library.",
     "categories": [
       "Animation & Effects"
     ],
@@ -956,22 +956,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://animatopy.com/logo.png",
-      "faviconUrl": "https://animatopy.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved to the project page named in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://animatopy.com/"
+        "https://sarthology.github.io/Animatopy/"
       ]
     }
   },
@@ -1194,7 +1193,7 @@
     "name": "Babel REPL",
     "url": "https://babeljs.io/repl",
     "domain": "babeljs.io",
-    "summary": "Babel REPL is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Paste modern JavaScript and see what Babel turns it into for older browsers. Useful for understanding what a build step does.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -1299,7 +1298,7 @@
     "name": "Beautifier.io",
     "url": "https://beautifier.io",
     "domain": "beautifier.io",
-    "summary": "Beautifier.io is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Tidy the indentation and spacing of JavaScript, HTML and CSS. Do not paste private code into online tools.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -1334,7 +1333,7 @@
     "name": "Bitbucket",
     "url": "https://bitbucket.org",
     "domain": "bitbucket.org",
-    "summary": "Bitbucket is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Host Git repositories, review pull requests and run pipelines, with close links to Atlassian tools such as Jira.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -1507,9 +1506,9 @@
     "id": "bouncejs-com",
     "slug": "bouncejs-com",
     "name": "Bounce.js",
-    "url": "https://bouncejs.com",
-    "domain": "bouncejs.com",
-    "summary": "A tool and JS library for creating bouncy CSS3 keyframe animations.",
+    "url": "https://github.com/tictail/bounce.js",
+    "domain": "github.com",
+    "summary": "A tool and JavaScript library for making bouncy CSS keyframe animations.",
     "categories": [
       "Animation & Effects"
     ],
@@ -1519,22 +1518,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://bouncejs.com/logo.png",
-      "faviconUrl": "https://bouncejs.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website domain is now parked. The source is still in the original repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "http://bouncejs.com/"
+        "https://github.com/tictail/bounce.js"
       ]
     }
   },
@@ -1580,7 +1578,7 @@
     "name": "Boxy SVG",
     "url": "https://boxy-svg.com",
     "domain": "boxy-svg.com",
-    "summary": "Boxy SVG is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A vector drawing editor that works directly with SVG files, so what you draw stays clean enough to use on the web.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -1721,7 +1719,7 @@
     "name": "Canva",
     "url": "https://www.canva.com",
     "domain": "canva.com",
-    "summary": "Canva is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Make posters, slides and social images from templates in the browser. Check colour contrast and text size, because templates do not always pass.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -2075,7 +2073,7 @@
     "name": "Color Hunt",
     "url": "https://colorhunt.co",
     "domain": "colorhunt.co",
-    "summary": "Color Hunt is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A collection of four-colour palettes to browse for ideas. Test contrast before using one for text.",
     "categories": [
       "Color & Gradient Tools",
       "Design Resources"
@@ -2150,7 +2148,7 @@
     "name": "ColorBox",
     "url": "https://colorbox.io",
     "domain": "colorbox.io",
-    "summary": "ColorBox is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Build a full scale of shades for a design system, check contrast in light and dark modes, and export the values.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -2185,7 +2183,7 @@
     "name": "Colormind",
     "url": "https://colormind.io",
     "domain": "colormind.io",
-    "summary": "Colormind is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Suggests colour palettes learned from photographs, films and existing designs. You can lock colours and generate the rest.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -2220,7 +2218,7 @@
     "name": "ColorSpace",
     "url": "https://mycolor.space",
     "domain": "mycolor.space",
-    "summary": "ColorSpace is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Enter one colour and get several matching palettes and gradients to compare.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -2457,8 +2455,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -2529,8 +2528,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -2674,8 +2674,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -2710,8 +2711,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -2782,8 +2784,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -2998,8 +3001,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3070,8 +3074,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3287,8 +3292,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain now redirects to a domain-for-sale page."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3323,8 +3329,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3395,8 +3402,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 200, but redirects in the browser to a domain-for-sale page."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3445,7 +3453,7 @@
     "id": "css-generators-com",
     "slug": "css-generators-com",
     "name": "CSS Polygon Generator",
-    "url": "https://css-generators.com/polygon",
+    "url": "https://css-generators.com/polygon-shape",
     "domain": "css-generators.com",
     "summary": "Designs polygon shapes with CSS, perfect for creative layouts. Use it for unique, geometric designs.",
     "categories": [
@@ -3473,7 +3481,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://css-generators.com/polygon/"
+        "https://css-generators.com/polygon-shape/"
       ]
     }
   },
@@ -3503,8 +3511,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3539,8 +3548,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3575,8 +3585,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3611,8 +3622,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3627,7 +3639,7 @@
     "name": "CSS Portal Button Generator",
     "url": "https://www.cssportal.com/css-button-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Button Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Set the size, colours, borders and shadows of a button and copy the CSS. Add your own focus style before using it.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -3683,8 +3695,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3755,8 +3768,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3791,8 +3805,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3805,7 +3820,7 @@
     "id": "cssportal-com-14",
     "slug": "cssportal-com-14",
     "name": "CSS Portal Filter Generator",
-    "url": "https://www.cssportal.com/css-filter-generator",
+    "url": "https://www.cssportal.com/css-image-filter-generator",
     "domain": "cssportal.com",
     "summary": "Applies filters like blur to images, perfect for effects. Use it for enhancing visuals.",
     "categories": [
@@ -3833,7 +3848,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-filter-generator/"
+        "https://www.cssportal.com/css-image-filter-generator/"
       ]
     }
   },
@@ -3863,8 +3878,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -3879,7 +3895,7 @@
     "name": "CSS Portal Glassmorphism Generator",
     "url": "https://www.cssportal.com/css-glassmorphism-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Glassmorphism Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Adjust blur, transparency and borders for a frosted glass panel and copy the CSS. Check that text on top stays readable.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -3949,9 +3965,9 @@
     "id": "cssportal-com-31",
     "slug": "cssportal-com-31",
     "name": "CSS Portal Gradient Text Generator",
-    "url": "https://www.cssportal.com/css-gradient-text-generator",
+    "url": "https://www.cssportal.com/css-text-gradient-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Gradient Text Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Create text filled with a colour gradient and copy the CSS.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -3977,7 +3993,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-gradient-text-generator/"
+        "https://www.cssportal.com/css-text-gradient-generator/"
       ]
     }
   },
@@ -4007,8 +4023,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4021,9 +4038,9 @@
     "id": "cssportal-com-16",
     "slug": "cssportal-com-16",
     "name": "CSS Portal Layout Generator",
-    "url": "https://www.cssportal.com/css-layout-generator",
+    "url": "https://www.cssportal.com/layout-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Layout Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Build a page layout with semantic HTML and CSS, preview it, then download the code.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4038,18 +4055,17 @@
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://www.cssportal.com/logo.png",
-      "faviconUrl": "https://www.cssportal.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Same publisher and tool, at the address listed in the site's own sitemap."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-layout-generator/"
+        "https://www.cssportal.com/layout-generator/"
       ]
     }
   },
@@ -4057,9 +4073,9 @@
     "id": "cssportal-com-32",
     "slug": "cssportal-com-32",
     "name": "CSS Portal Loaders Generator",
-    "url": "https://www.cssportal.com/css-loaders-generator",
+    "url": "https://www.cssportal.com/css-loader-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Loaders Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Choose a loading animation, adjust its colour, size and speed, and copy the HTML and CSS.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4085,7 +4101,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-loaders-generator/"
+        "https://www.cssportal.com/css-loader-generator/"
       ]
     }
   },
@@ -4095,7 +4111,7 @@
     "name": "CSS Portal Menu Generator",
     "url": "https://www.cssportal.com/css-menu-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Menu Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Build a simple navigation menu and copy the HTML and CSS. Test it by keyboard before you publish it.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4151,8 +4167,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4187,8 +4204,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4223,8 +4241,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4239,7 +4258,7 @@
     "name": "CSS Portal Pattern Generator",
     "url": "https://www.cssportal.com/css-pattern-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Pattern Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Create repeating background patterns using only CSS gradients.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4295,8 +4314,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4311,7 +4331,7 @@
     "name": "CSS Portal Scrollbar Generator",
     "url": "https://www.cssportal.com/css-scrollbar-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Scrollbar Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Style browser scrollbars and copy the CSS. Support differs between browsers, so treat it as decoration.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4345,7 +4365,7 @@
     "id": "cssportal-com-11",
     "slug": "cssportal-com-11",
     "name": "CSS Portal Shadow Generator",
-    "url": "https://www.cssportal.com/css-shadow-generator",
+    "url": "https://www.cssportal.com/css-box-shadow-generator",
     "domain": "cssportal.com",
     "summary": "Creates box shadows with CSS, great for depth effects. Visit for adding shadows to elements.",
     "categories": [
@@ -4373,7 +4393,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-shadow-generator/"
+        "https://www.cssportal.com/css-box-shadow-generator/"
       ]
     }
   },
@@ -4403,8 +4423,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4419,7 +4440,7 @@
     "name": "CSS Portal Spinners Generator",
     "url": "https://www.cssportal.com/css-spinners-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Spinners Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Choose and adjust a CSS loading spinner, then copy the code.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4439,8 +4460,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 404."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4455,7 +4477,7 @@
     "name": "CSS Portal Sprite Generator",
     "url": "https://www.cssportal.com/css-sprite-generator",
     "domain": "cssportal.com",
-    "summary": "CSS Portal Sprite Generator is a curated layout & css generators resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Combine small images into one file and get the CSS positions for each. Mostly useful for older sites, because modern HTTP made it less necessary.",
     "categories": [
       "Layout & CSS Generators"
     ],
@@ -4511,8 +4533,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4547,8 +4570,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4584,8 +4608,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4620,8 +4645,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -4801,8 +4827,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -5018,8 +5045,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -5105,7 +5133,7 @@
     "id": "cssportal-com-4",
     "slug": "cssportal-com-4",
     "name": "CSS Transform Generator",
-    "url": "https://www.cssportal.com/css-transform-generator",
+    "url": "https://www.cssportal.com/css-3d-transform-generator",
     "domain": "cssportal.com",
     "summary": "Creates CSS transforms like rotate or scale, great for element animations. Visit when adding movement to elements.",
     "categories": [
@@ -5133,7 +5161,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://www.cssportal.com/css-transform-generator/"
+        "https://www.cssportal.com/css-3d-transform-generator/"
       ]
     }
   },
@@ -5163,8 +5191,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -5177,7 +5206,7 @@
     "id": "css-generators-com-2",
     "slug": "css-generators-com-2",
     "name": "CSS Wave Animation Generator",
-    "url": "https://css-generators.com/wave",
+    "url": "https://css-generators.com/wavy-shapes",
     "domain": "css-generators.com",
     "summary": "Animates wave effects with CSS, great for dynamic backgrounds. Visit for flowing, animated designs.",
     "categories": [
@@ -5206,7 +5235,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://css-generators.com/wave/"
+        "https://css-generators.com/wavy-shapes/"
       ]
     }
   },
@@ -5250,8 +5279,8 @@
     "id": "una-im",
     "slug": "una-im",
     "name": "CSSgram",
-    "url": "https://una.im/CSSgram",
-    "domain": "una.im",
+    "url": "https://github.com/una/CSSgram",
+    "domain": "github.com",
     "summary": "A CSS library for Instagram-like filters with animation potential.",
     "categories": [
       "Animation & Effects"
@@ -5277,7 +5306,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://una.im/CSSgram/"
+        "https://github.com/una/CSSgram"
       ]
     }
   },
@@ -5376,8 +5405,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -5816,7 +5846,7 @@
     "name": "ES6 Console",
     "url": "https://es6console.com",
     "domain": "es6console.com",
-    "summary": "ES6 Console is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Try modern JavaScript in the browser and see the converted result.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -5905,8 +5935,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -5921,7 +5952,7 @@
     "name": "Feather Icons",
     "url": "https://feathericons.com",
     "domain": "feathericons.com",
-    "summary": "Feather Icons is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A set of simple open-source line icons drawn on a 24 by 24 grid, available as SVG.",
     "categories": [
       "Design Resources"
     ],
@@ -5956,7 +5987,7 @@
     "name": "Figma",
     "url": "https://www.figma.com",
     "domain": "figma.com",
-    "summary": "Figma is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Design interfaces with other people in the browser, build clickable prototypes and hand details to developers.",
     "categories": [
       "Productivity & Collaboration",
       "SVG & Image Tools"
@@ -6083,8 +6114,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -6134,7 +6166,7 @@
     "name": "Fluid Typography Calculator",
     "url": "https://fluid-typography.netlify.app",
     "domain": "fluid-typography.netlify.app",
-    "summary": "Fluid Typography Calculator is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Work out the CSS for headings that grow smoothly with the width of the screen.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -6170,7 +6202,7 @@
     "name": "Font Awesome",
     "url": "https://fontawesome.com",
     "domain": "fontawesome.com",
-    "summary": "Font Awesome is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A large icon library with free and paid sets, available as SVG or web fonts.",
     "categories": [
       "Design Resources"
     ],
@@ -6205,7 +6237,7 @@
     "name": "Font Squirrel",
     "url": "https://www.fontsquirrel.com",
     "domain": "fontsquirrel.com",
-    "summary": "Font Squirrel is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Free fonts checked for commercial use, plus a tool that turns a font you are licensed to use into web formats.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -6240,7 +6272,7 @@
     "name": "FontJoy",
     "url": "https://fontjoy.com",
     "domain": "fontjoy.com",
-    "summary": "FontJoy is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Suggests fonts that go together. Lock one you like and generate partners for headings and body text.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -6275,7 +6307,7 @@
     "name": "FontPair",
     "url": "https://fontpair.co",
     "domain": "fontpair.co",
-    "summary": "FontPair is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Browse combinations of Google Fonts that work together, and preview them with your own text.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -6434,8 +6466,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -6520,7 +6553,7 @@
     "name": "GitHub",
     "url": "https://github.com",
     "domain": "github.com",
-    "summary": "GitHub is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Host Git repositories, review changes, track issues and run automated checks. Many open-source projects, Darma included, live here.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -6555,7 +6588,7 @@
     "name": "GitLab",
     "url": "https://gitlab.com",
     "domain": "gitlab.com",
-    "summary": "GitLab is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Host Git repositories with built-in pipelines, issue tracking and security checks. You can also run it on your own server.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -6625,7 +6658,7 @@
     "name": "Golden Ratio Typography",
     "url": "https://grtcalculator.com",
     "domain": "grtcalculator.com",
-    "summary": "Golden Ratio Typography is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Suggests font size, line height and spacing from the width of your text and a golden ratio rule. A starting point, not a law.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -6696,7 +6729,7 @@
     "name": "Gradient Hunt",
     "url": "https://gradienthunt.com",
     "domain": "gradienthunt.com",
-    "summary": "Gradient Hunt is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A collection of colour gradients to browse and copy as CSS.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -6871,7 +6904,7 @@
     "name": "Hacker News",
     "url": "https://news.ycombinator.com",
     "domain": "news.ycombinator.com",
-    "summary": "Hacker News is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A discussion site for technology and start-up news, voted on by its readers. Expect opinion alongside expertise.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -6906,7 +6939,7 @@
     "name": "Haikei",
     "url": "https://haikei.app",
     "domain": "haikei.app",
-    "summary": "Haikei is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Generate waves, blobs and layered shapes and export them as SVG or PNG for backgrounds.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -7011,7 +7044,7 @@
     "name": "Heroicons",
     "url": "https://heroicons.com",
     "domain": "heroicons.com",
-    "summary": "Heroicons is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Free SVG icons from the makers of Tailwind CSS, in outline and solid styles, ready to copy as SVG or JSX.",
     "categories": [
       "Design Resources"
     ],
@@ -7066,8 +7099,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -7172,8 +7206,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -7207,8 +7242,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -7506,7 +7542,7 @@
     "name": "Ionicons",
     "url": "https://ionic.io/ionicons",
     "domain": "ionic.io",
-    "summary": "Ionicons is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Open-source icons made for the Ionic framework that also work in any web project.",
     "categories": [
       "Design Resources"
     ],
@@ -7577,7 +7613,7 @@
     "name": "JS Bin",
     "url": "https://jsbin.com",
     "domain": "jsbin.com",
-    "summary": "JS Bin is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Write HTML, CSS and JavaScript side by side and see the result at once. Good for small tests and bug reports.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -7686,7 +7722,7 @@
     "name": "JSONPlaceholder",
     "url": "https://jsonplaceholder.typicode.com",
     "domain": "jsonplaceholder.typicode.com",
-    "summary": "JSONPlaceholder is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A free test API with made-up posts, comments and users. Practise requests without building a server.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -7898,7 +7934,7 @@
     "name": "Lettering.js",
     "url": "https://letteringjs.com",
     "domain": "letteringjs.com",
-    "summary": "Lettering.js is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "An older jQuery plugin that wraps each letter or word so CSS can style it. Mostly of historical interest now.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -8076,9 +8112,9 @@
     "id": "material-io",
     "slug": "material-io",
     "name": "Material Icons",
-    "url": "https://material.io/resources/icons",
-    "domain": "material.io",
-    "summary": "Material Icons is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "url": "https://fonts.google.com/icons",
+    "domain": "fonts.google.com",
+    "summary": "Google's icon library, available as SVG files or as one adjustable font.",
     "categories": [
       "Design Resources"
     ],
@@ -8103,7 +8139,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://material.io/resources/icons"
+        "https://fonts.google.com/icons"
       ]
     }
   },
@@ -8252,35 +8288,34 @@
     "id": "cdn-rawgit-com",
     "slug": "cdn-rawgit-com",
     "name": "Mimic CSS",
-    "url": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html",
-    "domain": "cdn.rawgit.com",
-    "summary": "A CSS animations library with basic transition effects.",
+    "url": "https://mimic.etreacy.me",
+    "domain": "mimic.etreacy.me",
+    "summary": "A CSS animation library with a live demo of each effect.",
     "categories": [
       "Animation & Effects"
     ],
     "tags": [
-      "documentation",
+      "tool",
       "Animation and Effects",
       "CSS"
     ],
-    "resourceType": "documentation",
+    "resourceType": "tool",
     "levels": [],
     "pricing": "unknown",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/logo.png",
-      "faviconUrl": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "RawGit has shut down. This is the author's own demo. The repository states no licence, so link to it and do not copy it."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html"
+        "https://mimic.etreacy.me"
       ]
     }
   },
@@ -8290,7 +8325,7 @@
     "name": "Miro",
     "url": "https://miro.com",
     "domain": "miro.com",
-    "summary": "Miro is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A shared online whiteboard for workshops, mapping and planning. Large boards can be hard to use with a screen reader, so offer another way to take part.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -8360,7 +8395,7 @@
     "name": "Modular Scale",
     "url": "https://www.modularscale.com",
     "domain": "modularscale.com",
-    "summary": "Modular Scale is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Calculate a set of font sizes that share one ratio, to give a page a consistent rhythm.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -8710,7 +8745,7 @@
     "name": "Notion",
     "url": "https://www.notion.so",
     "domain": "notion.so",
-    "summary": "Notion is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Keep notes, documents and simple databases in one shared workspace. Think about who can see a page before adding personal details.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -8743,9 +8778,9 @@
     "id": "tholman-com",
     "slug": "tholman-com",
     "name": "Obnoxious.css",
-    "url": "https://tholman.com/obnoxious.css",
+    "url": "https://tholman.com/obnoxious",
     "domain": "tholman.com",
-    "summary": "A CSS library with quirky animations like shake and twist.",
+    "summary": "A deliberately over-the-top set of CSS animations such as shake and twist. Strong motion can make some people ill, so use it with care.",
     "categories": [
       "Animation & Effects"
     ],
@@ -8756,22 +8791,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://tholman.com/logo.png",
-      "faviconUrl": "https://tholman.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The demo is on the same site at a different address, given in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://tholman.com/obnoxious.css/"
+        "https://tholman.com/obnoxious"
       ]
     }
   },
@@ -9045,8 +9079,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -9131,7 +9166,7 @@
     "name": "Parcel",
     "url": "https://parceljs.org",
     "domain": "parceljs.org",
-    "summary": "Parcel is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A build tool that bundles a website with little or no configuration.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -9271,7 +9306,7 @@
     "name": "Pexels",
     "url": "https://www.pexels.com",
     "domain": "pexels.com",
-    "summary": "Pexels is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Free photographs and videos. Read the licence, and take care not to suggest that a person pictured endorses you.",
     "categories": [
       "Design Resources",
       "SVG & Image Tools"
@@ -9309,7 +9344,7 @@
     "name": "Pigment",
     "url": "https://pigment.shapefactory.co",
     "domain": "pigment.shapefactory.co",
-    "summary": "Pigment is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Generate pairs of colours by adjusting pigment and lighting instead of numbers.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -9589,7 +9624,7 @@
     "name": "Product Hunt",
     "url": "https://www.producthunt.com",
     "domain": "producthunt.com",
-    "summary": "Product Hunt is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A daily list of new products voted on by its community. Useful for spotting ideas, less so for judging quality.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -9714,8 +9749,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -9837,7 +9873,7 @@
     "name": "Regexr",
     "url": "https://regexr.com",
     "domain": "regexr.com",
-    "summary": "Regexr is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A site for learning and testing regular expressions. Its owners said it was temporarily offline when we checked in December 2026.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -9907,7 +9943,7 @@
     "name": "Remove.bg",
     "url": "https://www.remove.bg",
     "domain": "remove.bg",
-    "summary": "Remove.bg is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Remove the background from a photo automatically. Your image is uploaded to the service, so do not use pictures of people without their agreement.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -9942,7 +9978,7 @@
     "name": "Repl.it",
     "url": "https://replit.com",
     "domain": "replit.com",
-    "summary": "Repl.it is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Write and run programs in the browser, with an AI assistant and hosting built in.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -9996,8 +10032,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -10066,8 +10103,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -10290,7 +10328,7 @@
     "id": "semrush-com",
     "slug": "semrush-com",
     "name": "SEMrush Site Audit",
-    "url": "https://semrush.com/site-audit",
+    "url": "https://www.semrush.com/siteaudit",
     "domain": "semrush.com",
     "summary": "Comprehensive SEO audit tool for technical issues, backlinks, and content gaps.",
     "categories": [
@@ -10317,7 +10355,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://semrush.com/site-audit"
+        "https://www.semrush.com/siteaudit/"
       ]
     }
   },
@@ -10417,8 +10455,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -10466,7 +10505,7 @@
     "id": "silktide-com",
     "slug": "silktide-com",
     "name": "Silktide",
-    "url": "https://silktide.com/tools",
+    "url": "https://silktide.com",
     "domain": "silktide.com",
     "summary": "Simulates how users with disabilities experience your site. Offers automated audits.",
     "categories": [
@@ -10493,7 +10532,7 @@
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://silktide.com/tools"
+        "https://silktide.com"
       ]
     }
   },
@@ -10608,7 +10647,7 @@
     "name": "Sketch",
     "url": "https://www.sketch.com",
     "domain": "sketch.com",
-    "summary": "Sketch is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A design application for macOS, with browser tools for sharing work and handing it to developers.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -10643,7 +10682,7 @@
     "name": "Slack",
     "url": "https://slack.com",
     "domain": "slack.com",
-    "summary": "Slack is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Team messaging organised into channels, with connections to many other tools.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -10746,9 +10785,9 @@
     "id": "snapsvg-io",
     "slug": "snapsvg-io",
     "name": "Snap.svg",
-    "url": "https://snapsvg.io",
-    "domain": "snapsvg.io",
-    "summary": "A JavaScript library for animating and manipulating SVG content.",
+    "url": "https://github.com/adobe-webplatform/Snap.svg",
+    "domain": "github.com",
+    "summary": "A JavaScript library for creating and animating SVG graphics.",
     "categories": [
       "Animation & Effects"
     ],
@@ -10759,22 +10798,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://snapsvg.io/logo.png",
-      "faviconUrl": "https://snapsvg.io/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has no valid HTTPS certificate, so this points to the publisher's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "http://snapsvg.io/"
+        "https://github.com/adobe-webplatform/Snap.svg"
       ]
     }
   },
@@ -10854,7 +10892,7 @@
     "name": "Squircley",
     "url": "https://squircley.app",
     "domain": "squircley.app",
-    "summary": "Squircley is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Draw rounded shapes between a square and a circle and export them as SVG.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -10959,7 +10997,7 @@
     "name": "Stack Overflow",
     "url": "https://stackoverflow.com",
     "domain": "stackoverflow.com",
-    "summary": "Stack Overflow is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Questions and answers about programming. Check the date and the comments, because older answers may no longer be right.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -10994,7 +11032,7 @@
     "name": "StackBlitz",
     "url": "https://stackblitz.com",
     "domain": "stackblitz.com",
-    "summary": "StackBlitz is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Start a complete web project in the browser and share it by link, with no local setup.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -11064,7 +11102,7 @@
     "name": "Storyset",
     "url": "https://storyset.com",
     "domain": "storyset.com",
-    "summary": "Storyset is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Illustrations you can recolour, animate and download. Free use normally asks for a credit, so check the terms.",
     "categories": [
       "Design Resources"
     ],
@@ -11203,9 +11241,9 @@
     "id": "github-com-23",
     "slug": "github-com-23",
     "name": "Tachyons Animate",
-    "url": "https://github.com/tachyons-css/tachyons-animate",
+    "url": "https://github.com/anater/tachyons-animate",
     "domain": "github.com",
-    "summary": "A CSS animation extension for the Tachyons framework.",
+    "summary": "Single-purpose CSS classes that control animation timing, direction and repeats. It has no keyframes of its own.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11215,22 +11253,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://github.com/logo.png",
-      "faviconUrl": "https://github.com/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://github.com/tachyons-css/tachyons-animate"
+        "https://github.com/anater/tachyons-animate"
       ]
     }
   },
@@ -11259,8 +11296,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Product retired by its owner; the site redirects to a retirement notice."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -11343,9 +11381,9 @@
     "id": "n3r4zzurr0-github-io",
     "slug": "n3r4zzurr0-github-io",
     "name": "Three Dots",
-    "url": "https://n3r4zzurr0.github.io/Three-Dots",
-    "domain": "n3r4zzurr0.github.io",
-    "summary": "A small set of CSS animations for loading indicators.",
+    "url": "https://nzbin.github.io/three-dots",
+    "domain": "nzbin.github.io",
+    "summary": "CSS loading animations, each made with a single HTML element.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11355,22 +11393,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://n3r4zzurr0.github.io/Three-Dots/logo.png",
-      "faviconUrl": "https://n3r4zzurr0.github.io/Three-Dots/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://n3r4zzurr0.github.io/Three-Dots/"
+        "https://nzbin.github.io/three-dots/"
       ]
     }
   },
@@ -11520,7 +11557,7 @@
     "name": "Trello",
     "url": "https://trello.com",
     "domain": "trello.com",
-    "summary": "Trello is a curated productivity & collaboration resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Organise work as cards that move across a board. Simple enough for a small team to begin using in minutes.",
     "categories": [
       "Productivity & Collaboration"
     ],
@@ -11574,8 +11611,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -11588,9 +11626,9 @@
     "id": "shakrmedia-github-io",
     "slug": "shakrmedia-github-io",
     "name": "Tuesday",
-    "url": "https://shakrmedia.github.io/tuesday",
-    "domain": "shakrmedia.github.io",
-    "summary": "A CSS animation library for smooth entrance and exit effects.",
+    "url": "https://github.com/haegyung/tuesday",
+    "domain": "github.com",
+    "summary": "A small CSS animation library with restrained entrance and exit effects.",
     "categories": [
       "Animation & Effects"
     ],
@@ -11600,22 +11638,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://shakrmedia.github.io/tuesday/logo.png",
-      "faviconUrl": "https://shakrmedia.github.io/tuesday/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The company page and repository have gone. This copy keeps the original licence and copyright notice, and has not changed since 2015."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://shakrmedia.github.io/tuesday/"
+        "https://github.com/haegyung/tuesday"
       ]
     }
   },
@@ -11644,8 +11681,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -11679,8 +11717,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -11714,8 +11753,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -11800,7 +11840,7 @@
     "name": "TypeScale",
     "url": "https://typescale.com",
     "domain": "typescale.com",
-    "summary": "TypeScale is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Preview a set of heading and body sizes built from one ratio, then copy the CSS.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -11909,7 +11949,7 @@
     "name": "unDraw",
     "url": "https://undraw.co",
     "domain": "undraw.co",
-    "summary": "unDraw is a curated design resources resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Open-source illustrations that you can recolour to match your site before downloading.",
     "categories": [
       "Design Resources"
     ],
@@ -11944,7 +11984,7 @@
     "name": "Unsplash",
     "url": "https://unsplash.com",
     "domain": "unsplash.com",
-    "summary": "Unsplash is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Free photographs from a large community. Read the licence and write your own alternative text.",
     "categories": [
       "Design Resources",
       "SVG & Image Tools"
@@ -12052,7 +12092,7 @@
     "name": "Variable Fonts",
     "url": "https://v-fonts.com",
     "domain": "v-fonts.com",
-    "summary": "Variable Fonts is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Find variable fonts and try their adjustable weight, width and other settings.",
     "categories": [
       "Typography & Spacing"
     ],
@@ -12106,8 +12146,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -12122,7 +12163,7 @@
     "name": "Vectr",
     "url": "https://vectr.com",
     "domain": "vectr.com",
-    "summary": "Vectr is a curated svg & image tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Draw and edit simple vector graphics in the browser.",
     "categories": [
       "SVG & Image Tools"
     ],
@@ -12190,9 +12231,9 @@
     "id": "vivify-mk",
     "slug": "vivify-mk",
     "name": "Vivify",
-    "url": "https://vivify.mk",
-    "domain": "vivify.mk",
-    "summary": "A CSS animation library with a variety of entrance effects.",
+    "url": "https://github.com/Martz90/vivify",
+    "domain": "github.com",
+    "summary": "A free CSS animation library with entrance, exit and attention effects.",
     "categories": [
       "Animation & Effects"
     ],
@@ -12202,22 +12243,21 @@
     ],
     "resourceType": "tool",
     "levels": [],
-    "pricing": "unknown",
+    "pricing": "free",
     "publisherType": "unknown",
     "featured": false,
     "icon": {
-      "logoUrl": "https://vivify.mk/logo.png",
-      "faviconUrl": "https://vivify.mk/favicon.ico",
-      "status": "remote-candidate"
+      "status": "fallback-only"
     },
     "review": {
       "status": "review-needed",
-      "lastChecked": null
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has gone. The source is still in the author's repository."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
       "originalUrls": [
-        "https://vivify.mk/"
+        "https://github.com/Martz90/vivify"
       ]
     }
   },
@@ -12281,8 +12321,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -12317,8 +12358,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Covers Vue 2, which is no longer supported. The curated Vue guide entry covers the current version."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -12458,8 +12500,9 @@
       "status": "remote-candidate"
     },
     "review": {
-      "status": "review-needed",
-      "lastChecked": null
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
     },
     "source": {
       "importedFrom": "src/sections/GoodLinks/resources.json",
@@ -12544,7 +12587,7 @@
     "name": "WebGradients",
     "url": "https://webgradients.com",
     "domain": "webgradients.com",
-    "summary": "WebGradients is a curated color & gradient tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "A set of 180 ready-made CSS gradients to copy.",
     "categories": [
       "Color & Gradient Tools"
     ],
@@ -12579,7 +12622,7 @@
     "name": "Webpack",
     "url": "https://webpack.js.org",
     "domain": "webpack.js.org",
-    "summary": "Webpack is a curated javascript tools resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Bundles JavaScript and other files for the browser. Very configurable and still common in established projects.",
     "categories": [
       "JavaScript Tools"
     ],
@@ -12684,7 +12727,7 @@
     "name": "WhatTheFont",
     "url": "https://www.myfonts.com/WhatTheFont",
     "domain": "myfonts.com",
-    "summary": "WhatTheFont is a curated typography & spacing resource. Use it as a starting point when you need focused tools, examples, or references in this area.",
+    "summary": "Upload a picture of some lettering and get suggestions for the font used.",
     "categories": [
       "Typography & Spacing"
     ],

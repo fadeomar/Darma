@@ -3,16 +3,16 @@ import Link from "next/link";
 import { BookOpenCheck, GitBranch, Route, ShieldCheck } from "lucide-react";
 import { PortalHero } from "@/components/portals";
 import { Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getLearningPaths } from "@/features/learning-paths";
 import { LearningPathExplorer } from "@/features/learning-paths/components";
 
 export const metadata: Metadata = {
-  title: "Technology Learning Paths | web, JavaScript, mobile, design, and DevOps | Darma",
+  title: "Learning Paths for Web, Mobile, Design and DevOps | Darma",
   description: "Follow practical, project-based learning paths for web foundations, frontend JavaScript, full-stack Node.js, React Native, UI/UX design, and DevOps.",
   keywords: ["developer learning paths", "web development roadmap", "JavaScript learning path", "React learning path", "React Native roadmap", "UI UX learning path", "DevOps for developers"],
   alternates: { canonical: "/learning-paths" },
-  openGraph: {
+  openGraph: { images: [DEFAULT_OG_IMAGE],
     title: "Darma Technology Learning Paths",
     description: "Structured, project-based guides that connect skills, checkpoints, practical projects, and cataloged technical resources.",
     url: absoluteUrl("/learning-paths"),

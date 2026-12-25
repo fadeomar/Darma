@@ -65,6 +65,7 @@ const search = read("src/features/search/lib/atlasSearchAdapter.ts");
 if (!search.includes('href: "/career-pathfinder"')) errors.push("Global search: Career Pathfinder entry is missing");
 
 const dynamicOgFiles = [
+  "src/app/technologies/[slug]/opengraph-image.tsx",
   "src/app/guides/[slug]/opengraph-image.tsx",
   "src/app/comparisons/[slug]/opengraph-image.tsx",
   "src/app/tech-careers/[slug]/opengraph-image.tsx",

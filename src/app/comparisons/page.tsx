@@ -5,14 +5,14 @@ import { MotionSection } from "@/components/motion";
 import { PortalHero } from "@/components/portals";
 import { Card } from "@/components/ui";
 import { EditorialCard, getEditorialPagesByKind } from "@/features/editorial";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
-  title: "Technology Comparisons | choose roles, frameworks, and workflows | Darma",
+  title: "Technology Comparisons: Stacks, Databases and Roles | Darma",
   description: "Compare frontend and backend roles, React and Vue and Angular, React Native and Flutter, design roles, product and project management, DevOps and SRE, developer levels, and delivery methods.",
   keywords: ["technology comparisons", "React vs Vue vs Angular", "DevOps vs SRE", "frontend vs backend", "Agile vs Scrum vs Kanban"],
   alternates: { canonical: "/comparisons" },
-  openGraph: { title: "Darma Technology Comparisons", description: "Side-by-side technology decisions with practical criteria, primary references, and connected next steps.", url: absoluteUrl("/comparisons"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Technology Comparisons", description: "Side-by-side technology decisions with practical criteria, primary references, and connected next steps.", url: absoluteUrl("/comparisons"), type: "website" },
 };
 
 export default function ComparisonsPage() {
@@ -45,7 +45,7 @@ export default function ComparisonsPage() {
           { href: "/editorial-policy", label: "Review the method", icon: "resources", tone: "quiet" },
         ]}
         metrics={[
-          { value: comparisons.length, label: "reviewed comparisons" },
+          { value: comparisons.length, label: "comparisons" },
           { value: "2+", label: "options per decision" },
           { value: "6", label: "decision lenses" },
           { value: "0", label: "universal winners" },

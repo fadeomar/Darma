@@ -70,6 +70,7 @@ export const FULL_FOOTER_GROUPS: FooterGroup[] = [
     title: "Tech Atlas",
     links: [
       { href: "/tech-atlas", label: "Atlas home" },
+      { href: "/technologies", label: "Technologies" },
       { href: "/resources", label: "Resource library" },
       { href: "/learning-paths", label: "Learning paths" },
       { href: "/tech-careers", label: "Tech careers" },

@@ -193,6 +193,16 @@
 .atlas-ill-versus-line { display: block; width: 2px; height: 1.4rem; border-radius: 999px; background: var(--color-border-default); }
 .atlas-ill-versus em { color: var(--color-text-tertiary); font-family: var(--font-mono); font-size: .75rem; font-weight: 900; }
 
+/* ------------------------------------------------------- technologies */
+.atlas-ill-tech { gap: .7rem; }
+.atlas-ill-layers { display: grid; flex: 1.2; gap: .35rem; }
+.atlas-ill-layer { display: flex; height: 1.7rem; align-items: center; padding: 0 .6rem; border: 2px solid var(--color-border-default); border-radius: .5rem; background: var(--color-surface-raised); }
+.atlas-ill-layer.is-open { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.atlas-ill-layer.is-open em { color: var(--color-primary-text-strong); }
+.atlas-ill-parts { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.atlas-ill-parts span { display: block; height: 2.2rem; border: 2px solid var(--color-primary-border); border-radius: .5rem; background: var(--color-surface-raised); }
+.atlas-ill-parts span:first-child { border-color: var(--color-accent); background: var(--color-accent-soft); }
+
 /* Narrow cards drop secondary detail instead of shrinking it. */
 @media (max-width: 900px) {
   .atlas-ill-detail { display: none; }

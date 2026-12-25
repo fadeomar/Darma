@@ -9,6 +9,8 @@ const warnings = [];
 const requireText = (file, text, label = text) => { const value = read(file); if (!value.includes(text)) errors.push(`${file}: missing ${label}`); };
 
 for (const file of [
+  "src/app/technologies/page.tsx",
+  "src/app/technologies/[slug]/page.tsx",
   "src/app/guides/page.tsx",
   "src/app/guides/[slug]/page.tsx",
   "src/app/comparisons/page.tsx",
@@ -34,6 +36,7 @@ requireText("src/app/articles/learn-grid-css/layout.tsx", "index: false", "unrev
 requireText("src/app/explore/page.tsx", "hasFilters", "explore faceted noindex metadata");
 requireText("src/app/tools/page.tsx", 'canonical: "/tools"', "tools canonical metadata");
 requireText("src/app/sitemap.ts", "getEditorialPages", "editorial sitemap entries");
+requireText("src/app/sitemap.ts", "getTechnologies", "technology sitemap entries");
 requireText("src/app/sitemap.ts", "getResourceHubs", "resource hub sitemap entries");
 
 const sitemap = read("src/app/sitemap.ts");

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, GitBranch, Route, ShieldCheck } from "lucide-react";
 import { PortalHero } from "@/components/portals";
 import { Badge, Card } from "@/components/ui";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
 import { getLearningPathLinksByResourceId, getLearningPaths } from "@/features/learning-paths";
 import { getTechCareerLinksByResourceId, getTechCareers } from "@/features/tech-careers";
 import { getWayLinksByResourceId, getWaysOfWorking } from "@/features/ways-of-working";
@@ -15,16 +15,17 @@ import {
   RESOURCE_CATEGORIES,
   type Resource,
 } from "@/features/resources";
+import { getArchivedResourceViews } from "@/features/resources/preservation";
 import { ResourceExplorer } from "@/features/resources/components";
 import type { ResourceExplorerInitialFilters } from "@/features/resources/components/ResourceExplorer";
 import { getResourceHubs } from "@/features/editorial";
 
 const BASE_METADATA: Metadata = {
-  title: "Developer Resources | curated docs, tools, courses, and design references",
+  title: "Developer Resources: Docs, Tools and Courses | Darma",
   description: "Search Darma's curated technical library for official documentation, courses, tutorials, generators, accessibility references, design assets, JavaScript tools, and practical resources.",
   keywords: ["developer resources", "web development resources", "JavaScript learning resources", "frontend developer tools", "design resources", "programming references"],
   alternates: { canonical: "/resources" },
-  openGraph: { title: "Darma Developer Resource Explorer", description: "A searchable reference library connected to practical technology learning paths.", url: absoluteUrl("/resources"), type: "website" },
+  openGraph: { images: [DEFAULT_OG_IMAGE], title: "Darma Developer Resource Explorer", description: "A searchable reference library connected to practical technology learning paths.", url: absoluteUrl("/resources"), type: "website" },
 };
 
 type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -165,7 +166,7 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
           ))}
         </div>
       </section>
-      <ResourceExplorer resources={resources} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
+      <ResourceExplorer resources={resources} archivedResources={getArchivedResourceViews()} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
       <section className="mx-auto max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <Card padding="lg" className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>

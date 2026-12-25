@@ -6,8 +6,9 @@ import { ATLAS_PILLAR_CONCEPTS, resolveAtlasConcept } from "./AtlasPillarIllustr
 const source = readFileSync(join(__dirname, "AtlasPillarIllustration.tsx"), "utf8");
 const atlasPage = readFileSync(join(__dirname, "..", "..", "app", "tech-atlas", "page.tsx"), "utf8");
 
-/** The eight pillars plus the two editorial companions. */
+/** The nine pillars plus the two editorial companions. */
 const REQUIRED = [
+  "technologies",
   "resources",
   "learning-paths",
   "pathfinder",

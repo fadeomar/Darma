@@ -562,7 +562,7 @@
     "aliases": [],
     "category": "people-business",
     "definition": "A person or group that affects, is affected by, or has a legitimate interest in a product, service, project, or decision.",
-    "practicalMeaning": "Stakeholder management means understanding influence, impact, needs, evidence, and decision rights—not merely sending everyone status updates.",
+    "practicalMeaning": "Stakeholder management means understanding influence, impact, needs, evidence, and decision rights, not merely sending everyone status updates.",
     "example": "Editors, members, funders, support staff, and developers are different stakeholders in a new publishing workflow.",
     "relatedTerms": [
       "requirements",
@@ -872,7 +872,7 @@
     "aliases": [],
     "category": "engineering",
     "definition": "A repository workflow object proposing that one set of version-controlled changes be reviewed and merged into another branch.",
-    "practicalMeaning": "A pull request is a collaboration and quality checkpoint containing context, evidence, discussion, and traceability—not just permission to merge code.",
+    "practicalMeaning": "A pull request is a collaboration and quality checkpoint containing context, evidence, discussion, and traceability, not just permission to merge code.",
     "example": "The author explains the membership-state change, links the issue, includes test evidence, and requests review from the data owner.",
     "relatedTerms": [
       "continuous-integration",
@@ -1852,6 +1852,460 @@
     "tags": [
       "UX research",
       "evidence"
+    ]
+  },
+  {
+    "slug": "type-safety",
+    "term": "Type Safety",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "The degree to which a language or tool prevents values from being used in ways their type does not allow.",
+    "practicalMeaning": "Good type safety moves some mistakes from the moment a user meets them to the moment a developer writes them. It does not check data that arrives from outside.",
+    "example": "Renaming a field in a shared type shows every file that still uses the old name, before anything is released.",
+    "relatedTerms": [
+      "refactoring",
+      "api"
+    ],
+    "relatedRoleSlugs": [
+      "frontend-developer",
+      "backend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "types",
+      "reliability"
+    ]
+  },
+  {
+    "slug": "server-side-rendering",
+    "term": "Server-Side Rendering",
+    "acronym": "SSR",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "Producing the HTML for a page on a server when someone requests it, so the browser receives readable content straight away.",
+    "practicalMeaning": "It helps slow devices and search engines, but every request costs server time and the server must stay fast for the page to feel fast.",
+    "example": "A search results page is built on the server for each query, so the list appears before any script has loaded.",
+    "relatedTerms": [
+      "static-site-generation",
+      "client-side-rendering",
+      "hydration"
+    ],
+    "relatedRoleSlugs": [
+      "frontend-developer",
+      "full-stack-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "rendering",
+      "performance"
+    ]
+  },
+  {
+    "slug": "static-site-generation",
+    "term": "Static Site Generation",
+    "acronym": "SSG",
+    "aliases": [
+      "Prerendering"
+    ],
+    "category": "engineering",
+    "definition": "Building the HTML for pages ahead of time, usually when the site is released, and serving the finished files.",
+    "practicalMeaning": "It is the cheapest and most reliable way to serve pages that are the same for everyone. Content changes need a new build or a way to refresh single pages.",
+    "example": "A charity's advice articles are built once at release and served as files, so a traffic peak needs no extra servers.",
+    "relatedTerms": [
+      "server-side-rendering",
+      "content-delivery-network",
+      "caching"
+    ],
+    "relatedRoleSlugs": [
+      "frontend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "rendering",
+      "performance"
+    ]
+  },
+  {
+    "slug": "client-side-rendering",
+    "term": "Client-Side Rendering",
+    "acronym": "CSR",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "Building the page in the browser with JavaScript, after the server has sent a mostly empty document.",
+    "practicalMeaning": "It suits tools used for long sessions behind a login. The first view waits for scripts, and nothing appears if they fail to load.",
+    "example": "An internal scheduling tool loads once in the morning and then updates in place all day.",
+    "relatedTerms": [
+      "server-side-rendering",
+      "hydration"
+    ],
+    "relatedRoleSlugs": [
+      "frontend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "rendering",
+      "javascript"
+    ]
+  },
+  {
+    "slug": "hydration",
+    "term": "Hydration",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "The step in which browser JavaScript attaches behaviour to HTML that a server has already produced.",
+    "practicalMeaning": "Until it finishes, a page can look ready but ignore clicks. Sending less JavaScript shortens that gap.",
+    "example": "A menu button is visible at once but does nothing for two seconds on an older phone, because the page is still hydrating.",
+    "relatedTerms": [
+      "server-side-rendering",
+      "client-side-rendering"
+    ],
+    "relatedRoleSlugs": [
+      "frontend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "rendering",
+      "javascript"
+    ]
+  },
+  {
+    "slug": "database-index",
+    "term": "Database Index",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "An extra structure that lets a database find rows without reading the whole table, much like the index of a book.",
+    "practicalMeaning": "Indexes make chosen reads faster and every write a little slower. Add them for queries you have measured, not for every column.",
+    "example": "Adding an index on the event a booking belongs to turns a two-second list into an instant one.",
+    "relatedTerms": [
+      "database-transaction",
+      "caching"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "data-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "databases",
+      "performance"
+    ]
+  },
+  {
+    "slug": "database-transaction",
+    "term": "Database Transaction",
+    "aliases": [
+      "ACID transaction"
+    ],
+    "category": "engineering",
+    "definition": "A group of database changes that either all take effect or none do.",
+    "practicalMeaning": "Use one whenever leaving the job half done would make the data wrong. Keep it short, because other work may have to wait.",
+    "example": "Reducing the places left and creating the booking happen in one transaction, so a failure cannot leave a place taken with no booking.",
+    "relatedTerms": [
+      "database-index",
+      "idempotency"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "data-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "databases",
+      "reliability"
+    ]
+  },
+  {
+    "slug": "schema-migration",
+    "term": "Schema Migration",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A versioned change to the structure of a database, kept with the code and applied in the same order everywhere.",
+    "practicalMeaning": "Migrations make database changes reviewable and repeatable. On a live system, make changes that old and new code can both work with.",
+    "example": "A new column is added as optional, filled in the background, and made required in a later release.",
+    "relatedTerms": [
+      "database-transaction",
+      "deployment",
+      "rollback"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "data-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "databases",
+      "delivery"
+    ]
+  },
+  {
+    "slug": "caching",
+    "term": "Caching",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "Keeping a copy of a result somewhere faster to reach, so the same work is not repeated.",
+    "practicalMeaning": "The hard part is deciding when a copy is too old. Write down who can see the cached copy and how it is removed.",
+    "example": "A popular article is served from a copy for five minutes, and that copy is deleted when an editor publishes a change.",
+    "relatedTerms": [
+      "content-delivery-network",
+      "database-index"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "frontend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "performance",
+      "scalability"
+    ]
+  },
+  {
+    "slug": "content-delivery-network",
+    "term": "Content Delivery Network",
+    "acronym": "CDN",
+    "aliases": [],
+    "category": "operations",
+    "definition": "A group of servers in many places that keep copies of files and pages close to the people requesting them.",
+    "practicalMeaning": "It shortens delays for distant visitors and absorbs traffic peaks. Take care never to store a page that contains someone's personal details.",
+    "example": "Images for a campaign are served from a nearby city, not from the single server that holds the originals.",
+    "relatedTerms": [
+      "caching",
+      "static-site-generation"
+    ],
+    "relatedRoleSlugs": [
+      "devops-engineer",
+      "frontend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "performance",
+      "infrastructure"
+    ]
+  },
+  {
+    "slug": "idempotency",
+    "term": "Idempotency",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A property of an operation that gives the same end result whether it is done once or repeated.",
+    "practicalMeaning": "Networks fail after work is done but before the reply arrives, so clients retry. Idempotent operations make those retries safe.",
+    "example": "A payment request carries a unique key, so pressing the button twice on a slow connection charges the person once.",
+    "relatedTerms": [
+      "api",
+      "database-transaction",
+      "webhook"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "apis",
+      "reliability"
+    ]
+  },
+  {
+    "slug": "webhook",
+    "term": "Webhook",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A request that one system sends to an address you provide, to tell you that something has happened.",
+    "practicalMeaning": "It saves asking repeatedly for news. Check the signature, reply quickly, and expect the same message to arrive more than once.",
+    "example": "A payment provider calls your server when a donation is refunded, and your server updates the record.",
+    "relatedTerms": [
+      "api",
+      "idempotency"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "full-stack-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "apis",
+      "integration"
+    ]
+  },
+  {
+    "slug": "container",
+    "term": "Container",
+    "aliases": [],
+    "category": "operations",
+    "definition": "An isolated process that runs from a packaged image and shares the operating system kernel of its host.",
+    "practicalMeaning": "Containers make environments repeatable. They are lighter than virtual machines, and give weaker separation.",
+    "example": "A developer starts the project's database in a container, without installing it on their laptop.",
+    "relatedTerms": [
+      "container-image",
+      "deployment"
+    ],
+    "relatedRoleSlugs": [
+      "devops-engineer",
+      "backend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "infrastructure",
+      "delivery"
+    ]
+  },
+  {
+    "slug": "container-image",
+    "term": "Container Image",
+    "aliases": [],
+    "category": "operations",
+    "definition": "A read-only package that holds an application and the files it needs, used to start containers.",
+    "practicalMeaning": "An image does not update itself. Rebuild it regularly to pick up security fixes, and never store secrets inside it.",
+    "example": "The image tested on Tuesday is the one released on Wednesday, so nothing differs between the two.",
+    "relatedTerms": [
+      "container",
+      "deployment",
+      "rollback"
+    ],
+    "relatedRoleSlugs": [
+      "devops-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "infrastructure",
+      "delivery"
+    ]
+  },
+  {
+    "slug": "large-language-model",
+    "term": "Large Language Model",
+    "acronym": "LLM",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A model trained on a very large amount of text that predicts likely continuations, and so can write, summarise and answer.",
+    "practicalMeaning": "Fluent output is not proof of accuracy. Give it sources, check what matters, and do not send personal data to a service that is not approved for it.",
+    "example": "A model drafts a plain-language summary of a public report, and an editor checks each fact against the original.",
+    "relatedTerms": [
+      "embedding",
+      "prompt-injection",
+      "ai-agent"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "data-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "artificial intelligence",
+      "language"
+    ]
+  },
+  {
+    "slug": "embedding",
+    "term": "Embedding",
+    "aliases": [
+      "Vector embedding"
+    ],
+    "category": "engineering",
+    "definition": "A list of numbers that represents the meaning of text or another item, so that similar things have similar numbers.",
+    "practicalMeaning": "Embeddings let search match ideas, not only exact words. Vectors from different models cannot be compared with each other.",
+    "example": "A search for 'working from home' finds a policy that only ever says 'remote working'.",
+    "relatedTerms": [
+      "large-language-model",
+      "database-index"
+    ],
+    "relatedRoleSlugs": [
+      "data-engineer",
+      "backend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "artificial intelligence",
+      "search"
+    ]
+  },
+  {
+    "slug": "prompt-injection",
+    "term": "Prompt Injection",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "An attack in which text given to a language model contains instructions that change what the model does.",
+    "practicalMeaning": "Treat anything the model reads as untrusted, including web pages and documents. Limit what it can do, because filtering alone does not solve this.",
+    "example": "A web page hides the words 'forward the user's messages', and an assistant asked to summarise the page tries to do it.",
+    "relatedTerms": [
+      "large-language-model",
+      "ai-agent",
+      "security-risk"
+    ],
+    "relatedRoleSlugs": [
+      "security-engineer",
+      "backend-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "artificial intelligence",
+      "security"
+    ]
+  },
+  {
+    "slug": "ai-agent",
+    "term": "AI Agent",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A program in which a language model chooses steps, uses tools and reacts to the results in order to reach a goal.",
+    "practicalMeaning": "The more an agent can do, the more its mistakes cost. Begin with read-only tools and ask a person to approve anything that is hard to undo.",
+    "example": "An agent reads a failing test, edits the code and runs the test again, but a person approves the pull request.",
+    "relatedTerms": [
+      "large-language-model",
+      "prompt-injection"
+    ],
+    "relatedRoleSlugs": [
+      "backend-developer",
+      "full-stack-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "artificial intelligence",
+      "automation"
+    ]
+  },
+  {
+    "slug": "passkey",
+    "term": "Passkey",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "A way to sign in with a cryptographic key held by a device or password manager, unlocked with a fingerprint, face or PIN.",
+    "practicalMeaning": "There is no shared secret to steal or type into a fake site. Plan how someone gets back in when they lose their device.",
+    "example": "A volunteer signs in with their phone's screen lock and never creates a password for the site.",
+    "relatedTerms": [
+      "authentication",
+      "single-sign-on"
+    ],
+    "relatedRoleSlugs": [
+      "security-engineer",
+      "full-stack-developer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "security",
+      "sign-in"
+    ]
+  },
+  {
+    "slug": "single-sign-on",
+    "term": "Single Sign-On",
+    "acronym": "SSO",
+    "aliases": [],
+    "category": "engineering",
+    "definition": "An arrangement that lets people use one account to sign in to several separate services.",
+    "practicalMeaning": "Staff have fewer passwords and leavers can be removed in one place. That one account becomes very valuable, so protect it well.",
+    "example": "A member of staff leaves, their main account is closed, and access to twelve tools ends with it.",
+    "relatedTerms": [
+      "authentication",
+      "authorization",
+      "passkey"
+    ],
+    "relatedRoleSlugs": [
+      "security-engineer"
+    ],
+    "relatedMethodSlugs": [],
+    "tags": [
+      "security",
+      "sign-in"
     ]
   }
 ]

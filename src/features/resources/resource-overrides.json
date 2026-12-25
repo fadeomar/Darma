@@ -4,79 +4,912 @@
     "publisherType": "official",
     "pricing": "free",
     "resourceType": "documentation",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["HTML", "CSS", "JavaScript", "Web APIs", "Documentation"]
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web APIs",
+      "Documentation"
+    ]
   },
   "https://caniuse.com": {
     "featured": true,
     "pricing": "free",
     "resourceType": "reference",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["Browser support", "Compatibility", "CSS", "JavaScript"],
-    "related": { "title": "CSS Grid Generator", "href": "/tools/css-grid-generator" }
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "Browser support",
+      "Compatibility",
+      "CSS",
+      "JavaScript"
+    ],
+    "related": {
+      "title": "CSS Grid Generator",
+      "href": "/tools/css-grid-generator"
+    }
   },
   "https://web.dev": {
     "featured": true,
     "publisherType": "official",
     "pricing": "free",
     "resourceType": "documentation",
-    "levels": ["intermediate", "advanced"],
-    "tags": ["Performance", "Accessibility", "SEO", "Web development"]
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "Performance",
+      "Accessibility",
+      "SEO",
+      "Web development"
+    ]
   },
   "https://css-tricks.com": {
     "featured": true,
     "pricing": "free",
     "resourceType": "tutorial",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["CSS", "Layout", "Guides"],
-    "related": { "title": "Buttons CSS Generator", "href": "/tools/buttons-css-generator" }
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "CSS",
+      "Layout",
+      "Guides"
+    ],
+    "related": {
+      "title": "Buttons CSS Generator",
+      "href": "/tools/buttons-css-generator"
+    }
   },
   "https://www.freecodecamp.org": {
     "featured": true,
     "publisherType": "community",
     "pricing": "free",
     "resourceType": "course",
-    "levels": ["beginner", "intermediate"],
-    "tags": ["Learning", "Projects", "JavaScript", "Web development"]
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "tags": [
+      "Learning",
+      "Projects",
+      "JavaScript",
+      "Web development"
+    ]
   },
   "https://www.theodinproject.com": {
     "featured": true,
     "publisherType": "community",
     "pricing": "free",
     "resourceType": "course",
-    "levels": ["beginner", "intermediate"],
-    "tags": ["Learning path", "Full stack", "Projects"]
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "tags": [
+      "Learning path",
+      "Full stack",
+      "Projects"
+    ]
   },
   "https://coolors.co": {
     "featured": true,
     "pricing": "freemium",
     "resourceType": "tool",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["Color", "Palette", "Design"],
-    "related": { "title": "Color Palette Generator", "href": "/tools/color-palette-generator" }
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "Color",
+      "Palette",
+      "Design"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    },
+    "summary": "Generate colour palettes one press at a time, lock the colours you like, and export or share the result."
   },
   "https://fonts.google.com": {
     "featured": true,
     "publisherType": "official",
     "pricing": "free",
     "resourceType": "asset-library",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["Typography", "Fonts", "Web design"]
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "Typography",
+      "Fonts",
+      "Web design"
+    ],
+    "summary": "A library of open-source font families you can preview, download, or load on a website."
   },
   "https://jakearchibald.github.io/svgomg": {
     "featured": true,
     "pricing": "free",
     "resourceType": "tool",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["SVG", "Optimization", "Images"],
-    "related": { "title": "SVG Path Editor", "href": "/tools/svg-path-editor" }
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "SVG",
+      "Optimization",
+      "Images"
+    ],
+    "related": {
+      "title": "SVG Path Editor",
+      "href": "/tools/svg-path-editor"
+    }
   },
   "https://picsum.photos": {
     "featured": true,
     "pricing": "free",
     "resourceType": "asset-library",
-    "levels": ["beginner", "intermediate", "advanced"],
-    "tags": ["Images", "Placeholder", "Mockups"],
-    "related": { "title": "Image Converter", "href": "/tools/image-converter" }
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "tags": [
+      "Images",
+      "Placeholder",
+      "Mockups"
+    ],
+    "related": {
+      "title": "Image Converter",
+      "href": "/tools/image-converter"
+    }
+  },
+  "https://cssbgpatterns.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://cssflexboxbuilder.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://www.cssfontstack.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://css-circlegen.netlify.app": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://cssfiltergenerator.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://cssgrid-area-generator.netlify.app": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://cssmeshgradient.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://txtgradient.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://css-triangle.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://scrollbar-generator.netlify.app": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.layoutit.com/grid": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://flexbox.dev": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://www.cssportal.com/css-arrow-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-blob-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.palettable.io": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://github.com/jmchurch/CSSynth": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://daveceddia.com/react-cheat-sheet": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-border-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-box-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://varvy.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://vov.cssanimation.io": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain no longer resolves (two checks on 2026-12-24)."
+    }
+  },
+  "https://github.com/cameronsamuels/gfx": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://greensock.com/tweenlite": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/robin-dela/hover-animation": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-circle-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/robin-dela/hoverboard": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://greensock.com/tweenmax": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/graycart/hoverify": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-divider-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-fancy-text-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-glass-effect-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/jeremyckahn/rocket": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/colingrady/saffron": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/madebywild/shift.css": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-keyframe-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/e-oj/Tsunami": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/lmgonzalves/twist": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://github.com/waitanimate/waitanimate": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-mesh-gradient-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-neumorphism-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-noise-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-polygon-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-shape-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-text-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-transition-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-wave-animation-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/css-wave-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://www.cssportal.com/fancy-text-generator": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Returned 404 on two separate checks on 2026-12-24."
+    }
+  },
+  "https://cssmenumaker.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Domain now redirects to a domain-for-sale page."
+    }
+  },
+  "https://tenon.io": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Product retired by its owner; the site redirects to a retirement notice."
+    }
+  },
+  "https://github.com/una/CSSgram": {
+    "idDomain": "una.im"
+  },
+  "https://fonts.google.com/icons": {
+    "idDomain": "material.io",
+    "summary": "Google's icon library, available as SVG files or as one adjustable font."
+  },
+  "https://color.adobe.com": {
+    "summary": "Build colour palettes from harmony rules or an image, and browse palettes other people have made."
+  },
+  "https://www.adobe.com/products/xd.html": {
+    "summary": "Help pages for Adobe XD, a design and prototyping application. Adobe no longer develops new features for it, so choose another tool for new work."
+  },
+  "https://babeljs.io/repl": {
+    "summary": "Paste modern JavaScript and see what Babel turns it into for older browsers. Useful for understanding what a build step does."
+  },
+  "https://beautifier.io": {
+    "summary": "Tidy the indentation and spacing of JavaScript, HTML and CSS. Do not paste private code into online tools."
+  },
+  "https://bitbucket.org": {
+    "summary": "Host Git repositories, review pull requests and run pipelines, with close links to Atlassian tools such as Jira."
+  },
+  "https://boxy-svg.com": {
+    "summary": "A vector drawing editor that works directly with SVG files, so what you draw stays clean enough to use on the web."
+  },
+  "https://www.canva.com": {
+    "summary": "Make posters, slides and social images from templates in the browser. Check colour contrast and text size, because templates do not always pass."
+  },
+  "https://colorhunt.co": {
+    "summary": "A collection of four-colour palettes to browse for ideas. Test contrast before using one for text."
+  },
+  "https://colorbox.io": {
+    "summary": "Build a full scale of shades for a design system, check contrast in light and dark modes, and export the values."
+  },
+  "https://colormind.io": {
+    "summary": "Suggests colour palettes learned from photographs, films and existing designs. You can lock colours and generate the rest."
+  },
+  "https://mycolor.space": {
+    "summary": "Enter one colour and get several matching palettes and gradients to compare."
+  },
+  "https://www.cssportal.com/css-button-generator": {
+    "summary": "Set the size, colours, borders and shadows of a button and copy the CSS. Add your own focus style before using it."
+  },
+  "https://www.cssportal.com/css-glassmorphism-generator": {
+    "summary": "Adjust blur, transparency and borders for a frosted glass panel and copy the CSS. Check that text on top stays readable."
+  },
+  "https://www.cssportal.com/css-text-gradient-generator": {
+    "summary": "Create text filled with a colour gradient and copy the CSS."
+  },
+  "https://www.cssportal.com/css-loader-generator": {
+    "summary": "Choose a loading animation, adjust its colour, size and speed, and copy the HTML and CSS."
+  },
+  "https://www.cssportal.com/css-menu-generator": {
+    "summary": "Build a simple navigation menu and copy the HTML and CSS. Test it by keyboard before you publish it."
+  },
+  "https://www.cssportal.com/css-pattern-generator": {
+    "summary": "Create repeating background patterns using only CSS gradients."
+  },
+  "https://www.cssportal.com/css-scrollbar-generator": {
+    "summary": "Style browser scrollbars and copy the CSS. Support differs between browsers, so treat it as decoration."
+  },
+  "https://www.cssportal.com/css-spinners-generator": {
+    "summary": "Choose and adjust a CSS loading spinner, then copy the code.",
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 404."
+    }
+  },
+  "https://www.cssportal.com/css-sprite-generator": {
+    "summary": "Combine small images into one file and get the CSS positions for each. Mostly useful for older sites, because modern HTTP made it less necessary."
+  },
+  "https://es6console.com": {
+    "summary": "Try modern JavaScript in the browser and see the converted result."
+  },
+  "https://feathericons.com": {
+    "summary": "A set of simple open-source line icons drawn on a 24 by 24 grid, available as SVG."
+  },
+  "https://www.figma.com": {
+    "summary": "Design interfaces with other people in the browser, build clickable prototypes and hand details to developers."
+  },
+  "https://fluid-typography.netlify.app": {
+    "summary": "Work out the CSS for headings that grow smoothly with the width of the screen."
+  },
+  "https://fontawesome.com": {
+    "summary": "A large icon library with free and paid sets, available as SVG or web fonts."
+  },
+  "https://www.fontsquirrel.com": {
+    "summary": "Free fonts checked for commercial use, plus a tool that turns a font you are licensed to use into web formats."
+  },
+  "https://fontjoy.com": {
+    "summary": "Suggests fonts that go together. Lock one you like and generate partners for headings and body text."
+  },
+  "https://fontpair.co": {
+    "summary": "Browse combinations of Google Fonts that work together, and preview them with your own text."
+  },
+  "https://github.com": {
+    "summary": "Host Git repositories, review changes, track issues and run automated checks. Many open-source projects, Darma included, live here."
+  },
+  "https://gitlab.com": {
+    "summary": "Host Git repositories with built-in pipelines, issue tracking and security checks. You can also run it on your own server."
+  },
+  "https://grtcalculator.com": {
+    "summary": "Suggests font size, line height and spacing from the width of your text and a golden ratio rule. A starting point, not a law."
+  },
+  "https://gradienthunt.com": {
+    "summary": "A collection of colour gradients to browse and copy as CSS."
+  },
+  "https://news.ycombinator.com": {
+    "summary": "A discussion site for technology and start-up news, voted on by its readers. Expect opinion alongside expertise."
+  },
+  "https://haikei.app": {
+    "summary": "Generate waves, blobs and layered shapes and export them as SVG or PNG for backgrounds."
+  },
+  "https://heroicons.com": {
+    "summary": "Free SVG icons from the makers of Tailwind CSS, in outline and solid styles, ready to copy as SVG or JSX."
+  },
+  "https://ionic.io/ionicons": {
+    "summary": "Open-source icons made for the Ionic framework that also work in any web project."
+  },
+  "https://jsbin.com": {
+    "summary": "Write HTML, CSS and JavaScript side by side and see the result at once. Good for small tests and bug reports."
+  },
+  "https://jsonplaceholder.typicode.com": {
+    "summary": "A free test API with made-up posts, comments and users. Practise requests without building a server."
+  },
+  "https://letteringjs.com": {
+    "summary": "An older jQuery plugin that wraps each letter or word so CSS can style it. Mostly of historical interest now."
+  },
+  "https://miro.com": {
+    "summary": "A shared online whiteboard for workshops, mapping and planning. Large boards can be hard to use with a screen reader, so offer another way to take part."
+  },
+  "https://www.modularscale.com": {
+    "summary": "Calculate a set of font sizes that share one ratio, to give a page a consistent rhythm."
+  },
+  "https://www.notion.so": {
+    "summary": "Keep notes, documents and simple databases in one shared workspace. Think about who can see a page before adding personal details."
+  },
+  "https://parceljs.org": {
+    "summary": "A build tool that bundles a website with little or no configuration."
+  },
+  "https://www.pexels.com": {
+    "summary": "Free photographs and videos. Read the licence, and take care not to suggest that a person pictured endorses you."
+  },
+  "https://pigment.shapefactory.co": {
+    "summary": "Generate pairs of colours by adjusting pigment and lighting instead of numbers."
+  },
+  "https://www.producthunt.com": {
+    "summary": "A daily list of new products voted on by its community. Useful for spotting ideas, less so for judging quality."
+  },
+  "https://regexr.com": {
+    "summary": "A site for learning and testing regular expressions. Its owners said it was temporarily offline when we checked in December 2026."
+  },
+  "https://www.remove.bg": {
+    "summary": "Remove the background from a photo automatically. Your image is uploaded to the service, so do not use pictures of people without their agreement."
+  },
+  "https://replit.com": {
+    "summary": "Write and run programs in the browser, with an AI assistant and hosting built in."
+  },
+  "https://www.sketch.com": {
+    "summary": "A design application for macOS, with browser tools for sharing work and handing it to developers."
+  },
+  "https://slack.com": {
+    "summary": "Team messaging organised into channels, with connections to many other tools."
+  },
+  "https://squircley.app": {
+    "summary": "Draw rounded shapes between a square and a circle and export them as SVG."
+  },
+  "https://stackoverflow.com": {
+    "summary": "Questions and answers about programming. Check the date and the comments, because older answers may no longer be right."
+  },
+  "https://stackblitz.com": {
+    "summary": "Start a complete web project in the browser and share it by link, with no local setup."
+  },
+  "https://storyset.com": {
+    "summary": "Illustrations you can recolour, animate and download. Free use normally asks for a credit, so check the terms."
+  },
+  "https://trello.com": {
+    "summary": "Organise work as cards that move across a board. Simple enough for a small team to begin using in minutes."
+  },
+  "https://typescale.com": {
+    "summary": "Preview a set of heading and body sizes built from one ratio, then copy the CSS."
+  },
+  "https://undraw.co": {
+    "summary": "Open-source illustrations that you can recolour to match your site before downloading."
+  },
+  "https://unsplash.com": {
+    "summary": "Free photographs from a large community. Read the licence and write your own alternative text."
+  },
+  "https://v-fonts.com": {
+    "summary": "Find variable fonts and try their adjustable weight, width and other settings."
+  },
+  "https://vectr.com": {
+    "summary": "Draw and edit simple vector graphics in the browser."
+  },
+  "https://webgradients.com": {
+    "summary": "A set of 180 ready-made CSS gradients to copy."
+  },
+  "https://webpack.js.org": {
+    "summary": "Bundles JavaScript and other files for the browser. Very configurable and still common in established projects."
+  },
+  "https://www.myfonts.com/WhatTheFont": {
+    "summary": "Upload a picture of some lettering and get suggestions for the font used."
+  },
+  "https://angular.io/guide/cheatsheet": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Replaced by angular.dev. The curated Angular documentation entry covers it."
+    }
+  },
+  "https://vuejs.org/v2/guide/index.html": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-24T00:00:00.000Z",
+      "notes": "Covers Vue 2, which is no longer supported. The curated Vue guide entry covers the current version."
+    }
+  },
+  "https://sarthology.github.io/Animatopy": {
+    "idDomain": "animatopy.com",
+    "summary": "Copy ready-made CSS animation snippets, based on Animate.css, without adding the whole library.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Moved to the project page named in the author's repository."
+    }
+  },
+  "https://github.com/gibbok/animatelo": {
+    "summary": "Animate.css effects rebuilt for the browser Web Animations API, for use from JavaScript.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
+    }
+  },
+  "https://github.com/anater/tachyons-animate": {
+    "summary": "Single-purpose CSS classes that control animation timing, direction and repeats. It has no keyframes of its own.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
+    }
+  },
+  "https://tholman.com/obnoxious": {
+    "idDomain": "tholman.com",
+    "summary": "A deliberately over-the-top set of CSS animations such as shake and twist. Strong motion can make some people ill, so use it with care.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The demo is on the same site at a different address, given in the author's repository."
+    }
+  },
+  "https://nzbin.github.io/three-dots": {
+    "idDomain": "n3r4zzurr0.github.io",
+    "summary": "CSS loading animations, each made with a single HTML element.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The listed owner was wrong or has gone. This is the project of the same name and purpose."
+    }
+  },
+  "https://github.com/Martz90/vivify": {
+    "idDomain": "vivify.mk",
+    "summary": "A free CSS animation library with entrance, exit and attention effects.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has gone. The source is still in the author's repository."
+    }
+  },
+  "https://github.com/haegyung/tuesday": {
+    "idDomain": "shakrmedia.github.io",
+    "summary": "A small CSS animation library with restrained entrance and exit effects.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The company page and repository have gone. This copy keeps the original licence and copyright notice, and has not changed since 2015."
+    }
+  },
+  "https://mimic.etreacy.me": {
+    "idDomain": "cdn.rawgit.com",
+    "summary": "A CSS animation library with a live demo of each effect.",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "RawGit has shut down. This is the author's own demo. The repository states no licence, so link to it and do not copy it."
+    }
+  },
+  "https://www.cssportal.com/layout-generator": {
+    "summary": "Build a page layout with semantic HTML and CSS, preview it, then download the code.",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Same publisher and tool, at the address listed in the site's own sitemap."
+    }
+  },
+  "https://github.com/tictail/bounce.js": {
+    "idDomain": "bouncejs.com",
+    "summary": "A tool and JavaScript library for making bouncy CSS keyframe animations.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website domain is now parked. The source is still in the original repository."
+    }
+  },
+  "https://github.com/adobe-webplatform/Snap.svg": {
+    "idDomain": "snapsvg.io",
+    "summary": "A JavaScript library for creating and animating SVG graphics.",
+    "pricing": "free",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "The website has no valid HTTPS certificate, so this points to the publisher's repository."
+    }
+  },
+  "https://cssnoise.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-25T00:00:00.000Z",
+      "notes": "Returns 200, but redirects in the browser to a domain-for-sale page."
+    }
   }
 }

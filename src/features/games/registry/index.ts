@@ -531,7 +531,7 @@ const GAME_DEFINITIONS: GameDefinition[] = [
       "Bridge Master is a calm one-button timing game. Judge the gap, hold to extend a wooden bridge, then let go and watch your explorer cross. Land the end on the gold mark for a double score. The platforms get narrower as you travel further.",
     href: "/games/bridge-master",
     categories: ["arcade", "casual", "quick-break", "mobile-friendly"],
-    tags: ["bridge", "timing", "one-button", "adventure", "casual"],
+    tags: ["bridge", "stick bridge", "timing", "precision", "skill", "one-button", "adventure", "casual"],
     thumbnail: "🌉",
     thumbnailType: "gradient",
     accent: "teal",
@@ -548,9 +548,9 @@ const GAME_DEFINITIONS: GameDefinition[] = [
       "A short bridge and a long bridge both fall, so judge the far edge too.",
     ],
     privacyNote: LOCAL_SCORE_NOTE,
-    seoTitle: "Play Bridge Master Online Free | Darma Games",
+    seoTitle: "Bridge Master - Free Online Stick Bridge Game | Darma",
     seoDescription:
-      "Play Bridge Master free in your browser. Hold to build a bridge, release to cross, and score double for a perfect landing. Works with touch, mouse and keyboard. No signup.",
+      "Play Bridge Master, a free online stick bridge game. Hold to build a bridge, release to cross, and beat your best score on mobile or desktop. No signup.",
     createdAt: "2026-12-24",
   },
   {

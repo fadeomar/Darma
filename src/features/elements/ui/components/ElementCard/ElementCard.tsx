@@ -2,6 +2,7 @@ import "./style.css";
 import { memo } from "react";
 import Link from "next/link";
 import { buildElementPreviewDoc } from "@/features/elements/domain/preview/buildElementPreviewDoc";
+import { PROJECT_SANDBOX } from "@/features/explore-projects/preview/policy";
 import type { ElementDTO } from "@/features/elements/dto/element.dto";
 import { trackEvent } from "@/lib/analytics/gtag";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
@@ -20,12 +21,17 @@ function ElementCardBase({
   truncateText,
 }: ElementCardProps) {
   const elementTitle = element.title?.trim() || "project";
-  const iframeContent = buildElementPreviewDoc({
-    html: element.html,
-    css: element.css,
-    js: element.js,
-    card: true,
-  });
+  // Managed projects arrive without code and load their own isolated page.
+  const frameSource = element.managed
+    ? { src: `${element.managed.contentBasePath}index.html` }
+    : {
+        srcDoc: buildElementPreviewDoc({
+          html: element.html,
+          css: element.css,
+          js: element.js,
+          card: true,
+        }),
+      };
 
   const createdAtIso =
     typeof element.createdAt === "string" ? element.createdAt : undefined;
@@ -49,9 +55,10 @@ function ElementCardBase({
       <div className="card-media">
         <iframe
           title={`${elementTitle} demo`}
-          srcDoc={iframeContent}
+          {...frameSource}
           className="card-iframe"
-          sandbox="allow-forms allow-scripts"
+          sandbox={PROJECT_SANDBOX}
+          loading={element.managed ? "lazy" : undefined}
         />
         {status === "preview" && element.id && (
           <>

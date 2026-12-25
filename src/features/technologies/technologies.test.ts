@@ -61,9 +61,9 @@ describe("technology catalogue", () => {
     }
   });
 
-  it("uses only listed categories, and is in the sitemap and in search", () => {
+  it("uses only listed categories, and is in the sitemap and in search", async () => {
     const categories = new Set(TECHNOLOGY_CATEGORIES.map((item) => item.id));
-    const urls = new Set(sitemap().map((entry) => new URL(entry.url).pathname));
+    const urls = new Set((await sitemap()).map((entry) => new URL(entry.url).pathname));
     const found = new Set(getAtlasSearchEntities().map((entry) => entry.href));
     expect(urls.has("/technologies")).toBe(true);
     for (const item of technologies) {

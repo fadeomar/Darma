@@ -55,7 +55,7 @@ export default function ElementPreviewShell({ element, recommendations = [] }: P
   };
 
   const exportAsHtml = () => {
-    const content = `<style>${cssCode || ""}</style>\n${htmlCode || ""}\n<script>${jsCode || ""}</script>`;
+    const content = `<style>${cssCode || ""}</style>\n${htmlCode || ""}\n<script${element.managed?.scriptType === "module" ? ' type="module"' : ""}>${jsCode || ""}</script>`;
     const blob = new Blob([content], { type: "text/html" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -111,7 +111,7 @@ export default function ElementPreviewShell({ element, recommendations = [] }: P
 
       <div className="mx-auto grid max-w-[var(--container-wide)] grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
         <div className="space-y-6">
-          <IframePreview html={htmlCode} css={cssCode} js={jsCode} />
+          <IframePreview html={htmlCode} css={cssCode} js={jsCode} managed={element.managed} />
           <CodeTabs
             htmlCode={htmlCode}
             cssCode={cssCode}

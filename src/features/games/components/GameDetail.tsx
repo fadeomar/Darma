@@ -29,6 +29,8 @@ import { GamePlayLink } from "./GamePlayLink";
 import { GameThumbnail } from "./GameThumbnail";
 import { RelatedGames } from "./RelatedGames";
 import { EndlessRunnerDetail } from "./EndlessRunnerDetail";
+import { GameGuide } from "./GameGuide";
+import { getGameSeoContent } from "../seo/gameSeoContent";
 
 type DetailRowProps = {
   label: string;
@@ -119,6 +121,7 @@ export function GameDetail({ game, allGames }: { game: GameDefinition; allGames:
   }
 
   const features = getGameFeatures(game);
+  const guide = getGameSeoContent(game.slug)?.guide;
   const tips = game.tips?.length ? game.tips.slice(0, 3) : getFallbackTips(game);
 
   return (
@@ -268,6 +271,8 @@ export function GameDetail({ game, allGames }: { game: GameDefinition; allGames:
           )}
         </InfoCard>
       </div>
+
+      {guide ? <GameGuide title={game.title} sections={guide} /> : null}
 
       {game.credits ? (
         <div className="mt-6">

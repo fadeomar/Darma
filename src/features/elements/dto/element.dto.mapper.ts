@@ -20,5 +20,6 @@ export function toElementDTO(el: Element): ElementDTO {
     createdAt: el.createdAt.toISOString(),
     updatedAt: el.updatedAt.toISOString(),
     slug: el.slug ?? null,
+    ...(el.managed ? { managed: el.managed } : {}),
   };
 }

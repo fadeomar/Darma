@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const cookieStore = await cookies();
   const theme = cookieStore.get("theme")?.value || "light";
-  const searchEntities = getUnifiedSearchEntities();
+  const searchEntities = await getUnifiedSearchEntities();
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

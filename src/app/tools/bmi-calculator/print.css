@@ -1,0 +1,40 @@
+/* Prints a one-page result instead of the whole website. */
+.bmi-print-area {
+  display: none;
+}
+
+@media print {
+  body:has(> .bmi-print-area) > :not(.bmi-print-area) {
+    display: none !important;
+  }
+
+  .bmi-print-area {
+    display: block;
+    color: #000;
+    background: #fff;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .bmi-print-area p {
+    margin: 0 0 10pt;
+  }
+
+  .bmi-print-area .bmi-print-title {
+    font-size: 20pt;
+    font-weight: 700;
+  }
+
+  .bmi-print-area table {
+    width: 100%;
+    margin-bottom: 14pt;
+    border-collapse: collapse;
+  }
+
+  .bmi-print-area :is(th, td) {
+    padding: 5pt 8pt 5pt 0;
+    border-bottom: 1px solid #999;
+    text-align: left;
+    vertical-align: top;
+  }
+}

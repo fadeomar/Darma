@@ -1,269 +1,140 @@
-// ─── BMI Health Snapshot logic ─────────────────────────────────────────────
-// Pure body-mass-index math for metric and imperial inputs, plus helper
-// calculations used by the client UI. These helpers intentionally avoid any
-// browser APIs so they stay easy to test and safe to reuse.
+// Pure BMI maths. Everything here works in kilograms and centimetres at full
+// precision. Rounding happens only when a value is formatted for display.
 
 export type UnitSystem = "metric" | "imperial";
+
+/** Stable keys, also used in saved results and exported files. */
 export type BmiCategory = "underweight" | "normal" | "overweight" | "obese";
-export type WeightDeltaDirection = "below" | "inside" | "above";
-export type WaistToHeightCategory = "low" | "healthy" | "increased" | "high";
 
-export type WeightDelta = {
-  direction: WeightDeltaDirection;
-  amountKg: number;
-};
+export type WeightRange = { min: number; max: number };
 
-export type BmiHistoryEntry = {
-  id: string;
-  createdAt: string;
-  system: UnitSystem;
-  bmi: number;
-  category: BmiCategory;
-  weight: number;
-  weightUnit: "kg" | "lb";
-  heightCm: number;
-  waistToHeightRatio?: number | null;
-  targetBmi?: number | null;
-};
+const KG_PER_LB = 0.45359237;
+const CM_PER_INCH = 2.54;
 
-/** BMI from kilograms and centimeters: kg ÷ (height in metres)². */
-export function bmiMetric(kg: number, cm: number): number {
-  if (!Number.isFinite(kg) || !Number.isFinite(cm) || cm <= 0 || kg <= 0)
-    return NaN;
-  const metres = cm / 100;
-  return kg / (metres * metres);
+export const lbToKg = (lb: number) => lb * KG_PER_LB;
+export const kgToLb = (kg: number) => kg / KG_PER_LB;
+export const inchesToCm = (inches: number) => inches * CM_PER_INCH;
+export const cmToInches = (cm: number) => cm / CM_PER_INCH;
+
+function isPositive(value: number) {
+  return Number.isFinite(value) && value > 0;
 }
 
-/** BMI from pounds and total inches: 703 × lb ÷ (inches)². */
-export function bmiImperial(lb: number, inches: number): number {
-  if (
-    !Number.isFinite(lb) ||
-    !Number.isFinite(inches) ||
-    inches <= 0 ||
-    lb <= 0
-  )
-    return NaN;
-  return (703 * lb) / (inches * inches);
+/**
+ * Weight in kilograms divided by height in metres squared.
+ *
+ * Imperial input is converted with the exact SI definitions above, not the
+ * rounded factor 703, so the same body gives the same BMI in either system.
+ * The last step removes binary floating point noise (about 1e-15), which could
+ * otherwise put an exact boundary such as 30 in the wrong category.
+ */
+export function calculateBmi(weightKg: number, heightCm: number): number {
+  if (!isPositive(weightKg) || !isPositive(heightCm)) return Number.NaN;
+  const metres = heightCm / 100;
+  return Math.round((weightKg / (metres * metres)) * 1e9) / 1e9;
 }
+
+/** CDC adult categories. Each upper limit is exclusive. */
+export const BMI_CATEGORIES: ReadonlyArray<{
+  id: BmiCategory;
+  label: string;
+  min: number;
+  max: number;
+  range: string;
+}> = [
+  { id: "underweight", label: "Underweight", min: 0, max: 18.5, range: "Below 18.5" },
+  { id: "normal", label: "Healthy weight", min: 18.5, max: 25, range: "18.5 to below 25" },
+  { id: "overweight", label: "Overweight", min: 25, max: 30, range: "25 to below 30" },
+  { id: "obese", label: "Obesity", min: 30, max: Number.POSITIVE_INFINITY, range: "30 and above" },
+];
+
+export const CATEGORY_LABEL = Object.fromEntries(
+  BMI_CATEGORIES.map(({ id, label }) => [id, label]),
+) as Record<BmiCategory, string>;
 
 export function bmiCategory(bmi: number): BmiCategory | null {
-  if (!Number.isFinite(bmi) || bmi <= 0) return null;
-  if (bmi < 18.5) return "underweight";
-  if (bmi < 25) return "normal";
-  if (bmi < 30) return "overweight";
-  return "obese";
+  if (!isPositive(bmi)) return null;
+  return BMI_CATEGORIES.find(({ max }) => bmi < max)?.id ?? null;
 }
 
-export const CATEGORY_LABEL: Record<BmiCategory, string> = {
-  underweight: "Underweight",
-  normal: "Healthy weight",
-  overweight: "Overweight",
-  obese: "Obese",
-};
-
-export const CATEGORY_EXPLANATION: Record<BmiCategory, string> = {
-  underweight:
-    "Your BMI is below the adult healthy range. BMI is a screening number, so consider the full context of your health, diet, and body composition.",
-  normal:
-    "Your BMI is inside the adult healthy range. Keep reading it together with waist measurement, habits, and overall health context.",
-  overweight:
-    "Your BMI is above the adult healthy range. Waist measurement and health history can help explain what this number means for you.",
-  obese:
-    "Your BMI is in the adult obesity range. This is a screening signal only, not a diagnosis, and it should be interpreted with professional guidance when possible.",
-};
-
-/** Healthy weight range (BMI 18.5–24.9) in kilograms for a height in cm. */
-export function healthyWeightKg(
-  cm: number,
-): { min: number; max: number } | null {
-  if (!Number.isFinite(cm) || cm <= 0) return null;
-  const metres = cm / 100;
-  const area = metres * metres;
-  return { min: 18.5 * area, max: 24.9 * area };
+export function obesityClass(bmi: number): 1 | 2 | 3 | null {
+  if (!Number.isFinite(bmi) || bmi < 30) return null;
+  if (bmi < 35) return 1;
+  return bmi < 40 ? 2 : 3;
 }
 
-/** Healthy weight range in pounds for a height in total inches. */
-export function healthyWeightLb(
-  inches: number,
-): { min: number; max: number } | null {
-  if (!Number.isFinite(inches) || inches <= 0) return null;
-  const rangeKg = healthyWeightKg(inches * 2.54);
-  if (!rangeKg) return null;
-  return { min: kgToLb(rangeKg.min), max: kgToLb(rangeKg.max) };
+/**
+ * One decimal place, as public health calculators show it. A value just under
+ * a threshold would round up into the next category (24.96 to "25.0" while
+ * still "Healthy weight"), so those are cut, not rounded, to two decimals.
+ */
+export function formatBmi(bmi: number): string {
+  if (!Number.isFinite(bmi)) return "";
+  const rounded = bmi.toFixed(1);
+  const crosses = [18.5, 25, 30, 35, 40].some(
+    (limit) => bmi < limit && Number(rounded) >= limit,
+  );
+  return crosses ? (Math.floor(bmi * 100 + 1e-8) / 100).toFixed(2) : rounded;
 }
 
-export function weightDeltaToHealthyRange(
-  weightKg: number,
+/**
+ * Weights that give a BMI from 18.5 to below 25, in the display unit and
+ * rounded inwards to 0.1, so both printed ends fall inside the category.
+ */
+export function referenceWeightRange(
   heightCm: number,
-): WeightDelta | null {
-  if (!Number.isFinite(weightKg) || weightKg <= 0) return null;
-  const range = healthyWeightKg(heightCm);
-  if (!range) return null;
-  if (weightKg < range.min)
-    return { direction: "below", amountKg: range.min - weightKg };
-  if (weightKg > range.max)
-    return { direction: "above", amountKg: weightKg - range.max };
-  return { direction: "inside", amountKg: 0 };
-}
-
-export function targetBmi(targetWeightKg: number, heightCm: number): number {
-  return bmiMetric(targetWeightKg, heightCm);
+  system: UnitSystem,
+): WeightRange | null {
+  if (!isPositive(heightCm)) return null;
+  const area = (heightCm / 100) ** 2;
+  const toUnit = system === "metric" ? (kg: number) => kg : kgToLb;
+  const lower = toUnit(18.5 * area) * 10;
+  const upper = toUnit(25 * area) * 10;
+  return {
+    min: Math.ceil(lower - 1e-6) / 10,
+    max: (Math.ceil(upper - 1e-6) - 1) / 10,
+  };
 }
 
 export function waistToHeightRatio(waistCm: number, heightCm: number): number {
-  if (
-    !Number.isFinite(waistCm) ||
-    !Number.isFinite(heightCm) ||
-    waistCm <= 0 ||
-    heightCm <= 0
-  )
-    return NaN;
-  return waistCm / heightCm;
+  if (!isPositive(waistCm) || !isPositive(heightCm)) return Number.NaN;
+  return Math.round((waistCm / heightCm) * 1e9) / 1e9;
 }
 
-export function waistToHeightCategory(
-  ratio: number,
-): WaistToHeightCategory | null {
-  if (!Number.isFinite(ratio) || ratio <= 0) return null;
-  if (ratio < 0.4) return "low";
-  if (ratio < 0.5) return "healthy";
-  if (ratio < 0.6) return "increased";
-  return "high";
+/** Two decimals, cut rather than rounded when rounding would reach 0.50. */
+export function formatWaistRatio(ratio: number): string {
+  if (!Number.isFinite(ratio)) return "";
+  const rounded = ratio.toFixed(2);
+  return ratio < 0.5 && Number(rounded) >= 0.5
+    ? (Math.floor(ratio * 1000 + 1e-8) / 1000).toFixed(3)
+    : rounded;
 }
 
-export const WAIST_TO_HEIGHT_LABEL: Record<WaistToHeightCategory, string> = {
-  low: "Low ratio",
-  healthy: "Usually favorable",
-  increased: "Increased attention",
-  high: "High attention",
-};
-
-export function waistToHeightMessage(ratio: number): string {
-  const category = waistToHeightCategory(ratio);
-  if (!category) return "Add waist measurement to see waist-to-height ratio.";
-  if (category === "low")
-    return "This ratio is low. Interpret it with your general health and body composition.";
-  if (category === "healthy")
-    return "This ratio is usually considered favorable because waist is less than half of height.";
-  if (category === "increased")
-    return "This ratio suggests waist is at or above half of height, so it is worth paying attention to.";
-  return "This ratio is high and may be a useful reason to discuss risk factors with a healthcare professional.";
+/** Drops trailing zeros: 70.0 becomes "70". */
+export function formatNumber(value: number, digits = 1): string {
+  return Number.isFinite(value) ? String(Number(value.toFixed(digits))) : "";
 }
 
-export function round1(value: number): number {
-  if (!Number.isFinite(value)) return NaN;
-  return Math.round(value * 10) / 10;
+/** Rounds to 0.1 inch before splitting, so 182.8 cm is 6 ft 0 in, not 5 ft 12 in. */
+export function cmToFeetInches(cm: number): { feet: number; inches: number } {
+  const tenths = Math.round(cmToInches(cm) * 10);
+  return { feet: Math.floor(tenths / 120), inches: (tenths % 120) / 10 };
 }
 
-export function round2(value: number): number {
-  if (!Number.isFinite(value)) return NaN;
-  return Math.round(value * 100) / 100;
+export function formatWeight(kg: number, system: UnitSystem): string {
+  return system === "metric"
+    ? `${formatNumber(kg, 2)} kg`
+    : `${formatNumber(kgToLb(kg))} lb`;
 }
 
-/** Convert feet + inches into total inches. */
-export function feetInchesToInches(feet: number, inches: number): number {
-  const f = Number.isFinite(feet) ? feet : 0;
-  const i = Number.isFinite(inches) ? inches : 0;
-  return f * 12 + i;
+export function formatHeight(cm: number, system: UnitSystem): string {
+  if (system === "metric") return `${formatNumber(cm, 2)} cm`;
+  const { feet, inches } = cmToFeetInches(cm);
+  return `${feet} ft ${formatNumber(inches)} in`;
 }
 
-/** Convert pounds to kilograms. */
-export function lbToKg(lb: number): number {
-  return lb * 0.45359237;
-}
-
-/** Convert kilograms to pounds. */
-export function kgToLb(kg: number): number {
-  return kg / 0.45359237;
-}
-
-export function cmToInches(cm: number): number {
-  return cm / 2.54;
-}
-
-export function inchesToCm(inches: number): number {
-  return inches * 2.54;
-}
-
-export function validateMeasurementRange({
-  weightKg,
-  heightCm,
-  waistCm,
-  age,
-}: {
-  weightKg: number;
-  heightCm: number;
-  waistCm?: number | null;
-  age?: number | null;
-}): string[] {
-  const warnings: string[] = [];
-  if (Number.isFinite(heightCm) && (heightCm < 90 || heightCm > 240))
-    warnings.push("Height looks unusual. Please check the value and unit.");
-  if (Number.isFinite(weightKg) && (weightKg < 25 || weightKg > 350))
-    warnings.push("Weight looks unusual. Please check the value and unit.");
-  if (waistCm && Number.isFinite(waistCm) && (waistCm < 35 || waistCm > 220))
-    warnings.push(
-      "Waist measurement looks unusual. Please check the value and unit.",
-    );
-  if (
-    age !== null &&
-    age !== undefined &&
-    Number.isFinite(age) &&
-    (age <= 0 || age > 120)
-  )
-    warnings.push("Age looks unusual. Please check the value.");
-  return warnings;
-}
-
-export function formatWeightDelta(
-  delta: WeightDelta | null,
-  unit: UnitSystem,
-): string {
-  if (!delta)
-    return "Enter valid measurements to compare with the healthy range.";
-  const amount =
-    unit === "metric" ? round1(delta.amountKg) : round1(kgToLb(delta.amountKg));
-  const suffix = unit === "metric" ? "kg" : "lb";
-  if (delta.direction === "inside")
-    return "Within the adult healthy BMI range.";
-  if (delta.direction === "below")
-    return `${amount} ${suffix} below the adult healthy BMI range.`;
-  return `${amount} ${suffix} above the adult healthy BMI range.`;
-}
-
-export function historyToCsv(entries: BmiHistoryEntry[]): string {
-  const header = [
-    "date",
-    "unit_system",
-    "bmi",
-    "category",
-    "weight",
-    "weight_unit",
-    "height_cm",
-    "waist_to_height_ratio",
-    "target_bmi",
-  ];
-  const rows = entries.map((entry) => [
-    entry.createdAt,
-    entry.system,
-    round1(entry.bmi).toString(),
-    entry.category,
-    entry.weight.toString(),
-    entry.weightUnit,
-    round1(entry.heightCm).toString(),
-    entry.waistToHeightRatio !== null && entry.waistToHeightRatio !== undefined
-      ? round2(entry.waistToHeightRatio).toString()
-      : "",
-    entry.targetBmi !== null && entry.targetBmi !== undefined
-      ? round1(entry.targetBmi).toString()
-      : "",
-  ]);
-  return [header, ...rows]
-    .map((row) => row.map(escapeCsvCell).join(","))
-    .join("\n");
-}
-
-function escapeCsvCell(value: string): string {
-  if (!/[",\n]/.test(value)) return value;
-  return `"${value.replaceAll('"', '""')}"`;
+export function formatWaist(cm: number, system: UnitSystem): string {
+  return system === "metric"
+    ? `${formatNumber(cm, 2)} cm`
+    : `${formatNumber(cmToInches(cm))} in`;
 }

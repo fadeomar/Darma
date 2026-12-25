@@ -21,6 +21,10 @@ Set `QA_SITEMAP` to a saved public sitemap to supplement the local inventory. Us
 
 Run `QA_OUTPUT=/tmp/darma-primitives npm run qa:primitives` for a self-contained browser fixture of arena key ownership and short/long modal behaviors. This command starts a loopback fixture server and shuts it down on completion.
 
+## BMI calculator
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:bmi` for the BMI calculator. It covers calculation, validation, saved results, files, privacy, layout and automated accessibility checks in Chromium, Firefox and WebKit (`npx playwright install firefox webkit`).
+
 ## PDF Studio
 
 ```bash

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import dynamic from "next/dynamic";
+import SurfaceCard from "@/components/ui/SurfaceCard";
 import { getToolRegistry } from "@/features/tools";
 import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { ToolPage } from "@/features/tools/layouts";
-import ToolContentCard from "@/features/tools/ui/ToolContentCard";
+import Article from "./Article";
+import BmiCalculator from "./BmiCalculator";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tool = getToolRegistry().getById("bmi-calculator");
@@ -12,47 +13,31 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildToolMetadata(tool);
 }
 
-const BmiCalculatorClient = dynamic(() => import("./BmiCalculatorClient"), {
-  loading: () => (
-    <div className="h-[520px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />
-  ),
-});
-const Article = dynamic(() => import("./Article"));
-
 export default function BmiCalculatorPage() {
   const tool = getToolRegistry().getById("bmi-calculator");
   if (!tool) notFound();
 
-  const jsonLd = buildToolJsonLd(tool);
-
   return (
     <ToolPage
       tool={tool}
-      maxWidth="wide"
+      description="Work out your body mass index from your height and weight."
       intro={
-        <p className="max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary)]">
-          Calculate an adult BMI screening snapshot, add optional waist and
-          target context, verify whether standard adult interpretation is
-          applicable, preserve measurements when changing units, and export a
-          private report pack locally.
+        <p className="text-sm leading-6 text-[var(--color-text-secondary)]">
+          <strong className="text-[var(--color-text-primary)]">For adults aged 20 and over.</strong>{" "}
+          Not suitable during pregnancy, or if you have or think you may have an eating disorder.
         </p>
       }
       article={
-        <ToolContentCard title="BMI screening method, limits, and privacy">
+        <SurfaceCard className="p-5 sm:p-8">
           <Article />
-        </ToolContentCard>
+        </SurfaceCard>
       }
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)) }}
       />
-      <ToolContentCard
-        title="BMI Screening Studio"
-        description="Adult BMI, waist-to-height context, applicability checks, local history, validated JSON import, and private report exports."
-      >
-        <BmiCalculatorClient />
-      </ToolContentCard>
+      <BmiCalculator />
     </ToolPage>
   );
 }

@@ -2,7 +2,7 @@
 
 How to add and look after Explore projects from the admin area, without editing the repository.
 
-> **Not ready to use yet.** Saving needs storage that has not been set up. See [the storage decision](storage-decision.md).
+> **Before first use,** the migration under [Release](#release) must be run on production. Until then, projects cannot be saved.
 
 Sign in, then open **Explore Projects**. The menu also has **Add Project**, **Drafts** and **Published Projects**.
 
@@ -155,13 +155,13 @@ Project code runs in a sandboxed frame with its own strict security policy. It n
 
 ### Release
 
-The tables are not in production, and their migration is not in this repository. PR 117 left it out because `.gitignore` excluded `*.sql`. Migrations are no longer ignored.
-
-If [option A or C](storage-decision.md) is chosen, commit the migration first. Vercel builds do not run migrations, so then run this once against each database:
+Projects are stored in four Postgres tables. [Why](storage-decision.md). Vercel builds do not run migrations, so run this once against each database:
 
 ```bash
 npx prisma migrate deploy
 ```
+
+On Neon, use the direct connection string (without `-pooler` in the host). Check first with `npx prisma migrate status`: only `20261224120000_explore_project_manager` should be pending.
 
 It only adds tables. Until they exist, the public site shows bundled projects, and the admin area explains that storage is not set up.
 

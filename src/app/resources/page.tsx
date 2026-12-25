@@ -15,6 +15,7 @@ import {
   RESOURCE_CATEGORIES,
   type Resource,
 } from "@/features/resources";
+import { getArchivedResourceViews } from "@/features/resources/preservation";
 import { ResourceExplorer } from "@/features/resources/components";
 import type { ResourceExplorerInitialFilters } from "@/features/resources/components/ResourceExplorer";
 import { getResourceHubs } from "@/features/editorial";
@@ -165,7 +166,7 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
           ))}
         </div>
       </section>
-      <ResourceExplorer resources={resources} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
+      <ResourceExplorer resources={resources} archivedResources={getArchivedResourceViews()} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
       <section className="mx-auto max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <Card padding="lg" className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>

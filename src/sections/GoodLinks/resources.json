@@ -799,9 +799,7 @@
       },
       {
         "name": "CSS Portal Layout Generator",
-        "url": "https://www.cssportal.com/css-layout-generator/",
-        "favIcon": "https://www.cssportal.com/favicon.ico",
-        "logo": "https://www.cssportal.com/logo.png"
+        "url": "https://www.cssportal.com/layout-generator/"
       },
       {
         "name": "CSS Portal Button Generator",
@@ -1139,9 +1137,7 @@
       },
       {
         "name": "Three Dots",
-        "url": "https://n3r4zzurr0.github.io/Three-Dots/",
-        "favIcon": "https://n3r4zzurr0.github.io/Three-Dots/favicon.ico",
-        "logo": "https://n3r4zzurr0.github.io/Three-Dots/logo.png",
+        "url": "https://nzbin.github.io/three-dots/",
         "about": "A small set of CSS animations for loading indicators."
       },
       {
@@ -1153,16 +1149,12 @@
       },
       {
         "name": "Mimic CSS",
-        "url": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/index.html",
-        "favIcon": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/favicon.ico",
-        "logo": "https://cdn.rawgit.com/gl-ict/mimic/master/docs/logo.png",
+        "url": "https://mimic.etreacy.me",
         "about": "A CSS animations library with basic transition effects."
       },
       {
         "name": "Animatopy",
-        "url": "https://animatopy.com/",
-        "favIcon": "https://animatopy.com/favicon.ico",
-        "logo": "https://animatopy.com/logo.png",
+        "url": "https://sarthology.github.io/Animatopy/",
         "about": "Simplifies adding animations with ready-to-use code snippets."
       },
       {
@@ -1279,9 +1271,7 @@
       },
       {
         "name": "Bounce.js",
-        "url": "http://bouncejs.com/",
-        "favIcon": "http://bouncejs.com/favicon.ico",
-        "logo": "http://bouncejs.com/logo.png",
+        "url": "https://github.com/tictail/bounce.js",
         "about": "A tool and JS library for creating bouncy CSS3 keyframe animations."
       },
       {
@@ -1307,23 +1297,17 @@
       },
       {
         "name": "Obnoxious.css",
-        "url": "https://tholman.com/obnoxious.css/",
-        "favIcon": "https://tholman.com/favicon.ico",
-        "logo": "https://tholman.com/logo.png",
+        "url": "https://tholman.com/obnoxious",
         "about": "A CSS library with quirky animations like shake and twist."
       },
       {
         "name": "Animatelo",
-        "url": "https://github.com/GeekLaunch/animatelo",
-        "favIcon": "https://github.com/favicon.ico",
-        "logo": "https://github.com/logo.png",
+        "url": "https://github.com/gibbok/animatelo",
         "about": "A JavaScript animation library inspired by Animate.css."
       },
       {
         "name": "Tuesday",
-        "url": "https://shakrmedia.github.io/tuesday/",
-        "favIcon": "https://shakrmedia.github.io/tuesday/favicon.ico",
-        "logo": "https://shakrmedia.github.io/tuesday/logo.png",
+        "url": "https://github.com/haegyung/tuesday",
         "about": "A CSS animation library for smooth entrance and exit effects."
       },
       {
@@ -1370,9 +1354,7 @@
       },
       {
         "name": "Vivify",
-        "url": "https://vivify.mk/",
-        "favIcon": "https://vivify.mk/favicon.ico",
-        "logo": "https://vivify.mk/logo.png",
+        "url": "https://github.com/Martz90/vivify",
         "about": "A CSS animation library with a variety of entrance effects."
       },
       {
@@ -1524,9 +1506,7 @@
       },
       {
         "name": "Snap.svg",
-        "url": "http://snapsvg.io/",
-        "favIcon": "http://snapsvg.io/favicon.ico",
-        "logo": "http://snapsvg.io/logo.png",
+        "url": "https://github.com/adobe-webplatform/Snap.svg",
         "about": "A JavaScript library for animating and manipulating SVG content."
       },
       {
@@ -1622,9 +1602,7 @@
       },
       {
         "name": "Tachyons Animate",
-        "url": "https://github.com/tachyons-css/tachyons-animate",
-        "favIcon": "https://github.com/favicon.ico",
-        "logo": "https://github.com/logo.png",
+        "url": "https://github.com/anater/tachyons-animate",
         "about": "A CSS animation extension for the Tachyons framework."
       },
       {

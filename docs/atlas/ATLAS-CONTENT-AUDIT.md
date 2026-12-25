@@ -6,7 +6,7 @@ Checked: 24 December 2026. Every entry is listed in [atlas-inventory.json](atlas
 
 The classification is a first sort made by rules in `scripts/atlas/build-inventory.ts`, plus named exceptions in [atlas-inventory-notes.json](atlas-inventory-notes.json). "Excellent" means complete, linked and with no known fault. It does not mean a specialist has approved every sentence. Resources were checked for a working link and an honest description. They were not each read in full.
 
-"Outdated" resources include 61 archived records that visitors no longer see.
+"Outdated" resources include 54 archived records. Visitors see one only if they saved it.
 
 ## Results after this work
 

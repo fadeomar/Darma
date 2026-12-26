@@ -6,7 +6,10 @@ import { buildToolMetadata, buildToolJsonLd } from "@/features/tools/seo";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SvgLibraryClient from "./SvgLibraryClient";
 import catalog from "./catalog.json";
+import tablerCatalog from "./catalog-tabler.json";
 import "./styles.css";
+
+const entries = [...catalog, ...tablerCatalog];
 
 export async function generateMetadata(): Promise<Metadata> {
   const tool = getToolRegistry().getById("svg-library");
@@ -46,7 +49,7 @@ export default function SvgLibraryPage() {
         </ToolContentCard>
       }>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)) }} />
-      <SvgLibraryClient entries={catalog} />
+      <SvgLibraryClient entries={entries} />
     </ToolPage>
   );
 }

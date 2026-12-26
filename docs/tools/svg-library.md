@@ -44,3 +44,8 @@ Expand toward 1,000 curated distinct elements in small batches. Prioritize origi
 - The owl keeps its animated source as the downloadable asset and uses a separately generated static preview with SMIL elements removed. The HTML and JavaScript wrapper were not imported. The MDN files were normalized only to remove XML declarations where needed; artwork bytes otherwise remain source-derived.
 - Each new item records its upstream URL, pinned blob SHA, asset hash, creator, license notice and adaptation note. The detail view adds a learning cue and search now indexes the learning topic. No source code execution, external SVG references or new runtime dependency was added.
 - Validation: `node scripts/svg-library/audit.mjs --batch=4` passed for all 11 files, including XML safety, unique hashes, license availability, static preview integrity and filter behavior. All 11 assets rendered successfully with librsvg and were reviewed in a contact sheet. Full Next.js build and browser interaction remain CI/preview checks.
+
+## Expansion 8 (Tabler Icons)
+
+- 500 standalone, 24px outline icons across 24 topics, bringing the catalog to 1,694 SVGs. The batch excludes direct Heroicons name matches and uses one outline file per selected subject. Browse it under UI icons, the Tabler Icons collection, or New additions.
+- The originals are vendored from Tabler Icons at `169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621`. Each entry in `src/app/tools/svg-library/catalog-tabler.json` records the upstream file and blob SHA, local file hash, creator, MIT notice and searchable topic tags.

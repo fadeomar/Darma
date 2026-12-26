@@ -17,7 +17,7 @@ import {
 import { PageView, type ViewSurface, type ZoomSetting } from "./PageView";
 import { SignaturePanel, type Signature } from "./SignaturePanel";
 
-type Tool = "select" | "highlight" | "text" | "signature";
+export type EditorTool = "select" | "highlight" | "text" | "signature";
 /** Work in the editor that is not on the page yet. */
 export type Unapplied = { draft: MarkDraft | null; signature: Signature | null };
 
@@ -65,10 +65,12 @@ function withText(mark: MarkOf<"text">, patch: Partial<TextStyle>): MarkOf<"text
 }
 
 export function PageEditor({
-  document, pageId, pageNumber, rotation, position, total, source, marks, signatures,
+  document, initialTool = "select", pageId, pageNumber, rotation, position, total, source, marks, signatures,
   canUndo, canRedo, visibleHeight, onUnapplied, onMarks, onSignatures, onUndo, onRedo, onStep, onClose,
 }: {
   document: PDFDocumentProxy;
+  /** The tool to start with, when the person already said what they want to do. */
+  initialTool?: EditorTool;
   pageId: string;
   pageNumber: number;
   rotation: number;
@@ -92,13 +94,15 @@ export function PageEditor({
   onClose: () => void;
 }) {
   const wide = useWide();
-  const [tool, setTool] = useState<Tool>("select");
+  const [tool, setTool] = useState<EditorTool>(initialTool);
   const [surface, setSurface] = useState<ViewSurface | null>(null);
   const [zoom, setZoom] = useState<ZoomSetting>(() => ({ mode: window.matchMedia(WIDE).matches ? "page" : "width" }));
   const [selectedId, setSelectedId] = useState("");
   const [draft, setDraft] = useState<MarkDraft | null>(null);
   const [pending, setPending] = useState<Signature | null>(null);
-  const [sheet, setSheet] = useState<"panel" | "list" | null>(null);
+  // On a small screen, starting with a tool shows the same options as pressing it.
+  const [sheet, setSheet] = useState<"panel" | "list" | null>(() =>
+    !window.matchMedia(WIDE).matches && (initialTool === "signature" || (initialTool === "text" && !textFonts())) ? "panel" : null);
   const [listOpen, setListOpen] = useState(true);
   const [keepRatio, setKeepRatio] = useState(true);
   const [highlight, setHighlight] = useState<{ color: string; opacity: number }>({ color: HIGHLIGHT_COLORS[0].value, opacity: 0.35 });
@@ -312,7 +316,7 @@ export function PageEditor({
     });
   }
 
-  function chooseTool(next: Tool) {
+  function chooseTool(next: EditorTool) {
     commit();
     setPending(null);
     if (next !== "select") setSelectedId("");

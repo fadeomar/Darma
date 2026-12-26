@@ -19856,5 +19856,63 @@
     "batch": 6,
     "description": "A reusable cloud arrow up outline icon from the Heroicons community collection.",
     "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-code-bracket-square",
+    "title": "Code Bracket Square",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/code-bracket-square.svg",
+    "sourceBlobSha": "27c4f137a0156262f9d1f6b600639983126ade03",
+    "assetSha256": "517f4e0874ddf263016244c50aee3c345a8d6fd46562d0766ada11d3caf25d1e",
+    "assetPath": "/svg-library/heroicons/code-bracket-square.svg",
+    "stillPath": "/svg-library/heroicons/code-bracket-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 417,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable code bracket square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-code-bracket",
+    "title": "Code Bracket",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/code-bracket.svg",
+    "sourceBlobSha": "8341cc1b8d1ba2f4c5bf57f160a040371e6c4cb4",
+    "assetSha256": "fe325aa8d5e798cdb188cf7e3c4b4f6639d4809f959d5331f674ad6063ab3e9d",
+    "assetPath": "/svg-library/heroicons/code-bracket.svg",
+    "stillPath": "/svg-library/heroicons/code-bracket.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 280,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable code bracket outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
   }
 ]

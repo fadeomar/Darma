@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getToolRegistry } from "@/features/tools/registry";
+import { ToolPage } from "@/features/tools/layouts";
+import { buildToolMetadata, buildToolJsonLd } from "@/features/tools/seo";
+import ToolContentCard from "@/features/tools/ui/ToolContentCard";
+import SvgLibraryClient from "./SvgLibraryClient";
+import catalog from "./catalog.json";
+import "./styles.css";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tool = getToolRegistry().getById("svg-library");
+  return tool ? buildToolMetadata(tool) : {};
+}
+
+export default function SvgLibraryPage() {
+  const tool = getToolRegistry().getById("svg-library");
+  if (!tool) notFound();
+
+  return (
+    <ToolPage tool={tool} maxWidth="full" eyebrow="SVG gallery" headerSize="compact"
+      article={
+        <ToolContentCard title="Using open SVG artwork">
+          <div className="svg-library-guide">
+            <section>
+              <h3>How to use the library</h3>
+              <ol>
+                <li>Search for a subject, category, creator, or SVG technique.</li>
+                <li>Open an element and inspect the preview, its source and the techniques used.</li>
+                <li>Copy the SVG markup or download the original asset for your project. Keep the required license notice.</li>
+              </ol>
+            </section>
+            <section>
+              <h3>When is SVG useful?</h3>
+              <ul>
+                <li><strong>Build interfaces:</strong> find icons, loading states and illustrations for buttons, onboarding or empty states.</li>
+                <li><strong>Design pages:</strong> use repeatable patterns, seasonal art or scalable vector illustrations.</li>
+                <li><strong>Learn SVG:</strong> inspect gradients, masks, paths and SMIL motion in real community code.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Licenses and attribution</h3>
+              <p>Every item lists its creator, original source and license notice. MIT requires keeping the copyright and license notice; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Preview changes do not modify the exported SVG. Favorites are stored on this device only.</p>
+            </section>
+          </div>
+        </ToolContentCard>
+      }>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)) }} />
+      <SvgLibraryClient entries={catalog} />
+    </ToolPage>
+  );
+}

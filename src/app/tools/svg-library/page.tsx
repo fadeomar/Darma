@@ -35,12 +35,12 @@ export default function SvgLibraryPage() {
               <ul>
                 <li><strong>Build interfaces:</strong> find icons, loading states and illustrations for buttons, onboarding or empty states.</li>
                 <li><strong>Design pages:</strong> use repeatable patterns, seasonal art or scalable vector illustrations.</li>
-                <li><strong>Learn SVG:</strong> inspect gradients, masks, paths and SMIL motion in real community code.</li>
+                <li><strong>Learn SVG:</strong> inspect gradients, masks, paths and SMIL motion in real community code, and download source specifications for static data charts.</li>
               </ul>
             </section>
             <section>
               <h3>Licenses and attribution</h3>
-              <p>Every item lists its creator, original source and license notice. MIT requires keeping the copyright and license notice; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
+              <p>Every item lists its creator, original source and license notice. MIT and BSD-3-Clause require retaining applicable license and copyright notices; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
             </section>
           </div>
         </ToolContentCard>

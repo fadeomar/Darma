@@ -44,7 +44,7 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
   const [error, setError] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [background, setBackground] = useState(entry.category === "Loaders" ? "dark" : "light");
-  const [scale, setScale] = useState(80);
+  const [scale, setScale] = useState(entry.specPath ? 100 : 80);
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [replay, setReplay] = useState(0);
   const [detailMotion, setDetailMotion] = useState(motion);
@@ -103,6 +103,15 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
             <div className="svg-library-swatches">{colors.map((color) => <label key={color}><input type="color" aria-label={`Replace ${color}`} value={changes[color] ?? fullHex(color)} onChange={(e) => { const value = e.target.value; setChanges((prev) => ({ ...prev, [color]: value })); setCopyStatus(""); }} /><span>{changes[color] ?? fullHex(color)}</span></label>)}</div>
             <button className="svg-library-small-action" type="button" disabled={!edited} onClick={() => { setChanges({}); setCopyStatus(""); }}>Reset colors</button>
           </fieldset>}
+          {entry.specPath && <section className="svg-library-chart-info" aria-label="Chart example">
+            <h3>Learn from this example</h3>
+            {entry.description && <p>{entry.description}</p>}
+            <p className="svg-library-muted">This SVG is a static chart. The original Vega-Lite specification includes the example data and visual encoding; use it with Vega-Lite to change the data.</p>
+            <div className="svg-library-actions">
+              <a href={entry.specPath} download={`${entry.id}.vl.json`}><Download size={16} aria-hidden /> Download chart spec</a>
+              {entry.specSourceUrl && <a href={entry.specSourceUrl} target="_blank" rel="noreferrer">View example source <ExternalLink size={14} aria-hidden /></a>}
+            </div>
+          </section>}
           <dl className="svg-library-provenance">
             <dt>Creator</dt><dd>{entry.author}</dd>
             <dt>License</dt><dd><a href={entry.licensePath} target="_blank" rel="noreferrer">{entry.license} — notice</a></dd>
@@ -145,6 +154,7 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
   const rawFavorites = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
   const favorites = useMemo(() => parseFavorites(rawFavorites), [rawFavorites]);
   const filtered = useMemo(() => filterEntries(entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort), [entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort]);
+  const latestBatch = useMemo(() => entries.reduce((latest, entry) => Math.max(latest, entry.batch ?? 1), 1), [entries]);
   const categories = useMemo(() => [...new Set(entries.map((entry) => entry.category))], [entries]);
   const categoryCounts = useMemo(() => Object.fromEntries(categories.map((name) => [name, entries.filter((entry) => entry.category === name).length])), [categories, entries]);
   const collections = useMemo(() => [...new Map(entries.map((entry) => [entry.collection, entry.author])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
@@ -167,7 +177,7 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
 
   return (
     <div className="svg-library">
-      <div className="svg-library-intro"><p><strong>{entries.length} open SVGs</strong> · No registration · Free to download · Local favorites</p><span>Original community artwork with source and license on every item.</span></div>
+      <div className="svg-library-intro"><p><strong>{entries.length} open SVGs</strong> · No registration · Free to download · Local favorites</p><span>Community artwork and reusable chart examples with source and license on every item.</span></div>
       <nav className="svg-library-categories" aria-label="Browse by category">
         <button type="button" aria-pressed={category === "all"} onClick={() => { setCategory("all"); setPage(1); }}>All <span>{entries.length}</span></button>
         {categories.map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { setCategory(name); setPage(1); }}>{name} <span>{categoryCounts[name]}</span></button>)}
@@ -192,7 +202,7 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
               <button type="button" className={`svg-library-preview svg-library-card-preview ${entry.category === "Loaders" ? "svg-library-bg-dark" : ""}`} aria-label={`View ${entry.title}`} onClick={() => setSelected(entry)}><Preview entry={entry} motion={motion} /></button>
               <div className="svg-library-card-body">
                 <div className="svg-library-card-title"><button type="button" className="svg-library-title-button" onClick={() => setSelected(entry)}>{entry.title}</button><button type="button" className="svg-library-icon-button" aria-label={`${favorite ? "Remove saved" : "Save"} ${entry.title}`} aria-pressed={favorite} onClick={() => toggleFavorite(entry.id)}>{favorite ? <Check size={19} aria-hidden /> : <Heart size={19} aria-hidden />}</button></div>
-                <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}{(entry.batch ?? 1) > 1 ? " · New" : ""}</p>
+                <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}{(entry.batch ?? 1) === latestBatch ? " · New" : ""}</p>
                 <p className="svg-library-attribution">{entry.author} · {entry.license}</p>
                 <a className="svg-library-download" href={entry.assetPath} download={`${entry.id}.svg`}><Download size={15} aria-hidden /> SVG download<span className="sr-only"> {entry.title}</span></a>
               </div>

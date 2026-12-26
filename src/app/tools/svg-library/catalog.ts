@@ -19,6 +19,7 @@ export type SvgEntry = {
   tags?: string[];
   batch?: number;
   description?: string;
+  learningTopic?: string;
   specPath?: string;
   specSha256?: string;
   specSourceUrl?: string;
@@ -37,7 +38,7 @@ export function filterEntries(entries: SvgEntry[], query: string, category: stri
     if (category !== "all" && entry.category !== category) return false;
     if (motionOnly && !entry.animated) return false;
     if (favoritesOnly && !saved.has(entry.id)) return false;
-    const text = [entry.title, entry.category, entry.author, entry.license, entry.collection, entry.description ?? "", ...(entry.tags ?? []), ...entry.techniques].join(" ").toLowerCase();
+    const text = [entry.title, entry.category, entry.author, entry.license, entry.collection, entry.description ?? "", entry.learningTopic ?? "", ...(entry.tags ?? []), ...entry.techniques].join(" ").toLowerCase();
     return terms.every((term) => text.includes(term));
   });
   if (sort === "title") return filtered.sort((a, b) => a.title.localeCompare(b.title));

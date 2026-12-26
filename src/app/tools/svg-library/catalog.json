@@ -16784,64 +16784,6 @@
     "learningTopic": "SVG paths and stroke-based icon design"
   },
   {
-    "id": "heroicons-outline-arrow-left-end-on-rectangle",
-    "title": "Arrow Left End On Rectangle",
-    "category": "Color icons",
-    "collection": "heroicons",
-    "author": "Tailwind Labs / Heroicons",
-    "license": "MIT",
-    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
-    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-left-end-on-rectangle.svg",
-    "sourceBlobSha": "6d70ce67565020855c656324976f6178739dfb44",
-    "assetSha256": "489c2ed1053456cedf0d9f9d63d20412cd77fdf9130194ced1860df28495d2f6",
-    "assetPath": "/svg-library/heroicons/arrow-left-end-on-rectangle.svg",
-    "stillPath": "/svg-library/heroicons/arrow-left-end-on-rectangle.svg",
-    "animated": false,
-    "techniques": [
-      "path"
-    ],
-    "bytes": 404,
-    "adaptation": "Original Heroicons 24px outline SVG.",
-    "homepage": "https://heroicons.com/",
-    "tags": [
-      "icons",
-      "ui",
-      "outline"
-    ],
-    "batch": 6,
-    "description": "A reusable arrow left end on rectangle outline icon from the Heroicons community collection.",
-    "learningTopic": "SVG paths and stroke-based icon design"
-  },
-  {
-    "id": "heroicons-outline-arrow-left-on-rectangle",
-    "title": "Arrow Left On Rectangle",
-    "category": "Color icons",
-    "collection": "heroicons",
-    "author": "Tailwind Labs / Heroicons",
-    "license": "MIT",
-    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
-    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-left-on-rectangle.svg",
-    "sourceBlobSha": "6d70ce67565020855c656324976f6178739dfb44",
-    "assetSha256": "489c2ed1053456cedf0d9f9d63d20412cd77fdf9130194ced1860df28495d2f6",
-    "assetPath": "/svg-library/heroicons/arrow-left-on-rectangle.svg",
-    "stillPath": "/svg-library/heroicons/arrow-left-on-rectangle.svg",
-    "animated": false,
-    "techniques": [
-      "path"
-    ],
-    "bytes": 404,
-    "adaptation": "Original Heroicons 24px outline SVG.",
-    "homepage": "https://heroicons.com/",
-    "tags": [
-      "icons",
-      "ui",
-      "outline"
-    ],
-    "batch": 6,
-    "description": "A reusable arrow left on rectangle outline icon from the Heroicons community collection.",
-    "learningTopic": "SVG paths and stroke-based icon design"
-  },
-  {
     "id": "heroicons-outline-arrow-left-start-on-rectangle",
     "title": "Arrow Left Start On Rectangle",
     "category": "Color icons",
@@ -17129,64 +17071,6 @@
     ],
     "batch": 6,
     "description": "A reusable arrow right end on rectangle outline icon from the Heroicons community collection.",
-    "learningTopic": "SVG paths and stroke-based icon design"
-  },
-  {
-    "id": "heroicons-outline-arrow-right-on-rectangle",
-    "title": "Arrow Right On Rectangle",
-    "category": "Color icons",
-    "collection": "heroicons",
-    "author": "Tailwind Labs / Heroicons",
-    "license": "MIT",
-    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
-    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-right-on-rectangle.svg",
-    "sourceBlobSha": "aba991b51aff9cb994a511e36123c844eb4a1e90",
-    "assetSha256": "1c7dbbf69bd94b65fae41a536ad43ecfb8d57c9bba3c10ae004658540de6fa6f",
-    "assetPath": "/svg-library/heroicons/arrow-right-on-rectangle.svg",
-    "stillPath": "/svg-library/heroicons/arrow-right-on-rectangle.svg",
-    "animated": false,
-    "techniques": [
-      "path"
-    ],
-    "bytes": 418,
-    "adaptation": "Original Heroicons 24px outline SVG.",
-    "homepage": "https://heroicons.com/",
-    "tags": [
-      "icons",
-      "ui",
-      "outline"
-    ],
-    "batch": 6,
-    "description": "A reusable arrow right on rectangle outline icon from the Heroicons community collection.",
-    "learningTopic": "SVG paths and stroke-based icon design"
-  },
-  {
-    "id": "heroicons-outline-arrow-right-start-on-rectangle",
-    "title": "Arrow Right Start On Rectangle",
-    "category": "Color icons",
-    "collection": "heroicons",
-    "author": "Tailwind Labs / Heroicons",
-    "license": "MIT",
-    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
-    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-right-start-on-rectangle.svg",
-    "sourceBlobSha": "aba991b51aff9cb994a511e36123c844eb4a1e90",
-    "assetSha256": "1c7dbbf69bd94b65fae41a536ad43ecfb8d57c9bba3c10ae004658540de6fa6f",
-    "assetPath": "/svg-library/heroicons/arrow-right-start-on-rectangle.svg",
-    "stillPath": "/svg-library/heroicons/arrow-right-start-on-rectangle.svg",
-    "animated": false,
-    "techniques": [
-      "path"
-    ],
-    "bytes": 418,
-    "adaptation": "Original Heroicons 24px outline SVG.",
-    "homepage": "https://heroicons.com/",
-    "tags": [
-      "icons",
-      "ui",
-      "outline"
-    ],
-    "batch": 6,
-    "description": "A reusable arrow right start on rectangle outline icon from the Heroicons community collection.",
     "learningTopic": "SVG paths and stroke-based icon design"
   },
   {
@@ -19913,6 +19797,64 @@
     ],
     "batch": 6,
     "description": "A reusable clock outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud-arrow-down",
+    "title": "Cloud Arrow Down",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud-arrow-down.svg",
+    "sourceBlobSha": "d8314e3945d282b258d2a507b2cda57f6d4c18d8",
+    "assetSha256": "d86efb284d301ac9447134854516fde36883b8132a2042676553fb945a43f564",
+    "assetPath": "/svg-library/heroicons/cloud-arrow-down.svg",
+    "stillPath": "/svg-library/heroicons/cloud-arrow-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 651,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable cloud arrow down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud-arrow-up",
+    "title": "Cloud Arrow Up",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud-arrow-up.svg",
+    "sourceBlobSha": "20ff77273ed1d4b95c0fa4b11641ffc01db30180",
+    "assetSha256": "5746a6915a193ef37cbffe0fed50d12d40a894f7f1e9eb9a915a91be5536a998",
+    "assetPath": "/svg-library/heroicons/cloud-arrow-up.svg",
+    "stillPath": "/svg-library/heroicons/cloud-arrow-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 656,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable cloud arrow up outline icon from the Heroicons community collection.",
     "learningTopic": "SVG paths and stroke-based icon design"
   }
 ]

@@ -1,0 +1,5911 @@
+{
+  "9elements-github-io": {
+    "result": "source-checked",
+    "publisher": "9elements",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Drag eight points to make an organic, blob-like shape with `border-radius`, then copy the CSS.",
+    "repository": "https://github.com/9elements/fancy-border-radius",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-06-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Border Radius Studio",
+      "href": "/tools/border-radius-generator"
+    }
+  },
+  "a11yproject-com": {
+    "result": "source-checked",
+    "publisher": "The A11Y Project",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "developers",
+      "designers",
+      "testers"
+    ],
+    "summary": "A community site with plain-language posts, a WCAG checklist and links to accessibility tools and people.",
+    "repository": "https://github.com/a11yproject/a11yproject.com",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-09",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "accessibilityinsights-io": {
+    "result": "source-checked",
+    "publisher": "Microsoft",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Browser and Windows tools that combine automated checks with guided manual tests, including tab stops, headings and focus order.",
+    "repository": "https://github.com/microsoft/accessibility-insights-web",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "adobe-com": {
+    "result": "source-checked",
+    "name": "Adobe XD Help",
+    "publisher": "Adobe",
+    "publisherType": "official",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Help pages for Adobe XD, the interface design tool. This address no longer shows a product page, so check that XD still suits you before starting something new.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "ahrefs-com": {
+    "result": "source-checked",
+    "publisher": "Ahrefs",
+    "publisherType": "official",
+    "pricing": "paid",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "A crawler that lists technical SEO problems on a site, such as broken links and missing tags, and ranks them. Part of a paid service.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "anijs-github-io": {
+    "result": "source-checked",
+    "publisher": "AniJS",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Describe CSS animations in HTML attributes, such as \"on click, do fadeIn\". Its last code change was in 2020.",
+    "repository": "https://github.com/anijs/anijs",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-10-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "animate-style": {
+    "result": "source-checked",
+    "publisher": "Animate.css",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Ready-made CSS animations that you add with a class name. Respects the reduced motion setting. Newer versions have their own licence, so read it first.",
+    "repository": "https://github.com/animate-css/animate.css",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-07-29",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "animation-kaustubhmenon-com": {
+    "result": "source-checked",
+    "publisher": "Kaustubh Menon",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A set of entrance and attention animations in plain CSS and SCSS, with a live preview of each. GPL licensed, so check that this suits your project.",
+    "repository": "https://github.com/kaustubhmenon/animation-library",
+    "license": "GPL-3.0",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-06-05",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "animatopy-com": {
+    "result": "source-checked",
+    "publisher": "Sarthak Sharma",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Copy the code for a single Animate.css effect, so you do not have to add the whole library for one animation.",
+    "repository": "https://github.com/sarthology/Animatopy",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-09-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "animejs-com": {
+    "result": "source-checked",
+    "publisher": "Julian Garnier",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small JavaScript engine for animating CSS, SVG and objects, with timelines, staggering and scroll control. Actively maintained.",
+    "repository": "https://github.com/juliangarnier/anime",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-16",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "animista-net": {
+    "result": "source-checked",
+    "publisher": "Animista",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Pick a CSS animation, change its timing and direction with controls, then copy only the code for that effect.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "animxyz-com": {
+    "result": "source-checked",
+    "publisher": "Ingram Projects",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Build entrance and exit animations by combining small attributes, with helpers for Vue and React.",
+    "repository": "https://github.com/ingram-projects/animxyz",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-20",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "babeljs-io": {
+    "result": "source-checked",
+    "publisher": "Babel",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Type modern JavaScript and see exactly what Babel turns it into for the browsers and settings you choose.",
+    "repository": "https://github.com/babel/babel",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "baconmockup-com": {
+    "result": "source-checked",
+    "publisher": "Pete Nelson",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Placeholder photos of meat at any size, by web address. Think about your audience: many people would rather not see this in a demo.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "barba-js-org": {
+    "result": "source-checked",
+    "publisher": "Barba",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Animated transitions between pages without a full reload. You must manage focus and page announcements yourself for keyboard and screen reader users.",
+    "repository": "https://github.com/barbajs/barba",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-12-02",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "beautifier-io": {
+    "result": "source-checked",
+    "publisher": "js-beautify contributors",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Paste untidy or minified HTML, CSS, JavaScript or JSON and get readable code back, with control over indentation.",
+    "repository": "https://github.com/beautifier/js-beautify",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "bennettfeely-com": {
+    "result": "needs-a-person",
+    "reason": "The site has no valid security certificate, so browsers show a warning.",
+    "availability": "insecure",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Clip Path Generator",
+      "href": "/tools/clip-path-generator"
+    }
+  },
+  "bitbucket-org": {
+    "result": "source-checked",
+    "publisher": "Atlassian",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Git hosting with pull requests and pipelines, closely linked to Jira. Free for small teams.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "blog-miguelgrinberg-com": {
+    "result": "source-checked",
+    "publisher": "Miguel Grinberg",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A long, well-structured tutorial that builds a complete web application in Python with Flask, from the first page to deployment.",
+    "repository": "https://github.com/miguelgrinberg/microblog",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-04-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "bootstrap-cheatsheet-themeselection-com": {
+    "result": "source-checked",
+    "publisher": "ThemeSelection",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Search Bootstrap 5 classes, variables and mixins on one page and copy the one you need.",
+    "repository": "https://github.com/themeselection/bootstrap-cheatsheet",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-08-27",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "border-radius-com": {
+    "result": "source-checked",
+    "publisher": "The Bijani Company",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Type a value at each corner of a box and copy the CSS. Very simple, and it still offers old vendor prefixes you no longer need.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Border Radius Studio",
+      "href": "/tools/border-radius-generator"
+    }
+  },
+  "bouncejs-com": {
+    "result": "source-checked",
+    "publisher": "Tictail",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Source code for a tool and library that make springy CSS keyframes. The hosted tool has gone, and the code last changed in 2020.",
+    "repository": "https://github.com/tictail/bounce.js",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-09-03",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "box-shadow-dev": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Stack several shadows on a box, adjust each with sliders and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Box Shadow Generator",
+      "href": "/tools/box-shadows-generator"
+    }
+  },
+  "boxy-svg-com": {
+    "result": "needs-a-person",
+    "reason": "The app opened, but showed no information about its price or publisher.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "brm-io": {
+    "result": "source-checked",
+    "publisher": "liabru",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A 2D physics engine for the browser, with gravity, collisions and joints. Good for games and playful demos.",
+    "repository": "https://github.com/liabru/matter-js",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-09-30",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "brumm-af": {
+    "result": "needs-a-person",
+    "reason": "Did not answer our checks from 24 to 26 December 2026.",
+    "availability": "unreachable",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Box Shadow Generator",
+      "href": "/tools/box-shadows-generator"
+    }
+  },
+  "bundlephobia-com": {
+    "result": "source-checked",
+    "publisher": "Shubham Kanodia",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "See how much an npm package adds to a page, minified and compressed, and compare smaller alternatives before you install it.",
+    "repository": "https://github.com/pastelsky/bundlephobia",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-12",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "calibreapp-com": {
+    "result": "source-checked",
+    "publisher": "Calibre",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Tracks page speed over time from lab tests and real visits, with budgets and alerts. Paid, with a 15-day trial.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "caniuse-com": {
+    "result": "source-checked",
+    "publisher": "Alexis Deveria",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Check which browsers support a web feature, down to the version, before you rely on it. The support data is open and can be downloaded.",
+    "repository": "https://github.com/Fyrd/caniuse",
+    "license": "CC-BY-4.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-17",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "canva-com": {
+    "result": "source-checked",
+    "publisher": "Canva",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "Make posters, social images and presentations from templates in the browser. Free plan, with paid plans for teams. Eligible charities can apply for free premium features.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cdn-rawgit-com": {
+    "result": "source-checked",
+    "name": "Mimic.css",
+    "publisher": "Eric Treacy",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A CSS animation library with a live demo of each effect. It states no licence, so ask the author before you reuse the code.",
+    "repository": "https://github.com/erictreacy/Mimic.css",
+    "maintenance": "active",
+    "lastCodeChange": "2026-01-29",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "cheatography-com": {
+    "result": "needs-a-person",
+    "reason": "Did not answer our checks from 24 to 26 December 2026, but the Internet Archive reached it on 14 December.",
+    "availability": "unreachable",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "checkbot-io": {
+    "result": "source-checked",
+    "publisher": "Checkbot",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "content-editors"
+    ],
+    "summary": "A Chrome extension that crawls a site, including one on your own computer, and lists broken links and speed, SEO and security problems.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "chrome-google-com": {
+    "result": "needs-a-person",
+    "reason": "The Chrome Web Store page no longer names the extension. It needs checking in Chrome.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "cloudinary-com": {
+    "result": "source-checked",
+    "publisher": "Cloudinary",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Stores images and video and delivers them resized and compressed through a web address. Free tier, then usage-based plans.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "codecademy-com": {
+    "result": "source-checked",
+    "publisher": "Codecademy",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "Interactive lessons in HTML, CSS, JavaScript and React that run in the browser. Basic courses are free, and paths and projects need a plan.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "codepen-io": {
+    "result": "source-checked",
+    "publisher": "CodePen",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Write HTML, CSS and JavaScript in the browser, share the result and learn from other people's work. Free plan, with paid extras.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Code Preview Studio",
+      "href": "/tools/code-preview-tool"
+    }
+  },
+  "codesandbox-io": {
+    "result": "source-checked",
+    "publisher": "CodeSandbox",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Development environments in the browser, from a small React example to a full project with a server. Useful for sharing a bug you can reproduce.",
+    "repository": "https://github.com/codesandbox/codesandbox-client",
+    "maintenance": "active",
+    "lastCodeChange": "2026-10-22",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "color-a11y-com": {
+    "result": "needs-a-person",
+    "reason": "Redirects to AudioEye, which refused automated checks.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Contrast Checker",
+      "href": "/tools/contrast-checker"
+    }
+  },
+  "color-adobe-com": {
+    "result": "source-checked",
+    "publisher": "Adobe",
+    "publisherType": "official",
+    "pricing": "unknown",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Build palettes from a colour wheel or an image, and check contrast and colour blindness safety. The site now sits inside Adobe Express.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    }
+  },
+  "colorbox-io": {
+    "result": "source-checked",
+    "publisher": "Kevyn Arnott",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Generate even colour scales in OKLCH for a design system, with contrast checks in light and dark.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Scale Generator",
+      "href": "/tools/color-shades"
+    }
+  },
+  "colorhunt-co": {
+    "result": "source-checked",
+    "publisher": "Gal Shir",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Browse four-colour palettes made by other people, filter by mood and copy the values. Check contrast before using them for text.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    }
+  },
+  "colormind-io": {
+    "result": "source-checked",
+    "publisher": "Colormind",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Generates palettes with a model trained on images and design, and shows them on a sample website. Lock colours you want to keep.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    }
+  },
+  "colorsafe-co": {
+    "result": "needs-a-person",
+    "reason": "The site has no valid security certificate, so browsers show a warning.",
+    "availability": "insecure",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Contrast Checker",
+      "href": "/tools/contrast-checker"
+    }
+  },
+  "colorzilla-com": {
+    "result": "source-checked",
+    "publisher": "iosart labs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A gradient editor with stops and opacity, like the one in image software. Dates from 2010, so its output includes prefixes you can remove.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "coolors-co": {
+    "result": "source-checked",
+    "publisher": "Fabrizio Bianchi",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Make a gradient from several colours, change its angle and stops, then copy the CSS or save an image.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "coolors-co-2": {
+    "result": "source-checked",
+    "publisher": "Fabrizio Bianchi",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Press a key to generate a five-colour palette, lock the colours you like, then export it. A paid plan removes limits.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    }
+  },
+  "css-generators-com": {
+    "result": "source-checked",
+    "publisher": "Temani Afif",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Pick a polygon such as a hexagon or star and get short, modern `clip-path` code for it.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Clip Path Generator",
+      "href": "/tools/clip-path-generator"
+    }
+  },
+  "css-generators-com-2": {
+    "result": "source-checked",
+    "name": "CSS Wavy Shape Generator",
+    "publisher": "Temani Afif",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Get compact CSS mask code for wavy edges and patterns, with controls for size and curve. The waves do not move.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "css-spritegen-com": {
+    "result": "source-checked",
+    "publisher": "CSS Sprite Generator",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Upload several images to get one combined file and the CSS for each part. Best for old projects that still use sprites.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "css-tricks-com": {
+    "result": "source-checked",
+    "publisher": "DigitalOcean",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Articles, a CSS almanac and well-known visual guides to Flexbox and Grid. Check the date, as some older posts describe outdated techniques.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssanimate-com": {
+    "result": "needs-a-person",
+    "reason": "Did not answer our checks from 24 to 26 December 2026.",
+    "availability": "unreachable",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "cssarrowplease-com": {
+    "result": "source-checked",
+    "publisher": "Simon Højberg",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Makes a box with an arrow on one edge, like a tooltip or speech bubble. Set size, colour and border, then copy the CSS.",
+    "repository": "https://github.com/hojberg/cssarrowplease",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-07-27",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "cssbuttongenerator-com": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Start from a button template, change its colours, border and shadow, then copy the CSS. Add a visible focus style yourself.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Button Generator",
+      "href": "/tools/buttons-css-generator"
+    }
+  },
+  "cssgenerator-org": {
+    "result": "source-checked",
+    "publisher": "CSSGenerator.org",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set the offset, blur, colour and opacity of a text shadow with a live preview and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Effects Generator",
+      "href": "/tools/css-effects-generator#text"
+    }
+  },
+  "cssgradient-io": {
+    "result": "source-checked",
+    "publisher": "CSS Gradient",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Build linear and radial gradients with colour stops and copy the CSS, with articles on how gradients work.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "cssgradienttext-com": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Preview a gradient across your own text, change colours and angle, then copy the CSS. Keep a solid colour as a fallback.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Effects Generator",
+      "href": "/tools/css-effects-generator#text"
+    }
+  },
+  "cssgrid-generator-netlify-app": {
+    "result": "source-checked",
+    "publisher": "Sarah Drasner",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set rows, columns and gaps, drag to place boxes, then copy the Grid CSS and matching HTML.",
+    "repository": "https://github.com/sdras/cssgridgenerator",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-04-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Grid Generator",
+      "href": "/tools/css-grid-generator"
+    }
+  },
+  "cssgridgarden-com": {
+    "result": "source-checked",
+    "name": "Grid Garden",
+    "publisher": "Thomas Park",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A game that teaches CSS Grid by watering carrots, from simple columns to areas and order.",
+    "repository": "https://github.com/thomaspark/gridgarden",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Grid Generator",
+      "href": "/tools/css-grid-generator"
+    }
+  },
+  "cssgridplayground-com": {
+    "result": "source-checked",
+    "publisher": "CSS Grid Playground Team",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Change Grid properties and see their effect at once, including named areas, with the CSS beside the preview.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Grid Generator",
+      "href": "/tools/css-grid-generator"
+    }
+  },
+  "cssloaders-github-io": {
+    "result": "source-checked",
+    "publisher": "Vineeth TR",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A collection of pure CSS spinners. Click one, set its colours and copy the HTML and CSS. Add text that says something is loading.",
+    "repository": "https://github.com/vineethtrv/css-loader",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-06-28",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Loaders",
+      "href": "/tools/css-loaders"
+    }
+  },
+  "cssmatic-com": {
+    "result": "source-checked",
+    "publisher": "CSSmatic",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Layer several shadows on a box, including inset and soft styles, preview them and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Box Shadow Generator",
+      "href": "/tools/box-shadows-generator"
+    }
+  },
+  "cssmatic-com-2": {
+    "result": "source-checked",
+    "publisher": "CSSmatic",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Build linear, radial and conic gradients with stops you can drag, including gradient text, and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "cssminifier-com": {
+    "result": "source-checked",
+    "publisher": "Toptal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Paste CSS and get a smaller version without spaces and comments. If you have a build tool, let it do this instead.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Change Flexbox settings and see plain explanations beside a live preview, then copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Flexbox Generator",
+      "href": "/tools/flexbox-generator"
+    }
+  },
+  "cssportal-com-10": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Build a gradient with a simple visual form instead of writing it by hand, then copy the CSS for a background.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "cssportal-com-11": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set the offset, blur, spread and colour of a box shadow and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Box Shadow Generator",
+      "href": "/tools/box-shadows-generator"
+    }
+  },
+  "cssportal-com-13": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Start from a preset shape or move its points, preview it on an image and copy the `clip-path` CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Clip Path Generator",
+      "href": "/tools/clip-path-generator"
+    }
+  },
+  "cssportal-com-14": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Try CSS image filters such as blur, contrast and sepia with sliders and copy the combined rule.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-16": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Choose header, sidebar, main and footer areas, then download a page layout in semantic HTML and CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-17": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Style a button's normal and hover states with a live preview, then copy the HTML and CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Button Generator",
+      "href": "/tools/buttons-css-generator"
+    }
+  },
+  "cssportal-com-18": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Design a navigation bar with dropdowns and a small-screen button, then copy the code. Test it by keyboard before you use it.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-19": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set the width, colours and corners of a scrollbar and copy the CSS. Keep it wide and clear enough to grab.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-2": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set each keyframe with controls, watch the animation run and copy the finished CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-22": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Adjust transparency, blur and border for a glass effect over sample backgrounds, then copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Glassmorphism Generator",
+      "href": "/tools/glassmorphism-generator"
+    }
+  },
+  "cssportal-com-26": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Choose a repeating CSS background pattern, change its colours and size and copy the code. No image files needed.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-3": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set the number, gap and rules for multi-column text, as in a newspaper, and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-31": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Fill text with a gradient and copy the CSS. Set a solid text colour first, for browsers that do not apply the effect.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Effects Generator",
+      "href": "/tools/css-effects-generator#text"
+    }
+  },
+  "cssportal-com-32": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Choose a loading animation, set its size, colour and speed, then copy the HTML and CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Loaders",
+      "href": "/tools/css-loaders"
+    }
+  },
+  "cssportal-com-36": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Combine small images into one file and get the CSS to show each part. Less useful than it was, now that browsers load many files at once.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-4": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Move sliders to rotate, scale, skew and shift a box in three dimensions and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Transform Generator",
+      "href": "/tools/css-transform-generator"
+    }
+  },
+  "cssportal-com-6": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Style a tooltip and choose where it appears, then copy the code. Make sure the text is also available by keyboard and touch.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssportal-com-7": {
+    "result": "source-checked",
+    "publisher": "CSS Portal",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Make a corner or folded ribbon for a badge or notice, set its colours and copy the CSS.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "cssreference-io": {
+    "result": "source-checked",
+    "publisher": "Jeremy Thomas",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A visual guide to CSS properties, with an animated or drawn example for each value.",
+    "repository": "https://github.com/jgthms/css-reference",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-09-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "cubic-bezier-com": {
+    "result": "source-checked",
+    "publisher": "Lea Verou",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Drag an easing curve, compare it with another at the same speed and save the ones you like.",
+    "repository": "https://github.com/LeaVerou/cubic-bezier",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-07-15",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Effects Generator",
+      "href": "/tools/css-effects-generator#transition"
+    }
+  },
+  "curtainsjs-com": {
+    "result": "source-checked",
+    "publisher": "Martin Laxenaire",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Turns images and videos on a page into WebGL planes you can distort with shaders. Needs some knowledge of shaders.",
+    "repository": "https://github.com/martinlaxenaire/curtainsjs",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-04-03",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "deque-com": {
+    "result": "source-checked",
+    "publisher": "Deque Systems",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Accessibility checks in the browser, in code and in automated tests, built on the open source axe-core rules. Paid plans add guided testing.",
+    "repository": "https://github.com/dequelabs/axe-core",
+    "license": "MPL-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "dequeuniversity-com": {
+    "result": "source-checked",
+    "publisher": "Deque Systems",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Accessibility courses and a reference library, from the basics to professional certification. Most courses are paid. Some reference pages are open.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "dev-to": {
+    "result": "source-checked",
+    "publisher": "DEV Community",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "community",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Developers write short articles and answer each other. Quality varies, so check anything important against official documentation.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "developer-chrome-com": {
+    "result": "source-checked",
+    "publisher": "Google",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Official guides to the tools built into Chrome for inspecting layout, debugging JavaScript, checking network requests and measuring speed.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "developer-mozilla-org": {
+    "result": "source-checked",
+    "publisher": "Mozilla and contributors",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "The main reference for HTML, CSS, JavaScript and browser APIs, with examples and browser support on each page.",
+    "repository": "https://github.com/mdn/content",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "developer-mozilla-org-2": {
+    "result": "source-checked",
+    "publisher": "Mozilla and contributors",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A one-page MDN reminder of HTML elements for text, links, lists and forms, with small examples.",
+    "repository": "https://github.com/mdn/content",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "developers-google-com": {
+    "result": "source-checked",
+    "publisher": "Google",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "How to run Lighthouse, which checks a page's speed, accessibility and SEO basics from Chrome, Node.js or a build.",
+    "repository": "https://github.com/GoogleChrome/lighthouse",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "developers-google-com-2": {
+    "result": "source-checked",
+    "publisher": "Google",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "content-editors"
+    ],
+    "summary": "Enter an address to see speed, accessibility and SEO results for phones and computers. Busy pages also show data from real visits.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "devhints-io": {
+    "result": "source-checked",
+    "publisher": "Rico Sta. Cruz",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "One-page cheat sheets for tools and languages, from Bash to React. Quick reminders for something you already know.",
+    "repository": "https://github.com/rstacruz/cheatsheets",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "dicebear-com": {
+    "result": "source-checked",
+    "publisher": "DiceBear",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Generates avatars from any text, so sample accounts look different without using photos of real people. Works as an API or in your own code.",
+    "repository": "https://github.com/dicebear/dicebear",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "digitalocean-com": {
+    "result": "source-checked",
+    "publisher": "DigitalOcean",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Thousands of step-by-step tutorials on Linux, servers, databases and web development. Check which software version each one uses.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "dixonandmoe-com": {
+    "result": "source-checked",
+    "publisher": "Dixon and Moe",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Adds a parallax scroll effect with a small script and one class. Turn it off for people who ask for less motion.",
+    "repository": "https://github.com/dixonandmoe/rellax",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-08-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "dnschecker-org": {
+    "result": "source-checked",
+    "publisher": "DNS Checker",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "See what DNS servers in different countries answer for a domain, which helps after you change a record.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "docs-djangoproject-com": {
+    "result": "source-checked",
+    "publisher": "Django Software Foundation",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Official documentation for Django, with a beginner tutorial, topic guides and a full reference for each version.",
+    "repository": "https://github.com/django/django",
+    "license": "BSD-3-Clause",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-22",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "doodad-dev": {
+    "result": "needs-a-person",
+    "reason": "The page opened but showed no content to check.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "dynamicsjs-com": {
+    "result": "source-checked",
+    "publisher": "Michael Villar",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript library for spring and bounce animations. Its old website now belongs to someone else, so this links to the source. Last changed in 2019, with no licence stated.",
+    "repository": "https://github.com/michaelvillar/dynamics.js",
+    "maintenance": "dormant",
+    "lastCodeChange": "2019-02-26",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "education-github-com": {
+    "result": "source-checked",
+    "publisher": "GitHub",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A two-page PDF of the everyday Git commands, grouped by task. Good to print while you learn.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "elrumordelaluz-github-io": {
+    "result": "source-checked",
+    "publisher": "Lionel Tzatzkin",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Class names that make elements shake in different ways. Use it rarely: strong shaking can make some people ill.",
+    "repository": "https://github.com/elrumordelaluz/csshake",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-06-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "eu-ui-avatars-com": {
+    "result": "source-checked",
+    "publisher": "Lasse Foo-Rafn",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Makes a coloured circle with initials from a name in the address. Do not send real people's names to it. Run your own copy instead.",
+    "repository": "https://github.com/LasseRafn/ui-avatars",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-08-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "feathericons-com": {
+    "result": "source-checked",
+    "publisher": "Feather",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "A set of simple, open source line icons on one grid. Adjust size, stroke and colour, then download SVG files.",
+    "repository": "https://github.com/feathericons/feather",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-03-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "figma-com": {
+    "result": "source-checked",
+    "publisher": "Figma",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers",
+      "teams"
+    ],
+    "summary": "Design and prototype interfaces together in the browser, with components and variables. Free plan, then a price for each seat.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "flareact-com": {
+    "result": "source-checked",
+    "name": "Flareact",
+    "publisher": "Flareact",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A React framework for running pages on Cloudflare Workers. The code last changed in 2023, so compare newer options first.",
+    "categories": [
+      "JavaScript Tools"
+    ],
+    "repository": "https://github.com/flareact/flareact",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-05-16",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "flexboxfroggy-com": {
+    "result": "source-checked",
+    "name": "Flexbox Froggy",
+    "publisher": "Thomas Park",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A game that teaches Flexbox by moving frogs to lily pads, one property at a time. Available in many languages.",
+    "repository": "https://github.com/thomaspark/flexboxfroggy",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Flexbox Generator",
+      "href": "/tools/flexbox-generator"
+    }
+  },
+  "fluid-typography-netlify-app": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Calculate a heading size that grows with the screen, and copy the CSS. Check that people can still enlarge the text by zooming.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Clamp Generator",
+      "href": "/tools/css-clamp-generator"
+    }
+  },
+  "fontawesome-com": {
+    "result": "source-checked",
+    "publisher": "Fonticons",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "A large icon library for web and design tools. A free set is included, and more styles need a paid plan.",
+    "repository": "https://github.com/FortAwesome/Font-Awesome",
+    "maintenance": "active",
+    "lastCodeChange": "2026-07-15",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "fontjoy-com": {
+    "result": "source-checked",
+    "publisher": "Jack Qiao",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Suggests combinations of Google Fonts for headings and text. Lock one and keep generating until the pair works.",
+    "repository": "https://github.com/Jack000/fontjoy",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2017-05-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "fontpair-co": {
+    "result": "source-checked",
+    "publisher": "Fontpair",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Browse pairs of Google Fonts chosen to work together, and preview them with your own words.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "fonts-google-com": {
+    "result": "source-checked",
+    "publisher": "Google",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Browse and test openly licensed font families by script, weight and style. Consider hosting the files yourself, so visitors' browsers do not contact Google.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "fontsquirrel-com": {
+    "result": "needs-a-person",
+    "reason": "Asks visitors to prove they are not a robot, so it was not checked.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "fpoimg-com": {
+    "result": "source-checked",
+    "publisher": "Kyle Hayes",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Placeholder images by web address, with your own size, text and colours. The service is open source.",
+    "repository": "https://github.com/kylehayes/fpoimg",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "freecodecamp-org": {
+    "result": "source-checked",
+    "publisher": "freeCodeCamp.org",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A free, project-based curriculum from a charity, covering web development, Python, data and more, with certificates at the end.",
+    "repository": "https://github.com/freeCodeCamp/freeCodeCamp",
+    "license": "BSD-3-Clause",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "getstark-co": {
+    "result": "source-checked",
+    "publisher": "Stark",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Contrast, colour blindness, focus order and other checks inside design tools and the browser. Free features, with paid plans for teams.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "getwaves-io": {
+    "result": "source-checked",
+    "publisher": "z creative labs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Choose a curve, set how complex it is and save the wave as an SVG for a page background.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "git-tower-com": {
+    "result": "source-checked",
+    "publisher": "Tower",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A cheat sheet of common Git commands with short advice on good habits, from the makers of the Tower app.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "github-com": {
+    "result": "source-checked",
+    "publisher": "Logesh Paul",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A list of links to cheat sheets for HTML, CSS, JavaScript, Git and build tools. Some entries are old.",
+    "repository": "https://github.com/logeshpaul/Frontend-Cheat-Sheets",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-06-07",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-12": {
+    "result": "source-checked",
+    "publisher": "Christine Cha",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small library for tying animations to scroll or mouse position. It has not changed since 2016 and states no licence.",
+    "repository": "https://github.com/christinecha/choreographer-js",
+    "maintenance": "dormant",
+    "lastCodeChange": "2016-11-09",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "github-com-13": {
+    "result": "source-checked",
+    "publisher": "uxebu",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A graphics library for drawing and animating in the browser. No code change since 2017, so it is mainly of historical interest.",
+    "repository": "https://github.com/uxebu/bonsai",
+    "maintenance": "dormant",
+    "lastCodeChange": "2017-12-18",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "github-com-14": {
+    "result": "source-checked",
+    "publisher": "Yehor Lvivski",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript library that queues CSS animations, so they can run one after another or side by side.",
+    "repository": "https://github.com/lvivski/animatic",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-05-31",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-15": {
+    "result": "source-checked",
+    "publisher": "Sloth",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "An early JavaScript wrapper for CSS transitions and transforms. It states no licence, and the code last changed in 2022. Browsers now do this without a library.",
+    "repository": "https://github.com/visionmedia/move.js",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-03-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "github-com-17": {
+    "result": "source-checked",
+    "publisher": "Robin Delaporte",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Uses WebGL to blend one image into another with a distortion when someone points at it. Give keyboard and touch users the same content.",
+    "repository": "https://github.com/robin-dela/hover-effect",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-06-27",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-18": {
+    "result": "source-checked",
+    "publisher": "Zachary Miller",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Shows a loading bar automatically while a page and its requests load. It measures activity, not real progress.",
+    "repository": "https://github.com/CodeByZach/pace",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-19": {
+    "result": "source-checked",
+    "publisher": "Jeremy Kahn",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small, fast TypeScript engine for moving values over time. You decide what to draw with them.",
+    "repository": "https://github.com/jeremyckahn/shifty",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-07",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-2": {
+    "result": "source-checked",
+    "publisher": "Ismile Hossain",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A long list of links for learning web development, from courses to icons. Use it to discover things, not as a review.",
+    "repository": "https://github.com/iamismile/web-dev-resources",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-21": {
+    "result": "source-checked",
+    "publisher": "Robin Parisi",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A very small script for modal windows. Last changed in January 2024. The native HTML dialog element now does much of this for you.",
+    "categories": [
+      "JavaScript Tools"
+    ],
+    "repository": "https://github.com/robinparisi/tingle",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-01-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-23": {
+    "result": "source-checked",
+    "publisher": "Andrew Nater",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Single-purpose classes that control animation timing, direction and repeats. It has no animations of its own. Last changed in 2019.",
+    "repository": "https://github.com/anater/tachyons-animate",
+    "license": "ISC",
+    "maintenance": "dormant",
+    "lastCodeChange": "2019-03-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-25": {
+    "result": "source-checked",
+    "publisher": "Alex Fox",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small library for scroll effects. The repository is archived, so it will get no fixes.",
+    "repository": "https://github.com/alexfoxy/lax.js",
+    "license": "MIT",
+    "maintenance": "archived",
+    "lastCodeChange": "2025-05-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-28": {
+    "result": "source-checked",
+    "publisher": "Noah Veltman",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Smooths the change from one SVG shape to another when their points do not match. Often used with D3.",
+    "repository": "https://github.com/veltman/flubber",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-11-08",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-3": {
+    "result": "source-checked",
+    "publisher": "Julian Shapiro",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript animation library once common in jQuery sites. No code change since 2020.",
+    "repository": "https://github.com/julianshapiro/velocity",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-10-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-30": {
+    "result": "source-checked",
+    "publisher": "Addy Osmani",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Works out which CSS a page needs first and puts it in the HTML, so text appears sooner. Runs in Node.js as part of a build.",
+    "repository": "https://github.com/addyosmani/critical",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-31": {
+    "result": "source-checked",
+    "publisher": "webpack",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Shows the contents of a webpack bundle as a zoomable map, so you can see which packages take up the space.",
+    "repository": "https://github.com/webpack/webpack-bundle-analyzer",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-17",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-32": {
+    "result": "source-checked",
+    "publisher": "GitHub",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Hosts Git repositories, with pull requests, issues and automated checks. Free for public and private projects, with paid plans for larger teams.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "github-com-4": {
+    "result": "source-checked",
+    "publisher": "Simone Poggiali",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Animate.css effects rebuilt for the browser Web Animations API, for when you want to start and stop them from JavaScript.",
+    "repository": "https://github.com/gibbok/animatelo",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-02-28",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-7": {
+    "result": "source-checked",
+    "publisher": "Daniel Raftery",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "An older jQuery-era library for triggering CSS animations. No code change since 2017, so choose something newer for live work.",
+    "repository": "https://github.com/ThrivingKings/animo.js",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2017-04-05",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "github-com-8": {
+    "result": "source-checked",
+    "publisher": "Benjamin De Cock",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small JavaScript animation module built on native modules. There has been no code change since 2018, so treat it as something to study.",
+    "repository": "https://github.com/bendc/animateplus",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2018-07-10",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "gitlab-com": {
+    "result": "source-checked",
+    "publisher": "GitLab",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Code hosting, reviews, pipelines and security checks in one product. Use the hosted service or run it yourself.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "glassgenerator-netlify-app": {
+    "result": "source-checked",
+    "publisher": "Daniek",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Adjust blur, transparency and colour for a frosted glass panel and copy the CSS. Check that text on it is still readable.",
+    "repository": "https://github.com/daniektj/Glass-Morphism-Generator",
+    "maintenance": "dormant",
+    "lastCodeChange": "2021-02-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ],
+    "related": {
+      "title": "Glassmorphism Generator",
+      "href": "/tools/glassmorphism-generator"
+    }
+  },
+  "glassmorphism-com": {
+    "result": "needs-a-person",
+    "reason": "Did not answer our checks from 24 to 26 December 2026.",
+    "availability": "unreachable",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Glassmorphism Generator",
+      "href": "/tools/glassmorphism-generator"
+    }
+  },
+  "gradient-animator-com": {
+    "result": "source-checked",
+    "publisher": "Ian Forrest",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Choose colours, angle and speed for a slowly moving background gradient, then copy the CSS. Turn it off for people who ask for less motion.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "gradienthunt-com": {
+    "result": "source-checked",
+    "publisher": "Gradient Hunt",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Browse gradients made by other people and copy the CSS for the ones you like.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "gravatar-com": {
+    "result": "source-checked",
+    "publisher": "Automattic",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Shows a person's chosen picture on many sites, found from their email address. That link has a privacy cost, so ask people first.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "grid-layoutit-com": {
+    "result": "source-checked",
+    "publisher": "Leniolabs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draw a page layout with rows, columns and named areas, then copy the Grid CSS and HTML. Open source.",
+    "repository": "https://github.com/layoutit/layoutit-grid",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-02-14",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Grid Generator",
+      "href": "/tools/css-grid-generator"
+    }
+  },
+  "grtcalculator-com": {
+    "result": "source-checked",
+    "publisher": "Pearsonified",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Suggests font size, line height and line length that suit each other, based on the golden ratio. Treat its numbers as a starting point.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "gsap-com": {
+    "result": "source-checked",
+    "publisher": "Webflow",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A mature JavaScript animation library with timelines and scroll control, now free including its plugins. It has its own licence, so read the terms.",
+    "repository": "https://github.com/greensock/GSAP",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-04",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "gtmetrix-com": {
+    "result": "source-checked",
+    "publisher": "GTmetrix",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "content-editors"
+    ],
+    "summary": "Runs Lighthouse on a page and shows what loads when, with history. Free tests need fewer options than paid plans.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "guides-emberjs-com": {
+    "result": "source-checked",
+    "publisher": "Ember.js",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Official guides to Ember, from a first tutorial to routing, data and testing.",
+    "repository": "https://github.com/ember-learn/guides-source",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-17",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "hemingwayapp-com": {
+    "result": "source-checked",
+    "publisher": "Boondoggle Studio",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "content-editors"
+    ],
+    "summary": "Highlights long sentences, passive voice and hard words as you write. Use it as a prompt to think, not a rule.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Readability Score",
+      "href": "/tools/readability-score"
+    }
+  },
+  "heroicons-com": {
+    "result": "source-checked",
+    "publisher": "Tailwind Labs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Clear SVG icons in outline and solid styles from the makers of Tailwind CSS, with React and Vue packages.",
+    "repository": "https://github.com/tailwindlabs/heroicons",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-05-12",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "howlerjs-com": {
+    "result": "source-checked",
+    "publisher": "James Simpson",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Plays sound in the browser with one simple interface, including sprites, fades and spatial audio. Let people turn sound off.",
+    "categories": [
+      "JavaScript Tools"
+    ],
+    "repository": "https://github.com/goldfire/howler.js",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-11-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "htmlreference-io": {
+    "result": "source-checked",
+    "publisher": "Jeremy Thomas",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A free visual guide to HTML elements and attributes, with an example of each.",
+    "repository": "https://github.com/jgthms/html-reference",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-09-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "http3check-net": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Enter an address to see whether the server supports HTTP/3 and QUIC.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "ianlunn-github-io": {
+    "result": "source-checked",
+    "publisher": "Ian Lunn",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A collection of CSS hover effects for links and buttons. Free for personal and open source work. Commercial use needs a licence.",
+    "repository": "https://github.com/IanLunn/Hover",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-10-28",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "license": "MIT for personal and open source use",
+    "unverified": [
+      "price"
+    ]
+  },
+  "icons8-com": {
+    "result": "source-checked",
+    "publisher": "Icons8",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Icons, illustrations and photos in matching styles. There is a free option and several paid plans, so read the licence for the one you use.",
+    "categories": [
+      "Design Resources"
+    ],
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "ilovecoding-org": {
+    "result": "source-checked",
+    "publisher": "iLoveCoding",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "Short HTML and CSS cheat sheets for beginners, with a PDF to keep.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "imageoptim-com": {
+    "result": "source-checked",
+    "name": "ImageOptim for Mac",
+    "publisher": "ImageOptim",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "A free, open source Mac app that shrinks images by removing hidden data. The same team sells a web service.",
+    "repository": "https://github.com/ImageOptim/ImageOptim",
+    "license": "GPL-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-07-13",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Image Compressor",
+      "href": "/tools/image-compressor-resizer"
+    }
+  },
+  "ionic-io": {
+    "result": "source-checked",
+    "publisher": "Ionic",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Open source icons in outline, filled and sharp styles, made for Ionic but usable anywhere.",
+    "repository": "https://github.com/ionic-team/ionicons",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "jakearchibald-github-io": {
+    "result": "source-checked",
+    "name": "SVGOMG",
+    "publisher": "Jake Archibald",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "A visual page for SVGO that shrinks SVG files in your browser. Switch each clean-up step on or off and compare the result before you save.",
+    "repository": "https://github.com/jakearchibald/svgomg",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-22",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "javascript-info": {
+    "result": "source-checked",
+    "publisher": "Ilya Kantor and contributors",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A thorough JavaScript tutorial, from first steps to events, promises and network requests, with tasks to solve.",
+    "repository": "https://github.com/javascript-tutorial/en.javascript.info",
+    "maintenance": "active",
+    "lastCodeChange": "2026-07-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "jeremyckahn-github-io": {
+    "result": "source-checked",
+    "publisher": "Jeremy Kahn",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Set positions along a path, choose easing between them, watch the movement and export it as CSS.",
+    "repository": "https://github.com/jeremyckahn/stylie",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-02-22",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "jonsuh-com": {
+    "result": "source-checked",
+    "publisher": "Jonathan Suh",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Animated menu icons in CSS, with a Sass version. Put them inside a real button that has a name.",
+    "repository": "https://github.com/jonsuh/hamburgers",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-05-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "jsbin-com": {
+    "result": "needs-a-person",
+    "reason": "Asks visitors to prove they are not a robot, so it was not checked.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "jscompress-com": {
+    "result": "source-checked",
+    "publisher": "circlecell",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Paste or upload JavaScript and get a smaller file. A build tool does the same thing automatically.",
+    "repository": "https://github.com/circlecell/jscompress.com",
+    "license": "ISC",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-03-04",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "jsfiddle-net": {
+    "result": "source-checked",
+    "publisher": "JSFiddle",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Try HTML, CSS and JavaScript in the browser and share a link. Free with adverts, or pay to remove them.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Code Preview Studio",
+      "href": "/tools/code-preview-tool"
+    }
+  },
+  "jsonplaceholder-typicode-com": {
+    "result": "source-checked",
+    "publisher": "typicode",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "A free, made-up API with posts, comments and users, for practising requests. It accepts changes but does not keep them.",
+    "categories": [
+      "JavaScript Tools"
+    ],
+    "repository": "https://github.com/typicode/jsonplaceholder",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-07-10",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "konvajs-org": {
+    "result": "source-checked",
+    "publisher": "Konva",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draws shapes on a canvas that people can drag, resize and layer. Good for editors and diagrams. Provide another way in for keyboard users.",
+    "repository": "https://github.com/konvajs/konva",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "kristofferandreasen-github-io": {
+    "result": "source-checked",
+    "publisher": "Kristoffer Andreasen",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small set of playful CSS animations to add with class names. No code change since 2019.",
+    "repository": "https://github.com/kristofferandreasen/wickedCSS",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2019-10-31",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "layout-bradwoods-io": {
+    "result": "source-checked",
+    "publisher": "Brad Woods",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draw a layout and get component code that uses Grid or Flexbox.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "letteringjs-com": {
+    "result": "source-checked",
+    "publisher": "Dave Rupert",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A jQuery plugin that wraps letters so you can style each one. Dates from the jQuery era. Splitting words can confuse screen readers.",
+    "repository": "https://github.com/davatron5000/Lettering.js",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-07-27",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "loading-io": {
+    "result": "source-checked",
+    "publisher": "Loading.io",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Twelve small loading spinners in plain CSS, ready to copy, from the open source part of Loading.io.",
+    "repository": "https://github.com/loadingio/css-spinner",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-06-05",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ],
+    "related": {
+      "title": "CSS Loaders",
+      "href": "/tools/css-loaders"
+    }
+  },
+  "loading-io-2": {
+    "result": "source-checked",
+    "publisher": "Loading.io",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Make animated loading icons and text, and save them as SVG, GIF, PNG or CSS. Some designs are free and others are paid.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "lottiefiles-com": {
+    "result": "source-checked",
+    "name": "LottieFiles",
+    "publisher": "LottieFiles",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Find, edit and test small vector animations that play in websites and apps. Free plan with limits.",
+    "repository": "https://github.com/airbnb/lottie-web",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-09-01",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "material-io": {
+    "result": "source-checked",
+    "name": "Material Symbols and Icons",
+    "publisher": "Google",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "More than 2,500 icons in outlined, rounded and sharp styles, as SVG files or one adjustable font.",
+    "repository": "https://github.com/google/material-design-icons",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-10-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "mattboldt-com": {
+    "result": "source-checked",
+    "publisher": "Matt Boldt",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Types out text one letter at a time. The current version sells licences for commercial use. Give screen readers the full text at once.",
+    "repository": "https://github.com/mattboldt/typed.js",
+    "maintenance": "active",
+    "lastCodeChange": "2026-01-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "matthew-wagerfield-com": {
+    "result": "source-checked",
+    "publisher": "Matthew Wagerfield",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Moves layers at different speeds as a phone tilts or a mouse moves. Turn it off for people who ask for less motion.",
+    "repository": "https://github.com/wagerfield/parallax",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-04-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "matthewlein-com": {
+    "result": "source-checked",
+    "name": "Ceaser CSS Easing Tool",
+    "publisher": "Matthew Lein",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Drag the handles of an easing curve, compare it with classic presets and copy the CSS timing function.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "maxwellito-github-io": {
+    "result": "source-checked",
+    "publisher": "maxwellito",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Makes an SVG look as if it is being drawn, line by line, without other libraries.",
+    "repository": "https://github.com/maxwellito/vivus",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-07-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "mciastek-github-io": {
+    "result": "source-checked",
+    "publisher": "Mirek Ciastek",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small scroll animation library that uses data attributes. Last changed in January 2023.",
+    "repository": "https://github.com/mciastek/sal",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-01-07",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "michalsnik-github-io": {
+    "result": "source-checked",
+    "publisher": "Michał Sajnóg",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Animate elements as they scroll into view, using data attributes. Keep content readable if the script fails, and respect reduced motion.",
+    "repository": "https://github.com/michalsnik/aos",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-03-26",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "minimamente-com": {
+    "result": "source-checked",
+    "publisher": "Christian Pucci",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "CSS animations with a magic trick theme, such as vanishing and swapping, that you add with class names.",
+    "repository": "https://github.com/miniMAC/magic",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-08-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "miro-com": {
+    "result": "source-checked",
+    "publisher": "Miro",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "designers",
+      "developers"
+    ],
+    "summary": "A shared online whiteboard for workshops, maps and planning. Free for three editable boards. Offer another way to take part for people who cannot use it.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "modularscale-com": {
+    "result": "source-checked",
+    "publisher": "Tim Brown",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Choose a base size and a ratio to get a set of related font sizes, and see them on sample text.",
+    "repository": "https://github.com/modularscale/modularscale-sass",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-11-29",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "mojs-github-io": {
+    "result": "source-checked",
+    "publisher": "mo.js",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript library for bursts, shapes and other motion graphics, with timelines.",
+    "repository": "https://github.com/mojs/mojs",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-07-30",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "motion-dev": {
+    "result": "source-checked",
+    "name": "Motion",
+    "publisher": "Motion",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "An animation library for React, JavaScript and Vue, once called Framer Motion. The library is free, and extra examples and tools are sold.",
+    "repository": "https://github.com/motiondivision/motion",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "motionia-netlify-app": {
+    "result": "needs-a-person",
+    "reason": "The page opened but showed no content to check.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "moz-com": {
+    "result": "source-checked",
+    "publisher": "Moz",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "Shows which sites link to a page, with an estimate of how strong they are. Free searches are limited, and the full product is paid.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "mycolor-space": {
+    "result": "source-checked",
+    "publisher": "ColorSpace",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Enter one colour and get many matching palettes, plus a tool for two and three-colour gradients.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Color Palette Generator",
+      "href": "/tools/color-palette-generator"
+    }
+  },
+  "myfonts-com": {
+    "result": "source-checked",
+    "publisher": "MyFonts",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Upload a picture of some text to find the font or something like it. It searches a shop, so most matches are for sale.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "n3r4zzurr0-github-io": {
+    "result": "source-checked",
+    "publisher": "Zongbin",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Loading animations made of three dots, each from a single HTML element. Add text that says something is loading.",
+    "repository": "https://github.com/nzbin/three-dots",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-10-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Loaders",
+      "href": "/tools/css-loaders"
+    }
+  },
+  "naver-github-io": {
+    "result": "source-checked",
+    "publisher": "NAVER",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A family of interface components from NAVER, including carousels, infinite grids and touch gestures.",
+    "repository": "https://github.com/naver/egjs",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-01-08",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "neumorphism-io": {
+    "result": "source-checked",
+    "publisher": "Adam Giebl",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Create soft raised and pressed shadows and copy the CSS. Add borders or labels, because these shapes are hard to see.",
+    "repository": "https://github.com/adamgiebl/neumorphism",
+    "license": "BSD-3-Clause",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-10-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Neumorphic CSS Generator",
+      "href": "/tools/neumorphic-css-generator"
+    }
+  },
+  "newrelic-com": {
+    "result": "source-checked",
+    "publisher": "New Relic",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Watches servers, applications and browsers and collects their errors and speed. Free up to a monthly data limit, then paid by use.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "news-ycombinator-com": {
+    "result": "source-checked",
+    "publisher": "Y Combinator",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "community",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A plain list of technology links voted up by readers. Useful for finding articles. Comments are opinions, not documentation.",
+    "categories": [
+      "Learning & Cheatsheets"
+    ],
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "notion-so": {
+    "result": "source-checked",
+    "publisher": "Notion Labs",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "Notes, documents and simple databases in one shared space. Free for one person. Check who can see a page before you add personal details.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "oframe-github-io": {
+    "result": "source-checked",
+    "publisher": "oframe",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A small WebGL library for people who write their own shaders and find Three.js too large.",
+    "repository": "https://github.com/oframe/ogl",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-04-13",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "openclassrooms-com": {
+    "result": "needs-a-person",
+    "reason": "The page opened but showed no content to check.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "overapi-com": {
+    "result": "source-checked",
+    "publisher": "OverAPI",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Links to language and library references, arranged as large one-page sheets. Several cover old versions.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "p5js-org": {
+    "result": "source-checked",
+    "publisher": "Processing Foundation",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "learners",
+      "designers"
+    ],
+    "summary": "A friendly JavaScript library for drawing and interaction, made for artists, teachers and beginners. Includes ways to describe a sketch for screen readers.",
+    "repository": "https://github.com/processing/p5.js",
+    "license": "LGPL-2.1",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "pa11y-org": {
+    "result": "source-checked",
+    "publisher": "Team Pa11y",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Runs accessibility checks from the command line or in a build, and can track results over time. Automated checks find only some barriers.",
+    "repository": "https://github.com/pa11y/pa11y",
+    "license": "LGPL-3.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-10",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "paperjs-org": {
+    "result": "source-checked",
+    "publisher": "Paper.js",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draws and edits vector shapes on a canvas, with paths you can combine and simplify.",
+    "repository": "https://github.com/paperjs/paper.js",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "parceljs-org": {
+    "result": "source-checked",
+    "publisher": "Parcel",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Bundles a website with almost no set-up: point it at an HTML file and it works out the rest.",
+    "repository": "https://github.com/parcel-bundler/parcel",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "pattern-monster": {
+    "result": "source-checked",
+    "publisher": "Naveen CS",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Choose from repeating SVG patterns, change colours, scale and stroke, then copy CSS or save an SVG or PNG.",
+    "repository": "https://github.com/catchspider2002/svelte-svg-patterns",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-09-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "perfbuddy-com": {
+    "result": "source-checked",
+    "publisher": "This Dot Labs",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Explains a page's speed results in plain terms for managers. It asks for an email address and may contact you, so read its terms first.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "pexels-com": {
+    "result": "source-checked",
+    "publisher": "Pexels",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "Photos and videos you can download and use for free, without credit. Choose pictures that show people with respect, and check consent for sensitive subjects.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "picsum-photos": {
+    "result": "source-checked",
+    "publisher": "David Marby and Nijiko Yonskai",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Add a size to the address and get a random photo, with options for a fixed image, greyscale or blur. For prototypes, not live pages.",
+    "repository": "https://github.com/DMarby/picsum-photos",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-01-30",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "pigment-shapefactory-co": {
+    "result": "source-checked",
+    "publisher": "ShapeFactory",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Produces bright two-colour combinations by changing lighting and pigment settings.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "pixijs-com": {
+    "result": "source-checked",
+    "publisher": "PixiJS",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A fast 2D graphics engine for games and interactive pages, with WebGL and WebGPU support.",
+    "repository": "https://github.com/pixijs/pixijs",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "placehold-co": {
+    "result": "source-checked",
+    "publisher": "Placehold",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Placeholder images by web address in SVG, PNG, WebP and other formats, with your own size, colours and text.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "placehold-jp": {
+    "result": "source-checked",
+    "publisher": "Softel",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A Japanese placeholder image service with size, colour and text options, including Japanese text.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "popmotion-io": {
+    "result": "source-checked",
+    "publisher": "Popmotion",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Small functions for building your own animations in JavaScript. The code last changed in March 2024. The same author's Motion library is maintained.",
+    "repository": "https://github.com/Popmotion/popmotion",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-03-12",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "producthunt-com": {
+    "result": "needs-a-person",
+    "reason": "Asks visitors to prove they are not a robot, so it was not checked.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "purgecss-com": {
+    "result": "source-checked",
+    "publisher": "Full Human",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Removes CSS that your pages do not use, during a build. List any class names you create in JavaScript, or they will be removed too.",
+    "repository": "https://github.com/FullHuman/purgecss",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "purifycss-online": {
+    "result": "source-checked",
+    "name": "PurifyCSS Online",
+    "publisher": "Peter Bagi",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Enter an address to see how much of its CSS is unused and get a smaller file. Test every page state before you replace yours.",
+    "repository": "https://github.com/purifycss/purifycss",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-10-17",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "react-spring-dev": {
+    "result": "source-checked",
+    "publisher": "Poimandres",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Spring-based animation for React, so movement feels natural and can be interrupted.",
+    "repository": "https://github.com/pmndrs/react-spring",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "reactcommunity-org": {
+    "result": "source-checked",
+    "publisher": "React Community",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Adds and removes class names as React components enter and leave, so CSS can animate them.",
+    "repository": "https://github.com/reactjs/react-transition-group",
+    "maintenance": "active",
+    "lastCodeChange": "2026-03-05",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "readable-com": {
+    "result": "source-checked",
+    "publisher": "Readable",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "content-editors"
+    ],
+    "summary": "Scores writing with several reading-level formulas and points to hard sentences. A score cannot tell you whether readers understand.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Readability Score",
+      "href": "/tools/readability-score"
+    }
+  },
+  "regexr-com": {
+    "result": "source-checked",
+    "name": "RegExr",
+    "publisher": "Grant Skinner",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Test and learn regular expressions. The site says it is offline while it is rebuilt, so use the Darma Regex Tester for now.",
+    "repository": "https://github.com/gskinner/regexr",
+    "license": "GPL-3.0",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-07-17",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Regex Tester",
+      "href": "/tools/regex-tester"
+    }
+  },
+  "replit-com": {
+    "result": "source-checked",
+    "name": "Replit",
+    "publisher": "Replit",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Build and host small apps in the browser, mostly by describing them to an AI assistant. Check the code and the costs before you rely on one.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "ricostacruz-com": {
+    "result": "source-checked",
+    "name": "jQuery Transit",
+    "publisher": "Rico Sta. Cruz",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A jQuery plugin for CSS transitions and transforms. Useful for understanding old projects. New ones do not need it.",
+    "repository": "https://github.com/rstacruz/jquery.transit",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-01-18",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "roughjs-com": {
+    "result": "source-checked",
+    "publisher": "Rough.js",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draws lines, shapes and charts that look hand-sketched, on canvas or SVG.",
+    "repository": "https://github.com/rough-stuff/rough",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-15",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "sarcadass-github-io": {
+    "result": "source-checked",
+    "publisher": "Benjamin Blonde",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Moves a page background slowly between gradients on a canvas. Pause it for people who ask for less motion.",
+    "repository": "https://github.com/sarcadass/granim.js",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-12-06",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "sass-lang-com": {
+    "result": "source-checked",
+    "name": "Sass Basics",
+    "publisher": "Sass",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "The official introduction to Sass: variables, nesting, modules, mixins and maths, with the CSS each one produces.",
+    "repository": "https://github.com/sass/dart-sass",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-22",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "scrimba-com": {
+    "result": "source-checked",
+    "publisher": "Scrimba",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "Coding lessons where you can pause the video and edit the teacher's code. Some courses are free, and the rest need a subscription.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "scrollmagic-io": {
+    "result": "source-checked",
+    "publisher": "Jan Paepke",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Starts, pins and links animations to scroll position. Long used with GSAP, and the repository is active again.",
+    "repository": "https://github.com/janpaepke/ScrollMagic",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "scrollrevealjs-org": {
+    "result": "source-checked",
+    "publisher": "ScrollReveal",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Shows elements as they scroll into view. Commercial use needs a paid licence. Keep content visible if the script fails.",
+    "repository": "https://github.com/jlmakes/scrollreveal",
+    "maintenance": "active",
+    "lastCodeChange": "2026-11-11",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "license": "GPL-3.0",
+    "unverified": [
+      "price"
+    ]
+  },
+  "securityheaders-com": {
+    "result": "source-checked",
+    "publisher": "Security Headers",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Scan an address to see which security headers it sends, with a grade and links that explain each one. Hide your result from the public list if you wish.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSP Generator",
+      "href": "/tools/csp-generator"
+    }
+  },
+  "semrush-com": {
+    "result": "source-checked",
+    "publisher": "Semrush",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "Checks a site for technical SEO problems and suggests fixes. One of many tools in a mostly paid product.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "seotesteronline-com": {
+    "result": "source-checked",
+    "publisher": "Quarzio",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "An SEO platform for agencies, with audits, keyword research and reports.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "shakrmedia-github-io": {
+    "result": "source-checked",
+    "publisher": "Shakr Media",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Restrained CSS entrance and exit effects. The company page has gone, and this copy has not changed since 2015.",
+    "repository": "https://github.com/haegyung/tuesday",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2015-08-20",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "shapedivider-app": {
+    "result": "source-checked",
+    "publisher": "Shape Divider App",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Create wave, curve and triangle dividers between sections, then copy the HTML and CSS or save the SVG.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "shecodes-io": {
+    "result": "source-checked",
+    "publisher": "SheCodes",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "Short, copyable cheat sheets for HTML, CSS, JavaScript, React and Python, aimed at beginners.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "silktide-com": {
+    "result": "source-checked",
+    "publisher": "Silktide",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams",
+      "content-editors"
+    ],
+    "summary": "Checks large websites for accessibility, content and marketing problems. Sold to organisations.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "sitepoint-com": {
+    "result": "source-checked",
+    "publisher": "SitePoint",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "developers",
+      "learners"
+    ],
+    "summary": "Tutorials and books on web development. Many articles are free, and the library needs a subscription.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "sitespeed-io": {
+    "result": "source-checked",
+    "publisher": "sitespeed.io",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Open source tools for measuring page speed in real browsers, from the command line or in a build.",
+    "repository": "https://github.com/sitespeedio/sitespeed.io",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "skeleton-elements-nolimits4web-com": {
+    "result": "source-checked",
+    "publisher": "Vladimir Kharlampidi",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Grey placeholder shapes that show while content loads, for plain HTML, React, Vue and Svelte. Last changed in 2023.",
+    "repository": "https://github.com/nolimits4web/skeleton-elements",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-03-04",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "sketch-com": {
+    "result": "source-checked",
+    "publisher": "Sketch",
+    "publisherType": "official",
+    "pricing": "paid",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "An interface design app for Mac, with browser tools for sharing and handing over work. Paid after a 30-day trial.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "slack-com": {
+    "result": "source-checked",
+    "publisher": "Salesforce",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams"
+    ],
+    "summary": "Team messages, calls and shared channels. The free plan keeps a limited message history.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "smashingmagazine-com": {
+    "result": "source-checked",
+    "publisher": "Smashing Magazine",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "In-depth articles on CSS, accessibility, user experience and design, written by practitioners.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "snapsvg-io": {
+    "result": "source-checked",
+    "publisher": "Adobe Web Platform",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript library for creating and animating SVG graphics, as source code. Its website has no valid security certificate.",
+    "repository": "https://github.com/adobe-webplatform/Snap.svg",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "speedcurve-com": {
+    "result": "source-checked",
+    "publisher": "Embrace",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "teams"
+    ],
+    "summary": "Tracks how fast real visitors find a site, beside lab tests and competitors. Paid, from 90 US dollars a month.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "spritejs-org": {
+    "result": "source-checked",
+    "publisher": "SpriteJS",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A canvas library that lets you handle shapes much like page elements. The website is down, so this links to the source.",
+    "repository": "https://github.com/spritejs/spritejs",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-06-09",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "squircley-app": {
+    "result": "needs-a-person",
+    "reason": "Did not answer our checks from 24 to 26 December 2026.",
+    "availability": "unreachable",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "squizlabs-github-io": {
+    "result": "source-checked",
+    "publisher": "Squiz Labs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "testers"
+    ],
+    "summary": "Checks a page against WCAG rules from a bookmark or in code, and explains each result. Last changed in January 2024.",
+    "repository": "https://github.com/squizlabs/HTML_CodeSniffer",
+    "license": "BSD-3-Clause",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-01-07",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "squoosh-app": {
+    "result": "source-checked",
+    "publisher": "Google Chrome Labs",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers"
+    ],
+    "summary": "Compress an image in your browser and compare it with the original side by side. Supports modern formats such as AVIF and WebP.",
+    "repository": "https://github.com/GoogleChromeLabs/squoosh",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-15",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "Image Compressor",
+      "href": "/tools/image-compressor-resizer"
+    }
+  },
+  "ssllabs-com": {
+    "result": "source-checked",
+    "publisher": "Qualys",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A detailed test of a public server's HTTPS set-up, with a grade and the weak points explained.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "stackblitz-com": {
+    "result": "source-checked",
+    "publisher": "StackBlitz",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Runs web projects, including Node.js, inside your browser. Good for sharing a working example. Free personal plan.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "stackoverflow-com": {
+    "result": "needs-a-person",
+    "reason": "Asks visitors to prove they are not a robot, so it was not checked.",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "storyset-com": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "Illustrations you can recolour, animate and download. Read the licence before you use them, as free use can ask for a credit.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "svelte-dev": {
+    "result": "source-checked",
+    "name": "Svelte Documentation",
+    "publisher": "Svelte",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "The entry to the official Svelte and SvelteKit documentation, with a tutorial for beginners.",
+    "categories": [
+      "Learning & Cheatsheets"
+    ],
+    "repository": "https://github.com/sveltejs/svelte",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "textanim-com": {
+    "result": "source-checked",
+    "publisher": "TextAnim",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "designers"
+    ],
+    "summary": "Type a short text, choose a font, colours and movement, and save it as an animation.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "theatrejs-com": {
+    "result": "source-checked",
+    "publisher": "Theatre.js",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Design detailed motion on a visual timeline in the browser, then play it from JavaScript. Works with Three.js. The code last changed in 2024.",
+    "repository": "https://github.com/theatre-js/theatre",
+    "license": "Apache-2.0",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-08-14",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "thednp-github-io": {
+    "result": "source-checked",
+    "publisher": "thednp",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A JavaScript animation engine with modules for SVG shapes, text and transforms. Still maintained.",
+    "repository": "https://github.com/thednp/kute.js",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-12",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "theodinproject-com": {
+    "result": "source-checked",
+    "publisher": "The Odin Project",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "course",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "A free full-stack course built around real projects, using Ruby on Rails or Node.js. It expects you to work on your own computer and ask for help.",
+    "repository": "https://github.com/TheOdinProject/curriculum",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "tholman-com": {
+    "result": "source-checked",
+    "publisher": "Tim Holman",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A deliberately over-the-top set of CSS animations. Strong motion can make some people ill, so keep it for jokes people choose to see.",
+    "repository": "https://github.com/tholman/obnoxious.css",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2020-01-13",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "threejs-org": {
+    "result": "source-checked",
+    "publisher": "Three.js",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "The most widely known library for 3D graphics in the browser, with many examples and an online editor.",
+    "repository": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-24",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "tinypng-com": {
+    "result": "source-checked",
+    "publisher": "Tinify",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "designers",
+      "content-editors"
+    ],
+    "summary": "Drop in images to make the files much smaller. Free for a limited number each session, with paid plans for more. Files are uploaded to its servers.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Image Compressor",
+      "href": "/tools/image-compressor-resizer"
+    }
+  },
+  "tools-keycdn-com": {
+    "result": "source-checked",
+    "publisher": "KeyCDN",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Enter an address to see whether the server sends Brotli-compressed files, and how much smaller they are.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "tools-pingdom-com": {
+    "result": "source-checked",
+    "publisher": "SolarWinds",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "content-editors"
+    ],
+    "summary": "Test how quickly a page loads from a chosen region and see which files are slow. The one-off test is free. Ongoing monitoring is paid.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "trello-com": {
+    "result": "source-checked",
+    "publisher": "Atlassian",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams"
+    ],
+    "summary": "Move cards across lists to follow work from idea to done. Free for up to 10 people in a workspace.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "two-js-org": {
+    "result": "source-checked",
+    "publisher": "Jono Brandel",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draw 2D shapes with one set of commands and render them as SVG, canvas or WebGL.",
+    "repository": "https://github.com/jonobr1/two.js",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "tympanus-net": {
+    "result": "source-checked",
+    "publisher": "Codrops",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "reference",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "An alphabetical CSS reference with explanations, examples and support notes for each property, selector and function.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "typescale-com": {
+    "result": "source-checked",
+    "publisher": "Typescale",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Preview a set of heading and text sizes from a base size and a ratio, then copy the CSS. Some features need a paid account.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "CSS Clamp Generator",
+      "href": "/tools/css-clamp-generator"
+    }
+  },
+  "uigradients-com": {
+    "result": "source-checked",
+    "publisher": "Indrashish Ghosh",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Browse named two and three-colour gradients and copy the CSS or save an image.",
+    "repository": "https://github.com/ghosh/uiGradients",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-03-16",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "una-im": {
+    "result": "source-checked",
+    "publisher": "Una Kravets",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Photo filters in the style of Instagram, made only with CSS filters and blend modes. Last changed in 2021.",
+    "repository": "https://github.com/una/CSSgram",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2021-08-01",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "undraw-co": {
+    "result": "source-checked",
+    "publisher": "Katerina Limpitsouni",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "Simple illustrations you can recolour to match a brand and use for free under its own licence.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "unsplash-com": {
+    "result": "source-checked",
+    "publisher": "Unsplash",
+    "publisherType": "official",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "High-quality photos, free to use without asking. A paid tier adds more. Do not suggest that the people shown support your cause.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "userway-org": {
+    "result": "source-checked",
+    "publisher": "UserWay",
+    "publisherType": "community",
+    "pricing": "paid",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "teams"
+    ],
+    "summary": "Sells an accessibility widget, scans and audits. A widget does not make a site accessible or compliant. Fix the site itself first.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "v-fonts-com": {
+    "result": "source-checked",
+    "publisher": "HEX Projects",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "Try variable fonts by moving their weight, width and other sliders, with a link to where each comes from.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "validator-ampproject-org": {
+    "result": "source-checked",
+    "publisher": "AMP Project",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Paste a page or an address to see whether its AMP markup is valid. Useful only if you still maintain AMP pages.",
+    "repository": "https://github.com/ampproject/amphtml",
+    "license": "Apache-2.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "vantajs-com": {
+    "result": "source-checked",
+    "publisher": "Teng Bao",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Moving 3D backgrounds such as waves and birds that you add with a few lines. Heavy for phones, so pause it for people who ask for less motion.",
+    "repository": "https://github.com/tengbao/vanta",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-03-03",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "vectr-com": {
+    "result": "source-checked",
+    "publisher": "Vectr",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "content-editors"
+    ],
+    "summary": "A browser vector editor that now also sells AI logo and image tools. Check the current plans before you start.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence",
+      "maintenance"
+    ]
+  },
+  "via-placeholder-com": {
+    "result": "source-checked",
+    "publisher": "Placeholder Ltd",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Placeholder images using the old placehold.it style of address. It says it returned on 7 October 2026 after a break, so do not depend on it.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "vincentgarreau-com": {
+    "result": "source-checked",
+    "publisher": "Vincent Garreau",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draws drifting, connected dots as a background. The code last changed in 2024 and is little maintained. Pause it for people who ask for less motion.",
+    "repository": "https://github.com/VincentGarreau/particles.js",
+    "license": "MIT",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-03-28",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "vivify-mk": {
+    "result": "source-checked",
+    "publisher": "Martin Kníže",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A CSS animation library with entrance, exit and attention effects. The website has gone, and the code last changed in 2022.",
+    "repository": "https://github.com/Martz90/vivify",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2022-07-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "vuejs-org-2": {
+    "result": "source-checked",
+    "publisher": "Vue.js",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "The official guide to animating elements as they enter and leave a Vue page, with CSS or JavaScript.",
+    "repository": "https://github.com/vuejs/core",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "w3schools-com": {
+    "result": "source-checked",
+    "publisher": "W3Schools",
+    "publisherType": "community",
+    "pricing": "freemium",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tutorial",
+    "audiences": [
+      "learners"
+    ],
+    "summary": "Short lessons and a try-it editor for many web languages. Easy to start with. Compare with MDN for detail.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "waitanimate-wstone-uk": {
+    "result": "source-checked",
+    "publisher": "Will Stone",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Adds a pause between repeats of a CSS animation by working out new keyframes, which CSS cannot do by itself.",
+    "repository": "https://github.com/will-stone/waitanimate",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-10-30",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  },
+  "wave-webaim-org": {
+    "result": "source-checked",
+    "publisher": "WebAIM",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers",
+      "testers",
+      "content-editors"
+    ],
+    "summary": "Shows accessibility errors and structure as icons on top of the page itself. Works online or as a browser extension.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "webaim-org": {
+    "result": "source-checked",
+    "publisher": "WebAIM",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner",
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "designers",
+      "developers",
+      "testers"
+    ],
+    "summary": "Enter a text colour and a background to see the contrast ratio and whether it passes WCAG levels AA and AAA.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ],
+    "related": {
+      "title": "Contrast Checker",
+      "href": "/tools/contrast-checker"
+    }
+  },
+  "webgradients-com": {
+    "result": "source-checked",
+    "publisher": "itmeo",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "asset-library",
+    "audiences": [
+      "designers",
+      "developers"
+    ],
+    "summary": "A set of 180 ready-made gradients to copy as CSS or save as images.",
+    "repository": "https://github.com/itmeo/webgradients",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-08-03",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "related": {
+      "title": "CSS Gradient Generator",
+      "href": "/tools/css-gradient-generator"
+    }
+  },
+  "webkul-github-io": {
+    "result": "source-checked",
+    "publisher": "Webkul",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Adds small click effects to buttons through data attributes. No code change since 2018.",
+    "repository": "https://github.com/webkul/micron",
+    "license": "MIT",
+    "maintenance": "dormant",
+    "lastCodeChange": "2018-10-04",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "webpack-js-org": {
+    "result": "source-checked",
+    "publisher": "webpack",
+    "publisherType": "official",
+    "pricing": "free",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "documentation",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Official documentation for webpack, which bundles JavaScript, CSS and other files for the browser.",
+    "repository": "https://github.com/webpack/webpack",
+    "license": "MIT",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-25",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "webpagetest-org": {
+    "result": "source-checked",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate",
+      "advanced"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Runs a free test of a page in a real browser, from a region, device and connection you choose. A free account opens more options. The site says it has a new home at LogicMonitor.",
+    "repository": "https://github.com/catchpoint/WebPageTest",
+    "maintenance": "quiet",
+    "lastCodeChange": "2025-09-19",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "publisher",
+      "price",
+      "licence"
+    ]
+  },
+  "wordpress-org": {
+    "result": "source-checked",
+    "publisher": "Joe Dolson",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "content-editors"
+    ],
+    "summary": "A WordPress plugin that fixes some common theme problems, such as missing skip links. It does not make a whole site accessible.",
+    "repository": "https://github.com/joedolson/wp-accessibility",
+    "license": "GPL-3.0",
+    "maintenance": "active",
+    "lastCodeChange": "2026-12-23",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "wowjs-uk": {
+    "result": "source-checked",
+    "publisher": "Thomas Grainger",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Starts Animate.css effects as elements scroll into view. This copy is under the MIT licence. The code last changed in 2023.",
+    "repository": "https://github.com/graingert/WOW",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-05-12",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "license": "MIT"
+  },
+  "wweb-dev": {
+    "result": "source-checked",
+    "publisher": "Vincent Will",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "generator",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Choose a shape to sit between two page sections, adjust it and copy the CSS.",
+    "repository": "https://github.com/Vincenius/wwebdev",
+    "maintenance": "active",
+    "lastCodeChange": "2026-10-09",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence"
+    ]
+  },
+  "xsgames-co": {
+    "result": "source-checked",
+    "publisher": "XSGames",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "beginner"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Click through CSS animations, preview each one and copy its keyframes. Handy for learning how simple effects are made.",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "licence",
+      "maintenance"
+    ]
+  },
+  "yellowlab-tools": {
+    "result": "source-checked",
+    "publisher": "Yellow Lab Tools",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Scores a page's speed and front-end code quality, and explains problems such as heavy scripts and unused CSS.",
+    "repository": "https://github.com/YellowLabTools/YellowLabTools",
+    "license": "GPL-2.0",
+    "maintenance": "quiet",
+    "lastCodeChange": "2024-02-21",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "zurb-com": {
+    "result": "source-checked",
+    "publisher": "ZURB",
+    "publisherType": "community",
+    "pricing": "free",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "A Sass library for transitions and animations, made for Foundation. The repository is archived, so it will get no fixes.",
+    "repository": "https://github.com/foundation/motion-ui",
+    "license": "MIT",
+    "maintenance": "archived",
+    "lastCodeChange": "2026-12-18",
+    "checkedAt": "2026-12-26T00:00:00.000Z"
+  },
+  "zzz-dog": {
+    "result": "source-checked",
+    "publisher": "Metafizzy",
+    "publisherType": "community",
+    "pricing": "unknown",
+    "levels": [
+      "intermediate"
+    ],
+    "resourceType": "tool",
+    "audiences": [
+      "developers"
+    ],
+    "summary": "Draws round, flat shapes that turn like 3D models, on canvas or SVG. States no licence in its repository.",
+    "repository": "https://github.com/metafizzy/zdog",
+    "maintenance": "dormant",
+    "lastCodeChange": "2023-07-18",
+    "checkedAt": "2026-12-26T00:00:00.000Z",
+    "unverified": [
+      "price",
+      "licence"
+    ]
+  }
+}

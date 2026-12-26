@@ -19,7 +19,7 @@ describe("getResourceGovernanceSummary", () => {
   it("keeps status counts mutually consistent with the total", () => {
     const summary = getResourceGovernanceSummary(RESOURCE_CATALOG);
 
-    expect(summary.verified + summary.needsReview + summary.archived).toBe(summary.total);
+    expect(summary.verified + summary.sourceChecked + summary.needsReview + summary.archived).toBe(summary.total);
   });
 
   it("counts verified only from records whose review status is verified", () => {
@@ -43,33 +43,34 @@ describe("getResourceGovernanceSummary", () => {
     const summary = getResourceGovernanceSummary([
       resourceWithStatus("a", "verified"),
       resourceWithStatus("b", "verified"),
+      resourceWithStatus("e", "source-checked"),
       resourceWithStatus("c", "review-needed"),
       resourceWithStatus("d", "archived"),
     ]);
 
-    expect(summary).toEqual({ total: 4, verified: 2, needsReview: 1, archived: 1 });
+    expect(summary).toEqual({ total: 5, verified: 2, sourceChecked: 1, needsReview: 1, archived: 1 });
   });
 
   it("returns zeroed counts for an empty catalog", () => {
-    expect(getResourceGovernanceSummary([])).toEqual({ total: 0, verified: 0, needsReview: 0, archived: 0 });
+    expect(getResourceGovernanceSummary([])).toEqual({ total: 0, verified: 0, sourceChecked: 0, needsReview: 0, archived: 0 });
   });
 });
 
 describe("formatResourceGovernanceBreakdown", () => {
   it("lists only the non-zero states", () => {
-    expect(formatResourceGovernanceBreakdown({ total: 400, verified: 39, needsReview: 361, archived: 0 })).toBe(
+    expect(formatResourceGovernanceBreakdown({ total: 400, verified: 39, sourceChecked: 0, needsReview: 361, archived: 0 })).toBe(
       "39 verified · 361 awaiting review",
     );
   });
 
   it("includes archived records when present", () => {
-    expect(formatResourceGovernanceBreakdown({ total: 3, verified: 1, needsReview: 1, archived: 1 })).toBe(
-      "1 verified · 1 awaiting review · 1 archived",
+    expect(formatResourceGovernanceBreakdown({ total: 4, verified: 1, sourceChecked: 1, needsReview: 1, archived: 1 })).toBe(
+      "1 verified · 1 sources checked · 1 awaiting review · 1 archived",
     );
   });
 
   it("returns null when there is nothing to break down", () => {
-    expect(formatResourceGovernanceBreakdown({ total: 0, verified: 0, needsReview: 0, archived: 0 })).toBeNull();
+    expect(formatResourceGovernanceBreakdown({ total: 0, verified: 0, sourceChecked: 0, needsReview: 0, archived: 0 })).toBeNull();
   });
 });
 

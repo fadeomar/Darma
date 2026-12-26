@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const RAW_PATH = path.join(ROOT, "src/sections/GoodLinks/resources.json");
 const OVERRIDES_PATH = path.join(ROOT, "src/features/resources/resource-overrides.json");
+const REVIEWS_PATH = path.join(ROOT, "src/features/resources/resource-reviews.json");
 const OUTPUT_PATH = path.join(ROOT, "src/features/resources/resources.catalog.json");
 const REPORT_JSON_PATH = path.join(ROOT, "RESOURCE_LIBRARY_AUDIT.json");
 const REPORT_MD_PATH = path.join(ROOT, "RESOURCE_LIBRARY_AUDIT.md");
@@ -71,6 +72,8 @@ function deriveTags(name, categories, type) {
 const unique = (values) => [...new Set(values.filter(Boolean))];
 const raw = JSON.parse(fs.readFileSync(RAW_PATH, "utf8"));
 const overrides = JSON.parse(fs.readFileSync(OVERRIDES_PATH, "utf8"));
+/** What a review found, by resource id. It fills in facts, but an archived resource stays archived. */
+const reviews = JSON.parse(fs.readFileSync(REVIEWS_PATH, "utf8"));
 const merged = new Map();
 const invalidUrls = [];
 let upgradedHttpCount = 0;
@@ -118,24 +121,31 @@ const catalog = [...merged.values()].map((entry) => {
   let suffix = 2;
   while (usedIds.has(id)) id = `${slugify(idDomain || entry.name)}-${suffix++}`;
   usedIds.add(id);
-  const override = overrides[entry.url] ?? {};
+  const review = reviews[id] ?? {};
+  const reviewed = review.result === "source-checked" ? review : {};
+  const override = { ...overrides[entry.url], ...Object.fromEntries(["summary", "pricing", "levels", "resourceType", "publisherType"].filter((key) => reviewed[key] !== undefined).map((key) => [key, reviewed[key]])) };
+  const categories = reviewed.categories ?? entry.categories;
+  const name = reviewed.name ?? entry.name;
   const inferredType = resourceTypeFor(entry.name, entry.url, entry.categories);
   const resourceType = TYPE_VALUES.has(override.resourceType) ? override.resourceType : inferredType;
   const summary = override.summary || entry.summary || fallbackSummary(entry.name, entry.categories);
   return {
-    id, slug: id, name: entry.name, url: entry.url, domain: entry.domain, summary,
-    categories: entry.categories.sort((a, b) => a.localeCompare(b)),
-    tags: unique([...(override.tags ?? []), ...deriveTags(entry.name, entry.categories, resourceType)]),
+    id, slug: id, name, url: entry.url, domain: entry.domain, summary,
+    categories: [...categories].sort((a, b) => a.localeCompare(b)),
+    tags: unique([...(override.tags ?? []), ...deriveTags(name, categories, resourceType)]),
     resourceType, levels: override.levels ?? [], pricing: override.pricing ?? "unknown",
     publisherType: override.publisherType ?? "unknown", featured: Boolean(override.featured),
-    related: override.related,
+    ...Object.fromEntries(["publisher", "audiences", "repository", "license", "maintenance", "lastCodeChange"].filter((key) => reviewed[key] !== undefined).map((key) => [key, reviewed[key]])),
+    ...(review.availability ? { availability: review.availability } : {}),
+    related: review.related ?? override.related,
     icon: {
       logoUrl: entry.logoCandidates[0], faviconUrl: entry.faviconCandidates[0],
       status: entry.logoCandidates.length || entry.faviconCandidates.length ? "remote-candidate" : "fallback-only",
     },
     review: {
-      status: override.review?.status ?? "review-needed", lastChecked: override.review?.lastChecked ?? null,
-      notes: override.review?.notes ?? (entry.duplicateCount > 1 ? `Merged ${entry.duplicateCount} legacy entries.` : undefined),
+      status: override.review?.status === "archived" ? "archived" : review.result === "source-checked" ? "source-checked" : override.review?.status ?? "review-needed",
+      lastChecked: review.checkedAt ?? override.review?.lastChecked ?? null,
+      notes: review.reason ?? override.review?.notes ?? (entry.duplicateCount > 1 ? `Merged ${entry.duplicateCount} legacy entries.` : undefined),
     },
     source: { importedFrom: "src/sections/GoodLinks/resources.json", originalUrls: entry.sourceUrls },
   };
@@ -161,6 +171,7 @@ const report = {
   },
   reviewStatus: {
     needsReview: catalog.filter((resource) => resource.review.status === "review-needed").length,
+    sourceChecked: catalog.filter((resource) => resource.review.status === "source-checked").length,
     verified: catalog.filter((resource) => resource.review.status === "verified").length,
   },
 };

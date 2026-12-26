@@ -17,7 +17,7 @@ const note = z.string().min(1).optional();
 
 const alternativeSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("catalog"), resourceId: z.string().min(1), coverage: coverageSchema, note }),
-  z.object({ kind: z.literal("darma-tool"), toolId: z.string().regex(/^[a-z0-9-]+$/), label: z.string().min(1), coverage: coverageSchema, note }),
+  z.object({ kind: z.literal("darma-tool"), toolId: z.string().regex(/^[a-z0-9-]+$/), anchor: z.string().regex(/^[a-z]+$/).optional(), label: z.string().min(1), coverage: coverageSchema, note }),
   z.object({ kind: z.literal("external"), url: httpsUrl, label: z.string().min(1), coverage: coverageSchema, note }),
 ]);
 
@@ -34,7 +34,7 @@ export const resourcePreservationSchema = z.array(
   z.object({
     resourceId: z.string().min(1),
     originalUrl: httpsUrl,
-    sourceStatus: z.enum(["moved", "not-found", "no-dns", "parked", "retired", "replaced", "unreachable"]),
+    sourceStatus: z.enum(["moved", "not-found", "no-dns", "parked", "unsafe", "retired", "replaced", "duplicate", "unreachable"]),
     decision: z.enum(["restored", "successor", "alternative", "partial-alternative"]),
     observation: z.string().min(1),
     /** Date of the last working copy in the Internet Archive, or why there is no date. */
@@ -59,6 +59,8 @@ const REASONS: Record<ResourcePreservation["sourceStatus"], string> = {
   "not-found": "This page can no longer be found.",
   "no-dns": "This website no longer exists.",
   parked: "This web address is now for sale and no longer shows the resource.",
+  unsafe: "This web address now belongs to someone else. Please do not open an old bookmark to it.",
+  duplicate: "This was listed twice. The other entry is still here.",
   retired: "The publisher has closed this product.",
   replaced: "The publisher has replaced this with a newer version.",
   unreachable: "We could not reach this website when we last checked.",
@@ -66,7 +68,7 @@ const REASONS: Record<ResourcePreservation["sourceStatus"], string> = {
 
 function toAlternativeView(alternative: ResourcePreservation["alternatives"][number]): ArchivedAlternative | null {
   const shared = { coverage: alternative.coverage, ...(alternative.note ? { note: alternative.note } : {}) };
-  if (alternative.kind === "darma-tool") return { label: alternative.label, href: `/tools/${alternative.toolId}`, external: false, ...shared };
+  if (alternative.kind === "darma-tool") return { label: alternative.label, href: `/tools/${alternative.toolId}${alternative.anchor ? `#${alternative.anchor}` : ""}`, external: false, ...shared };
   if (alternative.kind === "external") return { label: alternative.label, href: alternative.url, external: true, ...shared };
   // Discovery lookup, so an alternative that is itself archived later is never offered.
   const resource = getResourceById(alternative.resourceId);

@@ -55,6 +55,6 @@ No new tool, route type or navigation was added.
 
 ## Known gaps
 
-- Darma has no tool for text shadow, repeating patterns or border styles. Build one only if search data or requests show a need.
+- Update, 26 December 2026: the CSS Effects Generator now covers borders and text effects. Darma still has no tool for repeating patterns.
 - Progress in a single exercise is not saved. Learning path progress is.
 - Not tested: screen reader, real phone, Safari or Firefox.

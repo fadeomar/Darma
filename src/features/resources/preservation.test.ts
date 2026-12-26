@@ -144,3 +144,25 @@ describe("link evidence", () => {
     expect(needsCheck({ ...entry, result: "ok" }, `${url}/new`, now, 30)).toBe(true);
   });
 });
+
+describe("resource reviews", () => {
+  it("cover every resource that is still listed and was not checked before", () => {
+    const missing = RESOURCE_CATALOG.filter((resource) => resource.review.status === "review-needed" && !resource.review.notes).map((resource) => resource.id);
+    expect(missing).toEqual([]);
+  });
+
+  it("give each checked resource a full description, a level and an audience", () => {
+    for (const resource of RESOURCE_CATALOG.filter((item) => item.review.status === "source-checked")) {
+      expect(resource.summary.length, resource.id).toBeGreaterThan(60);
+      expect(resource.levels.length, resource.id).toBeGreaterThan(0);
+      expect(resource.audiences?.length, resource.id).toBeGreaterThan(0);
+      expect(resource.review.lastChecked, resource.id).not.toBeNull();
+    }
+    const summaries = RESOURCE_CATALOG.map((resource) => resource.summary);
+    expect(summaries.filter((text, index) => summaries.indexOf(text) !== index)).toEqual([]);
+  });
+
+  it("send people only to Darma tools that exist", () => {
+    for (const { id, related } of RESOURCE_CATALOG) if (related?.href.startsWith("/tools/")) expect(existsSync(resolve(process.cwd(), `src/app${related.href.split("#")[0]}/page.tsx`)), id).toBe(true);
+  });
+});

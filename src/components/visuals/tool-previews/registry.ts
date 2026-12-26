@@ -522,6 +522,14 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     anchors: [[80, 10], [146, 44], [128, 84], [32, 84], [14, 44]],
     code: "polygon(50% 4%, 92% 48%, 80% 92%…)",
   },
+  "css-effects-generator": {
+    family: "geometry",
+    path: "M12 52 Q31 24 50 52 T88 52 T126 52 T148 52 V88 H12 Z",
+    fill: true,
+    guides: [[12, 52, 148, 52]],
+    anchors: [[50, 52], [88, 52], [126, 52]],
+    code: "background: repeat-x 0 100% / 400px 90px",
+  },
   "border-radius-generator": {
     family: "geometry",
     path: "M24 12 H136 A28 20 0 0 1 148 46 A34 26 0 0 1 118 82 H44 A30 22 0 0 1 16 46 A24 18 0 0 1 24 12 Z",

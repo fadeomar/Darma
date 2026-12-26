@@ -16,16 +16,15 @@
  },
  "classifications": {
   "Duplicate": 2,
-  "Excellent": 189,
-  "Good but needs enrichment": 41,
-  "Incomplete": 285,
-  "Outdated": 57,
-  "Thin content": 29
+  "Excellent": 197,
+  "Good but needs enrichment": 305,
+  "Incomplete": 33,
+  "Outdated": 66
  },
  "priorities": {
-  "P1": 52,
-  "P2": 308,
-  "none": 243
+  "P1": 43,
+  "P2": 300,
+  "none": 260
  },
  "byType": {
   "technology": {
@@ -65,11 +64,10 @@
    "Excellent": 6
   },
   "resource": {
-   "Excellent": 38,
-   "Good but needs enrichment": 1,
-   "Incomplete": 275,
-   "Outdated": 57,
-   "Thin content": 29
+   "Excellent": 46,
+   "Good but needs enrichment": 265,
+   "Incomplete": 23,
+   "Outdated": 66
   }
  },
  "entries": [
@@ -2744,12 +2742,12 @@
    "name": "Can I Use",
    "category": "Accessibility & Optimization",
    "url": "https://caniuse.com",
-   "words": 23,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed; not known: publisher"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2757,12 +2755,12 @@
    "name": "Coolors",
    "category": "Color & Gradient Tools",
    "url": "https://coolors.co",
-   "words": 19,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed; not known: publisher"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2770,12 +2768,12 @@
    "name": "CSS-Tricks",
    "category": "Learning & Cheatsheets",
    "url": "https://css-tricks.com",
-   "words": 21,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed; not known: publisher"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2850,10 +2848,10 @@
    "url": "https://www.freecodecamp.org",
    "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2887,12 +2885,12 @@
    "name": "Google Fonts",
    "category": "Typography & Spacing",
    "url": "https://fonts.google.com",
-   "words": 15,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2939,12 +2937,12 @@
    "name": "Lorem Picsum",
    "category": "Placeholder Image Services",
    "url": "https://picsum.photos",
-   "words": 13,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed; not known: publisher"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -2978,12 +2976,12 @@
    "name": "MDN Web Docs",
    "category": "Learning & Cheatsheets",
    "url": "https://developer.mozilla.org",
-   "words": 17,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3092,15 +3090,15 @@
   {
    "type": "resource",
    "id": "jakearchibald-github-io",
-   "name": "SVGO",
+   "name": "SVGOMG",
    "category": "Accessibility & Optimization",
    "url": "https://jakearchibald.github.io/svgomg",
-   "words": 10,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed; not known: publisher"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3134,12 +3132,12 @@
    "name": "The Odin Project",
    "category": "Learning & Cheatsheets",
    "url": "https://www.theodinproject.com",
-   "words": 18,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P1",
-   "reason": "Never reviewed"
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3240,7 +3238,7 @@
    "url": "https://color.a11y.com",
    "words": 17,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -3251,12 +3249,12 @@
    "name": "Accessibility Insights",
    "category": "Accessibility & Optimization",
    "url": "https://accessibilityinsights.io",
-   "words": 12,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3266,10 +3264,10 @@
    "url": "https://achecker.ca",
    "words": 10,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. A different service now uses this name. The original AChecker project closed and its repository is archived."
   },
   {
    "type": "resource",
@@ -3277,22 +3275,22 @@
    "name": "Adobe Color",
    "category": "Color & Gradient Tools",
    "url": "https://color.adobe.com",
-   "words": 16,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "adobe-com",
-   "name": "Adobe XD",
+   "name": "Adobe XD Help",
    "category": "SVG & Image Tools",
    "url": "https://www.adobe.com/products/xd.html",
-   "words": 25,
+   "words": 28,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Outdated",
    "priority": "P2",
    "reason": "Adobe XD receives no new features. Consider archiving"
@@ -3303,12 +3301,12 @@
    "name": "Ahrefs Site Audit",
    "category": "Accessibility & Optimization",
    "url": "https://ahrefs.com/site-audit",
-   "words": 13,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3316,12 +3314,12 @@
    "name": "AMP Validator",
    "category": "Accessibility & Optimization",
    "url": "https://validator.ampproject.org",
-   "words": 9,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3342,12 +3340,12 @@
    "name": "AniJS",
    "category": "Animation & Effects",
    "url": "https://anijs.github.io",
-   "words": 9,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3355,12 +3353,12 @@
    "name": "Animate Plus",
    "category": "Animation & Effects",
    "url": "https://github.com/bendc/animateplus",
-   "words": 8,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3368,12 +3366,12 @@
    "name": "Animate.css",
    "category": "Animation & Effects",
    "url": "https://animate.style",
-   "words": 14,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3381,12 +3379,12 @@
    "name": "Animatelo",
    "category": "Animation & Effects",
    "url": "https://github.com/gibbok/animatelo",
-   "words": 13,
+   "words": 20,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3394,12 +3392,12 @@
    "name": "Animatic.js",
    "category": "Animation & Effects",
    "url": "https://github.com/lvivski/animatic",
-   "words": 8,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3407,12 +3405,12 @@
    "name": "Animation library",
    "category": "Animation & Effects",
    "url": "https://animation.kaustubhmenon.com",
-   "words": 11,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3420,12 +3418,12 @@
    "name": "AnimatiSS",
    "category": "Animation & Effects",
    "url": "https://xsgames.co/animatiss",
-   "words": 11,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3433,12 +3431,12 @@
    "name": "Animatopy",
    "category": "Animation & Effects",
    "url": "https://sarthology.github.io/Animatopy",
-   "words": 13,
+   "words": 21,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3446,12 +3444,12 @@
    "name": "Anime.js",
    "category": "Animation & Effects",
    "url": "https://animejs.com",
-   "words": 9,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3459,12 +3457,12 @@
    "name": "Animista",
    "category": "Animation & Effects",
    "url": "https://animista.net",
-   "words": 20,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3472,12 +3470,12 @@
    "name": "Animo.js",
    "category": "Animation & Effects",
    "url": "https://github.com/ThrivingKings/animo.js",
-   "words": 7,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3485,12 +3483,12 @@
    "name": "AnimXYZ",
    "category": "Animation & Effects",
    "url": "https://animxyz.com",
-   "words": 10,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3498,12 +3496,12 @@
    "name": "AOS",
    "category": "Animation & Effects",
    "url": "https://michalsnik.github.io/aos",
-   "words": 9,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3511,12 +3509,12 @@
    "name": "axe DevTools",
    "category": "Accessibility & Optimization",
    "url": "https://www.deque.com/axe",
-   "words": 11,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3524,12 +3522,12 @@
    "name": "Babel REPL",
    "category": "JavaScript Tools",
    "url": "https://babeljs.io/repl",
-   "words": 21,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3537,12 +3535,12 @@
    "name": "Bacon Mockup",
    "category": "Placeholder Image Services",
    "url": "https://baconmockup.com",
-   "words": 10,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3550,12 +3548,12 @@
    "name": "Barba.js",
    "category": "Animation & Effects",
    "url": "https://barba.js.org",
-   "words": 9,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3565,10 +3563,10 @@
    "url": "https://beautifier.io",
    "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3576,12 +3574,12 @@
    "name": "Bitbucket",
    "category": "Productivity & Collaboration",
    "url": "https://bitbucket.org",
-   "words": 18,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3591,10 +3589,10 @@
    "url": "https://www.blobmaker.app",
    "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. The domain registration has expired."
   },
   {
    "type": "resource",
@@ -3602,12 +3600,12 @@
    "name": "Bonsai.js",
    "category": "Animation & Effects",
    "url": "https://github.com/uxebu/bonsai",
-   "words": 7,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3615,12 +3613,12 @@
    "name": "Bootstrap Cheat Sheet",
    "category": "Learning & Cheatsheets",
    "url": "https://bootstrap-cheatsheet.themeselection.com",
-   "words": 19,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3628,12 +3626,12 @@
    "name": "Border Radius",
    "category": "Layout & CSS Generators",
    "url": "https://border-radius.com",
-   "words": 18,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3641,12 +3639,12 @@
    "name": "Bounce.js",
    "category": "Animation & Effects",
    "url": "https://github.com/tictail/bounce.js",
-   "words": 11,
+   "words": 24,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3654,12 +3652,12 @@
    "name": "Box Shadow CSS",
    "category": "Layout & CSS Generators",
    "url": "https://box-shadow.dev",
-   "words": 20,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3669,7 +3667,7 @@
    "url": "https://boxy-svg.com",
    "words": 22,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -3680,12 +3678,12 @@
    "name": "Brotli Compression Tester",
    "category": "Accessibility & Optimization",
    "url": "https://tools.keycdn.com/brotli-test",
-   "words": 13,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3693,12 +3691,12 @@
    "name": "Bundlephobia",
    "category": "Accessibility & Optimization",
    "url": "https://bundlephobia.com",
-   "words": 8,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3706,12 +3704,12 @@
    "name": "Calibre",
    "category": "Accessibility & Optimization",
    "url": "https://calibreapp.com",
-   "words": 10,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3719,12 +3717,12 @@
    "name": "Canva",
    "category": "SVG & Image Tools",
    "url": "https://www.canva.com",
-   "words": 23,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3734,10 +3732,23 @@
    "url": "https://matthewlein.com/ceaser",
    "words": 9,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. The same tool was listed twice."
+  },
+  {
+   "type": "resource",
+   "id": "matthewlein-com",
+   "name": "Ceaser CSS Easing Tool",
+   "category": "Layout & CSS Generators",
+   "url": "https://matthewlein.com/tools/ceaser",
+   "words": 18,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3747,7 +3758,7 @@
    "url": "https://cheatography.com",
    "words": 21,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -3758,12 +3769,12 @@
    "name": "Checkbot",
    "category": "Accessibility & Optimization",
    "url": "https://www.checkbot.io",
-   "words": 10,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3771,12 +3782,12 @@
    "name": "Choreographer.js",
    "category": "Animation & Effects",
    "url": "https://github.com/christinecha/choreographer-js",
-   "words": 9,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3784,12 +3795,12 @@
    "name": "Chrome DevTools",
    "category": "Learning & Cheatsheets",
    "url": "https://developer.chrome.com/docs/devtools",
-   "words": 21,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3797,12 +3808,12 @@
    "name": "Cloudinary",
    "category": "Accessibility & Optimization",
    "url": "https://cloudinary.com",
-   "words": 11,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3810,12 +3821,12 @@
    "name": "Codecademy",
    "category": "Learning & Cheatsheets",
    "url": "https://www.codecademy.com/catalog/subject/web-development",
-   "words": 17,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3825,10 +3836,10 @@
    "url": "https://codepen.io",
    "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3836,12 +3847,12 @@
    "name": "CodeSandbox",
    "category": "Learning & Cheatsheets",
    "url": "https://codesandbox.io",
-   "words": 17,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3849,12 +3860,12 @@
    "name": "Color Hunt",
    "category": "Color & Gradient Tools",
    "url": "https://colorhunt.co",
-   "words": 16,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3864,7 +3875,7 @@
    "url": "https://colorsafe.co",
    "words": 11,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -3875,12 +3886,12 @@
    "name": "ColorBox",
    "category": "Color & Gradient Tools",
    "url": "https://colorbox.io",
-   "words": 21,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3888,12 +3899,12 @@
    "name": "Colormind",
    "category": "Color & Gradient Tools",
    "url": "https://colormind.io",
-   "words": 18,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3901,12 +3912,12 @@
    "name": "ColorSpace",
    "category": "Color & Gradient Tools",
    "url": "https://mycolor.space",
-   "words": 12,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3914,12 +3925,12 @@
    "name": "Contrast Checker",
    "category": "Accessibility & Optimization",
    "url": "https://webaim.org/resources/contrastchecker",
-   "words": 9,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3927,12 +3938,12 @@
    "name": "Coolors Gradient Maker",
    "category": "Layout & CSS Generators",
    "url": "https://coolors.co/gradient-maker",
-   "words": 15,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3940,12 +3951,12 @@
    "name": "Critical",
    "category": "Accessibility & Optimization",
    "url": "https://github.com/addyosmani/critical",
-   "words": 12,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3953,12 +3964,12 @@
    "name": "CSS Animation Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-animation-generator",
-   "words": 17,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3966,12 +3977,12 @@
    "name": "CSS Arrow Generator",
    "category": "Layout & CSS Generators",
    "url": "https://cssarrowplease.com",
-   "words": 14,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -3992,12 +4003,12 @@
    "name": "CSS Button Generator",
    "category": "Layout & CSS Generators",
    "url": "https://cssbuttongenerator.com",
-   "words": 15,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4020,7 +4031,7 @@
    "url": "https://bennettfeely.com/clippy",
    "words": 23,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -4031,25 +4042,12 @@
    "name": "CSS Column Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-column-generator",
-   "words": 15,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
-   "id": "matthewlein-com",
-   "name": "CSS Easing Animation Tool",
-   "category": "Layout & CSS Generators",
-   "url": "https://matthewlein.com/tools/ceaser",
-   "words": 14,
-   "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4079,19 +4077,6 @@
   },
   {
    "type": "resource",
-   "id": "flexboxfroggy-com",
-   "name": "CSS Flexbox Playground",
-   "category": "Layout & CSS Generators",
-   "url": "https://flexboxfroggy.com",
-   "words": 14,
-   "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
    "id": "cssfontstack-com",
    "name": "CSS Font Stack",
    "category": "Typography & Spacing",
@@ -4109,12 +4094,12 @@
    "name": "CSS Glass Effect Generator",
    "category": "Layout & CSS Generators",
    "url": "https://glassgenerator.netlify.app",
-   "words": 13,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4122,12 +4107,12 @@
    "name": "CSS Gradient",
    "category": "Layout & CSS Generators",
    "url": "https://cssgradient.io",
-   "words": 17,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4135,12 +4120,12 @@
    "name": "CSS Gradient Animator",
    "category": "Layout & CSS Generators",
    "url": "https://www.gradient-animator.com",
-   "words": 15,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4148,12 +4133,12 @@
    "name": "CSS Gradient Editor",
    "category": "Layout & CSS Generators",
    "url": "https://www.colorzilla.com/gradient-editor",
-   "words": 14,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4161,12 +4146,12 @@
    "name": "CSS Gradient Text Generator",
    "category": "Layout & CSS Generators",
    "url": "https://cssgradienttext.com",
-   "words": 14,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4187,12 +4172,12 @@
    "name": "CSS Grid Generator",
    "category": "Layout & CSS Generators",
    "url": "https://cssgrid-generator.netlify.app",
-   "words": 23,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4213,25 +4198,12 @@
    "name": "CSS Grid Play",
    "category": "Layout & CSS Generators",
    "url": "https://cssgridplayground.com",
-   "words": 14,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
-   "id": "cssgridgarden-com",
-   "name": "CSS Grid Playground",
-   "category": "Layout & CSS Generators",
-   "url": "https://cssgridgarden.com",
-   "words": 15,
-   "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4241,7 +4213,7 @@
    "url": "https://cssanimate.com",
    "words": 16,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -4254,10 +4226,10 @@
    "url": "https://layout.bradwoods.io",
    "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4265,12 +4237,12 @@
    "name": "CSS Loaders",
    "category": "Layout & CSS Generators",
    "url": "https://cssloaders.github.io",
-   "words": 15,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4304,12 +4276,12 @@
    "name": "CSS Minifier",
    "category": "Accessibility & Optimization",
    "url": "https://cssminifier.com",
-   "words": 15,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4330,12 +4302,12 @@
    "name": "CSS Pattern Generator",
    "category": "Layout & CSS Generators",
    "url": "https://pattern.monster",
-   "words": 13,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4343,12 +4315,12 @@
    "name": "CSS Polygon Generator",
    "category": "Layout & CSS Generators",
    "url": "https://css-generators.com/polygon-shape",
-   "words": 15,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4408,12 +4380,12 @@
    "name": "CSS Portal Button Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-button-generator",
-   "words": 22,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4434,12 +4406,12 @@
    "name": "CSS Portal Clip Path Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-clip-path-generator",
-   "words": 14,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4473,12 +4445,12 @@
    "name": "CSS Portal Filter Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-image-filter-generator",
-   "words": 14,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4499,12 +4471,12 @@
    "name": "CSS Portal Glassmorphism Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-glassmorphism-generator",
-   "words": 21,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4512,12 +4484,12 @@
    "name": "CSS Portal Gradient Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-gradient-generator",
-   "words": 14,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4525,12 +4497,12 @@
    "name": "CSS Portal Gradient Text Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-text-gradient-generator",
-   "words": 11,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4551,12 +4523,12 @@
    "name": "CSS Portal Layout Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/layout-generator",
-   "words": 15,
+   "words": 17,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4566,10 +4538,10 @@
    "url": "https://www.cssportal.com/css-loader-generator",
    "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4577,12 +4549,12 @@
    "name": "CSS Portal Menu Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-menu-generator",
-   "words": 19,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4629,12 +4601,12 @@
    "name": "CSS Portal Pattern Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-pattern-generator",
-   "words": 8,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4655,12 +4627,12 @@
    "name": "CSS Portal Scrollbar Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-scrollbar-generator",
-   "words": 16,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4670,10 +4642,10 @@
    "url": "https://www.cssportal.com/css-box-shadow-generator",
    "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4707,12 +4679,12 @@
    "name": "CSS Portal Sprite Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-sprite-generator",
-   "words": 25,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4772,12 +4744,12 @@
    "name": "CSS Portal’s Flexbox Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-flexbox-generator",
-   "words": 18,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4785,12 +4757,12 @@
    "name": "CSS Reference",
    "category": "Learning & Cheatsheets",
    "url": "https://cssreference.io",
-   "words": 19,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4798,12 +4770,12 @@
    "name": "CSS Reference by Codrops",
    "category": "Learning & Cheatsheets",
    "url": "https://tympanus.net/codrops/css_reference",
-   "words": 21,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4811,12 +4783,12 @@
    "name": "CSS Ribbon Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-ribbon-generator",
-   "words": 15,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4837,12 +4809,12 @@
    "name": "CSS Separator Generator",
    "category": "Layout & CSS Generators",
    "url": "https://wweb.dev/resources/css-separator-generator",
-   "words": 18,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4850,12 +4822,12 @@
    "name": "CSS Shape Divider",
    "category": "Layout & CSS Generators",
    "url": "https://shapedivider.app",
-   "words": 15,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4863,12 +4835,12 @@
    "name": "CSS Spinners",
    "category": "Layout & CSS Generators",
    "url": "https://loading.io/css",
-   "words": 14,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4876,12 +4848,12 @@
    "name": "CSS Sprite Generator",
    "category": "Layout & CSS Generators",
    "url": "https://css.spritegen.com",
-   "words": 12,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4889,12 +4861,12 @@
    "name": "CSS Text Animation Generator",
    "category": "Layout & CSS Generators",
    "url": "https://textanim.com",
-   "words": 14,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4915,12 +4887,12 @@
    "name": "CSS Text Shadow Generator",
    "category": "Layout & CSS Generators",
    "url": "https://cssgenerator.org/text-shadow-css-generator.html",
-   "words": 12,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4928,12 +4900,12 @@
    "name": "CSS Tooltip Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssportal.com/css-tooltip-generator",
-   "words": 14,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4943,10 +4915,10 @@
    "url": "https://www.cssportal.com/css-3d-transform-generator",
    "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4963,29 +4935,29 @@
   },
   {
    "type": "resource",
-   "id": "css-generators-com-2",
-   "name": "CSS Wave Animation Generator",
-   "category": "Layout & CSS Generators",
-   "url": "https://css-generators.com/wavy-shapes",
-   "words": 14,
-   "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
    "id": "getwaves-io",
    "name": "CSS Wave Generator",
    "category": "Layout & CSS Generators",
    "url": "https://getwaves.io",
-   "words": 14,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
+  },
+  {
+   "type": "resource",
+   "id": "css-generators-com-2",
+   "name": "CSS Wavy Shape Generator",
+   "category": "Layout & CSS Generators",
+   "url": "https://css-generators.com/wavy-shapes",
+   "words": 21,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -4993,12 +4965,12 @@
    "name": "CSSgram",
    "category": "Animation & Effects",
    "url": "https://github.com/una/CSSgram",
-   "words": 9,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5006,12 +4978,12 @@
    "name": "CSShake",
    "category": "Animation & Effects",
    "url": "https://elrumordelaluz.github.io/csshake",
-   "words": 9,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5019,12 +4991,12 @@
    "name": "CSSmatic Box Shadow Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssmatic.com/box-shadow",
-   "words": 16,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5045,12 +5017,12 @@
    "name": "Cubic Bezier",
    "category": "Layout & CSS Generators",
    "url": "https://cubic-bezier.com",
-   "words": 15,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5058,12 +5030,12 @@
    "name": "Curtains.js",
    "category": "Animation & Effects",
    "url": "https://www.curtainsjs.com",
-   "words": 10,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5071,12 +5043,12 @@
    "name": "Deque University",
    "category": "Accessibility & Optimization",
    "url": "https://dequeuniversity.com",
-   "words": 8,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5084,12 +5056,12 @@
    "name": "DEV Community",
    "category": "Learning & Cheatsheets",
    "url": "https://dev.to",
-   "words": 21,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5097,12 +5069,12 @@
    "name": "Devhints.io",
    "category": "Learning & Cheatsheets",
    "url": "https://devhints.io",
-   "words": 22,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5110,12 +5082,12 @@
    "name": "DiceBear",
    "category": "Placeholder Image Services",
    "url": "https://www.dicebear.com",
-   "words": 11,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5125,10 +5097,10 @@
    "url": "https://www.digitalocean.com/community/tutorials",
    "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5136,12 +5108,12 @@
    "name": "Django Documentation",
    "category": "Learning & Cheatsheets",
    "url": "https://docs.djangoproject.com/en/stable",
-   "words": 19,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5149,25 +5121,25 @@
    "name": "DNS Checker",
    "category": "Accessibility & Optimization",
    "url": "https://dnschecker.org",
-   "words": 10,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "dynamicsjs-com",
    "name": "Dynamics.js",
    "category": "Animation & Effects",
-   "url": "https://dynamicsjs.com",
-   "words": 6,
+   "url": "https://github.com/michaelvillar/dynamics.js",
+   "words": 30,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5175,12 +5147,12 @@
    "name": "Eg.js",
    "category": "Animation & Effects",
    "url": "https://naver.github.io/egjs",
-   "words": 10,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5188,12 +5160,12 @@
    "name": "Ember.js Guides",
    "category": "Learning & Cheatsheets",
    "url": "https://guides.emberjs.com/release",
-   "words": 15,
+   "words": 13,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5203,7 +5175,7 @@
    "url": "https://es6console.com",
    "words": 11,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -5227,12 +5199,12 @@
    "name": "Fancy Border Radius",
    "category": "Layout & CSS Generators",
    "url": "https://9elements.github.io/fancy-border-radius",
-   "words": 20,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5253,12 +5225,12 @@
    "name": "Feather Icons",
    "category": "Design Resources",
    "url": "https://feathericons.com",
-   "words": 17,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5266,25 +5238,25 @@
    "name": "Figma",
    "category": "Productivity & Collaboration",
    "url": "https://www.figma.com",
-   "words": 16,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "flareact-com",
-   "name": "Flare",
-   "category": "Animation & Effects",
+   "name": "Flareact",
+   "category": "JavaScript Tools",
    "url": "https://flareact.com",
-   "words": 7,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5292,12 +5264,25 @@
    "name": "Flask Mega-Tutorial",
    "category": "Learning & Cheatsheets",
    "url": "https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world",
-   "words": 19,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
+  },
+  {
+   "type": "resource",
+   "id": "flexboxfroggy-com",
+   "name": "Flexbox Froggy",
+   "category": "Layout & CSS Generators",
+   "url": "https://flexboxfroggy.com",
+   "words": 20,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5318,12 +5303,12 @@
    "name": "Flubber",
    "category": "Animation & Effects",
    "url": "https://github.com/veltman/flubber",
-   "words": 8,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5331,12 +5316,12 @@
    "name": "Fluid Typography Calculator",
    "category": "Typography & Spacing",
    "url": "https://fluid-typography.netlify.app",
-   "words": 15,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5344,12 +5329,12 @@
    "name": "Font Awesome",
    "category": "Design Resources",
    "url": "https://fontawesome.com",
-   "words": 15,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5359,7 +5344,7 @@
    "url": "https://www.fontsquirrel.com",
    "words": 21,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -5370,12 +5355,12 @@
    "name": "FontJoy",
    "category": "Typography & Spacing",
    "url": "https://fontjoy.com",
-   "words": 17,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5383,12 +5368,12 @@
    "name": "FontPair",
    "category": "Typography & Spacing",
    "url": "https://fontpair.co",
-   "words": 15,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5396,12 +5381,12 @@
    "name": "FPOImg",
    "category": "Placeholder Image Services",
    "url": "https://fpoimg.com",
-   "words": 9,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5411,10 +5396,10 @@
    "url": "https://www.framer.com/motion",
    "words": 8,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. Framer Motion is now called Motion, and this address redirects there."
   },
   {
    "type": "resource",
@@ -5422,12 +5407,12 @@
    "name": "Frontend-Cheat-Sheets (GitHub)",
    "category": "Learning & Cheatsheets",
    "url": "https://github.com/logeshpaul/Frontend-Cheat-Sheets",
-   "words": 22,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5448,12 +5433,12 @@
    "name": "Git Cheat Sheet by GitHub Education",
    "category": "Learning & Cheatsheets",
    "url": "https://education.github.com/git-cheat-sheet-education.pdf",
-   "words": 20,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5461,12 +5446,12 @@
    "name": "Git Tower Cheat Sheet",
    "category": "Learning & Cheatsheets",
    "url": "https://www.git-tower.com/blog/git-cheat-sheet",
-   "words": 14,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5474,12 +5459,12 @@
    "name": "GitHub",
    "category": "Productivity & Collaboration",
    "url": "https://github.com",
-   "words": 18,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5500,12 +5485,12 @@
    "name": "GitLab",
    "category": "Productivity & Collaboration",
    "url": "https://gitlab.com",
-   "words": 20,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5515,7 +5500,7 @@
    "url": "https://glassmorphism.com",
    "words": 20,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -5528,10 +5513,10 @@
    "url": "https://grtcalculator.com",
    "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5539,12 +5524,12 @@
    "name": "Gradient Generator",
    "category": "Layout & CSS Generators",
    "url": "https://www.cssmatic.com/gradient-generator",
-   "words": 15,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5552,12 +5537,12 @@
    "name": "Gradient Hunt",
    "category": "Color & Gradient Tools",
    "url": "https://gradienthunt.com",
-   "words": 11,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5565,12 +5550,12 @@
    "name": "Granim.js",
    "category": "Animation & Effects",
    "url": "https://sarcadass.github.io/granim.js",
-   "words": 7,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5578,12 +5563,25 @@
    "name": "Gravatar",
    "category": "Placeholder Image Services",
    "url": "https://gravatar.com",
+   "words": 23,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
+  },
+  {
+   "type": "resource",
+   "id": "cssgridgarden-com",
+   "name": "Grid Garden",
+   "category": "Layout & CSS Generators",
+   "url": "https://cssgridgarden.com",
    "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5591,12 +5589,12 @@
    "name": "GSAP",
    "category": "Animation & Effects",
    "url": "https://gsap.com",
-   "words": 8,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5604,25 +5602,25 @@
    "name": "GTmetrix",
    "category": "Accessibility & Optimization",
    "url": "https://gtmetrix.com",
-   "words": 11,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "news-ycombinator-com",
    "name": "Hacker News",
-   "category": "Productivity & Collaboration",
+   "category": "Learning & Cheatsheets",
    "url": "https://news.ycombinator.com",
-   "words": 17,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5632,10 +5630,10 @@
    "url": "https://haikei.app",
    "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. The domain registration has expired."
   },
   {
    "type": "resource",
@@ -5643,12 +5641,12 @@
    "name": "Hamburgers",
    "category": "Animation & Effects",
    "url": "https://jonsuh.com/hamburgers",
-   "words": 8,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5656,12 +5654,12 @@
    "name": "Hemingway App",
    "category": "Accessibility & Optimization",
    "url": "https://hemingwayapp.com",
-   "words": 10,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5669,12 +5667,12 @@
    "name": "Heroicons",
    "category": "Design Resources",
    "url": "https://heroicons.com",
-   "words": 21,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5695,12 +5693,12 @@
    "name": "Hover Effect",
    "category": "Animation & Effects",
    "url": "https://github.com/robin-dela/hover-effect",
-   "words": 9,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5708,12 +5706,12 @@
    "name": "Hover.css",
    "category": "Animation & Effects",
    "url": "https://ianlunn.github.io/Hover",
-   "words": 10,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5745,14 +5743,14 @@
    "type": "resource",
    "id": "howlerjs-com",
    "name": "Howler.js",
-   "category": "Animation & Effects",
+   "category": "JavaScript Tools",
    "url": "https://howlerjs.com",
-   "words": 8,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5760,12 +5758,12 @@
    "name": "HTML Reference",
    "category": "Learning & Cheatsheets",
    "url": "https://htmlreference.io",
-   "words": 16,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5773,12 +5771,12 @@
    "name": "HTML_CodeSniffer",
    "category": "Accessibility & Optimization",
    "url": "https://squizlabs.github.io/HTML_CodeSniffer",
-   "words": 8,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5786,25 +5784,25 @@
    "name": "HTTP/3 Check",
    "category": "Accessibility & Optimization",
    "url": "https://http3check.net",
-   "words": 9,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "icons8-com",
    "name": "Icons8",
-   "category": "Placeholder Image Services",
+   "category": "Design Resources",
    "url": "https://icons8.com",
-   "words": 13,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5812,12 +5810,12 @@
    "name": "iLoveCoding HTML & CSS Cheatsheet",
    "category": "Learning & Cheatsheets",
    "url": "https://ilovecoding.org/blog/htmlcss-cheatsheet",
-   "words": 20,
+   "words": 13,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5827,7 +5825,7 @@
    "url": "https://imageholdr.com",
    "words": 10,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -5835,15 +5833,15 @@
   {
    "type": "resource",
    "id": "imageoptim-com",
-   "name": "ImageOptim",
+   "name": "ImageOptim for Mac",
    "category": "Accessibility & Optimization",
    "url": "https://imageoptim.com",
-   "words": 15,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5851,12 +5849,12 @@
    "name": "Ionicons",
    "category": "Design Resources",
    "url": "https://ionic.io/ionicons",
-   "words": 14,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5864,12 +5862,25 @@
    "name": "JavaScript.info",
    "category": "Learning & Cheatsheets",
    "url": "https://javascript.info",
-   "words": 15,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
+  },
+  {
+   "type": "resource",
+   "id": "ricostacruz-com",
+   "name": "jQuery Transit",
+   "category": "Animation & Effects",
+   "url": "https://rstacruz.github.io/jquery.transit",
+   "words": 19,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5879,7 +5890,7 @@
    "url": "https://jsbin.com",
    "words": 21,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -5890,12 +5901,12 @@
    "name": "JSCompress",
    "category": "Accessibility & Optimization",
    "url": "https://jscompress.com",
-   "words": 13,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5903,12 +5914,12 @@
    "name": "JSFiddle",
    "category": "JavaScript Tools",
    "url": "https://jsfiddle.net",
-   "words": 14,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5916,12 +5927,12 @@
    "name": "JSONPlaceholder",
    "category": "JavaScript Tools",
    "url": "https://jsonplaceholder.typicode.com",
-   "words": 16,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5931,7 +5942,7 @@
    "url": "https://keyframes.app",
    "words": 15,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -5942,12 +5953,12 @@
    "name": "Konva.js",
    "category": "Animation & Effects",
    "url": "https://konvajs.org",
-   "words": 9,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5955,12 +5966,12 @@
    "name": "Kute.js",
    "category": "Animation & Effects",
    "url": "https://thednp.github.io/kute.js",
-   "words": 8,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5968,12 +5979,12 @@
    "name": "Lax.js",
    "category": "Animation & Effects",
    "url": "https://github.com/alexfoxy/lax.js",
-   "words": 7,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5981,12 +5992,12 @@
    "name": "Layoutit Grid",
    "category": "Layout & CSS Generators",
    "url": "https://grid.layoutit.com",
-   "words": 21,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -5994,9 +6005,9 @@
    "name": "Lettering.js",
    "category": "Typography & Spacing",
    "url": "https://letteringjs.com",
-   "words": 20,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Outdated",
    "priority": "P2",
    "reason": "Old jQuery plugin. Consider archiving"
@@ -6007,12 +6018,12 @@
    "name": "Lighthouse",
    "category": "Accessibility & Optimization",
    "url": "https://developer.chrome.com/docs/lighthouse/overview",
-   "words": 14,
+   "words": 19,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6020,25 +6031,25 @@
    "name": "Loading.io",
    "category": "Animation & Effects",
    "url": "https://loading.io",
-   "words": 12,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "lottiefiles-com",
-   "name": "Lottie",
+   "name": "LottieFiles",
    "category": "Animation & Effects",
    "url": "https://lottiefiles.com",
-   "words": 12,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6046,25 +6057,25 @@
    "name": "Magic CSS",
    "category": "Animation & Effects",
    "url": "https://www.minimamente.com/project/magic",
-   "words": 12,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "material-io",
-   "name": "Material Icons",
+   "name": "Material Symbols and Icons",
    "category": "Design Resources",
    "url": "https://fonts.google.com/icons",
-   "words": 12,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6072,12 +6083,12 @@
    "name": "Matter.js",
    "category": "Animation & Effects",
    "url": "https://brm.io/matter-js",
-   "words": 9,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6085,12 +6096,12 @@
    "name": "MDN HTML Cheat Sheet",
    "category": "Learning & Cheatsheets",
    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Cheatsheet",
-   "words": 20,
+   "words": 16,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6100,10 +6111,10 @@
    "url": "https://developer.mozilla.org/en-US/docs/Learn",
    "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. The same course was listed twice."
   },
   {
    "type": "resource",
@@ -6111,25 +6122,25 @@
    "name": "Micron",
    "category": "Animation & Effects",
    "url": "https://webkul.github.io/micron",
-   "words": 9,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "cdn-rawgit-com",
-   "name": "Mimic CSS",
+   "name": "Mimic.css",
    "category": "Animation & Effects",
    "url": "https://mimic.etreacy.me",
-   "words": 11,
+   "words": 24,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6137,12 +6148,12 @@
    "name": "Miro",
    "category": "Productivity & Collaboration",
    "url": "https://miro.com",
-   "words": 27,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6150,12 +6161,12 @@
    "name": "Mo.js",
    "category": "Animation & Effects",
    "url": "https://mojs.github.io",
-   "words": 10,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6163,12 +6174,25 @@
    "name": "Modular Scale",
    "category": "Typography & Spacing",
    "url": "https://www.modularscale.com",
-   "words": 17,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
+  },
+  {
+   "type": "resource",
+   "id": "motion-dev",
+   "name": "Motion",
+   "category": "Animation & Effects",
+   "url": "https://motion.dev",
+   "words": 23,
+   "references": 1,
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
+   "priority": "P2",
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6178,23 +6202,10 @@
    "url": "https://github.com/mojs/mojs.github.io",
    "words": 9,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
-   "id": "motion-dev",
-   "name": "Motion One",
-   "category": "Animation & Effects",
-   "url": "https://motion.dev",
-   "words": 12,
-   "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. This was the source of the mo.js website, which is already listed."
   },
   {
    "type": "resource",
@@ -6202,12 +6213,12 @@
    "name": "Motion UI",
    "category": "Animation & Effects",
    "url": "https://zurb.com/playground/motion-ui",
-   "words": 10,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6217,7 +6228,7 @@
    "url": "https://motionia.netlify.app",
    "words": 9,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -6228,12 +6239,12 @@
    "name": "Move.js",
    "category": "Animation & Effects",
    "url": "https://github.com/visionmedia/move.js",
-   "words": 10,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6241,12 +6252,12 @@
    "name": "Moz Link Explorer",
    "category": "Accessibility & Optimization",
    "url": "https://moz.com/link-explorer",
-   "words": 9,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6254,12 +6265,12 @@
    "name": "Neumorphism.io",
    "category": "Layout & CSS Generators",
    "url": "https://neumorphism.io",
-   "words": 17,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6267,12 +6278,12 @@
    "name": "New Relic",
    "category": "Accessibility & Optimization",
    "url": "https://newrelic.com",
-   "words": 9,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6282,7 +6293,7 @@
    "url": "https://chrome.google.com/webstore/detail/nocoffee/jjeeggmbnhckmgdhmgdckeigabjfbddl",
    "words": 9,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -6293,12 +6304,12 @@
    "name": "Notion",
    "category": "Productivity & Collaboration",
    "url": "https://www.notion.com",
-   "words": 21,
+   "words": 24,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6306,12 +6317,12 @@
    "name": "Obnoxious.css",
    "category": "Animation & Effects",
    "url": "https://tholman.com/obnoxious",
-   "words": 24,
+   "words": 23,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6319,12 +6330,12 @@
    "name": "OGL",
    "category": "Animation & Effects",
    "url": "https://oframe.github.io/ogl",
-   "words": 7,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6334,7 +6345,7 @@
    "url": "https://openclassrooms.com",
    "words": 20,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -6345,12 +6356,12 @@
    "name": "OverAPI",
    "category": "Learning & Cheatsheets",
    "url": "https://overapi.com",
-   "words": 17,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6371,12 +6382,12 @@
    "name": "P5.js",
    "category": "Animation & Effects",
    "url": "https://p5js.org",
-   "words": 8,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6384,12 +6395,12 @@
    "name": "Pa11y",
    "category": "Accessibility & Optimization",
    "url": "https://pa11y.org",
-   "words": 11,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6397,12 +6408,12 @@
    "name": "Pace.js",
    "category": "Animation & Effects",
    "url": "https://github.com/CodeByZach/pace",
-   "words": 9,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6410,12 +6421,12 @@
    "name": "PageSpeed Insights",
    "category": "Accessibility & Optimization",
    "url": "https://pagespeed.web.dev",
-   "words": 12,
+   "words": 22,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6436,12 +6447,12 @@
    "name": "Paper.js",
    "category": "Animation & Effects",
    "url": "https://paperjs.org",
-   "words": 8,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6449,12 +6460,12 @@
    "name": "Parallax.js",
    "category": "Animation & Effects",
    "url": "https://matthew.wagerfield.com/parallax",
-   "words": 10,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6462,12 +6473,12 @@
    "name": "Parcel",
    "category": "JavaScript Tools",
    "url": "https://parceljs.org",
-   "words": 12,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6475,12 +6486,12 @@
    "name": "Particles.js",
    "category": "Animation & Effects",
    "url": "https://vincentgarreau.com/particles.js",
-   "words": 8,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6490,10 +6501,10 @@
    "url": "https://www.patternify.com",
    "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. The domain is being sold."
   },
   {
    "type": "resource",
@@ -6501,12 +6512,12 @@
    "name": "PerfBuddy",
    "category": "Accessibility & Optimization",
    "url": "https://perfbuddy.com",
-   "words": 8,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6514,12 +6525,12 @@
    "name": "Pexels",
    "category": "Design Resources",
    "url": "https://www.pexels.com",
-   "words": 19,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6527,12 +6538,12 @@
    "name": "Pigment",
    "category": "Color & Gradient Tools",
    "url": "https://pigment.shapefactory.co",
-   "words": 12,
+   "words": 10,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6540,12 +6551,12 @@
    "name": "Pingdom",
    "category": "Accessibility & Optimization",
    "url": "https://tools.pingdom.com",
-   "words": 10,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6553,12 +6564,12 @@
    "name": "Pixi.js",
    "category": "Animation & Effects",
    "url": "https://pixijs.com",
-   "words": 9,
+   "words": 15,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6566,12 +6577,12 @@
    "name": "Placehold",
    "category": "Placeholder Image Services",
    "url": "https://placehold.co",
-   "words": 14,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6579,12 +6590,12 @@
    "name": "Placehold.jp",
    "category": "Placeholder Image Services",
    "url": "https://placehold.jp",
-   "words": 12,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6592,12 +6603,12 @@
    "name": "Placeholder.com",
    "category": "Placeholder Image Services",
    "url": "https://via.placeholder.com",
-   "words": 12,
+   "words": 26,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6607,7 +6618,7 @@
    "url": "https://placekitten.com",
    "words": 11,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -6631,12 +6642,12 @@
    "name": "Popmotion",
    "category": "Animation & Effects",
    "url": "https://popmotion.io",
-   "words": 8,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6672,7 +6683,7 @@
    "url": "https://www.producthunt.com",
    "words": 20,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -6683,25 +6694,25 @@
    "name": "PurgeCSS",
    "category": "Accessibility & Optimization",
    "url": "https://purgecss.com",
-   "words": 10,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "purifycss-online",
-   "name": "PurifyCSS",
+   "name": "PurifyCSS Online",
    "category": "Accessibility & Optimization",
    "url": "https://purifycss.online",
-   "words": 13,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6722,12 +6733,12 @@
    "name": "React Spring",
    "category": "Animation & Effects",
    "url": "https://react-spring.dev",
-   "words": 7,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6735,12 +6746,12 @@
    "name": "React Transition Group",
    "category": "Animation & Effects",
    "url": "https://reactcommunity.org/react-transition-group",
-   "words": 9,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6748,22 +6759,22 @@
    "name": "Readable",
    "category": "Accessibility & Optimization",
    "url": "https://readable.com",
-   "words": 8,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "regexr-com",
-   "name": "Regexr",
+   "name": "RegExr",
    "category": "JavaScript Tools",
    "url": "https://regexr.com",
-   "words": 21,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Outdated",
    "priority": "P1",
    "reason": "Its site said it was temporarily offline on 24 December 2026. Recheck, then archive if it has not returned"
@@ -6774,12 +6785,12 @@
    "name": "Rellax.js",
    "category": "Animation & Effects",
    "url": "https://dixonandmoe.com/rellax",
-   "words": 8,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6789,23 +6800,23 @@
    "url": "https://www.remove.bg",
    "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Outdated",
+   "priority": "none",
+   "reason": "Hidden from visitors. Redirects to Canva with a label that says the service is ending."
   },
   {
    "type": "resource",
    "id": "replit-com",
-   "name": "Repl.it",
+   "name": "Replit",
    "category": "JavaScript Tools",
    "url": "https://replit.com",
-   "words": 15,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6826,12 +6837,12 @@
    "name": "Rough.js",
    "category": "Animation & Effects",
    "url": "https://roughjs.com",
-   "words": 9,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6852,25 +6863,25 @@
    "name": "Sal.js",
    "category": "Animation & Effects",
    "url": "https://mciastek.github.io/sal",
-   "words": 8,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "sass-lang-com",
-   "name": "Sass Cheat Sheet",
+   "name": "Sass Basics",
    "category": "Learning & Cheatsheets",
    "url": "https://sass-lang.com/guide",
-   "words": 19,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6878,12 +6889,12 @@
    "name": "Scrimba",
    "category": "Learning & Cheatsheets",
    "url": "https://scrimba.com",
-   "words": 25,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6891,12 +6902,12 @@
    "name": "ScrollMagic",
    "category": "Animation & Effects",
    "url": "https://scrollmagic.io",
-   "words": 8,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6904,12 +6915,12 @@
    "name": "ScrollReveal.js",
    "category": "Animation & Effects",
    "url": "https://scrollrevealjs.org",
-   "words": 11,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6917,12 +6928,12 @@
    "name": "Security Headers",
    "category": "Accessibility & Optimization",
    "url": "https://securityheaders.com",
-   "words": 10,
+   "words": 29,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6930,12 +6941,12 @@
    "name": "SEMrush Site Audit",
    "category": "Accessibility & Optimization",
    "url": "https://www.semrush.com/siteaudit",
-   "words": 11,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6943,12 +6954,12 @@
    "name": "SEO Tester",
    "category": "Accessibility & Optimization",
    "url": "https://seotesteronline.com",
-   "words": 10,
+   "words": 11,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6956,12 +6967,12 @@
    "name": "SheCodes Front-end Cheatsheets",
    "category": "Learning & Cheatsheets",
    "url": "https://www.shecodes.io/cheatsheets",
-   "words": 20,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6982,12 +6993,12 @@
    "name": "Shifty",
    "category": "Animation & Effects",
    "url": "https://github.com/jeremyckahn/shifty",
-   "words": 7,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -6995,12 +7006,12 @@
    "name": "Silktide",
    "category": "Accessibility & Optimization",
    "url": "https://silktide.com",
-   "words": 11,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7008,12 +7019,12 @@
    "name": "SitePoint",
    "category": "Learning & Cheatsheets",
    "url": "https://www.sitepoint.com",
-   "words": 24,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7021,12 +7032,12 @@
    "name": "Sitespeed.io",
    "category": "Accessibility & Optimization",
    "url": "https://www.sitespeed.io",
-   "words": 10,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7034,12 +7045,12 @@
    "name": "Skeleton Elements",
    "category": "Animation & Effects",
    "url": "https://skeleton-elements.nolimits4web.com",
-   "words": 10,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7047,12 +7058,12 @@
    "name": "Sketch",
    "category": "SVG & Image Tools",
    "url": "https://www.sketch.com",
-   "words": 16,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7060,12 +7071,12 @@
    "name": "Slack",
    "category": "Productivity & Collaboration",
    "url": "https://slack.com",
-   "words": 11,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7073,12 +7084,12 @@
    "name": "Smashing Magazine",
    "category": "Learning & Cheatsheets",
    "url": "https://www.smashingmagazine.com",
-   "words": 20,
+   "words": 12,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7088,7 +7099,7 @@
    "url": "https://brumm.af/shadows",
    "words": 18,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -7099,9 +7110,9 @@
    "name": "Snap.svg",
    "category": "Animation & Effects",
    "url": "https://github.com/adobe-webplatform/Snap.svg",
-   "words": 9,
+   "words": 19,
    "references": 1,
-   "reviewed": "2026-12-25",
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -7112,22 +7123,22 @@
    "name": "SpeedCurve",
    "category": "Accessibility & Optimization",
    "url": "https://speedcurve.com",
-   "words": 12,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "spritejs-org",
    "name": "Sprite.js",
    "category": "Animation & Effects",
-   "url": "https://spritejs.org",
-   "words": 8,
+   "url": "https://github.com/spritejs/spritejs",
+   "words": 22,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -7140,7 +7151,7 @@
    "url": "https://squircley.app",
    "words": 14,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P1",
    "reason": "Did not answer our automated check on 24 December 2026 (server, certificate or timeout). Open it by hand before deciding"
@@ -7151,12 +7162,12 @@
    "name": "Squoosh",
    "category": "Accessibility & Optimization",
    "url": "https://squoosh.app",
-   "words": 11,
+   "words": 23,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7164,12 +7175,12 @@
    "name": "SSL Labs Test",
    "category": "Accessibility & Optimization",
    "url": "https://www.ssllabs.com/ssltest",
-   "words": 8,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7179,7 +7190,7 @@
    "url": "https://stackoverflow.com",
    "words": 19,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -7192,10 +7203,10 @@
    "url": "https://stackblitz.com",
    "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7203,12 +7214,12 @@
    "name": "Stark",
    "category": "Accessibility & Optimization",
    "url": "https://www.getstark.co",
-   "words": 13,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7216,12 +7227,12 @@
    "name": "Storyset",
    "category": "Design Resources",
    "url": "https://storyset.com",
-   "words": 18,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7229,25 +7240,25 @@
    "name": "Stylie",
    "category": "Animation & Effects",
    "url": "https://jeremyckahn.github.io/stylie",
-   "words": 9,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "svelte-dev",
-   "name": "Svelte Transitions",
-   "category": "Animation & Effects",
+   "name": "Svelte Documentation",
+   "category": "Learning & Cheatsheets",
    "url": "https://svelte.dev/docs",
-   "words": 7,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7257,7 +7268,7 @@
    "url": "https://doodad.dev/pattern-generator",
    "words": 15,
    "references": 1,
-   "reviewed": null,
+   "reviewed": "2026-12-26",
    "classification": "Incomplete",
    "priority": "P2",
    "reason": "Never reviewed; not known: price, publisher, level"
@@ -7268,12 +7279,12 @@
    "name": "Tachyons Animate",
    "category": "Animation & Effects",
    "url": "https://github.com/anater/tachyons-animate",
-   "words": 17,
+   "words": 20,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7307,12 +7318,12 @@
    "name": "The A11Y Project",
    "category": "Accessibility & Optimization",
    "url": "https://a11yproject.com",
-   "words": 9,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7320,12 +7331,12 @@
    "name": "Theatre.js",
    "category": "Animation & Effects",
    "url": "https://www.theatrejs.com",
-   "words": 8,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7333,12 +7344,12 @@
    "name": "Three Dots",
    "category": "Animation & Effects",
    "url": "https://nzbin.github.io/three-dots",
-   "words": 10,
+   "words": 19,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7346,25 +7357,25 @@
    "name": "Three.js",
    "category": "Animation & Effects",
    "url": "https://threejs.org",
-   "words": 10,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
    "id": "github-com-21",
    "name": "Tingle.js",
-   "category": "Animation & Effects",
+   "category": "JavaScript Tools",
    "url": "https://github.com/robinparisi/tingle",
-   "words": 8,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7372,25 +7383,12 @@
    "name": "TinyPNG",
    "category": "Accessibility & Optimization",
    "url": "https://tinypng.com",
-   "words": 16,
+   "words": 27,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
-  },
-  {
-   "type": "resource",
-   "id": "ricostacruz-com",
-   "name": "Transition.js",
-   "category": "Animation & Effects",
-   "url": "https://rstacruz.github.io/jquery.transit",
-   "words": 9,
-   "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7400,10 +7398,10 @@
    "url": "https://trello.com",
    "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7424,12 +7422,12 @@
    "name": "Tuesday",
    "category": "Animation & Effects",
    "url": "https://github.com/haegyung/tuesday",
-   "words": 11,
+   "words": 19,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7476,12 +7474,12 @@
    "name": "Two.js",
    "category": "Animation & Effects",
    "url": "https://two.js.org",
-   "words": 12,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7489,12 +7487,12 @@
    "name": "Typed.js",
    "category": "Animation & Effects",
    "url": "https://mattboldt.com/demos/typed-js",
-   "words": 10,
+   "words": 24,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7502,12 +7500,12 @@
    "name": "TypeScale",
    "category": "Typography & Spacing",
    "url": "https://typescale.com",
-   "words": 16,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7515,12 +7513,12 @@
    "name": "UI Avatars",
    "category": "Placeholder Image Services",
    "url": "https://eu.ui-avatars.com",
-   "words": 11,
+   "words": 25,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7528,12 +7526,12 @@
    "name": "uiGradients",
    "category": "Color & Gradient Tools",
    "url": "https://uigradients.com",
-   "words": 17,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7541,12 +7539,12 @@
    "name": "unDraw",
    "category": "Design Resources",
    "url": "https://undraw.co",
-   "words": 12,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7554,12 +7552,12 @@
    "name": "Unsplash",
    "category": "Design Resources",
    "url": "https://unsplash.com",
-   "words": 15,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7567,12 +7565,12 @@
    "name": "UserWay",
    "category": "Accessibility & Optimization",
    "url": "https://userway.org",
-   "words": 12,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7580,12 +7578,12 @@
    "name": "Vanta.js",
    "category": "Animation & Effects",
    "url": "https://www.vantajs.com",
-   "words": 7,
+   "words": 28,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7593,12 +7591,12 @@
    "name": "Variable Fonts",
    "category": "Typography & Spacing",
    "url": "https://v-fonts.com",
-   "words": 12,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7619,12 +7617,12 @@
    "name": "Vectr",
    "category": "SVG & Image Tools",
    "url": "https://vectr.com",
-   "words": 9,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7632,12 +7630,12 @@
    "name": "Velocity.js",
    "category": "Animation & Effects",
    "url": "https://github.com/julianshapiro/velocity",
-   "words": 10,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7658,12 +7656,12 @@
    "name": "Vivify",
    "category": "Animation & Effects",
    "url": "https://github.com/Martz90/vivify",
-   "words": 11,
+   "words": 21,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7671,12 +7669,12 @@
    "name": "Vivus.js",
    "category": "Animation & Effects",
    "url": "https://maxwellito.github.io/vivus",
-   "words": 9,
+   "words": 16,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7710,12 +7708,12 @@
    "name": "Vue.js Transitions",
    "category": "Animation & Effects",
    "url": "https://vuejs.org/guide/built-ins/transition.html",
-   "words": 8,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7723,12 +7721,12 @@
    "name": "W3Schools",
    "category": "Learning & Cheatsheets",
    "url": "https://www.w3schools.com",
-   "words": 22,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7736,12 +7734,12 @@
    "name": "WAIT! Animate",
    "category": "Layout & CSS Generators",
    "url": "https://waitanimate.wstone.uk",
-   "words": 15,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7762,12 +7760,12 @@
    "name": "WAVE",
    "category": "Accessibility & Optimization",
    "url": "https://wave.webaim.org",
-   "words": 22,
+   "words": 20,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
-   "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reviewed": "2026-12-26",
+   "classification": "Excellent",
+   "priority": "none",
+   "reason": "Sources checked and used by another page. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7775,12 +7773,12 @@
    "name": "web-dev-resources (GitHub)",
    "category": "Learning & Cheatsheets",
    "url": "https://github.com/iamismile/web-dev-resources",
-   "words": 21,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7788,12 +7786,12 @@
    "name": "WebGradients",
    "category": "Color & Gradient Tools",
    "url": "https://webgradients.com",
-   "words": 9,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7801,12 +7799,12 @@
    "name": "Webpack",
    "category": "JavaScript Tools",
    "url": "https://webpack.js.org",
-   "words": 16,
+   "words": 14,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7814,12 +7812,12 @@
    "name": "Webpack Bundle Analyzer",
    "category": "Accessibility & Optimization",
    "url": "https://github.com/webpack/webpack-bundle-analyzer",
-   "words": 8,
+   "words": 21,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7827,12 +7825,12 @@
    "name": "WebPageTest",
    "category": "Accessibility & Optimization",
    "url": "https://www.webpagetest.org",
-   "words": 12,
+   "words": 35,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7840,12 +7838,12 @@
    "name": "WhatTheFont",
    "category": "Typography & Spacing",
    "url": "https://www.myfonts.com/pages/whatthefont",
-   "words": 13,
+   "words": 24,
    "references": 1,
-   "reviewed": "2026-12-25",
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7853,12 +7851,12 @@
    "name": "Wicked CSS",
    "category": "Animation & Effects",
    "url": "https://kristofferandreasen.github.io/wickedCSS",
-   "words": 10,
+   "words": 17,
    "references": 1,
-   "reviewed": null,
-   "classification": "Thin content",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7866,12 +7864,12 @@
    "name": "Wow.js",
    "category": "Animation & Effects",
    "url": "https://wowjs.uk",
-   "words": 11,
+   "words": 21,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7879,12 +7877,12 @@
    "name": "WP Accessibility",
    "category": "Accessibility & Optimization",
    "url": "https://wordpress.org/plugins/wp-accessibility",
-   "words": 10,
+   "words": 22,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7892,12 +7890,12 @@
    "name": "YellowLabTools",
    "category": "Accessibility & Optimization",
    "url": "https://yellowlab.tools",
-   "words": 9,
+   "words": 18,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   },
   {
    "type": "resource",
@@ -7905,12 +7903,12 @@
    "name": "Zdog",
    "category": "Animation & Effects",
    "url": "https://zzz.dog",
-   "words": 11,
+   "words": 19,
    "references": 1,
-   "reviewed": null,
-   "classification": "Incomplete",
+   "reviewed": "2026-12-26",
+   "classification": "Good but needs enrichment",
    "priority": "P2",
-   "reason": "Never reviewed; not known: price, publisher, level"
+   "reason": "Sources checked, but no page points to it. Waiting for a second reviewer"
   }
  ]
 }

@@ -57,3 +57,19 @@
 .svg-library-guide ul { list-style: disc; }
 @media (max-width: 720px) { .svg-library-detail-grid { grid-template-columns: 1fr; } .svg-library-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: .65rem; } .svg-library-card-preview { height: 145px; padding: 10px; } .svg-library-card-body { padding: .6rem; } .svg-library-dialog { padding: .8rem; } .svg-library-toggles { gap: .65rem; } }
 @media (max-width: 360px) { .svg-library-grid { grid-template-columns: 1fr; } }
+
+.svg-library-intro { padding: .8rem 1rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: var(--color-surface); }
+.svg-library-intro span { font-size: .85rem; color: var(--color-text-secondary); }
+.svg-library-categories { display: flex; flex-wrap: wrap; gap: .5rem; }
+.svg-library-categories button, .svg-library-small-action { min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-primary); font-size: .875rem; }
+.svg-library-categories button[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); font-weight: 700; }
+.svg-library-categories button span { color: var(--color-text-secondary); margin-inline-start: .3rem; font-size: .75rem; }
+.svg-library-filter select { max-width: min(100%, 245px); }
+.svg-library-colors { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: .75rem; margin-top: .8rem; }
+.svg-library-colors legend { font-size: .875rem; font-weight: 650; padding: 0 .3rem; }
+.svg-library-swatches { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: .5rem; }
+.svg-library-swatches label { display: grid; justify-items: center; gap: .2rem; font-size: .7rem; }
+.svg-library-swatches input { width: 48px; height: 44px; padding: .2rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; }
+.svg-library-detail-preview:has(.svg-library-tile) { padding: 0; }
+.svg-library-card-preview:has(.svg-library-tile) { padding: 0; }
+@media (max-width: 720px) { .svg-library-categories { gap: .4rem; } .svg-library-filter { flex: 1 1 100%; } .svg-library-filter select { flex: 1; max-width: 100%; } }

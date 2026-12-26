@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronLeft, ChevronRight, Code2, Download, ExternalLink, Heart, Search, X } from "lucide-react";
-import { filterEntries, PAGE_SIZE, parseFavorites, previewPath, type SvgEntry } from "./catalog";
+import { editableColors, filterEntries, fullHex, PAGE_SIZE, parseFavorites, previewPath, recolorSvg, type SvgEntry } from "./catalog";
 
 const STORAGE_KEY = "darma:svg-library:favorites:v1";
 const STORAGE_EVENT = "darma:svg-library:favorites";
@@ -28,10 +28,10 @@ function saveFavorites(ids: string[]) {
   window.dispatchEvent(new Event(STORAGE_EVENT));
 }
 
-function Preview({ entry, motion, scale = 100 }: { entry: SvgEntry; motion: boolean; scale?: number }) {
-  const path = previewPath(entry, motion);
+function Preview({ entry, motion, scale = 100, customPath }: { entry: SvgEntry; motion: boolean; scale?: number; customPath?: string }) {
+  const path = customPath ?? previewPath(entry, motion);
   if (entry.category === "Patterns") {
-    return <div className="svg-library-tile" role="img" aria-label={`${entry.title} repeating pattern`} style={{ backgroundImage: `url("${path}")`, backgroundSize: scale === 100 ? "auto" : `${scale}px auto` }} />;
+    return <div className="svg-library-tile" role="img" aria-label={`${entry.title} repeating pattern`} style={{ backgroundImage: `url("${path}")`, backgroundSize: scale === 100 ? "auto" : `${scale * 2}px auto` }} />;
   }
   // SVGs are inspected and served as isolated images, never injected as markup.
   // eslint-disable-next-line @next/next/no-img-element
@@ -45,6 +45,21 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
   const [copyStatus, setCopyStatus] = useState("");
   const [background, setBackground] = useState(entry.category === "Loaders" ? "dark" : "light");
   const [scale, setScale] = useState(80);
+  const [changes, setChanges] = useState<Record<string, string>>({});
+  const [replay, setReplay] = useState(0);
+  const [detailMotion, setDetailMotion] = useState(motion);
+  const colors = useMemo(() => !entry.animated && code.length < 100_000 ? editableColors(code) : [], [code, entry.animated]);
+  const exportCode = useMemo(() => recolorSvg(code, changes), [code, changes]);
+  const edited = exportCode !== code;
+  const customPath = edited ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(exportCode)}` : undefined;
+  function downloadEdited() {
+    const url = URL.createObjectURL(new Blob([exportCode], { type: "image/svg+xml" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${entry.id}-customized.svg`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   useEffect(() => {
     const node = dialog.current;
     if (node && !node.open) node.showModal();
@@ -60,7 +75,7 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(exportCode);
       setCopyStatus("SVG copied. Keep the license notice when reusing it.");
     } catch {
       setCopyStatus("Clipboard unavailable. Select and copy the SVG code manually.");
@@ -76,15 +91,22 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
       <div className="svg-library-detail-grid">
         <section aria-label="Preview and attribution">
           <div className={`svg-library-preview svg-library-detail-preview svg-library-bg-${background}`}>
-            <Preview entry={entry} motion={motion} scale={scale} />
+            <Preview key={replay} entry={entry} motion={detailMotion} scale={scale} customPath={customPath ?? (detailMotion && entry.animated && replay > 0 ? `${entry.assetPath}?replay=${replay}` : undefined)} />
           </div>
           <div className="svg-library-preview-controls">
             <label>Background <select value={background} onChange={(e) => setBackground(e.target.value)}><option value="light">Light</option><option value="dark">Dark</option><option value="checker">Checkerboard</option></select></label>
             <label>Preview size <input type="range" min="30" max="100" value={scale} onChange={(e) => setScale(Number(e.target.value))} /></label>
           </div>
+          {entry.animated && <div className="svg-library-preview-controls"><label><input type="checkbox" checked={detailMotion} onChange={(e) => setDetailMotion(e.target.checked)} /> Play animation</label>{detailMotion && <button className="svg-library-small-action" type="button" onClick={() => setReplay((n) => n + 1)}>Replay animation</button>}</div>}
+          {colors.length > 0 && <fieldset className="svg-library-colors">
+            <legend>Customize colors</legend>
+            <div className="svg-library-swatches">{colors.map((color) => <label key={color}><input type="color" aria-label={`Replace ${color}`} value={changes[color] ?? fullHex(color)} onChange={(e) => { const value = e.target.value; setChanges((prev) => ({ ...prev, [color]: value })); setCopyStatus(""); }} /><span>{changes[color] ?? fullHex(color)}</span></label>)}</div>
+            <button className="svg-library-small-action" type="button" disabled={!edited} onClick={() => { setChanges({}); setCopyStatus(""); }}>Reset colors</button>
+          </fieldset>}
           <dl className="svg-library-provenance">
             <dt>Creator</dt><dd>{entry.author}</dd>
             <dt>License</dt><dd><a href={entry.licensePath} target="_blank" rel="noreferrer">{entry.license} — notice</a></dd>
+            <dt>Collection</dt><dd><a href={entry.homepage} target="_blank" rel="noreferrer">{entry.author}</a></dd>
             <dt>Source</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noreferrer">View upstream <ExternalLink size={13} aria-hidden /></a></dd>
             <dt>Asset</dt><dd>{entry.adaptation}</dd>
             <dt>Size</dt><dd>{(entry.bytes / 1024).toFixed(1)} KB</dd>
@@ -94,14 +116,15 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
         </section>
         <section className="svg-library-code-panel" aria-label="SVG source">
           <div className="svg-library-code-heading">
-            <h3>SVG source</h3>
+            <h3>{edited ? "Customized SVG" : "SVG source"}</h3>
             <div className="svg-library-actions">
               <button type="button" disabled={!code} onClick={copy}><Code2 size={16} aria-hidden /> Copy SVG</button>
-              <a href={entry.assetPath} download={`${entry.id}.svg`}><Download size={16} aria-hidden /> Download SVG</a>
+              <a href={entry.assetPath} download={`${entry.id}.svg`}><Download size={16} aria-hidden /> {edited ? "Original SVG" : "Download SVG"}</a>
+              {edited && <button type="button" onClick={downloadEdited}><Download size={16} aria-hidden /> Customized SVG</button>}
             </div>
           </div>
-          {error ? <p role="alert">{error}. You can still open the original source link.</p> : <textarea readOnly spellCheck={false} aria-label="Original SVG code" value={code} placeholder="Loading SVG…" />}
-          <p role="status" className="svg-library-muted">{copyStatus || "Preview settings are not applied to the exported file."}</p>
+          {error ? <p role="alert">{error}. You can still open the original source link.</p> : <textarea readOnly spellCheck={false} aria-label="SVG code" value={exportCode} placeholder="Loading SVG…" />}
+          <p role="status" className="svg-library-muted">{copyStatus || (edited ? "Color edits are included in copied and customized SVG. Keep the source license notice." : "Background and preview size do not change the export.")}</p>
         </section>
       </div>
     </dialog>
@@ -111,6 +134,9 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
 export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [collection, setCollection] = useState("all");
+  const [newOnly, setNewOnly] = useState(false);
+  const [sort, setSort] = useState("featured");
   const [motionOnly, setMotionOnly] = useState(false);
   const [motion, setMotion] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -118,8 +144,10 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
   const [selected, setSelected] = useState<SvgEntry | null>(null);
   const rawFavorites = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
   const favorites = useMemo(() => parseFavorites(rawFavorites), [rawFavorites]);
-  const filtered = useMemo(() => filterEntries(entries, query, category, motionOnly, favoritesOnly, favorites), [entries, query, category, motionOnly, favoritesOnly, favorites]);
+  const filtered = useMemo(() => filterEntries(entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort), [entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort]);
   const categories = useMemo(() => [...new Set(entries.map((entry) => entry.category))], [entries]);
+  const categoryCounts = useMemo(() => Object.fromEntries(categories.map((name) => [name, entries.filter((entry) => entry.category === name).length])), [categories, entries]);
+  const collections = useMemo(() => [...new Map(entries.map((entry) => [entry.collection, entry.author])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
@@ -134,15 +162,22 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
     gallery.current?.scrollIntoView({ block: "start" });
   }
   function reset() {
-    setQuery(""); setCategory("all"); setFavoritesOnly(false); setMotionOnly(false); setPage(1);
+    setQuery(""); setCategory("all"); setCollection("all"); setNewOnly(false); setSort("featured"); setFavoritesOnly(false); setMotionOnly(false); setPage(1);
   }
 
   return (
     <div className="svg-library">
+      <div className="svg-library-intro"><p><strong>{entries.length} open SVGs</strong> · No registration · Free to download · Local favorites</p><span>Original community artwork with source and license on every item.</span></div>
+      <nav className="svg-library-categories" aria-label="Browse by category">
+        <button type="button" aria-pressed={category === "all"} onClick={() => { setCategory("all"); setPage(1); }}>All <span>{entries.length}</span></button>
+        {categories.map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { setCategory(name); setPage(1); }}>{name} <span>{categoryCounts[name]}</span></button>)}
+      </nav>
       <div className="svg-library-toolbar">
         <label className="svg-library-search"><Search size={18} aria-hidden /><span className="sr-only">Search SVGs</span><input value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search car, flower, gradient, creator…" /></label>
-        <label className="svg-library-filter"><span>Category</span><select value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}><option value="all">All categories</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></label>
+        <label className="svg-library-filter"><span>Collection</span><select value={collection} onChange={(e) => { setCollection(e.target.value); setPage(1); }}><option value="all">All collections</option>{collections.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+        <label className="svg-library-filter"><span>Sort</span><select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }}><option value="featured">Featured mix</option><option value="newest">Newest</option><option value="title">A–Z</option></select></label>
         <div className="svg-library-toggles">
+          <label><input type="checkbox" checked={newOnly} onChange={(e) => { setNewOnly(e.target.checked); setPage(1); }} /> New additions</label>
           <label><input type="checkbox" checked={motionOnly} onChange={(e) => { setMotionOnly(e.target.checked); setPage(1); }} /> Animated only</label>
           <label><input type="checkbox" checked={favoritesOnly} onChange={(e) => { setFavoritesOnly(e.target.checked); setPage(1); }} /> Saved ({favorites.length})</label>
           <label><input type="checkbox" checked={motion} onChange={(e) => setMotion(e.target.checked)} /> Play motion</label>
@@ -157,7 +192,7 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
               <button type="button" className={`svg-library-preview svg-library-card-preview ${entry.category === "Loaders" ? "svg-library-bg-dark" : ""}`} aria-label={`View ${entry.title}`} onClick={() => setSelected(entry)}><Preview entry={entry} motion={motion} /></button>
               <div className="svg-library-card-body">
                 <div className="svg-library-card-title"><button type="button" className="svg-library-title-button" onClick={() => setSelected(entry)}>{entry.title}</button><button type="button" className="svg-library-icon-button" aria-label={`${favorite ? "Remove saved" : "Save"} ${entry.title}`} aria-pressed={favorite} onClick={() => toggleFavorite(entry.id)}>{favorite ? <Check size={19} aria-hidden /> : <Heart size={19} aria-hidden />}</button></div>
-                <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}</p>
+                <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}{(entry.batch ?? 1) > 1 ? " · New" : ""}</p>
                 <p className="svg-library-attribution">{entry.author} · {entry.license}</p>
                 <a className="svg-library-download" href={entry.assetPath} download={`${entry.id}.svg`}><Download size={15} aria-hidden /> SVG download<span className="sr-only"> {entry.title}</span></a>
               </div>

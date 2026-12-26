@@ -27,7 +27,7 @@ export default function SvgLibraryPage() {
               <ol>
                 <li>Search for a subject, category, creator, or SVG technique.</li>
                 <li>Open an element and inspect the preview, its source and the techniques used.</li>
-                <li>Copy the SVG markup or download the original asset for your project. Keep the required license notice.</li>
+                <li>Customize supported static SVG colors, copy the markup or download the original or customized asset. Keep the required license notice.</li>
               </ol>
             </section>
             <section>
@@ -40,7 +40,7 @@ export default function SvgLibraryPage() {
             </section>
             <section>
               <h3>Licenses and attribution</h3>
-              <p>Every item lists its creator, original source and license notice. MIT requires keeping the copyright and license notice; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Preview changes do not modify the exported SVG. Favorites are stored on this device only.</p>
+              <p>Every item lists its creator, original source and license notice. MIT requires keeping the copyright and license notice; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
             </section>
           </div>
         </ToolContentCard>

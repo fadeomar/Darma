@@ -150,7 +150,7 @@
   border-radius: var(--radius-full);
   background: var(--color-primary-soft);
   padding: 0 8px;
-  color: var(--color-primary);
+  color: var(--color-primary-text-strong);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;

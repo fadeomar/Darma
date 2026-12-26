@@ -26,6 +26,9 @@ export type CodeOutputPanelProps = {
   className?: string;
 };
 
+/** The code panel is dark in both themes, so soft buttons need the text colour made for dark surfaces. */
+const ON_INK = "text-[var(--color-on-ink-primary)]";
+
 function syntaxLanguage(language?: string) {
   if (language === "tsx") return "tsx";
   if (language === "json") return "json";
@@ -69,13 +72,14 @@ export function CodeOutputPanel({
           <Button
             size="sm"
             variant={wrapLines ? "soft" : "secondary"}
+            className={wrapLines ? ON_INK : undefined}
             leftIcon={<WrapText className="h-3.5 w-3.5" aria-hidden />}
             aria-pressed={wrapLines}
             onClick={() => setWrapLines((current) => !current)}
           >
             {wrapLines ? "Scroll lines" : "Wrap lines"}
           </Button>
-          {currentTab && hasCode ? <CopyButton text={currentTab.code} size="sm" variant="soft">Copy</CopyButton> : null}
+          {currentTab && hasCode ? <CopyButton text={currentTab.code} size="sm" variant="soft" className={ON_INK}>Copy</CopyButton> : null}
           {currentTab && onDownload ? <Button size="sm" variant="secondary" leftIcon={<Download className="h-3.5 w-3.5" />} onClick={() => onDownload(currentTab)}>Download</Button> : null}
         </div>
       </div>

@@ -112,6 +112,11 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
               {entry.specSourceUrl && <a href={entry.specSourceUrl} target="_blank" rel="noreferrer">View example source <ExternalLink size={14} aria-hidden /></a>}
             </div>
           </section>}
+          {entry.learningTopic && <section className="svg-library-chart-info" aria-label="Learning example">
+            <h3>Learn from this example</h3>
+            <p><strong>{entry.learningTopic}</strong> — inspect the source panel to see the SVG structure, then copy or download the standalone asset for your own experiments.</p>
+            <p className="svg-library-muted">The gallery keeps the asset isolated as an image and preserves the upstream license and source link.</p>
+          </section>}
           <dl className="svg-library-provenance">
             <dt>Creator</dt><dd>{entry.author}</dd>
             <dt>License</dt><dd><a href={entry.licensePath} target="_blank" rel="noreferrer">{entry.license} — notice</a></dd>

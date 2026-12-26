@@ -15649,5 +15649,326 @@
     "specSourceUrl": "https://github.com/vega/vega-lite/blob/64c38b5a350b63b0817b214baec57c5cc278156d/examples/specs/window_top_k.vl.json",
     "specSourceBlobSha": "3a29dd4920075a7f42ccbcb89c5e2b4c72679d6c",
     "description": "A bar graph showing the scores of the top 5 students. This shows an example of the window transform, for how the top K (5) can be filtered, and also how a rank can be computed for each student."
+  },
+  {
+    "id": "learning-examples-owl",
+    "title": "Owl — pure SVG animation",
+    "category": "Learning examples",
+    "collection": "learning-examples",
+    "author": "Shakiba Moshiri",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/learning-pure-svg-animation-LICENSE.txt",
+    "sourceUrl": "https://github.com/shakibamoshiri/pure-svg-animation/blob/d0f631c5091a00108f6494d1e805c35bddb664fd/owl/owl.html",
+    "sourceBlobSha": "844e3ffb716d9d049200de72c15d446a5ecbb02b",
+    "assetSha256": "548673633852004f962a0474fe5c8d7d3eefc1f41e0dea8431db937bfd940c99",
+    "assetPath": "/svg-library/learning-examples/owl.svg",
+    "stillPath": "/svg-library/learning-examples/owl-static.svg",
+    "animated": true,
+    "techniques": [
+      "animate",
+      "animateTransform",
+      "g",
+      "path",
+      "text"
+    ],
+    "bytes": 6019,
+    "adaptation": "Standalone SVG extracted from the cited open-source example; HTML/scripts were not imported.",
+    "homepage": "https://github.com/shakibamoshiri/pure-svg-animation",
+    "tags": [
+      "animation",
+      "smil",
+      "no javascript"
+    ],
+    "batch": 4,
+    "learningTopic": "Pure SVG animation",
+    "stillSha256": "850edf20dc8cbcaf51d1bc5f3e7c4d38a406e7723f5812ee19ef10ff5de7de34",
+    "stillBytes": 2658
+  },
+  {
+    "id": "mdn-examples-clippy",
+    "title": "Clippy",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/clippy.svg",
+    "sourceBlobSha": "c6975d391f58f1b920fda3ed4e081dc027b811c5",
+    "assetSha256": "5bbcddb897ca0c95b8c5bd653dd0201a57bc57584f9237352caa88c9e7969775",
+    "assetPath": "/svg-library/mdn-examples/clippy.svg",
+    "stillPath": "/svg-library/mdn-examples/clippy.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 483,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-dino",
+    "title": "Dinosaur",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/dino.svg",
+    "sourceBlobSha": "f54ad95da06675bd448f554aa9d35937c5f2039f",
+    "assetSha256": "4f7284434a8ad6f8d0a15bfe4ecf4936fcc28a86499562d4152a69c365d32e1d",
+    "assetPath": "/svg-library/mdn-examples/dino.svg",
+    "stillPath": "/svg-library/mdn-examples/dino.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 909,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-border-florid",
+    "title": "Florid border",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/border-florid.svg",
+    "sourceBlobSha": "8aa9a93ba0f7514b4bc1cdd223daf3130231e941",
+    "assetSha256": "a40b687c1c1307de119fdb8270e816d6618aa14748626cc9004f419342bbfd85",
+    "assetPath": "/svg-library/mdn-examples/border-florid.svg",
+    "stillPath": "/svg-library/mdn-examples/border-florid.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 14247,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-crosshair",
+    "title": "Crosshair",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/crosshair.svg",
+    "sourceBlobSha": "6d87a17c196c59ffb93a245e30dcaef30f148305",
+    "assetSha256": "38bb6cbc55ae84e4fec3650e3ea138f1aaae39aefb2f6c0e05f63a606a0fc60c",
+    "assetPath": "/svg-library/mdn-examples/crosshair.svg",
+    "stillPath": "/svg-library/mdn-examples/crosshair.svg",
+    "animated": false,
+    "techniques": [
+      "circle",
+      "line"
+    ],
+    "bytes": 354,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-external-link-alt-solid",
+    "title": "External link icon",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/external-link-alt-solid.svg",
+    "sourceBlobSha": "29216f4ababad084d60128157dcbab032a8882ea",
+    "assetSha256": "c7bdd8016d4251248036ab770573ca55922d9682329f825921ffd11d89e19dc0",
+    "assetPath": "/svg-library/mdn-examples/external-link-alt-solid.svg",
+    "stillPath": "/svg-library/mdn-examples/external-link-alt-solid.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 635,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-firefox-logo",
+    "title": "Firefox logo",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/firefox-logo.svg",
+    "sourceBlobSha": "ffee107190ce31da0baabe7fc474aff2b5fb08bd",
+    "assetSha256": "f3a86150fb0d9cc39eae3f8b94d37e517956cdaeffbb8b4e1e40ec12a10f7a74",
+    "assetPath": "/svg-library/mdn-examples/firefox-logo.svg",
+    "stillPath": "/svg-library/mdn-examples/firefox-logo.svg",
+    "animated": false,
+    "techniques": [
+      "g",
+      "linearGradient",
+      "path",
+      "radialGradient"
+    ],
+    "bytes": 15876,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-rocket",
+    "title": "Rocket",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/rocket.svg",
+    "sourceBlobSha": "8e611813af9f0d74387d90fd5236b96a79149258",
+    "assetSha256": "fec0aa2c81ea2ba0c674328f1c0ab0086ceadc486df09dd4d78d12feae154968",
+    "assetPath": "/svg-library/mdn-examples/rocket.svg",
+    "stillPath": "/svg-library/mdn-examples/rocket.svg",
+    "animated": false,
+    "techniques": [
+      "circle",
+      "g",
+      "path"
+    ],
+    "bytes": 1234,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-shadow",
+    "title": "Drop shadow",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/shadow.svg",
+    "sourceBlobSha": "8a0d4b53fa3d80874f4cb10324aa68bc88e845be",
+    "assetSha256": "24ce460a01b6c3a0af04f6fbbaa857e42714f1eae5893478de8a0a079e17fca8",
+    "assetPath": "/svg-library/mdn-examples/shadow.svg",
+    "stillPath": "/svg-library/mdn-examples/shadow.svg",
+    "animated": false,
+    "techniques": [
+      "feDropShadow",
+      "filter"
+    ],
+    "bytes": 166,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-star",
+    "title": "Star",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/examples/star.svg",
+    "sourceBlobSha": "2b4c5471bde19cbf5829c2db9bc61c56723ece8e",
+    "assetSha256": "72e17cc8de565394923cb61deea76ad38ae614892af42fa0ce431b4a5dd50441",
+    "assetPath": "/svg-library/mdn-examples/star.svg",
+    "stillPath": "/svg-library/mdn-examples/star.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 214,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "mdn-examples-warning",
+    "title": "Warning",
+    "category": "SVG reference examples",
+    "collection": "mdn-examples",
+    "author": "MDN Web Docs contributors",
+    "license": "CC0-1.0",
+    "licensePath": "/svg-library/licenses/mdn-examples-LICENSE.txt",
+    "sourceUrl": "https://github.com/mdn/interactive-examples/blob/13024db581b08fae11a0ca229497198b9b0534e7/live-examples/media/warning.svg",
+    "sourceBlobSha": "423f5044b3b2b965c9f1bbfef924aff029f4aa80",
+    "assetSha256": "90995f9b1dddcb490b6de3369cb72b7858e4b21a96f0d2be63405afaca533047",
+    "assetPath": "/svg-library/mdn-examples/warning.svg",
+    "stillPath": "/svg-library/mdn-examples/warning.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 328,
+    "adaptation": "Original MDN SVG example bytes normalized only for XML declarations.",
+    "homepage": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+    "tags": [
+      "reference",
+      "svg",
+      "learning"
+    ],
+    "batch": 4,
+    "learningTopic": "SVG reference and effects"
   }
 ]

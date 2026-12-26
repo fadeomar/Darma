@@ -1,0 +1,81 @@
+<svg  fill="#AAA" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" height="500"  id="owl" viewBox="0 0 500 500">
+
+        <title>pure SVG animation: owl</title>
+        <desc>pure SVG animation: owl</desc>
+
+        <g id="face">
+          <!-- left beak-->
+          <path id="left_beak" stroke="#000" stroke-width="3"  fill="none" stroke-dasharray="56" stroke-dashoffset="56" d="M250,400 225,350">
+            
+          </path>
+          <!-- right beak-->
+          <path stroke="#000" stroke-width="3"  fill="none" stroke-dasharray="56" stroke-dashoffset="56" d="M250,400 275,350">
+            
+          </path>
+
+          <g id="eyes">
+            <!-- left eye -->
+            <path id="left_eye" stroke="#000" stroke-width="3"  fill="none" stroke-dasharray="628" stroke-dashoffset="628" d="M225,150 a100,100 0 1,0 0,1">
+              
+              
+            </path>
+            <!-- right eye -->
+            <path stroke="#000" stroke-width="3"  fill="none" stroke-dasharray="628" stroke-dashoffset="628" d="M275,150 a100,100 0 1,1 0,1">
+              
+              
+            </path>
+          </g>
+
+          <g id="iris">
+            <!-- left iris -->
+            <path id="left_iris" stroke="#000" stroke-width="60" stroke-dasharray="188" stroke-dashoffset="188" d="M155,150 a30,30 0 1,0 0,1">
+              
+            </path>
+            <!-- right iris -->
+            <path stroke="#000" stroke-width="60" stroke-dasharray="188" stroke-dashoffset="188" d="M345,150 a30,30 0 1,1 0,1">
+              
+            </path>
+
+            <g id="pupil">
+              <!-- left pupil -->
+              <path id="left_pupil" stroke-dasharray="0" stroke-dashoffset="0" d="M155,150 a30,30 0 1,0 0,1">
+                
+              </path>
+              <!-- right pupil -->
+              <path  stroke-dasharray="0" stroke-dashoffset="0" d="M405,150 a30,30 0 1,0 0,1">
+                
+              </path>
+
+              <text x="107" y="160" fill="#000" font-size="30">UX</text>
+              <text x="357" y="160" fill="#000" font-size="30">UI</text>
+
+              
+              
+              
+            </g>
+
+            
+            
+            
+          </g>
+
+          
+          
+          
+        </g>
+
+        <g id="play">
+          <path fill="#FFF" stroke="#000" stroke-width="3" d="M10,450 40,470 10,490 10,450 Z">
+            
+            
+            
+            
+          </path>
+          
+        </g>
+        <path  stroke="#CB0000" stroke-width="3" stroke-dasharray="480" stroke-dashoffset="480" d="M10,500 490,500">
+          
+          
+        </path>
+
+      </svg>

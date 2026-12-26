@@ -18,6 +18,11 @@ export type SvgEntry = {
   homepage: string;
   tags?: string[];
   batch?: number;
+  description?: string;
+  specPath?: string;
+  specSha256?: string;
+  specSourceUrl?: string;
+  specSourceBlobSha?: string;
 };
 
 export const PAGE_SIZE = 24;
@@ -25,13 +30,14 @@ export const PAGE_SIZE = 24;
 export function filterEntries(entries: SvgEntry[], query: string, category: string, motionOnly: boolean, favoritesOnly: boolean, favorites: string[], collection = "all", newOnly = false, sort = "featured") {
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const saved = new Set(favorites);
+  const latestBatch = entries.reduce((latest, entry) => Math.max(latest, entry.batch ?? 1), 1);
   const filtered = entries.filter((entry) => {
     if (collection !== "all" && entry.collection !== collection) return false;
-    if (newOnly && (entry.batch ?? 1) < 2) return false;
+    if (newOnly && (entry.batch ?? 1) !== latestBatch) return false;
     if (category !== "all" && entry.category !== category) return false;
     if (motionOnly && !entry.animated) return false;
     if (favoritesOnly && !saved.has(entry.id)) return false;
-    const text = [entry.title, entry.category, entry.author, entry.license, entry.collection, ...(entry.tags ?? []), ...entry.techniques].join(" ").toLowerCase();
+    const text = [entry.title, entry.category, entry.author, entry.license, entry.collection, entry.description ?? "", ...(entry.tags ?? []), ...entry.techniques].join(" ").toLowerCase();
     return terms.every((term) => text.includes(term));
   });
   if (sort === "title") return filtered.sort((a, b) => a.title.localeCompare(b.title));

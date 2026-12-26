@@ -38,10 +38,15 @@ async function startBuild() {
   throw new Error("The production server did not answer within 30 seconds.");
 }
 
-async function open(url, options) {
+/** Reads the whole answer inside the retry, because a slow connection can also fail halfway through a page. */
+async function open(url) {
   for (let attempt = 0; ; attempt += 1) {
-    try { return await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(30_000), ...options }); }
-    catch (error) { if (attempt === 2) return { status: `no answer (${error?.cause?.code ?? error?.name})`, headers: new Headers(), text: async () => "" }; }
+    try {
+      const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(30_000) });
+      return { status: response.status, headers: response.headers, text: await response.text() };
+    } catch (error) {
+      if (attempt === 2) return { status: `no answer (${error?.cause?.code ?? error?.name})`, headers: new Headers(), text: "" };
+    }
   }
 }
 async function pool(items, run) {
@@ -52,12 +57,12 @@ async function pool(items, run) {
 async function check(base) {
   const errors = [];
   const warnings = [];
-  const robots = await (await open(`${base}/robots.txt`)).text();
+  const robots = (await open(`${base}/robots.txt`)).text;
   const sitemapUrl = robots.match(/^sitemap:\s*(\S+)/im)?.[1];
   if (!sitemapUrl) throw new Error("robots.txt does not name a sitemap.");
   // The canonical origin comes from the site itself, so a local build is checked against the real address.
   const origin = new URL(sitemapUrl).origin;
-  const entries = sitemapPaths(await (await open(base + new URL(sitemapUrl).pathname)).text(), origin);
+  const entries = sitemapPaths((await open(base + new URL(sitemapUrl).pathname)).text, origin);
   if (!entries.length) throw new Error("The sitemap is empty or could not be read.");
 
   const listed = new Set();
@@ -71,7 +76,7 @@ async function check(base) {
   const pages = new Map();
   await pool(listed, async (target) => {
     const response = await open(base + target);
-    const page = parsePage(await response.text());
+    const page = parsePage(response.text);
     const result = checkPage({ path: target, status: response.status, headers: Object.fromEntries(response.headers), page }, origin);
     errors.push(...result.errors.map((message) => `${target}: ${message}`));
     warnings.push(...result.warnings.map((message) => `${target}: ${message}`));
@@ -94,7 +99,7 @@ async function check(base) {
 
   for (const target of MUST_NOT_INDEX) {
     const response = await open(base + target);
-    const page = parsePage(await response.text());
+    const page = parsePage(response.text);
     if (response.status !== 200 || !/noindex/.test(`${page.robots},${response.headers.get("x-robots-tag") ?? ""}`)) errors.push(`${target}: must answer 200 and ask not to be indexed`);
   }
 

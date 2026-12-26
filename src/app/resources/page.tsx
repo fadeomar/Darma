@@ -16,9 +16,10 @@ import {
   type Resource,
 } from "@/features/resources";
 import { getArchivedResourceViews } from "@/features/resources/preservation";
+import { toExplorerResource } from "@/features/resources/lib/searchResources";
 import { ResourceExplorer } from "@/features/resources/components";
 import type { ResourceExplorerInitialFilters } from "@/features/resources/components/ResourceExplorer";
-import { getResourceHubs } from "@/features/editorial";
+import { getEditorialLinksByResourceId, getResourceHubs } from "@/features/editorial";
 
 const BASE_METADATA: Metadata = {
   title: "Developer Resources: Docs, Tools and Courses | Darma",
@@ -38,7 +39,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 const VALUE_POINTS = [
   { icon: Compass, title: "Start from the task", text: "Search by goal and use ranked matches instead of needing to know a website or tool name first." },
-  { icon: ShieldCheck, title: "Trust stays visible", text: "Official, community, verified, and review-needed states remain explicit rather than being guessed." },
+  { icon: ShieldCheck, title: "Trust stays visible", text: "Each card names the publisher when we know it, and says whether we have checked the resource." },
   { icon: Route, title: "Resources become a path", text: "Core references show the Darma learning paths and practical stages where they are useful." },
 ];
 
@@ -77,6 +78,7 @@ const allowed = <T extends string>(value: string | undefined, values: readonly T
 const TYPE_FILTERS = ["all", "documentation", "course", "tutorial", "tool", "generator", "community", "reference", "asset-library"] as const;
 const PRICE_FILTERS = ["all", "free", "freemium", "paid", "unknown"] as const;
 const LEVEL_FILTERS = ["all", "beginner", "intermediate", "advanced"] as const;
+const AUDIENCE_FILTERS = ["all", "developers", "designers", "testers", "learners", "teams", "content-editors"] as const;
 const PUBLISHER_FILTERS = ["all", "official", "community", "unknown"] as const;
 
 export default async function ResourcesPage({ searchParams }: PageProps) {
@@ -88,6 +90,8 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
     resourceType: allowed(first(params.type), TYPE_FILTERS, "all"),
     pricing: allowed(first(params.pricing), PRICE_FILTERS, "all"),
     level: allowed(first(params.level), LEVEL_FILTERS, "all"),
+    audience: allowed(first(params.for), AUDIENCE_FILTERS, "all"),
+    upkeep: allowed(first(params.upkeep), ["all", "active"] as const, "all"),
     publisher: allowed(first(params.publisher), PUBLISHER_FILTERS, "all"),
     view: allowed(first(params.view), ["all", "featured", "saved"] as const, "all"),
     sort: allowed(first(params.sort), ["recommended", "name", "category"] as const, "recommended"),
@@ -101,7 +105,7 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
   const officialCount = resources.filter((resource) => resource.publisherType === "official").length;
   const governance = getResourceGovernanceSummary(resources);
   const featuredCount = resources.filter((resource) => resource.featured).length;
-  const atlasLinks = [getLearningPathLinksByResourceId(), getTechCareerLinksByResourceId(), getWayLinksByResourceId()].reduce<Record<string, Array<{ title: string; href: string }>>>((merged, map) => {
+  const atlasLinks = [getLearningPathLinksByResourceId(), getTechCareerLinksByResourceId(), getWayLinksByResourceId(), getEditorialLinksByResourceId()].reduce<Record<string, Array<{ title: string; href: string }>>>((merged, map) => {
     for (const [id, links] of Object.entries(map)) merged[id] = [...(merged[id] ?? []), ...links];
     return merged;
   }, {});
@@ -123,11 +127,11 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
         metrics={[
           { value: governance.total, label: "cataloged references" },
           { value: officialCount, label: "official publishers" },
-          { value: governance.verified, label: "verified entries" },
+          { value: governance.verified + governance.sourceChecked, label: "checked entries" },
           { value: RESOURCE_CATEGORIES.length, label: "subject categories" },
         ]}
         signals={[
-          { label: "Review", value: `${governance.verified} of ${governance.total} verified` },
+          { label: "Review", value: `${governance.verified + governance.sourceChecked} of ${governance.total} checked` },
           { label: "Context", value: "Task-based ranking" },
           { label: "Connection", value: "Paths and careers" },
           { label: "Coverage", value: `${featuredCount} featured sources` },
@@ -166,7 +170,7 @@ export default async function ResourcesPage({ searchParams }: PageProps) {
           ))}
         </div>
       </section>
-      <ResourceExplorer resources={resources} archivedResources={getArchivedResourceViews()} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
+      <ResourceExplorer resources={resources.map(toExplorerResource)} archivedResources={getArchivedResourceViews()} categories={RESOURCE_CATEGORIES} categoryCounts={getResourceCategoryCounts()} atlasLinksByResourceId={atlasLinks} initialFilters={initial} />
       <section className="mx-auto max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
         <Card padding="lg" className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>

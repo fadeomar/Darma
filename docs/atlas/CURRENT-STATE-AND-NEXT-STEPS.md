@@ -1,11 +1,11 @@
 # Tech Atlas: current state and next steps
 
-Updated: 25 December 2026.
+Updated: 26 December 2026.
 
 ## State
 
-- Pull requests 120, 121, 122 and 124 are merged and live. Production was checked at `8f85150` on 25 December 2026.
-- The automatic page check is on the branch `feat/seo-page-checks`, which starts from `8f85150`.
+- Pull requests 120 to 122, 124 and 128 are merged and live. On 26 December 2026 the page check found no errors on the live site at `bc5eb8f`.
+- The resource review, the CSS Effects Generator and the page check fixes are on the branch `feat/resource-quality`, in one pull request to `main`. They are **not merged or live**.
 
 ## Workstreams
 
@@ -14,7 +14,7 @@ Updated: 25 December 2026.
 | A. Resource recovery and saved resources | Live. See [RESOURCE-RECOVERY.md](RESOURCE-RECOVERY.md) |
 | B. Content from the package | First batch live. The 3 drafts that were on hold are live too. See [CONTENT-REVIEW-V15.md](CONTENT-REVIEW-V15.md) |
 | C. Interactive learning | Live. See [INTERACTIVE-LEARNING.md](INTERACTIVE-LEARNING.md) |
-| D. SEO release checks | Automatic page check built, on the current branch. See [SEO-PAGE-CHECK.md](SEO-PAGE-CHECK.md). Still to do: Search Console data |
+| D. SEO release checks | Automatic page check live. See [SEO-PAGE-CHECK.md](SEO-PAGE-CHECK.md). Still to do: Search Console data |
 
 ## Where things are
 
@@ -27,18 +27,18 @@ Updated: 25 December 2026.
 | Recovery decisions | `src/features/resources/resource-preservation.json` |
 | Saved resource lookup | `src/features/resources/lib/savedResources.ts` |
 | Interactive labs | `src/features/learning-labs/` |
+| Resource reviews | `src/features/resources/resource-reviews.json`, then `npm run resources:build` |
 | Link check results | `docs/atlas/resource-link-evidence.json` |
 | Inventory and backlog | `docs/atlas/atlas-inventory.json` and `atlas-backlog.json` |
 
 ## Next
 
-1. Review the page check branch.
-2. Ask a second person to review all pages that say "Sources checked", starting with authentication, MCP, RAG, safe retries and accessibility.
-3. On another day, run `npm run resources:links` for the 10 links that could not be reached or have a certificate error.
-4. Open by hand the 25 links that refuse automated checks, and the NoCoffee extension page.
-5. Review the content of the 307 resources marked `review-needed`. All have a link result, but publisher, price and level are mostly unknown.
-6. Work through the 56 warnings from the page check, starting with the Explore descriptions.
-7. Submit the sitemap, then compare search data after about 28 days.
+1. Review and merge the `feat/resource-quality` pull request soon. The live library still links to an address that now shows betting and one that sends people to an unrelated notification service.
+2. Settle the 17 resources that need a person. See [RESOURCE-REVIEW.md](RESOURCE-REVIEW.md).
+3. Ask a second person to review pages and resources that say "Sources checked".
+4. Decide whether to keep listing libraries whose code has not changed for over three years.
+5. Submit the sitemap, then compare search data after about 28 days.
+6. Read the resources again by June 2027, starting with prices.
 
 ## Good to know
 

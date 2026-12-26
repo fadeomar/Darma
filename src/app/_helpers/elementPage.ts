@@ -1,5 +1,6 @@
 // src/app/_helpers/elementPage.ts
 import type { Metadata } from "next";
+import { PROJECT_SEARCH_COPY } from "@/features/elements/seo/projectSearchCopy";
 import type { ManagedElementInfo } from "@/features/elements/domain/element";
 import { encodeAssetPath } from "@/features/explore-projects/domain/assets";
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo";
@@ -21,9 +22,11 @@ function getThumbnailUrl(el: ElementLike): string | null {
   return absoluteUrl(`${el.managed.contentBasePath}${encodeAssetPath(el.managed.thumbnail)}`);
 }
 
+const searchCopy = (el: ElementLike) => PROJECT_SEARCH_COPY[el.slug?.trim() ?? ""] ?? PROJECT_SEARCH_COPY[el.id ?? ""] ?? {};
+
 export function getElementSeoDescription(el: ElementLike) {
   return (
-    el.shortDescription?.trim() || el.description?.trim() || "HTML/CSS/JS element from Darma."
+    searchCopy(el).description || el.shortDescription?.trim() || el.description?.trim() || "HTML/CSS/JS element from Darma."
   );
 }
 
@@ -40,7 +43,8 @@ export function getElementCanonicalPath(el: ElementLike) {
 }
 
 export function buildElementMetadata(el: ElementLike): Metadata {
-  const title = el.title ? `${el.title} | Darma` : "Element | Darma";
+  const name = searchCopy(el).title ?? el.title;
+  const title = name ? `${name} | Darma` : "Element | Darma";
   const description = getElementSeoDescription(el);
   const canonical = getElementCanonicalPath(el);
   const image = getThumbnailUrl(el);

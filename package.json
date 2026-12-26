@@ -34,6 +34,7 @@
     "resources:build": "node scripts/resources/build-resource-catalog.mjs",
     "resources:audit": "node scripts/resources/audit-resource-catalog.mjs && vitest run src/features/resources",
     "resources:audit:verbose": "node scripts/resources/audit-resource-catalog.mjs --verbose",
+    "resources:evidence": "node scripts/resources/collect-resource-evidence.mjs",
     "resources:links": "node scripts/resources/check-catalog-links.mjs",
     "resources:sync-icons": "node scripts/resources/sync-resource-icons.mjs",
     "learning-paths:audit": "node scripts/learning-paths/audit-learning-paths.mjs",

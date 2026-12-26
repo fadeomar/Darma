@@ -1,5 +1,7 @@
 # Resource recovery
 
+> Update, 26 December 2026: the counts and open points below are from the first pass. See [RESOURCE-REVIEW.md](RESOURCE-REVIEW.md) for the current ones.
+
 Checked: 25 December 2026. Baseline: `42d2206` (head of PR 120, still open). Handoff package: V15.
 
 The decisions are in `src/features/resources/resource-preservation.json`, one record per resource, each with what we saw, the date and the alternatives. This page explains how they were made.

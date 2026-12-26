@@ -4,6 +4,7 @@ import { SearchParams } from "@/types";
 import { searchElementsDTO } from "@/server/services/search.service";
 import { HomeClientPage } from "@/features/elements/ui";
 import { Badge, Card } from "@/components/ui";
+import { ProjectIndex } from "@/features/elements/ui/components/ProjectIndex";
 
 
 const EXPLORE_METADATA: Metadata = {
@@ -72,6 +73,7 @@ export default async function ExplorePage({
         initialParams={normalizedParams}
         basePath="/explore"
       />
+      {Object.values(resolvedSearchParams).some(Boolean) ? null : <ProjectIndex />}
     </div>
   );
 }

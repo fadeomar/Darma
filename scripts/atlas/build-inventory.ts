@@ -64,6 +64,7 @@ for (const item of ALL_RESOURCES) {
   add("resource", item.id, item.name, item.categories[0], item.url, item.summary, 1, lastChecked?.slice(0, 10) ?? null,
     status === "archived" ? { classification: "Outdated", priority: "none", reason: `Hidden from visitors. ${note ?? ""}`.trim() }
       : status === "review-needed" ? { classification: item.summary.length < 60 ? "Thin content" : "Incomplete", priority: item.featured ? "P1" : "P2", reason: `Never reviewed${unknown ? `; not known: ${unknown}` : ""}` }
+        : status === "source-checked" ? (linkedResources.has(item.id) ? good("Sources checked and used by another page. Waiting for a second reviewer") : enrich("Sources checked, but no page points to it. Waiting for a second reviewer"))
         : linkedResources.has(item.id) ? good("Verified and used by another page") : enrich("Verified, but no page points to it"));
 }
 

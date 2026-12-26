@@ -31,6 +31,7 @@ Commercial resources may be included when genuinely useful, but payment does not
 ## Content states
 
 - **Verified:** factual fields and the canonical URL were reviewed against reliable evidence.
+- **Source checked:** the publisher's page or repository was read, and publisher, price and licence come from there. The description and the advice are Darma's own. A second person has not reviewed it.
 - **Review needed:** the resource may be useful, but one or more important facts remain unverified.
 - **Archived:** retained for historical or migration reasons but not recommended as an active starting point.
 

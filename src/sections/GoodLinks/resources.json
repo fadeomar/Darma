@@ -1378,9 +1378,7 @@
       },
       {
         "name": "Dynamics.js",
-        "url": "https://dynamicsjs.com/",
-        "favIcon": "https://dynamicsjs.com/favicon.ico",
-        "logo": "https://dynamicsjs.com/logo.png",
+        "url": "https://github.com/michaelvillar/dynamics.js",
         "about": "A JavaScript library for physics-based animations."
       },
       {
@@ -1701,9 +1699,7 @@
       },
       {
         "name": "Sprite.js",
-        "url": "https://spritejs.org/",
-        "favIcon": "https://spritejs.org/favicon.ico",
-        "logo": "https://spritejs.org/logo.png",
+        "url": "https://github.com/spritejs/spritejs",
         "about": "A JavaScript library for sprite-based animations on canvas."
       },
       {

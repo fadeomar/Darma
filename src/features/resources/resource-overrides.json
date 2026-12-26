@@ -652,7 +652,13 @@
     "summary": "Combine small images into one file and get the CSS positions for each. Mostly useful for older sites, because modern HTTP made it less necessary."
   },
   "https://es6console.com": {
-    "summary": "Try modern JavaScript in the browser and see the converted result."
+    "summary": "Try modern JavaScript in the browser and see the converted result.",
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The address now shows a sports betting site."
+    }
   },
   "https://feathericons.com": {
     "summary": "A set of simple open-source line icons drawn on a 24 by 24 grid, available as SVG."
@@ -691,7 +697,13 @@
     "summary": "A discussion site for technology and start-up news, voted on by its readers. Expect opinion alongside expertise."
   },
   "https://haikei.app": {
-    "summary": "Generate waves, blobs and layered shapes and export them as SVG or PNG for backgrounds."
+    "summary": "Generate waves, blobs and layered shapes and export them as SVG or PNG for backgrounds.",
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The domain registration has expired."
+    }
   },
   "https://heroicons.com": {
     "summary": "Free SVG icons from the makers of Tailwind CSS, in outline and solid styles, ready to copy as SVG or JSX."
@@ -730,7 +742,13 @@
     "summary": "A site for learning and testing regular expressions. Its owners said it was temporarily offline when we checked in December 2026."
   },
   "https://www.remove.bg": {
-    "summary": "Remove the background from a photo automatically. Your image is uploaded to the service, so do not use pictures of people without their agreement."
+    "summary": "Remove the background from a photo automatically. Your image is uploaded to the service, so do not use pictures of people without their agreement.",
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "Redirects to Canva with a label that says the service is ending."
+    }
   },
   "https://replit.com": {
     "summary": "Write and run programs in the browser, with an AI assistant and hosting built in."
@@ -959,6 +977,102 @@
       "status": "review-needed",
       "lastChecked": "2026-12-25T00:00:00.000Z",
       "notes": "Moved. The old address, https://www.myfonts.com/WhatTheFont, redirects here."
+    }
+  },
+  "https://keyframes.app": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The address sends visitors to an unrelated notification service."
+    }
+  },
+  "https://achecker.ca": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "A different service now uses this name. The original AChecker project closed and its repository is archived."
+    }
+  },
+  "https://www.blobmaker.app": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The domain registration has expired."
+    }
+  },
+  "https://www.patternify.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The domain is being sold."
+    }
+  },
+  "https://imageholdr.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "Returned a server certificate error (526) on 24, 25 and 26 December 2026."
+    }
+  },
+  "https://placekitten.com": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "Returned a server error (521) on 24, 25 and 26 December 2026."
+    }
+  },
+  "https://www.framer.com/motion": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "Framer Motion is now called Motion, and this address redirects there."
+    }
+  },
+  "https://matthewlein.com/ceaser": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The same tool was listed twice."
+    }
+  },
+  "https://developer.mozilla.org/en-US/docs/Learn": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The same course was listed twice."
+    }
+  },
+  "https://github.com/mojs/mojs.github.io": {
+    "featured": false,
+    "review": {
+      "status": "archived",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "This was the source of the mo.js website, which is already listed."
+    }
+  },
+  "https://github.com/michaelvillar/dynamics.js": {
+    "idDomain": "dynamicsjs.com",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The old website now belongs to someone else. This is the original source."
+    }
+  },
+  "https://github.com/spritejs/spritejs": {
+    "idDomain": "spritejs.org",
+    "review": {
+      "status": "review-needed",
+      "lastChecked": "2026-12-26T00:00:00.000Z",
+      "notes": "The website returned a server error on three days. This is the original source."
     }
   }
 }

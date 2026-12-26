@@ -15970,5 +15970,3949 @@
     ],
     "batch": 4,
     "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "heroicons-outline-academic-cap",
+    "title": "Academic Cap",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/academic-cap.svg",
+    "sourceBlobSha": "cb9b28dbe01d978b71442e05d2405684f3eae333",
+    "assetSha256": "1313a0521fcfa7c648331ec8c809b713405b045d61b518c926cec1b131819d1c",
+    "assetPath": "/svg-library/heroicons/academic-cap.svg",
+    "stillPath": "/svg-library/heroicons/academic-cap.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 965,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable academic cap outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-archive-box",
+    "title": "Archive Box",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/archive-box.svg",
+    "sourceBlobSha": "3006b0b02340ef445f9c68ba33b25e34d09780e9",
+    "assetSha256": "1cc4344c889eb6a9f46c7c318d8875ebfca9dc509cc63fde70b9728eb3901078",
+    "assetPath": "/svg-library/heroicons/archive-box.svg",
+    "stillPath": "/svg-library/heroicons/archive-box.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 539,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable archive box outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bell",
+    "title": "Bell",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bell.svg",
+    "sourceBlobSha": "c0f55b5cff01c4ef33aebf50eda892c73af34620",
+    "assetSha256": "287049281c4870c54cefc0cc304adb94ffb4177788998cc49db8e47058ca8ae4",
+    "assetPath": "/svg-library/heroicons/bell.svg",
+    "stillPath": "/svg-library/heroicons/bell.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 749,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable bell outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cake",
+    "title": "Cake",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cake.svg",
+    "sourceBlobSha": "4ab8ee2d608edebdbfbec58f401e568bc029aec0",
+    "assetSha256": "2b149f6423d8b129495167b0219a65ee10206db42f87475a259b05dec3e78928",
+    "assetPath": "/svg-library/heroicons/cake.svg",
+    "stillPath": "/svg-library/heroicons/cake.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1803,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable cake outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-camera",
+    "title": "Camera",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/camera.svg",
+    "sourceBlobSha": "eb25d02eadefd220e7de0abc1aa48d00b58cd19e",
+    "assetSha256": "e12b30ef477d7a05382a48bee0ffda400383eaa8c2d6da408fa32f91dfc8794c",
+    "assetPath": "/svg-library/heroicons/camera.svg",
+    "stillPath": "/svg-library/heroicons/camera.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1173,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable camera outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chart-bar",
+    "title": "Chart Bar",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chart-bar.svg",
+    "sourceBlobSha": "29e17b4fd7bda4994d295f31e8c659832972d4d0",
+    "assetSha256": "c71701bc7d3d149814c2fda2005e368dc6acef9ff7b69994f7d2553b7711188b",
+    "assetPath": "/svg-library/heroicons/chart-bar.svg",
+    "stillPath": "/svg-library/heroicons/chart-bar.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 906,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable chart bar outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud",
+    "title": "Cloud",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud.svg",
+    "sourceBlobSha": "eb85e4ef4562e1f666e5c540f1b7a573a4938c45",
+    "assetSha256": "6dfd6e9257ef55525714ce1f01e2977ddf11835f1664ffd8ca549ac9f1fc1222",
+    "assetPath": "/svg-library/heroicons/cloud.svg",
+    "stillPath": "/svg-library/heroicons/cloud.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 604,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable cloud outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-heart",
+    "title": "Heart",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/heart.svg",
+    "sourceBlobSha": "2aaf5ea1e9a95e311a505181bfdcb4adb17cc526",
+    "assetSha256": "dc159c7ee0648d7bcb82141a50cd5899d20876c6041fa9a89ff939f950656400",
+    "assetPath": "/svg-library/heroicons/heart.svg",
+    "stillPath": "/svg-library/heroicons/heart.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 412,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable heart outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-home",
+    "title": "Home",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/home.svg",
+    "sourceBlobSha": "b338b1981a63cadd2f4f44c78b3ea00fd52e004b",
+    "assetSha256": "c8040387736a4b2f00242f31612b722444fce439882ea2775bb93894bedb817f",
+    "assetPath": "/svg-library/heroicons/home.svg",
+    "stillPath": "/svg-library/heroicons/home.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 483,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable home outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-magnifying-glass",
+    "title": "Magnifying Glass",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/magnifying-glass.svg",
+    "sourceBlobSha": "3d51b5a8426322ce617711b76fa9eb905da5e930",
+    "assetSha256": "c6b696e3d86bc51d7d6009c172314ec57e03abacc7712f064c0efc4aebfb31e6",
+    "assetPath": "/svg-library/heroicons/magnifying-glass.svg",
+    "stillPath": "/svg-library/heroicons/magnifying-glass.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 400,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable magnifying glass outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-paper-airplane",
+    "title": "Paper Airplane",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/paper-airplane.svg",
+    "sourceBlobSha": "2374ac564a6ae8a9bf42c93982a9aa7d6492c527",
+    "assetSha256": "2135be1ce3d06d3f41f2fa5dd35b5b651d07072e6882d35781941e2e95d78b01",
+    "assetPath": "/svg-library/heroicons/paper-airplane.svg",
+    "stillPath": "/svg-library/heroicons/paper-airplane.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 350,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable paper airplane outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-rocket-launch",
+    "title": "Rocket Launch",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/rocket-launch.svg",
+    "sourceBlobSha": "7ed70045e4cc99ca50ab4777e666371501ba1dc3",
+    "assetSha256": "e59fd7468c347ca7b1d8e653d250c092aa13b9b93f0a074edce1ca20ff0dece6",
+    "assetPath": "/svg-library/heroicons/rocket-launch.svg",
+    "stillPath": "/svg-library/heroicons/rocket-launch.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1092,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable rocket launch outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-shopping-cart",
+    "title": "Shopping Cart",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/shopping-cart.svg",
+    "sourceBlobSha": "5094053d0f0c4a7d7ccdcd7ab65b2be65a332c02",
+    "assetSha256": "6a049d5c6f1ba770c696572f56eff4c8d19cfeb4606c30e9ff4a3bce83dec4a6",
+    "assetPath": "/svg-library/heroicons/shopping-cart.svg",
+    "stillPath": "/svg-library/heroicons/shopping-cart.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 784,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable shopping cart outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-sun",
+    "title": "Sun",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/sun.svg",
+    "sourceBlobSha": "2cabf30ae58ac43ed53e9bd44253c78f2a169392",
+    "assetSha256": "149ceb719032654f9d75510659ca35807234b6629286fafcd21df433b1bdee04",
+    "assetPath": "/svg-library/heroicons/sun.svg",
+    "stillPath": "/svg-library/heroicons/sun.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 515,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable sun outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-user",
+    "title": "User",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/user.svg",
+    "sourceBlobSha": "e0dd9261229b68eb245ffc0ea08f7701711e40c8",
+    "assetSha256": "b38cdf85f74146ef0b72fd68faa82a277baaf65d13ffb1e63e308a328b6312c9",
+    "assetPath": "/svg-library/heroicons/user.svg",
+    "stillPath": "/svg-library/heroicons/user.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 633,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable user outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-x-mark",
+    "title": "X Mark",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/x-mark.svg",
+    "sourceBlobSha": "dc5ef8eceea858ab138f0e194d3c8b57344acf1d",
+    "assetSha256": "2ece21a8acf8146cc24c110e715874db0ab1131ab3b333aff8559e981326af9e",
+    "assetPath": "/svg-library/heroicons/x-mark.svg",
+    "stillPath": "/svg-library/heroicons/x-mark.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 219,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable x mark outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-adjustments-horizontal",
+    "title": "Adjustments Horizontal",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/adjustments-horizontal.svg",
+    "sourceBlobSha": "204d1b82c1844c0084b9f91c0c0e1207128ef14a",
+    "assetSha256": "c255796fcc942108b9116bfdb3b33868c3282516218bd6fd0efeb55645f9b7d5",
+    "assetPath": "/svg-library/heroicons/adjustments-horizontal.svg",
+    "stillPath": "/svg-library/heroicons/adjustments-horizontal.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 718,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable adjustments horizontal outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-adjustments-vertical",
+    "title": "Adjustments Vertical",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/adjustments-vertical.svg",
+    "sourceBlobSha": "8a87d1bf685ef6b689df741b319afb178cbf802d",
+    "assetSha256": "1576c0df6352be460e476c8eca6f414ed01992fa2a37d4c15a6f0b6eb4ff64c5",
+    "assetPath": "/svg-library/heroicons/adjustments-vertical.svg",
+    "stillPath": "/svg-library/heroicons/adjustments-vertical.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 724,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable adjustments vertical outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-archive-box-arrow-down",
+    "title": "Archive Box Arrow Down",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/archive-box-arrow-down.svg",
+    "sourceBlobSha": "6c3ffecefd9c7f9b93b82b21d80953b9ab181524",
+    "assetSha256": "9e247be84c3d0e5e7e756df78bb84af16de8aee746dcfeb65938c29c260f37ef",
+    "assetPath": "/svg-library/heroicons/archive-box-arrow-down.svg",
+    "stillPath": "/svg-library/heroicons/archive-box-arrow-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 566,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable archive box arrow down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-archive-box-x-mark",
+    "title": "Archive Box X Mark",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/archive-box-x-mark.svg",
+    "sourceBlobSha": "d1a684c8b7e9d5b2e228520210fddc8a338e78b7",
+    "assetSha256": "8184857c817cfde33ffdf7c3ff0eedb512f2b344c9d5af96b299d88224c41767",
+    "assetPath": "/svg-library/heroicons/archive-box-x-mark.svg",
+    "stillPath": "/svg-library/heroicons/archive-box-x-mark.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 607,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable archive box x mark outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-circle",
+    "title": "Arrow Down Circle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-circle.svg",
+    "sourceBlobSha": "caed2f1b3204898cd80913c6664e767cbe7830b4",
+    "assetSha256": "20762c3af9ffa8e2c3e5cf50eb8555857789cef28ded9a2cca230664aa3db15e",
+    "assetPath": "/svg-library/heroicons/arrow-down-circle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-circle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 364,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down circle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-left",
+    "title": "Arrow Down Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-left.svg",
+    "sourceBlobSha": "bcae1b5f58d096a4b5494b924c4cf6a49c083cd9",
+    "assetSha256": "9a2733faa867fd40752950634cca9cebe3b86bbcb71a923877038f2151d29f47",
+    "assetPath": "/svg-library/heroicons/arrow-down-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 255,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-on-square-stack",
+    "title": "Arrow Down On Square Stack",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-on-square-stack.svg",
+    "sourceBlobSha": "15b7c60d6446e5d7ad18c686bd2371fbeafd29ae",
+    "assetSha256": "4059ce9ad88f2fe36f64ff2fda9dc657ec2b4fa908802d0113ec7b72b6cd95e8",
+    "assetPath": "/svg-library/heroicons/arrow-down-on-square-stack.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-on-square-stack.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 578,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down on square stack outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-on-square",
+    "title": "Arrow Down On Square",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-on-square.svg",
+    "sourceBlobSha": "da237db988243ad730ed1e4f8182d0f5f3a82d84",
+    "assetSha256": "cc85f573a214468487f47df5d27859d235c76cad608019a0e7ddcf9fc398d8c6",
+    "assetPath": "/svg-library/heroicons/arrow-down-on-square.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-on-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 414,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down on square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-right",
+    "title": "Arrow Down Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-right.svg",
+    "sourceBlobSha": "d4e9c05792e3a46b45cda71686b371f3e27082ff",
+    "assetSha256": "57b7f725ac208da2a52d05b82ad138c91b23838481e1b9f1d54139631dff1152",
+    "assetPath": "/svg-library/heroicons/arrow-down-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 247,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down-tray",
+    "title": "Arrow Down Tray",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down-tray.svg",
+    "sourceBlobSha": "686edd1de66d3ac51c34d01e65f6f206008138ff",
+    "assetSha256": "8af23c145047182335688b68d026925cc62e49e8c9a51343914ae992185412e1",
+    "assetPath": "/svg-library/heroicons/arrow-down-tray.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down-tray.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 324,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down tray outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-down",
+    "title": "Arrow Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-down.svg",
+    "sourceBlobSha": "7395368c93c765f50c92b761ea2b07d68cced1cc",
+    "assetSha256": "a4b9f8e2e89d8d9bcc4b6c0f001e70e3d5e7e9a632f94950898d95d60169821c",
+    "assetPath": "/svg-library/heroicons/arrow-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 241,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-left-circle",
+    "title": "Arrow Left Circle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-left-circle.svg",
+    "sourceBlobSha": "ddc2577b5f38882cddba95b3cbdcff1992f2a9a1",
+    "assetSha256": "b1fda7dedd9289f6825b1ea3a62534eee80350ce5b9632d97e59502fe0bb7985",
+    "assetPath": "/svg-library/heroicons/arrow-left-circle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-left-circle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 359,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow left circle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-left-start-on-rectangle",
+    "title": "Arrow Left Start On Rectangle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-left-start-on-rectangle.svg",
+    "sourceBlobSha": "487cf07121b51dfa86c285763dc98cd863510b48",
+    "assetSha256": "e63962303b2a068d4b640baf8aeef092242063a50dd379542bc08c710e596bc2",
+    "assetPath": "/svg-library/heroicons/arrow-left-start-on-rectangle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-left-start-on-rectangle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 408,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow left start on rectangle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-left",
+    "title": "Arrow Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-left.svg",
+    "sourceBlobSha": "d81228fe219bb08c936805cda4fd3db8865a19a7",
+    "assetSha256": "3f045c0c6f4605da77fc642490289022e9228ef13b4ab739182522b74d2293fd",
+    "assetPath": "/svg-library/heroicons/arrow-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 236,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-long-down",
+    "title": "Arrow Long Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-long-down.svg",
+    "sourceBlobSha": "f345b4fb8e6f5dd0cb36cd3612bdc8702fcae6f9",
+    "assetSha256": "84c08517f2f21cddd6772ff7e690a6e1f7effb2f784cc2490cf6d92f7d0607d4",
+    "assetPath": "/svg-library/heroicons/arrow-long-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-long-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 245,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow long down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-long-left",
+    "title": "Arrow Long Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-long-left.svg",
+    "sourceBlobSha": "5c2ae27560abdf872050cbe80e25af0a8af5ca06",
+    "assetSha256": "e41baafb2992b4390c0d097f1a08f12e46ad7ce75940f2deb3840de66694ed6b",
+    "assetPath": "/svg-library/heroicons/arrow-long-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-long-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 238,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow long left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-long-right",
+    "title": "Arrow Long Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-long-right.svg",
+    "sourceBlobSha": "4b2a3a956a61e241e9c8634b3327e47d1f15ad85",
+    "assetSha256": "25b5d5c65a6704cf35c2efee2b5b0f054b96329b44ac3762730f446301c3d400",
+    "assetPath": "/svg-library/heroicons/arrow-long-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-long-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 242,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow long right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-long-up",
+    "title": "Arrow Long Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-long-up.svg",
+    "sourceBlobSha": "a8bddf4a35776c850cfa8800df5f0101dab2bfd2",
+    "assetSha256": "061c2656062b50e64e897366fc4e508c9c3071f380ee6eeb74f4974c08064661",
+    "assetPath": "/svg-library/heroicons/arrow-long-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-long-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 238,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow long up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-path-rounded-square",
+    "title": "Arrow Path Rounded Square",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-path-rounded-square.svg",
+    "sourceBlobSha": "3448e43b17764f0647ad6180bfffd7e1cc98d3ba",
+    "assetSha256": "1b8f9c8268747d620d8cbb65c0f8d2bd2c80ee500de940d5b50524b05741d4c5",
+    "assetPath": "/svg-library/heroicons/arrow-path-rounded-square.svg",
+    "stillPath": "/svg-library/heroicons/arrow-path-rounded-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 791,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow path rounded square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-path",
+    "title": "Arrow Path",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-path.svg",
+    "sourceBlobSha": "4cfbb7f3d88244a3e6ee9ac7f09a7ad8b7b85d1c",
+    "assetSha256": "44199b2eb0a7bd919d147ac55cc3d8ab3a26300bd55649ce6d49b3b68b44fadb",
+    "assetPath": "/svg-library/heroicons/arrow-path.svg",
+    "stillPath": "/svg-library/heroicons/arrow-path.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 558,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow path outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-right-circle",
+    "title": "Arrow Right Circle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-right-circle.svg",
+    "sourceBlobSha": "31151319519b8de3df4eaef17f79b32055dd90bf",
+    "assetSha256": "e4a1e3f4ca518e8450ba26273283a89360188cf3c9b805c1fff7571d289a3b9d",
+    "assetPath": "/svg-library/heroicons/arrow-right-circle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-right-circle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 364,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow right circle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-right-end-on-rectangle",
+    "title": "Arrow Right End On Rectangle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-right-end-on-rectangle.svg",
+    "sourceBlobSha": "cdc99ad5af4381d45362fcf6b46cbd80cab3bf35",
+    "assetSha256": "edc3c4c4b6f438fa71628469eca6aea0f84280df3bbea631177b72583e7ac4e0",
+    "assetPath": "/svg-library/heroicons/arrow-right-end-on-rectangle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-right-end-on-rectangle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 408,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow right end on rectangle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-right",
+    "title": "Arrow Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-right.svg",
+    "sourceBlobSha": "47f077d650e5b71e6e9c37a5fb23ed707a392172",
+    "assetSha256": "7c3ca22a1b9aa1844d18b9e4986b36f59335d970afce517ee6e525f48ab0630c",
+    "assetPath": "/svg-library/heroicons/arrow-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 238,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-small-down",
+    "title": "Arrow Small Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-small-down.svg",
+    "sourceBlobSha": "2db567bfd070282d3aafb5bb2eb41112754fdc0d",
+    "assetSha256": "23b584e06091d90e25152e9d8bdcccc522c26ebbf0db431a806356fbfb3a3443",
+    "assetPath": "/svg-library/heroicons/arrow-small-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-small-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 250,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow small down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-small-left",
+    "title": "Arrow Small Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-small-left.svg",
+    "sourceBlobSha": "7fc1e8e73048c6e4b4fe95b136a5d67df4730f3c",
+    "assetSha256": "92fd15b21d79c71cccb2494349adf14cb5992fa7345d1a085302db04bb24b8e8",
+    "assetPath": "/svg-library/heroicons/arrow-small-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-small-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 251,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow small left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-small-right",
+    "title": "Arrow Small Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-small-right.svg",
+    "sourceBlobSha": "cc1940f5c4c4947a738c7272265fae6f55e347af",
+    "assetSha256": "bfc22ceae2be24b74850e5c7670f7d26730adc33f745f9dd0f11cb398556a1a4",
+    "assetPath": "/svg-library/heroicons/arrow-small-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-small-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 253,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow small right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-small-up",
+    "title": "Arrow Small Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-small-up.svg",
+    "sourceBlobSha": "438af06806121989673ba7f1587978bd4b255609",
+    "assetSha256": "327526a719a8ce0069615aee73d705114fd05d62710ed30d933d0b1163225576",
+    "assetPath": "/svg-library/heroicons/arrow-small-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-small-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 251,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow small up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-top-right-on-square",
+    "title": "Arrow Top Right On Square",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-top-right-on-square.svg",
+    "sourceBlobSha": "59f64455600317dbf74372ce9fc57161afc52fa4",
+    "assetSha256": "3256195e8c8ba744693eaf5f01ecb43ec5d084f846c2fc6ce8d022fc01f6928f",
+    "assetPath": "/svg-library/heroicons/arrow-top-right-on-square.svg",
+    "stillPath": "/svg-library/heroicons/arrow-top-right-on-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 352,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow top right on square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-trending-down",
+    "title": "Arrow Trending Down",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-trending-down.svg",
+    "sourceBlobSha": "564a70a9f3257546bc537ccb3f358d1b66829a3d",
+    "assetSha256": "234097d6ed25d6446d2078f4d867e5dfc034978d479f9b46a1887e726002fc26",
+    "assetPath": "/svg-library/heroicons/arrow-trending-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-trending-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 355,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow trending down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-trending-up",
+    "title": "Arrow Trending Up",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-trending-up.svg",
+    "sourceBlobSha": "4870438db1e02d46faa080621203ab2048105d62",
+    "assetSha256": "dc815e2874627fb278c1858df7c71f4b3536c2ac3ab95ce9b0557d362a0bbe15",
+    "assetPath": "/svg-library/heroicons/arrow-trending-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-trending-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 365,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow trending up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-down-left",
+    "title": "Arrow Turn Down Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-down-left.svg",
+    "sourceBlobSha": "719f4a80bb3480263d4e1d5ac94efa9cef0cc5b6",
+    "assetSha256": "fb1238889e8080e134ab36b15c2b9a6f3d5cb889e826608d40e03fc7d9a7f788",
+    "assetPath": "/svg-library/heroicons/arrow-turn-down-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-down-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 287,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn down left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-down-right",
+    "title": "Arrow Turn Down Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-down-right.svg",
+    "sourceBlobSha": "c5f70ecdc2f60d55687b1c6d8761e45e42463763",
+    "assetSha256": "c6ad688079d92330d6615c9960d25fb83a442868ed235819db47de08d7bd06a0",
+    "assetPath": "/svg-library/heroicons/arrow-turn-down-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-down-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 287,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn down right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-left-down",
+    "title": "Arrow Turn Left Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-left-down.svg",
+    "sourceBlobSha": "9273b3edb7994583ed3c136187b503bcf62268e8",
+    "assetSha256": "4c32064f428b5ba7691ec93cecba31ed41df2a14294d584bed0d25e76a304a19",
+    "assetPath": "/svg-library/heroicons/arrow-turn-left-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-left-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 303,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn left down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-left-up",
+    "title": "Arrow Turn Left Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-left-up.svg",
+    "sourceBlobSha": "95e08eab96edb8b0472ad742ca773eb6720b4c65",
+    "assetSha256": "4e3fdd1865aa498d351c642815d8e7b0398c04786c8e3e67ac1cd00dce3d6b8a",
+    "assetPath": "/svg-library/heroicons/arrow-turn-left-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-left-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 305,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn left up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-right-down",
+    "title": "Arrow Turn Right Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-right-down.svg",
+    "sourceBlobSha": "6a6f75dd96b5f40d421a69ab08ade524fb344ab6",
+    "assetSha256": "ea466d3a554c4e90f5dd8da035fb2e5a1b4f03661977231bc4c36b38262fbd88",
+    "assetPath": "/svg-library/heroicons/arrow-turn-right-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-right-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 303,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn right down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-right-up",
+    "title": "Arrow Turn Right Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-right-up.svg",
+    "sourceBlobSha": "6ab8d1d3e2d962d887999b59647b83337a89025f",
+    "assetSha256": "90884d853efc1aa7fa56c5c503c0a503ad9420913681f113a161236422256f1f",
+    "assetPath": "/svg-library/heroicons/arrow-turn-right-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-right-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 305,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn right up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-up-left",
+    "title": "Arrow Turn Up Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-up-left.svg",
+    "sourceBlobSha": "88ac0c8e7a9499cab2030cbeff62c6c96e63a2ab",
+    "assetSha256": "898c712b21fb97bf3d8fb68c8856c4008a153b368aedca2a2b4d11726dba3edd",
+    "assetPath": "/svg-library/heroicons/arrow-turn-up-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-up-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 306,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn up left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-turn-up-right",
+    "title": "Arrow Turn Up Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-turn-up-right.svg",
+    "sourceBlobSha": "776fe9edb25446c568116fdb52f084ababb9baaf",
+    "assetSha256": "545aac4f2f682da897cba4a811b867f579fffaf23625b3e7eb08c3d51654b0ed",
+    "assetPath": "/svg-library/heroicons/arrow-turn-up-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-turn-up-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 306,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow turn up right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-circle",
+    "title": "Arrow Up Circle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-circle.svg",
+    "sourceBlobSha": "c3259ecf976c555ea4767028d91e8dce28c8a17f",
+    "assetSha256": "40b6b2c98a0f1eaabfd865eea7a25f2f794f4e29c6b39c209fa9099fdec70c6a",
+    "assetPath": "/svg-library/heroicons/arrow-up-circle.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-circle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 362,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up circle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-left",
+    "title": "Arrow Up Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-left.svg",
+    "sourceBlobSha": "904eda7c3735b4971e5fff8bf48a271246250318",
+    "assetSha256": "d5b1407f334e503a49a1920c2964e0e0c0aeaa1429aba8f80ff7e28d77dbb384",
+    "assetPath": "/svg-library/heroicons/arrow-up-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 253,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-on-square-stack",
+    "title": "Arrow Up On Square Stack",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-on-square-stack.svg",
+    "sourceBlobSha": "03c95505b53f321ad49e9b3891dd06d19eb06e62",
+    "assetSha256": "225223e4addb8e7d44a0742184579ed49cfa9d25393361e8ab9192787c8b08ac",
+    "assetPath": "/svg-library/heroicons/arrow-up-on-square-stack.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-on-square-stack.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 570,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up on square stack outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-on-square",
+    "title": "Arrow Up On Square",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-on-square.svg",
+    "sourceBlobSha": "5a46eb9c7fa49ae7fcd61138192e4df4fc62904a",
+    "assetSha256": "daf6701a0d90fd531f44b32f127ded21784e6fe17e289d855598e6a1032fd22a",
+    "assetPath": "/svg-library/heroicons/arrow-up-on-square.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-on-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 422,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up on square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-right",
+    "title": "Arrow Up Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-right.svg",
+    "sourceBlobSha": "6a4ee4269a3c1fe28512b635fb5ed24a5fa7be3b",
+    "assetSha256": "ee9a670a4fcad329dee6035c3d07dc06e7c4b06df9713f653637a15af8433a8c",
+    "assetPath": "/svg-library/heroicons/arrow-up-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 250,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up-tray",
+    "title": "Arrow Up Tray",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up-tray.svg",
+    "sourceBlobSha": "f6a62e3714c1b05eac740406e02eabce11ae015d",
+    "assetSha256": "184600e56c56c0b0c99a2231d00d15f333fa5a27710a5469bfdabbb2c53494f0",
+    "assetPath": "/svg-library/heroicons/arrow-up-tray.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up-tray.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 323,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up tray outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-up",
+    "title": "Arrow Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-up.svg",
+    "sourceBlobSha": "cb80e5fe9afc550cf7d45190fddf5ea5288bb6d8",
+    "assetSha256": "0c6e4adbff30816169a6aa743b2f8b6a7024aa8e010298b0a6b7dc2fbf765bba",
+    "assetPath": "/svg-library/heroicons/arrow-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 236,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-uturn-down",
+    "title": "Arrow Uturn Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-uturn-down.svg",
+    "sourceBlobSha": "f04d7b74beca5494785ae3f6f1885083d09e2e38",
+    "assetSha256": "77960ba3b5b4f4d30f2d38715a60100730b20bded7b5b37467d3e6492288f604",
+    "assetPath": "/svg-library/heroicons/arrow-uturn-down.svg",
+    "stillPath": "/svg-library/heroicons/arrow-uturn-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 281,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow uturn down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-uturn-left",
+    "title": "Arrow Uturn Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-uturn-left.svg",
+    "sourceBlobSha": "a8c6daa83296301045ca4e47543d0088ac46d077",
+    "assetSha256": "cc377647ad58161782244576d8aa6ed41180d7ad68114120f30b9c35a9b7148e",
+    "assetPath": "/svg-library/heroicons/arrow-uturn-left.svg",
+    "stillPath": "/svg-library/heroicons/arrow-uturn-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 281,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow uturn left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-uturn-right",
+    "title": "Arrow Uturn Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-uturn-right.svg",
+    "sourceBlobSha": "a4b4a60094954af06c2c635bd91310ab6d46f592",
+    "assetSha256": "7ccb9f3f7af9e855fccb6705814a03aa58e9b44b20b10e16169e879e50ccd226",
+    "assetPath": "/svg-library/heroicons/arrow-uturn-right.svg",
+    "stillPath": "/svg-library/heroicons/arrow-uturn-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 281,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow uturn right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrow-uturn-up",
+    "title": "Arrow Uturn Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrow-uturn-up.svg",
+    "sourceBlobSha": "59ba60f7a569065d35d921a0a21ea0a234c2c05e",
+    "assetSha256": "f1b267e08e0cf0cbdb03232cd55f16a086dad9497dcb72669d40ccb787512375",
+    "assetPath": "/svg-library/heroicons/arrow-uturn-up.svg",
+    "stillPath": "/svg-library/heroicons/arrow-uturn-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 287,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrow uturn up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrows-pointing-in",
+    "title": "Arrows Pointing In",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrows-pointing-in.svg",
+    "sourceBlobSha": "be37343b51d0062490e8d9eb46472466ffaa7429",
+    "assetSha256": "29f98e0e030f611482012a0ff08819c3a7e4b1303968f5fcd45e8b5273906b33",
+    "assetPath": "/svg-library/heroicons/arrows-pointing-in.svg",
+    "stillPath": "/svg-library/heroicons/arrows-pointing-in.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 351,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrows pointing in outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrows-pointing-out",
+    "title": "Arrows Pointing Out",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrows-pointing-out.svg",
+    "sourceBlobSha": "a17a134e56023a83c9b9baca877e546a853ea224",
+    "assetSha256": "8b94b337792bac395a71fd32ac13a3a9eb320ba5994b1cf7acb7cc6c24d8e132",
+    "assetPath": "/svg-library/heroicons/arrows-pointing-out.svg",
+    "stillPath": "/svg-library/heroicons/arrows-pointing-out.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 400,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrows pointing out outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrows-right-left",
+    "title": "Arrows Right Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrows-right-left.svg",
+    "sourceBlobSha": "30647257968eaa1fd01cee640ecc4919d5c5a0b7",
+    "assetSha256": "6aab6a4b7e9fb70e8206cd6b8cd3f1d3ae27d6e7c6502a5a943aac119ef6ede6",
+    "assetPath": "/svg-library/heroicons/arrows-right-left.svg",
+    "stillPath": "/svg-library/heroicons/arrows-right-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 283,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrows right left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-arrows-up-down",
+    "title": "Arrows Up Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/arrows-up-down.svg",
+    "sourceBlobSha": "cbed3c2095245b1d68a123466ca5d7a671108659",
+    "assetSha256": "a0902cbea3fa4e2b559446e0c762271fcc204d2e427af661d24fcc9da7eb5027",
+    "assetPath": "/svg-library/heroicons/arrows-up-down.svg",
+    "stillPath": "/svg-library/heroicons/arrows-up-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 284,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable arrows up down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-at-symbol",
+    "title": "At Symbol",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/at-symbol.svg",
+    "sourceBlobSha": "120a0c6b4c596cf82fefab7a7cd49b33fa4eadd0",
+    "assetSha256": "07758c8d82a8012dc7eacfa8a6ad5d5fe937e797600e951d89bb9303dd18e045",
+    "assetPath": "/svg-library/heroicons/at-symbol.svg",
+    "stillPath": "/svg-library/heroicons/at-symbol.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 602,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable at symbol outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-backspace",
+    "title": "Backspace",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/backspace.svg",
+    "sourceBlobSha": "e7df44384e4c73d396d0a6744e933db570065a65",
+    "assetSha256": "96184deec0415bc8a7443e3eee1dd7ca24866b0b04697db88c59ccd016fd3be7",
+    "assetPath": "/svg-library/heroicons/backspace.svg",
+    "stillPath": "/svg-library/heroicons/backspace.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 550,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable backspace outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-backward",
+    "title": "Backward",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/backward.svg",
+    "sourceBlobSha": "31d30f0b61ec3ccf15ceaff1b0263cb193d85ab0",
+    "assetSha256": "49e662b2c890c3ba77127a5473a16479eb44bc28dee320ad1ba1c74697ee312e",
+    "assetPath": "/svg-library/heroicons/backward.svg",
+    "stillPath": "/svg-library/heroicons/backward.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 671,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable backward outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-banknotes",
+    "title": "Banknotes",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/banknotes.svg",
+    "sourceBlobSha": "434ca3bae05094c5d7f22e51f763a16f16148a3c",
+    "assetSha256": "bd99c30f441a3fb97d40a29fbbfe5c1b4cec48964de08519f0759cf7c4625e66",
+    "assetPath": "/svg-library/heroicons/banknotes.svg",
+    "stillPath": "/svg-library/heroicons/banknotes.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 942,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable banknotes outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-2",
+    "title": "Bars 2",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-2.svg",
+    "sourceBlobSha": "784da0e0373f3fa47f31366213495bbd6c3c4bff",
+    "assetSha256": "067f6b0758c330d281c06828dba437d8984d7a80f83d5ff2169230e188b9ce2c",
+    "assetPath": "/svg-library/heroicons/bars-2.svg",
+    "stillPath": "/svg-library/heroicons/bars-2.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 229,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 2 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-3-bottom-left",
+    "title": "Bars 3 Bottom Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-3-bottom-left.svg",
+    "sourceBlobSha": "119d855fbfed4e9619b121dd5a8621003aef9604",
+    "assetSha256": "b8b63f37938e6c78119e46755923c925ee13abc6276e9eca4cbb13faff8f7b6c",
+    "assetPath": "/svg-library/heroicons/bars-3-bottom-left.svg",
+    "stillPath": "/svg-library/heroicons/bars-3-bottom-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 243,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 3 bottom left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-3-bottom-right",
+    "title": "Bars 3 Bottom Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-3-bottom-right.svg",
+    "sourceBlobSha": "85eaa63e4d903dcfaf67c7c442210ccc14d1e2d5",
+    "assetSha256": "580ff8cc18978fba2842c784602019aae2e15f44ded6646ee858dfc9f3fe099b",
+    "assetPath": "/svg-library/heroicons/bars-3-bottom-right.svg",
+    "stillPath": "/svg-library/heroicons/bars-3-bottom-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 244,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 3 bottom right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-3-center-left",
+    "title": "Bars 3 Center Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-3-center-left.svg",
+    "sourceBlobSha": "088bb9e5a49afbd68f7795475e4b8027786a2a97",
+    "assetSha256": "c517bea42e47a45229574ca5acd9a8bb77da7762691d8ab60394fedd9f1168c5",
+    "assetPath": "/svg-library/heroicons/bars-3-center-left.svg",
+    "stillPath": "/svg-library/heroicons/bars-3-center-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 243,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 3 center left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-3",
+    "title": "Bars 3",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-3.svg",
+    "sourceBlobSha": "54db67aa0e24d1c752215432ce886604142d0b04",
+    "assetSha256": "70923178fda82f9ec7ca000dd5b7985df21fe030256fb5049073475f71e5d16b",
+    "assetPath": "/svg-library/heroicons/bars-3.svg",
+    "stillPath": "/svg-library/heroicons/bars-3.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 246,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 3 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-4",
+    "title": "Bars 4",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-4.svg",
+    "sourceBlobSha": "ea900fd467dbc78c92b582ae1f08273d1aec9458",
+    "assetSha256": "cb54d4474b975e66bfe86a09b0f3c6b1e941ac2f8d672a5f6f681bf8d20cdcb3",
+    "assetPath": "/svg-library/heroicons/bars-4.svg",
+    "stillPath": "/svg-library/heroicons/bars-4.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 265,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars 4 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-arrow-down",
+    "title": "Bars Arrow Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-arrow-down.svg",
+    "sourceBlobSha": "05d6ca774a0977c1ef26148be4ad4bed2d0e0310",
+    "assetSha256": "b36aba782924ea780ae870ac4686115caa531f81aa675d7e0020468b2d01ee7e",
+    "assetPath": "/svg-library/heroicons/bars-arrow-down.svg",
+    "stillPath": "/svg-library/heroicons/bars-arrow-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 283,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars arrow down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bars-arrow-up",
+    "title": "Bars Arrow Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bars-arrow-up.svg",
+    "sourceBlobSha": "50ff8ea1aaedae76514189345708e8a514213ba9",
+    "assetSha256": "dfe31e2305370fd18d07f155ab507280abef2f2031bd7489af8e0c7097521e8f",
+    "assetPath": "/svg-library/heroicons/bars-arrow-up.svg",
+    "stillPath": "/svg-library/heroicons/bars-arrow-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 280,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bars arrow up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-battery-0",
+    "title": "Battery 0",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/battery-0.svg",
+    "sourceBlobSha": "d1c49544ed960b998f96d25e2d9852d86fc1a2df",
+    "assetSha256": "d78abd3e7860150745063cff203e535c2e4381cabe91b5d49e95adae6a213df4",
+    "assetPath": "/svg-library/heroicons/battery-0.svg",
+    "stillPath": "/svg-library/heroicons/battery-0.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 455,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable battery 0 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-battery-100",
+    "title": "Battery 100",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/battery-100.svg",
+    "sourceBlobSha": "dadf8e7b5b89f57614f14f9709eae0ebd668ff62",
+    "assetSha256": "b6973d86fc877402eeec63d86ab60c632a81f2af2578bb854af6543919cbcef4",
+    "assetPath": "/svg-library/heroicons/battery-100.svg",
+    "stillPath": "/svg-library/heroicons/battery-100.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 480,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable battery 100 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-battery-50",
+    "title": "Battery 50",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/battery-50.svg",
+    "sourceBlobSha": "1cbbddc0b6f404839299c915898d65045594105a",
+    "assetSha256": "159e4e9650e97449c51c893f3230af867d073d7b008523ad956cb18126225e64",
+    "assetPath": "/svg-library/heroicons/battery-50.svg",
+    "stillPath": "/svg-library/heroicons/battery-50.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 483,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable battery 50 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-beaker",
+    "title": "Beaker",
+    "category": "Space & science fiction",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/beaker.svg",
+    "sourceBlobSha": "36c92c5ec8749b2823c38be81f816964d3a878b7",
+    "assetSha256": "a2e7b48841f895e15fdb54d479a7d950ded2bb590ffaca6aa4eada635e684aab",
+    "assetPath": "/svg-library/heroicons/beaker.svg",
+    "stillPath": "/svg-library/heroicons/beaker.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 896,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable beaker outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bell-alert",
+    "title": "Bell Alert",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bell-alert.svg",
+    "sourceBlobSha": "85e5d9d2fb42ba0c47db08a85603927ef329bb0b",
+    "assetSha256": "acda0900d3dd2b83448db90f596b5f3c68b133406f93fe5cae0d2facd8f1fc90",
+    "assetPath": "/svg-library/heroicons/bell-alert.svg",
+    "stillPath": "/svg-library/heroicons/bell-alert.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 888,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bell alert outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bell-slash",
+    "title": "Bell Slash",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bell-slash.svg",
+    "sourceBlobSha": "a7d9be7dc5d9daf3d938fa035e5e8eaa18b472de",
+    "assetSha256": "ccab1c4215fe3e3bfdb998e7a660150080f43bd5c4d93929b730b70a5c420f97",
+    "assetPath": "/svg-library/heroicons/bell-slash.svg",
+    "stillPath": "/svg-library/heroicons/bell-slash.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 794,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bell slash outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bell-snooze",
+    "title": "Bell Snooze",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bell-snooze.svg",
+    "sourceBlobSha": "a5444eaaf1df38417e05612a51b0e5f6c085bbdb",
+    "assetSha256": "872a30bd6948ac2dee441a063e588f792564fec929d40922de7ec21a4a84ba8d",
+    "assetPath": "/svg-library/heroicons/bell-snooze.svg",
+    "stillPath": "/svg-library/heroicons/bell-snooze.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 780,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bell snooze outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bold",
+    "title": "Bold",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bold.svg",
+    "sourceBlobSha": "e84b3307b08a93a0195a338e0d20159f91918e6f",
+    "assetSha256": "d084e3402e770a7d24eadd0cc66553cd8b76c01a14c1f2f3972e478e4c3fde3a",
+    "assetPath": "/svg-library/heroicons/bold.svg",
+    "stillPath": "/svg-library/heroicons/bold.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1078,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bold outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bolt-slash",
+    "title": "Bolt Slash",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bolt-slash.svg",
+    "sourceBlobSha": "55abc714cd17bf9529c2ef280c77d7edb5972885",
+    "assetSha256": "f0aef356abb8af7202918385d3e3e81cc68423f5f26415bb984cb4ea8cb3a894",
+    "assetPath": "/svg-library/heroicons/bolt-slash.svg",
+    "stillPath": "/svg-library/heroicons/bolt-slash.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 401,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bolt slash outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bolt",
+    "title": "Bolt",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bolt.svg",
+    "sourceBlobSha": "f6fbe5b23c4780d036f56999b1e20f0bd263012c",
+    "assetSha256": "e297e71e1496f2cd16eb7c60fb03f096a68ac15ed84118c507cd31d205fc92c4",
+    "assetPath": "/svg-library/heroicons/bolt.svg",
+    "stillPath": "/svg-library/heroicons/bolt.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 259,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bolt outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-book-open",
+    "title": "Book Open",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/book-open.svg",
+    "sourceBlobSha": "15cb2a9472a3b9476a9577a7c2b3d05294268a1e",
+    "assetSha256": "4cca7c9ccb3f2a80d7f36459f9ed76a56f5130fd55e63d5fc8b24a2ff4118ee2",
+    "assetPath": "/svg-library/heroicons/book-open.svg",
+    "stillPath": "/svg-library/heroicons/book-open.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 549,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable book open outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bookmark-slash",
+    "title": "Bookmark Slash",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bookmark-slash.svg",
+    "sourceBlobSha": "f3aff7bdead36082e304d4515f5acf6a6353e8db",
+    "assetSha256": "156fb8ec824d6f49493240f82a3da436b5da6453ae1acb6ce212e956b1c629d2",
+    "assetPath": "/svg-library/heroicons/bookmark-slash.svg",
+    "stillPath": "/svg-library/heroicons/bookmark-slash.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 481,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bookmark slash outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bookmark-square",
+    "title": "Bookmark Square",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bookmark-square.svg",
+    "sourceBlobSha": "70ad4ce229902d8ec29a416e043fa9c9aabab314",
+    "assetSha256": "c01134d52caf1dc0b6705060cd9f54f53153493532077203cd9c3e0dc7469ca7",
+    "assetPath": "/svg-library/heroicons/bookmark-square.svg",
+    "stillPath": "/svg-library/heroicons/bookmark-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 415,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bookmark square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bookmark",
+    "title": "Bookmark",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bookmark.svg",
+    "sourceBlobSha": "50dd3f975d00b3bf128111d436b122c560d99d37",
+    "assetSha256": "97a372283e0739bdef9c7015fa44d62dda57efc3e03e8a7c2dbf8631dbf84e99",
+    "assetPath": "/svg-library/heroicons/bookmark.svg",
+    "stillPath": "/svg-library/heroicons/bookmark.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 396,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bookmark outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-briefcase",
+    "title": "Briefcase",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/briefcase.svg",
+    "sourceBlobSha": "66ad7ced827888fbb395a59444e558c6d57ac9d7",
+    "assetSha256": "97a579bb42b62ddd50e40fabce4a1c983d4c261fbab4dcaf56587584be10658f",
+    "assetPath": "/svg-library/heroicons/briefcase.svg",
+    "stillPath": "/svg-library/heroicons/briefcase.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1074,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable briefcase outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bug-ant",
+    "title": "Bug Ant",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bug-ant.svg",
+    "sourceBlobSha": "1206fbff1cb458580f1f5fba439150b64671b5e7",
+    "assetSha256": "7d95ed3759923bab32215c46bc489452bc8f3942ab2772845bf91ff5cfa3e279",
+    "assetPath": "/svg-library/heroicons/bug-ant.svg",
+    "stillPath": "/svg-library/heroicons/bug-ant.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1923,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable bug ant outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-building-library",
+    "title": "Building Library",
+    "category": "City & infrastructure",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/building-library.svg",
+    "sourceBlobSha": "8169ff4c593a0c55dcfac88617776ede1aebb38b",
+    "assetSha256": "16fa40ee994373cb19428717b0c973f27ec6877382552ec5b4db64e69dc084e7",
+    "assetPath": "/svg-library/heroicons/building-library.svg",
+    "stillPath": "/svg-library/heroicons/building-library.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 391,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable building library outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-building-office-2",
+    "title": "Building Office 2",
+    "category": "City & infrastructure",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/building-office-2.svg",
+    "sourceBlobSha": "2edb9bc5ec764c36c7fca7fd637ec831b8fb85e4",
+    "assetSha256": "b61838df1a97d04f85285ddcacc93a4553c0dd2b1f9691a0ccc4d58a7000c7c8",
+    "assetPath": "/svg-library/heroicons/building-office-2.svg",
+    "stillPath": "/svg-library/heroicons/building-office-2.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 584,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable building office 2 outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-building-office",
+    "title": "Building Office",
+    "category": "City & infrastructure",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/building-office.svg",
+    "sourceBlobSha": "25e427512d206291023f882af4b8e634a9037e53",
+    "assetSha256": "15d28ac3aee8cae8cfe6a3a9bfd0e83e32fae58044c8d7e7e329e44d457c133a",
+    "assetPath": "/svg-library/heroicons/building-office.svg",
+    "stillPath": "/svg-library/heroicons/building-office.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 413,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable building office outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-building-storefront",
+    "title": "Building Storefront",
+    "category": "City & infrastructure",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/building-storefront.svg",
+    "sourceBlobSha": "4e7895df1d1a5b83cd69ec125ed09325e1e840e2",
+    "assetSha256": "8facd53417e17940d59f0e29dbd9bd34470140a4f59c090c4166bee980be79b6",
+    "assetPath": "/svg-library/heroicons/building-storefront.svg",
+    "stillPath": "/svg-library/heroicons/building-storefront.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1237,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable building storefront outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-calculator",
+    "title": "Calculator",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/calculator.svg",
+    "sourceBlobSha": "9f4412a96e98307768d57267bc3955e1cbc45be6",
+    "assetSha256": "1ec8c9723602517bd52b592646f9d1626e0f89c5914de57987686a74f026fb84",
+    "assetPath": "/svg-library/heroicons/calculator.svg",
+    "stillPath": "/svg-library/heroicons/calculator.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1071,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable calculator outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-calendar-date-range",
+    "title": "Calendar Date Range",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/calendar-date-range.svg",
+    "sourceBlobSha": "30cb2826adfc52635557ed399c44ea51b6229586",
+    "assetSha256": "0e31577c964948c988f2d93c3f0c3442d29c4f487e437949580e7628b97773af",
+    "assetPath": "/svg-library/heroicons/calendar-date-range.svg",
+    "stillPath": "/svg-library/heroicons/calendar-date-range.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1021,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable calendar date range outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-calendar-days",
+    "title": "Calendar Days",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/calendar-days.svg",
+    "sourceBlobSha": "820385cc2a0ce6f351d15779363ecfecf27da19b",
+    "assetSha256": "f1295f9f442dec150d872b8115e1f9f92c1ac45b77dfd63186fa65f6ec670251",
+    "assetPath": "/svg-library/heroicons/calendar-days.svg",
+    "stillPath": "/svg-library/heroicons/calendar-days.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 893,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable calendar days outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-calendar",
+    "title": "Calendar",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/calendar.svg",
+    "sourceBlobSha": "11946468fac547fa4dd82b19800665a9004d6035",
+    "assetSha256": "274a76699bf33c5c29652e9eef830da61a192ebfcbf6e2ef96a63933bea15da2",
+    "assetPath": "/svg-library/heroicons/calendar.svg",
+    "stillPath": "/svg-library/heroicons/calendar.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 469,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable calendar outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chart-bar-square",
+    "title": "Chart Bar Square",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chart-bar-square.svg",
+    "sourceBlobSha": "6fab837188ac52f46ebb3e63f098a1440f55a303",
+    "assetSha256": "04f4f0465c73ac4f68e450b3f48de757d6ee8c0b0dbac4f79ee62c2343838688",
+    "assetPath": "/svg-library/heroicons/chart-bar-square.svg",
+    "stillPath": "/svg-library/heroicons/chart-bar-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 415,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chart bar square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chart-pie",
+    "title": "Chart Pie",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chart-pie.svg",
+    "sourceBlobSha": "6c5528251688797d094d3152c36f77245c868efa",
+    "assetSha256": "1482074ed541d8ebd9cfa8e770a8b6c102cb0f94d1ea045b333189eac8dea5e6",
+    "assetPath": "/svg-library/heroicons/chart-pie.svg",
+    "stillPath": "/svg-library/heroicons/chart-pie.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 443,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chart pie outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-bottom-center-text",
+    "title": "Chat Bubble Bottom Center Text",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-bottom-center-text.svg",
+    "sourceBlobSha": "3448369766f46579e0a99126b47838792bf63df0",
+    "assetSha256": "cf94785cf50ae4998ae77fdf27ae437e33806ab803c7500184007cda67cb3235",
+    "assetPath": "/svg-library/heroicons/chat-bubble-bottom-center-text.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-bottom-center-text.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 719,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble bottom center text outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-bottom-center",
+    "title": "Chat Bubble Bottom Center",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-bottom-center.svg",
+    "sourceBlobSha": "efe58f1a4f66895d3f9aef7c1c55edb7bfa329ce",
+    "assetSha256": "07ecb56a0eb8c026a28a85d80ca8f28ffb46150d3dd394b725f25dc884a5ab7e",
+    "assetPath": "/svg-library/heroicons/chat-bubble-bottom-center.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-bottom-center.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 687,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble bottom center outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-left-ellipsis",
+    "title": "Chat Bubble Left Ellipsis",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-left-ellipsis.svg",
+    "sourceBlobSha": "1e45474e99d4259ac4aab1bfecaaf114395be660",
+    "assetSha256": "8b66578f82a1644816289d5e5a46484f007b8070e4291562dddbc8ed01b27951",
+    "assetPath": "/svg-library/heroicons/chat-bubble-left-ellipsis.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-left-ellipsis.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1212,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble left ellipsis outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-left-right",
+    "title": "Chat Bubble Left Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-left-right.svg",
+    "sourceBlobSha": "0f88865eb667562a034962222869001d644f9f32",
+    "assetSha256": "352fecf395f14d23ba478d5b2025a728ae206574f9697a0e87e34496fdc0aace",
+    "assetPath": "/svg-library/heroicons/chat-bubble-left-right.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-left-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1007,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble left right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-left",
+    "title": "Chat Bubble Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-left.svg",
+    "sourceBlobSha": "e96d4ddcc5bc948bd77a31c478a7f306e976ecec",
+    "assetSha256": "cc8b4b01361daaf0029d167733a348ce203e785761dcdfbd0b4f383cd8a15e20",
+    "assetPath": "/svg-library/heroicons/chat-bubble-left.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 636,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-oval-left-ellipsis",
+    "title": "Chat Bubble Oval Left Ellipsis",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-oval-left-ellipsis.svg",
+    "sourceBlobSha": "65780a88b524bd948a1bdd3659423d6c46b998bc",
+    "assetSha256": "cc8ee63d42fc2e848e803e022182860ccb99ad139485fd89f87951484cb56bbf",
+    "assetPath": "/svg-library/heroicons/chat-bubble-oval-left-ellipsis.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-oval-left-ellipsis.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1149,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble oval left ellipsis outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chat-bubble-oval-left",
+    "title": "Chat Bubble Oval Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chat-bubble-oval-left.svg",
+    "sourceBlobSha": "9fb9668fb92c24190d3551ee4fd407b2ced65ff3",
+    "assetSha256": "ec9a8fe49fe418f943cccd2bbc9a072d74cc020c1914c58ec75d513e1cbd8371",
+    "assetPath": "/svg-library/heroicons/chat-bubble-oval-left.svg",
+    "stillPath": "/svg-library/heroicons/chat-bubble-oval-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 591,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chat bubble oval left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-check-badge",
+    "title": "Check Badge",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/check-badge.svg",
+    "sourceBlobSha": "1aa105ca3731d8b8ea87e8bb4daed0eb265515f8",
+    "assetSha256": "6e5b74291800335a0a01a0449b1a34bcf799d5e0d8c14b6fbd53def9b4d3a9eb",
+    "assetPath": "/svg-library/heroicons/check-badge.svg",
+    "stillPath": "/svg-library/heroicons/check-badge.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 904,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable check badge outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-check-circle",
+    "title": "Check Circle",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/check-circle.svg",
+    "sourceBlobSha": "f77f77b073eec072328b450fe9ce7daddcd9f291",
+    "assetSha256": "9087510f7dac2c03ec982a2df52112d7a123d07190b4b467b74044b6ce886607",
+    "assetPath": "/svg-library/heroicons/check-circle.svg",
+    "stillPath": "/svg-library/heroicons/check-circle.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 337,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable check circle outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-check",
+    "title": "Check",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/check.svg",
+    "sourceBlobSha": "2d2b4964c584317f9e36acc3b7949104744eb01a",
+    "assetSha256": "3ef5823d278701d71396fb1cf5ed098d1e1be22593fd09e423615aae045f3522",
+    "assetPath": "/svg-library/heroicons/check.svg",
+    "stillPath": "/svg-library/heroicons/check.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 230,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable check outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-double-down",
+    "title": "Chevron Double Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-double-down.svg",
+    "sourceBlobSha": "6ba205c03e4f04f5ff7a27c6f8ba169d342e7390",
+    "assetSha256": "91aff241fe6497a33adf9dabcee788b74dbd015b1cd6b8bd83b34ac652889ad7",
+    "assetPath": "/svg-library/heroicons/chevron-double-down.svg",
+    "stillPath": "/svg-library/heroicons/chevron-double-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 257,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron double down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-double-left",
+    "title": "Chevron Double Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-double-left.svg",
+    "sourceBlobSha": "5ccfdd479baca4a886d5ac7a4591c551cb968e7c",
+    "assetSha256": "205bc7f44855c0153426bac3cddfb511669c1cd812d547297a5f52e73dfd6f85",
+    "assetPath": "/svg-library/heroicons/chevron-double-left.svg",
+    "stillPath": "/svg-library/heroicons/chevron-double-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 258,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron double left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-double-right",
+    "title": "Chevron Double Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-double-right.svg",
+    "sourceBlobSha": "a397f8c12cca89f403fe372cad57bd9148a01835",
+    "assetSha256": "f166dbf63188917bd5c8ca6c486683b0ec038281f43d9dceda43b26240e3946f",
+    "assetPath": "/svg-library/heroicons/chevron-double-right.svg",
+    "stillPath": "/svg-library/heroicons/chevron-double-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 257,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron double right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-double-up",
+    "title": "Chevron Double Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-double-up.svg",
+    "sourceBlobSha": "c5f71404035efe024ad5a4074ab3443068506204",
+    "assetSha256": "43db1df8540e463fa92a1e67281b6ff0ab5bc314ef8e9874ecc2596ac880bb42",
+    "assetPath": "/svg-library/heroicons/chevron-double-up.svg",
+    "stillPath": "/svg-library/heroicons/chevron-double-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 354,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron double up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-down",
+    "title": "Chevron Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-down.svg",
+    "sourceBlobSha": "d89ab443b9c248799bd72ee89ff643ebca01a2b0",
+    "assetSha256": "c0dfb8449e37ac11c64221b5ba8d0eee7801bd989a9af720828811e6ea87b806",
+    "assetPath": "/svg-library/heroicons/chevron-down.svg",
+    "stillPath": "/svg-library/heroicons/chevron-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 227,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-left",
+    "title": "Chevron Left",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-left.svg",
+    "sourceBlobSha": "b7d0faeed94ba38234681767b95f3594a027d3b6",
+    "assetSha256": "f9f18bca79a12a0bc4b1b03e3962364b7760c9b2709df1abbbcd161239beab5a",
+    "assetPath": "/svg-library/heroicons/chevron-left.svg",
+    "stillPath": "/svg-library/heroicons/chevron-left.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 228,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron left outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-right",
+    "title": "Chevron Right",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-right.svg",
+    "sourceBlobSha": "27689c4f339ba5f55ec4619447e88439c19f3c89",
+    "assetSha256": "b9678f01b49874032d05a1e39ffbec2a69487d0ccf807eb1117b9fe979cdc199",
+    "assetPath": "/svg-library/heroicons/chevron-right.svg",
+    "stillPath": "/svg-library/heroicons/chevron-right.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 227,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron right outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-up-down",
+    "title": "Chevron Up Down",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-up-down.svg",
+    "sourceBlobSha": "e6a94892b071f99cec9c8fecbf9c2b5e01bcc125",
+    "assetSha256": "3959596637a604903450c90c518bac35961204c396a3e94d3f466980017c5453",
+    "assetPath": "/svg-library/heroicons/chevron-up-down.svg",
+    "stillPath": "/svg-library/heroicons/chevron-up-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 248,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron up down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chevron-up",
+    "title": "Chevron Up",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chevron-up.svg",
+    "sourceBlobSha": "7a1c7320528b0a3487657c5bfb0dcb285a184b82",
+    "assetSha256": "500b45676da7f75954a7d32cb31c5d45df40c32e76b14c60195d94cc9109f91e",
+    "assetPath": "/svg-library/heroicons/chevron-up.svg",
+    "stillPath": "/svg-library/heroicons/chevron-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 228,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable chevron up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-circle-stack",
+    "title": "Circle Stack",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/circle-stack.svg",
+    "sourceBlobSha": "054e1fd7575e87b9ba9236aaa0a6705c00136ff7",
+    "assetSha256": "d5782aa8968fb9348429092bbc3c8f6b5e4af4f2064a5fc71d87aacd972ca69d",
+    "assetPath": "/svg-library/heroicons/circle-stack.svg",
+    "stillPath": "/svg-library/heroicons/circle-stack.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 688,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable circle stack outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-clipboard-document-check",
+    "title": "Clipboard Document Check",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/clipboard-document-check.svg",
+    "sourceBlobSha": "6ba8578b9099cd68b4c7e260669e72e22125db83",
+    "assetSha256": "007272fa6d8c9df07d0c7b358f2a515713b445af7346bf28998ac72d1cbd575c",
+    "assetPath": "/svg-library/heroicons/clipboard-document-check.svg",
+    "stillPath": "/svg-library/heroicons/clipboard-document-check.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 988,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable clipboard document check outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-clipboard-document-list",
+    "title": "Clipboard Document List",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/clipboard-document-list.svg",
+    "sourceBlobSha": "07920b0da254ae0f6a414f4c308dd191b9853b19",
+    "assetSha256": "495dceb7477f16738d9c51f1bd1552c63d67e2345cbf4fd942ad2a2568f3fb1f",
+    "assetPath": "/svg-library/heroicons/clipboard-document-list.svg",
+    "stillPath": "/svg-library/heroicons/clipboard-document-list.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1074,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable clipboard document list outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-clipboard-document",
+    "title": "Clipboard Document",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/clipboard-document.svg",
+    "sourceBlobSha": "ed0127b165e208f03482d45b1a81e5314803c3d1",
+    "assetSha256": "82eb10c339e6b147de1c80bf1aa0477b4ea6f4ebcf252e1d3c9d56d0bdc5d8a7",
+    "assetPath": "/svg-library/heroicons/clipboard-document.svg",
+    "stillPath": "/svg-library/heroicons/clipboard-document.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1013,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable clipboard document outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-clipboard",
+    "title": "Clipboard",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/clipboard.svg",
+    "sourceBlobSha": "c0d313851ba5d4cab8d2f0c81c396f3174bf01f0",
+    "assetSha256": "6ddfa522171bd61358b83db4b8e5f240deb0ae2907b5565e0a0f7560a3df2f66",
+    "assetPath": "/svg-library/heroicons/clipboard.svg",
+    "stillPath": "/svg-library/heroicons/clipboard.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 769,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable clipboard outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-clock",
+    "title": "Clock",
+    "category": "Color icons",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/clock.svg",
+    "sourceBlobSha": "d90183f09e96c18e62a2ce3b6078762ada0c16c8",
+    "assetSha256": "59a4167f4d593beceb254be63b00a191b18368e47ae2eb6077f42fc69f8e2540",
+    "assetPath": "/svg-library/heroicons/clock.svg",
+    "stillPath": "/svg-library/heroicons/clock.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 325,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable clock outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud-arrow-down",
+    "title": "Cloud Arrow Down",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud-arrow-down.svg",
+    "sourceBlobSha": "d8314e3945d282b258d2a507b2cda57f6d4c18d8",
+    "assetSha256": "d86efb284d301ac9447134854516fde36883b8132a2042676553fb945a43f564",
+    "assetPath": "/svg-library/heroicons/cloud-arrow-down.svg",
+    "stillPath": "/svg-library/heroicons/cloud-arrow-down.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 651,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable cloud arrow down outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud-arrow-up",
+    "title": "Cloud Arrow Up",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud-arrow-up.svg",
+    "sourceBlobSha": "20ff77273ed1d4b95c0fa4b11641ffc01db30180",
+    "assetSha256": "5746a6915a193ef37cbffe0fed50d12d40a894f7f1e9eb9a915a91be5536a998",
+    "assetPath": "/svg-library/heroicons/cloud-arrow-up.svg",
+    "stillPath": "/svg-library/heroicons/cloud-arrow-up.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 656,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable cloud arrow up outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-code-bracket-square",
+    "title": "Code Bracket Square",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/code-bracket-square.svg",
+    "sourceBlobSha": "27c4f137a0156262f9d1f6b600639983126ade03",
+    "assetSha256": "517f4e0874ddf263016244c50aee3c345a8d6fd46562d0766ada11d3caf25d1e",
+    "assetPath": "/svg-library/heroicons/code-bracket-square.svg",
+    "stillPath": "/svg-library/heroicons/code-bracket-square.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 417,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable code bracket square outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-code-bracket",
+    "title": "Code Bracket",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/code-bracket.svg",
+    "sourceBlobSha": "8341cc1b8d1ba2f4c5bf57f160a040371e6c4cb4",
+    "assetSha256": "fe325aa8d5e798cdb188cf7e3c4b4f6639d4809f959d5331f674ad6063ab3e9d",
+    "assetPath": "/svg-library/heroicons/code-bracket.svg",
+    "stillPath": "/svg-library/heroicons/code-bracket.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 280,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 6,
+    "description": "A reusable code bracket outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
   }
 ]

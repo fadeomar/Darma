@@ -33,4 +33,4 @@ QA_ORIGIN=http://127.0.0.1:3100 npm run qa:pdf-studio
 QA_BROWSER=webkit QA_CASE='PDF-00[1-3]' npm run qa:pdf-studio
 ```
 
-Uses sample documents made in the script. Covers leaving and staying, drafts, export content (read back with pdf.js and pdf-lib), phone layouts, touch, keyboard, axe, limits and offline export. Run it against a production build (`npm run build`, then `npm run start`): the development server is much slower. `QA_ORIGIN` may also be a Vercel Preview. `QA_WORKERS` sets how many cases run at once (default 4). Phone cases are browser emulation, not real devices.
+Uses sample documents made in the script. Covers the entry screen, task cards, drag and drop, leaving and staying, drafts, export content (read back with pdf.js and pdf-lib), phone layouts, touch, keyboard, axe, limits and offline export. Run it against a production build (`npm run build`, then `npm run start`): the development server is much slower. `QA_ORIGIN` may also be a Vercel Preview. `QA_WORKERS` sets how many cases run at once (default 4). Phone cases are browser emulation, not real devices.

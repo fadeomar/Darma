@@ -40,7 +40,7 @@ Expand toward 1,000 curated distinct elements in small batches. Prioritize origi
 
 ## Expansion 4 (learning references and open examples)
 
-- 11 additional SVGs: one animated owl extracted from the MIT-licensed `pure-svg-animation` HTML example, plus 10 standalone MDN interactive-example assets under CC0-1.0. Total: 574 unique SVG assets, including 94 motion assets. Batch 5 adds 16 Heroicons outline icons under the MIT license.
+- 11 additional SVGs: one animated owl extracted from the MIT-licensed `pure-svg-animation` HTML example, plus 10 standalone MDN interactive-example assets under CC0-1.0. Total: 694 unique SVG assets, including 94 motion assets. Batch 5 adds 16 Heroicons outline icons and Batch 6 adds 120 more Heroicons outline icons, all under the MIT license.
 - The owl keeps its animated source as the downloadable asset and uses a separately generated static preview with SMIL elements removed. The HTML and JavaScript wrapper were not imported. The MDN files were normalized only to remove XML declarations where needed; artwork bytes otherwise remain source-derived.
 - Each new item records its upstream URL, pinned blob SHA, asset hash, creator, license notice and adaptation note. The detail view adds a learning cue and search now indexes the learning topic. No source code execution, external SVG references or new runtime dependency was added.
 - Validation: `node scripts/svg-library/audit.mjs --batch=4` passed for all 11 files, including XML safety, unique hashes, license availability, static preview integrity and filter behavior. All 11 assets rendered successfully with librsvg and were reviewed in a contact sheet. Full Next.js build and browser interaction remain CI/preview checks.

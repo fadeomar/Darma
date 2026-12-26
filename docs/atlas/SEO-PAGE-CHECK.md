@@ -39,3 +39,7 @@ These need a person to decide: long titles, very short or long descriptions, lin
 Production had 128 errors in 327 pages, none of them in Atlas articles: 125 Explore and game pages had no sharing image, `/categories` and `/collections` had no canonical link, and `/categories` had no main heading. All are fixed on this branch, and the local build has none.
 
 There were 56 warnings. The largest group is long titles and descriptions on older Explore projects.
+
+## Second run, 26 December 2026
+
+The local build of `feat/resource-quality` had 328 pages, 0 errors and 0 warnings. The older Explore projects now have shorter search titles and fuller descriptions, and `/explore` lists every project by name, so each one has a link to it.

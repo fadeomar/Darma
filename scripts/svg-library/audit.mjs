@@ -4,7 +4,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { editableColors, filterEntries, fullHex, PAGE_SIZE, parseFavorites, previewPath, recolorSvg } from "../../src/app/tools/svg-library/catalog.ts";
 
-const catalog = JSON.parse(readFileSync(new URL("../../src/app/tools/svg-library/catalog.json", import.meta.url), "utf8"));
+const catalogDir = new URL("../../src/app/tools/svg-library/", import.meta.url);
+const catalog = ["catalog.json", "catalog-tabler.json"].flatMap((name) =>
+  JSON.parse(readFileSync(new URL(name, catalogDir), "utf8")),
+);
 const publicDir = new URL("../../public/", import.meta.url);
 const ids = new Set();
 const hashes = new Set();
@@ -75,15 +78,18 @@ assert.deepEqual(parseFavorites("invalid"), []);
 const animated = catalog.find((x) => x.animated);
 assert.equal(previewPath(animated, false), animated.stillPath);
 assert.equal(previewPath(animated, true), animated.assetPath);
-assert.equal(catalog.length, 1194);
+assert.equal(catalog.length, 1694);
 const expansion = filterEntries(catalog, "", "all", false, false, [], "all", true);
 assert.equal(expansion.length, 500);
+assert(expansion.every((item) => item.collection === "tabler-icons" && item.batch === 8));
+assert.equal(filterEntries(catalog, "", "UI icons", false, false, [], "tabler-icons").length, 500);
+assert(filterEntries(catalog, "accessibility", "UI icons", false, false, [], "tabler-icons").length > 0);
 assert.equal(catalog.filter((x) => x.specPath).length, 54);
 assert.equal(filterEntries(catalog, "", "Data visualization", false, false, []).length, 54);
 assert(filterEntries(catalog, "donut", "Data visualization", false, false, []).some((x) => x.id === "vega-lite-arc-donut"));
 assert.equal(filterEntries(catalog, "", "all", false, false, [], "pattern-monster").length, 150);
 assert.equal(filterEntries(catalog, "waves", "Patterns", false, false, [], "pattern-monster").length > 0, true);
-assert(filterEntries(catalog, "", "all", false, false, [], "all", false, "newest")[0].batch === 7);
+assert(filterEntries(catalog, "", "all", false, false, [], "all", false, "newest")[0].batch === 8);
 assert.equal(new Set(filterEntries(catalog, "", "all", false, false, []).slice(0, 10).map((x) => x.collection)).size, 10);
 const sample = '<svg><path fill="#fff" stroke="#123456" d="M0 0" id="hex"/><path fill="url(#fff)"/></svg>';
 assert.deepEqual(editableColors(sample), ["#fff", "#123456"]);

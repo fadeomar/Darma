@@ -15970,5 +15970,469 @@
     ],
     "batch": 4,
     "learningTopic": "SVG reference and effects"
+  },
+  {
+    "id": "heroicons-outline-academic-cap",
+    "title": "Academic Cap",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/academic-cap.svg",
+    "sourceBlobSha": "cb9b28dbe01d978b71442e05d2405684f3eae333",
+    "assetSha256": "1313a0521fcfa7c648331ec8c809b713405b045d61b518c926cec1b131819d1c",
+    "assetPath": "/svg-library/heroicons/academic-cap.svg",
+    "stillPath": "/svg-library/heroicons/academic-cap.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 965,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable academic cap outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-archive-box",
+    "title": "Archive Box",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/archive-box.svg",
+    "sourceBlobSha": "3006b0b02340ef445f9c68ba33b25e34d09780e9",
+    "assetSha256": "1cc4344c889eb6a9f46c7c318d8875ebfca9dc509cc63fde70b9728eb3901078",
+    "assetPath": "/svg-library/heroicons/archive-box.svg",
+    "stillPath": "/svg-library/heroicons/archive-box.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 539,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable archive box outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-bell",
+    "title": "Bell",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/bell.svg",
+    "sourceBlobSha": "c0f55b5cff01c4ef33aebf50eda892c73af34620",
+    "assetSha256": "287049281c4870c54cefc0cc304adb94ffb4177788998cc49db8e47058ca8ae4",
+    "assetPath": "/svg-library/heroicons/bell.svg",
+    "stillPath": "/svg-library/heroicons/bell.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 749,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable bell outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cake",
+    "title": "Cake",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cake.svg",
+    "sourceBlobSha": "4ab8ee2d608edebdbfbec58f401e568bc029aec0",
+    "assetSha256": "2b149f6423d8b129495167b0219a65ee10206db42f87475a259b05dec3e78928",
+    "assetPath": "/svg-library/heroicons/cake.svg",
+    "stillPath": "/svg-library/heroicons/cake.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1803,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable cake outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-camera",
+    "title": "Camera",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/camera.svg",
+    "sourceBlobSha": "eb25d02eadefd220e7de0abc1aa48d00b58cd19e",
+    "assetSha256": "e12b30ef477d7a05382a48bee0ffda400383eaa8c2d6da408fa32f91dfc8794c",
+    "assetPath": "/svg-library/heroicons/camera.svg",
+    "stillPath": "/svg-library/heroicons/camera.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1173,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable camera outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-chart-bar",
+    "title": "Chart Bar",
+    "category": "Data visualization",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/chart-bar.svg",
+    "sourceBlobSha": "29e17b4fd7bda4994d295f31e8c659832972d4d0",
+    "assetSha256": "c71701bc7d3d149814c2fda2005e368dc6acef9ff7b69994f7d2553b7711188b",
+    "assetPath": "/svg-library/heroicons/chart-bar.svg",
+    "stillPath": "/svg-library/heroicons/chart-bar.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 906,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable chart bar outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-cloud",
+    "title": "Cloud",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/cloud.svg",
+    "sourceBlobSha": "eb85e4ef4562e1f666e5c540f1b7a573a4938c45",
+    "assetSha256": "6dfd6e9257ef55525714ce1f01e2977ddf11835f1664ffd8ca549ac9f1fc1222",
+    "assetPath": "/svg-library/heroicons/cloud.svg",
+    "stillPath": "/svg-library/heroicons/cloud.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 604,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable cloud outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-heart",
+    "title": "Heart",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/heart.svg",
+    "sourceBlobSha": "2aaf5ea1e9a95e311a505181bfdcb4adb17cc526",
+    "assetSha256": "dc159c7ee0648d7bcb82141a50cd5899d20876c6041fa9a89ff939f950656400",
+    "assetPath": "/svg-library/heroicons/heart.svg",
+    "stillPath": "/svg-library/heroicons/heart.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 412,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable heart outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-home",
+    "title": "Home",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/home.svg",
+    "sourceBlobSha": "b338b1981a63cadd2f4f44c78b3ea00fd52e004b",
+    "assetSha256": "c8040387736a4b2f00242f31612b722444fce439882ea2775bb93894bedb817f",
+    "assetPath": "/svg-library/heroicons/home.svg",
+    "stillPath": "/svg-library/heroicons/home.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 483,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable home outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-magnifying-glass",
+    "title": "Magnifying Glass",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/magnifying-glass.svg",
+    "sourceBlobSha": "3d51b5a8426322ce617711b76fa9eb905da5e930",
+    "assetSha256": "c6b696e3d86bc51d7d6009c172314ec57e03abacc7712f064c0efc4aebfb31e6",
+    "assetPath": "/svg-library/heroicons/magnifying-glass.svg",
+    "stillPath": "/svg-library/heroicons/magnifying-glass.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 400,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable magnifying glass outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-paper-airplane",
+    "title": "Paper Airplane",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/paper-airplane.svg",
+    "sourceBlobSha": "2374ac564a6ae8a9bf42c93982a9aa7d6492c527",
+    "assetSha256": "2135be1ce3d06d3f41f2fa5dd35b5b651d07072e6882d35781941e2e95d78b01",
+    "assetPath": "/svg-library/heroicons/paper-airplane.svg",
+    "stillPath": "/svg-library/heroicons/paper-airplane.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 350,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable paper airplane outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-rocket-launch",
+    "title": "Rocket Launch",
+    "category": "Illustrations",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/rocket-launch.svg",
+    "sourceBlobSha": "7ed70045e4cc99ca50ab4777e666371501ba1dc3",
+    "assetSha256": "e59fd7468c347ca7b1d8e653d250c092aa13b9b93f0a074edce1ca20ff0dece6",
+    "assetPath": "/svg-library/heroicons/rocket-launch.svg",
+    "stillPath": "/svg-library/heroicons/rocket-launch.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 1092,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable rocket launch outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-shopping-cart",
+    "title": "Shopping Cart",
+    "category": "Objects & transport",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/shopping-cart.svg",
+    "sourceBlobSha": "5094053d0f0c4a7d7ccdcd7ab65b2be65a332c02",
+    "assetSha256": "6a049d5c6f1ba770c696572f56eff4c8d19cfeb4606c30e9ff4a3bce83dec4a6",
+    "assetPath": "/svg-library/heroicons/shopping-cart.svg",
+    "stillPath": "/svg-library/heroicons/shopping-cart.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 784,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable shopping cart outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-sun",
+    "title": "Sun",
+    "category": "Weather",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/sun.svg",
+    "sourceBlobSha": "2cabf30ae58ac43ed53e9bd44253c78f2a169392",
+    "assetSha256": "149ceb719032654f9d75510659ca35807234b6629286fafcd21df433b1bdee04",
+    "assetPath": "/svg-library/heroicons/sun.svg",
+    "stillPath": "/svg-library/heroicons/sun.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 515,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable sun outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-user",
+    "title": "User",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/user.svg",
+    "sourceBlobSha": "e0dd9261229b68eb245ffc0ea08f7701711e40c8",
+    "assetSha256": "b38cdf85f74146ef0b72fd68faa82a277baaf65d13ffb1e63e308a328b6312c9",
+    "assetPath": "/svg-library/heroicons/user.svg",
+    "stillPath": "/svg-library/heroicons/user.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 633,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable user outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
+  },
+  {
+    "id": "heroicons-outline-x-mark",
+    "title": "X Mark",
+    "category": "UI states",
+    "collection": "heroicons",
+    "author": "Tailwind Labs / Heroicons",
+    "license": "MIT",
+    "licensePath": "/svg-library/licenses/heroicons-LICENSE.txt",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons/blob/master/src/24/outline/x-mark.svg",
+    "sourceBlobSha": "dc5ef8eceea858ab138f0e194d3c8b57344acf1d",
+    "assetSha256": "2ece21a8acf8146cc24c110e715874db0ab1131ab3b333aff8559e981326af9e",
+    "assetPath": "/svg-library/heroicons/x-mark.svg",
+    "stillPath": "/svg-library/heroicons/x-mark.svg",
+    "animated": false,
+    "techniques": [
+      "path"
+    ],
+    "bytes": 219,
+    "adaptation": "Original Heroicons 24px outline SVG.",
+    "homepage": "https://heroicons.com/",
+    "tags": [
+      "icons",
+      "ui",
+      "outline"
+    ],
+    "batch": 5,
+    "description": "A reusable x mark outline icon from the Heroicons community collection.",
+    "learningTopic": "SVG paths and stroke-based icon design"
   }
 ]

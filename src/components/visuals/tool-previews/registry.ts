@@ -224,6 +224,19 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     ],
     sample: "button",
   },
+  "html-viewer": {
+    family: "code",
+    lang: "my-page.html",
+    chips: ["Paste", "Upload", "View"],
+    code: [
+      "<h1>Hello World!</h1>",
+      "<p>My first page</p>",
+      "<ul>",
+      "  <li>A list item</li>",
+      "</ul>",
+    ],
+    sample: "card",
+  },
   "code-preview-tool": {
     family: "code",
     lang: "preview.html",

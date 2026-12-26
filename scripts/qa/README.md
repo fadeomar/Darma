@@ -25,6 +25,10 @@ Run `QA_OUTPUT=/tmp/darma-primitives npm run qa:primitives` for a self-contained
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:bmi` for the BMI calculator. It covers calculation, validation, saved results, files, privacy, layout and automated accessibility checks in Chromium, Firefox and WebKit (`npx playwright install firefox webkit`).
 
+## HTML Viewer
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a production build. It covers pasting, files, samples, formatting, downloads, unsaved work, JavaScript permission, isolation, blocked network requests, full screen, layout from 320 to 1440 pixels, themes and automated accessibility checks. It starts its own local server to prove that no request leaves the preview. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
+
 ## PDF Studio
 
 ```bash

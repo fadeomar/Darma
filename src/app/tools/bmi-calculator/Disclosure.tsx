@@ -1,9 +1,10 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /** Native details element, so it works with a keyboard and before hydration. */
 export function Disclosure({
+  icon: Icon,
   title,
   hint,
   children,
@@ -11,6 +12,7 @@ export function Disclosure({
   onOpenChange,
   className,
 }: {
+  icon?: LucideIcon;
   title: ReactNode;
   hint?: ReactNode;
   children: ReactNode;
@@ -28,7 +30,8 @@ export function Disclosure({
       )}
     >
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--radius-md)] px-4 py-2.5 outline-none hover:bg-[var(--color-control-hover)] focus-visible:[box-shadow:var(--focus-ring)] [&::-webkit-details-marker]:hidden">
-        <span>
+        {Icon ? <Icon className="h-5 w-5 shrink-0 text-[var(--color-accent-text)]" aria-hidden /> : null}
+        <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold text-[var(--color-text-primary)]">{title}</span>
           {hint ? <span className="block text-xs leading-5 text-[var(--color-text-secondary)]">{hint}</span> : null}
         </span>

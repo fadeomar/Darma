@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Measurements } from "./measurements";
 import {
+  AGE_ASSUMPTION,
   BMI_DISCLAIMER,
   assess,
   buildCsv,
   buildMarkdown,
+  buildMethod,
   buildPack,
   buildProjectJson,
   buildSummary,
@@ -38,9 +40,14 @@ describe("when adult categories apply", () => {
     "withholds every adult interpretation for %o",
     (context) => {
       const a = assess({ ...base, waistCm: 90, otherWeightKg: 60, ...context });
-      expect(a).toMatchObject({ category: null, range: null, otherWeight: null, waistGuideApplies: false });
+      expect(a).toMatchObject({ category: null, range: null, waistRatio: null, otherWeight: null, waistGuideApplies: false, ageAssumed: false });
       for (const text of [buildSummary(a), buildMarkdown(a, now), buildCsv(a, now), buildProjectJson(a, now)]) {
         expect(text).not.toMatch(/healthy weight|overweight|underweight|obesity|"normal"/i);
+        // 90 / 175 is 0.51. The number must not appear anywhere without its adult meaning.
+        expect(text).not.toContain("0.51");
+        expect(text).toContain("Waist-to-height ratio is not calculated here");
+        expect(text).toContain(explainResult(a));
+        expect(text).toContain("The other weight is not compared");
       }
     },
   );
@@ -66,6 +73,27 @@ describe("when adult categories apply", () => {
   });
 });
 
+describe("limits in every export", () => {
+  const exportsOf = (a: ReturnType<typeof assess>) => [buildSummary(a), buildMarkdown(a, now), buildCsv(a, now), buildProjectJson(a, now)];
+
+  it("says when adult age is only assumed", () => {
+    for (const text of exportsOf(assess(base))) expect(text).toContain(AGE_ASSUMPTION);
+    for (const text of exportsOf(assess({ ...base, age: 30 }))) expect(text).not.toContain(AGE_ASSUMPTION);
+    expect(buildCsv(assess(base), now)).toMatch(/,assumed,\r\n$/);
+    expect(buildCsv(assess({ ...base, age: 30, waistCm: 84 }), now)).toMatch(/,age_entered,yes\r\n$/);
+    expect(JSON.parse(buildProjectJson(assess(base), now)).scope.adultAgeBasis).toBe("assumed");
+    expect(buildMethod()).toContain("If no age is entered");
+  });
+
+  it("stops applying the waist guide at exactly BMI 35", () => {
+    const at = (weightKg: number) => assess({ ...base, heightCm: 200, weightKg, waistCm: 110 });
+    expect(at(139.999)).toMatchObject({ waistGuideApplies: true });
+    expect(at(140)).toMatchObject({ bmi: 35, waistGuideApplies: false });
+    for (const text of exportsOf(at(140))) expect(text).toContain("arithmetic only");
+    for (const text of [...exportsOf(at(140)), buildMethod()]) expect(text).not.toMatch(/over 35|under 35/i);
+  });
+});
+
 describe("exports", () => {
   const a = assess({ ...base, waistCm: 84, otherWeightKg: 76, age: 30 });
 
@@ -73,7 +101,7 @@ describe("exports", () => {
     expect(buildSummary(a)).toContain("BMI: 22.9\nAdult category: Healthy weight\nHeight: 175 cm\nWeight: 70 kg");
     expect(buildMarkdown(a, now)).toContain("- **Adult reference weight range for this height:** 56.7 to 76.5 kg");
     const [header, row] = buildCsv(a, now).trim().split("\r\n");
-    expect(header.split(",")).toHaveLength(14);
+    expect(header.split(",")).toHaveLength(16);
     expect(row).toMatch(/^2026-12-25T10:00:00\.000Z,70,175,84,30,22\.9,Healthy weight,yes,56\.7,76\.5,0\.48,76,24\.8,/);
   });
 

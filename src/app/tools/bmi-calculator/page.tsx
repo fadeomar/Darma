@@ -6,6 +6,7 @@ import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { ToolPage } from "@/features/tools/layouts";
 import Article from "./Article";
 import BmiCalculator from "./BmiCalculator";
+import "./bmi.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tool = getToolRegistry().getById("bmi-calculator");
@@ -20,6 +21,7 @@ export default function BmiCalculatorPage() {
   return (
     <ToolPage
       tool={tool}
+      headerSize="minimal"
       description="Work out your body mass index from your height and weight."
       intro={
         <p className="text-sm leading-6 text-[var(--color-text-secondary)]">
@@ -28,7 +30,7 @@ export default function BmiCalculatorPage() {
         </p>
       }
       article={
-        <SurfaceCard className="p-5 sm:p-8">
+        <SurfaceCard className="bmi-theme bmi-article p-4 sm:p-8">
           <Article />
         </SurfaceCard>
       }

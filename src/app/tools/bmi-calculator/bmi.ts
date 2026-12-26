@@ -67,6 +67,7 @@ export function obesityClass(bmi: number): 1 | 2 | 3 | null {
  * One decimal place, as public health calculators show it. A value just under
  * a threshold would round up into the next category (24.96 to "25.0" while
  * still "Healthy weight"), so those are cut, not rounded, to two decimals.
+ * Rounding to two would have the same problem: 24.999 would become "25.00".
  */
 export function formatBmi(bmi: number): string {
   if (!Number.isFinite(bmi)) return "";

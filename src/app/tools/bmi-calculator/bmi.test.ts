@@ -78,6 +78,9 @@ describe("display rounding", () => {
   it("cuts to two decimals only next to a threshold", () => {
     expect(formatBmi(24.96)).toBe("24.96");
     expect(formatBmi(24.99)).toBe("24.99");
+    expect(formatBmi(24.999)).toBe("24.99");
+    expect(formatBmi(18.4999)).toBe("18.49");
+    expect(formatBmi(29.9951)).toBe("29.99");
     expect(formatBmi(24.999999999)).toBe("24.99");
     expect(formatBmi(24.94)).toBe("24.9");
     expect(formatBmi(25)).toBe("25.0");

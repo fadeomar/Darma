@@ -6,6 +6,12 @@ import { validateToolRegistry } from "./validate";
 
 const TOOL_DEFINITIONS: ToolDefinition[] = [
   {
+    id: "svg-library", title: "SVG Library", description: "Explore reusable open-source SVG illustrations, patterns, color icons and animations. Preview artwork, inspect its techniques and source, copy SVG code or download files.", shortDescription: "Discover, save, learn from and download reusable SVG artwork.",
+    useCases: ["Find illustrations for onboarding or empty states", "Browse SVG patterns for website backgrounds", "Inspect gradients and motion in real SVG examples", "Copy or download vector assets for design and development"],
+    benefits: ["Search and filter community artwork", "Original SVG downloads with source and license references", "Optional motion previews and device-local favorites", "No sign-in or upload required"],
+    href: "/tools/svg-library", icon: "paint", status: "ready", completion: 100, tags: ["svg", "illustrations", "vector", "animation", "patterns", "design"], mainCategory: ["tools"], secondaryCategory: ["design", "visual", "web"], audiences: ["developer", "designer", "creator", "student"], difficulty: "easy", toolPowerLevel: "standard", visibility: "public", layoutType: "directory", privacy: "local-storage", createdAt: new Date("2026-12-26"), updatedAt: new Date("2026-12-26"), keywords: ["free svg library", "open source svg illustrations", "animated svg examples", "svg patterns", "download svg code", "learn svg"], relatedTools: ["svg-path-editor", "css-loaders", "image-converter"],
+  },
+  {
     id: "pdf-page-organizer",
     title: "PDF Studio",
     description: "Merge PDFs, sign them, add text or highlights, and reorder, rotate, extract, duplicate or remove pages, all in your browser.",

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Check, ChevronLeft, ChevronRight, Code2, Download, ExternalLink, Heart, Search, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, Heart, Search, X } from "lucide-react";
+import { CodeOutputPanel } from "@/features/tools/components/CodeOutputPanel";
 import { editableColors, filterEntries, fullHex, PAGE_SIZE, parseFavorites, previewPath, recolorSvg, type SvgEntry } from "./catalog";
 
 const STORAGE_KEY = "darma:svg-library:favorites:v1";
@@ -73,15 +74,6 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
     return () => controller.abort();
   }, [entry.assetPath]);
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(exportCode);
-      setCopyStatus("SVG copied. Keep the license notice when reusing it.");
-    } catch {
-      setCopyStatus("Clipboard unavailable. Select and copy the SVG code manually.");
-    }
-  }
-
   return (
     <dialog ref={dialog} className="svg-library-dialog" aria-labelledby="svg-library-detail-title" onClose={onClose}>
       <header className="svg-library-detail-header">
@@ -129,16 +121,18 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
           <div className="svg-library-tags">{entry.techniques.map((tag) => <code key={tag}>{tag}</code>)}</div>
         </section>
         <section className="svg-library-code-panel" aria-label="SVG source">
-          <div className="svg-library-code-heading">
-            <h3>{edited ? "Customized SVG" : "SVG source"}</h3>
-            <div className="svg-library-actions">
-              <button type="button" disabled={!code} onClick={copy}><Code2 size={16} aria-hidden /> Copy SVG</button>
-              <a href={entry.assetPath} download={`${entry.id}.svg`}><Download size={16} aria-hidden /> {edited ? "Original SVG" : "Download SVG"}</a>
-              {edited && <button type="button" onClick={downloadEdited}><Download size={16} aria-hidden /> Customized SVG</button>}
-            </div>
-          </div>
-          {error ? <p role="alert">{error}. You can still open the original source link.</p> : <textarea readOnly spellCheck={false} aria-label="SVG code" value={exportCode} placeholder="Loading SVG…" />}
-          <p role="status" className="svg-library-muted">{copyStatus || (edited ? "Color edits are included in copied and customized SVG. Keep the source license notice." : "Background and preview size do not change the export.")}</p>
+          {error ? <p role="alert">{error}. You can still open the original source link.</p> : code ? (
+            <CodeOutputPanel
+              title={edited ? "Customized SVG" : "SVG source"}
+              description={edited ? "Color edits are reflected in this export." : "Read-only SVG markup with syntax highlighting."}
+              tabs={[{ id: "svg", label: "SVG", language: "markup", filename: `${entry.id}.svg`, code: exportCode }]}
+              defaultTab="svg"
+              actions={edited ? <a className="svg-library-code-action" href={entry.assetPath} download={`${entry.id}.svg`}>Original SVG</a> : undefined}
+              onDownload={() => { if (edited) { downloadEdited(); return; } const link = document.createElement("a"); link.href = entry.assetPath; link.download = `${entry.id}.svg`; link.click(); }}
+              className="svg-library-code-output"
+            />
+          ) : <p className="svg-library-code-loading">Loading SVG…</p>}
+          <p role="status" className="svg-library-muted">{copyStatus || (edited ? "Color edits are included in copied and downloaded SVG. Keep the source license notice." : "Background and preview size do not change the export.")}</p>
         </section>
       </div>
     </dialog>

@@ -51,7 +51,8 @@ export async function ToolPage({
   maxWidth?: keyof typeof maxWidthClass;
   headerAlign?: "left" | "center";
   intro?: ReactNode;
-  headerSize?: "default" | "compact";
+  /** "minimal" drops the card and labels, for tools that start with their own entry screen. */
+  headerSize?: "default" | "compact" | "minimal";
   showToolProfile?: boolean;
 }) {
   const pageTitle = title ?? tool?.title;
@@ -74,6 +75,21 @@ export async function ToolPage({
     <div className={cn("mx-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8", maxWidthClass[maxWidth])}>
       {tool ? <RecentToolTracker id={tool.id} title={tool.title} href={tool.href} /> : null}
 
+      {headerSize === "minimal" ? (
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link
+            href="/tools"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus:outline-none focus-visible:shadow-[var(--focus-ring)]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Tools
+          </Link>
+          {pageTitle ? <h1 className="order-1 basis-full text-3xl font-black tracking-[-0.03em] text-[var(--color-text-primary)] sm:order-none sm:basis-auto">{pageTitle}</h1> : null}
+          {tool ? <div className="ml-auto"><FavoriteToolButton toolId={tool.id} toolTitle={tool.title} /></div> : null}
+          {pageDescription ? <p className="order-2 max-w-4xl basis-full text-pretty text-base leading-6 text-[var(--color-text-secondary)]">{pageDescription}</p> : null}
+          {intro ? <div className="order-3 basis-full">{intro}</div> : null}
+        </header>
+      ) : (
       <header
         className={cn(
           "relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] px-5 py-5 shadow-[var(--shadow-card)] sm:px-6 sm:py-6",
@@ -160,6 +176,7 @@ export async function ToolPage({
           ) : null}
         </div>
       </header>
+      )}
 
       {tool ? <ToolWorkflowNavigator toolId={tool.id} /> : null}
 

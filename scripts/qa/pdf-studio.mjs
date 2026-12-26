@@ -66,14 +66,16 @@ const textBox = (page) => page.getByRole("textbox", { name: "Text" });
 const marks = (page) => page.locator("[data-mark-id]");
 const card = (page, position) => page.locator("ol > li").filter({ has: page.getByRole("button", { name: `Preview output page ${position}`, exact: true }) }).locator("button[aria-pressed]");
 const inEditor = (page, name) => editor(page).getByRole("button", { name, exact: true });
+const chooseFiles = (page) => page.getByRole("button", { name: "Choose PDF files" });
+const taskCard = (page, id) => page.locator(`[data-pdf-task="${id}"]`);
+const taskHelp = (page) => page.getByRole("group", { name: "Task help" });
 const back = (page) => page.evaluate(() => { window.history.back(); });
 const settle = (page, ms = 250) => page.waitForTimeout(ms);
 
 async function open(page, files, { from = "/tools" } = {}) {
   if (from) await page.goto(ORIGIN + from, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.goto(ORIGIN + TOOL, { waitUntil: "load", timeout: 120000 });
-  const add = page.getByRole("button", { name: "Add PDFs" });
-  await add.waitFor();
+  await chooseFiles(page).waitFor();
   // Clicks before hydration do nothing.
   await page.waitForFunction(() => {
     const input = document.querySelector('input[type="file"][accept*="pdf"]');
@@ -348,7 +350,7 @@ add("PDF-002-clean", async (page) => {
   await back(page);
   await page.waitForURL(`${ORIGIN}/tools`, { timeout: 30000 });
   await page.goForward();
-  await page.getByRole("button", { name: "Add PDFs" }).waitFor();
+  await chooseFiles(page).waitFor();
   assert.deepEqual(page._qaNative, [], "no warning without changes");
 });
 
@@ -474,7 +476,7 @@ add("PDF-004-export", async (page) => {
   assert.match(part[0].text, /مدفوع/);
   assert.equal(part[0].images, 1, "signature picture");
   assert.match(part[1].text, /^Beta two$/);
-  assert.equal(await page.locator("ol > li").count(), 6, "the workspace keeps every page");
+  assert.equal(await page.locator('section[aria-label="PDF Studio workspace"] ol > li').count(), 6, "the workspace keeps every page");
   assert.equal(await page.getByText("Changes not downloaded").isVisible(), true);
   const full = await save(page, () => downloadAll(page).click());
   const all = await readPdf(full.bytes);
@@ -997,6 +999,231 @@ add("PDF-018-cleanup", async (page) => {
   await settle(page, 1500);
   assert.deepEqual(await page.evaluate(() => ({ ...window.__qaLive, length: window.history.length })), start);
 }, { viewport: { width: 1440, height: 900 } });
+
+// -------------------------------------------- entry screen and discovery
+
+const TASKS = {
+  merge: "Merge PDFs", sign: "Sign a PDF", extract: "Extract pages", reorder: "Reorder pages", remove: "Remove pages",
+  rotate: "Rotate pages", text: "Add text", highlight: "Highlight areas", duplicate: "Duplicate pages",
+};
+const pagesHeading = (page) => page.getByRole("heading", { name: "Pages", exact: true });
+const chosenTask = (page) => taskHelp(page).getByRole("combobox").inputValue();
+
+async function pick(page, trigger, files) {
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), trigger.click()]);
+  assert.equal(chooser.isMultiple(), true, "several files can be chosen");
+  if (files) await chooser.setFiles(files);
+}
+
+/** Fires a drag event the way the browser does, with real File objects. */
+const drag = (page, type, files = [], leaving = false) => page.evaluate(({ type, files, leaving }) => {
+  const data = new DataTransfer();
+  for (const { name, mime, bytes } of files) data.items.add(new File([new Uint8Array(bytes)], name, { type: mime }));
+  const event = new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data, relatedTarget: leaving ? null : document.body });
+  document.querySelector("h1").dispatchEvent(event);
+  return event.defaultPrevented;
+}, { type, leaving, files: files.map((item) => ({ name: item.name, mime: item.mimeType, bytes: [...item.buffer] })) });
+const dropState = (page) => page.locator("[data-drop-state]").getAttribute("data-drop-state");
+const textFile = { name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") };
+
+for (const [id, title] of Object.entries(TASKS)) {
+  add(`PDF-020-task-${id}`, async (page) => {
+    await open(page);
+    assert.match(await taskCard(page, id).textContent(), new RegExp(`^${title}`));
+    await pick(page, taskCard(page, id), [alpha, beta]);
+    await pagesHeading(page).waitFor();
+    assert.equal(await chosenTask(page), id, "the task is kept after the import");
+    assert.equal(await taskHelp(page).evaluate((node) => node === document.activeElement), true, "focus moves to the next step");
+    assert.equal(await card(page, 5).count(), 1, "both files are open");
+    assert.equal(await page.locator("dialog[open]").count(), 0, "nothing opens by itself");
+    const editing = { sign: "signature", text: "text", highlight: "highlight" }[id];
+    if (!editing) return;
+    assert.equal(await taskHelp(page).getByRole("button", { name: "Select one page first" }).isDisabled(), true, "no page is assumed");
+    await card(page, 2).click();
+    await taskHelp(page).getByRole("button", { name: /page 2$/ }).click();
+    await editor(page).waitFor();
+    const state = await editorState(page);
+    assert.equal(state.tool, editing);
+    assert.match(state.page, /2.*5/);
+  });
+}
+
+add("PDF-020-sign-phone", async (page, shot) => {
+  await open(page);
+  await pick(page, taskCard(page, "sign"), single);
+  await taskHelp(page).getByRole("button", { name: "Sign page 1" }).click();
+  await editor(page).waitFor();
+  for (const name of ["draw", "type", "upload"]) assert.equal(await inEditor(page, name).isVisible(), true, name);
+  await shot("signature");
+  await page.locator("[data-mark-layer]").waitFor();
+  await inEditor(page, "type").click();
+  await page.getByLabel("Name to sign").fill("Sample Person");
+  await page.getByRole("button", { name: "Choose position" }).click();
+  await page.getByRole("button", { name: "Place for me" }).click();
+  await page.getByRole("button", { name: "Done" }).click();
+  const { bytes } = await save(page, () => downloadAll(page).click());
+  assert.equal((await readPdf(bytes))[0].images, 1);
+}, { viewport: PHONE, touch: true });
+
+add("PDF-021-cancel-and-invalid", async (page) => {
+  await open(page);
+  await pick(page, taskCard(page, "sign"));
+  await page.locator('input[type="file"][accept*="pdf"]').evaluate((node) => { node.dispatchEvent(new Event("cancel", { bubbles: true })); });
+  assert.equal(new URL(page.url()).pathname, TOOL);
+  assert.equal(await chooseFiles(page).isEnabled(), true);
+  await pick(page, chooseFiles(page), single);
+  await pagesHeading(page).waitFor();
+  assert.equal(await chosenTask(page), "", "a cancelled task is forgotten");
+  await page.reload();
+  await settle(page, 1000);
+  await pick(page, taskCard(page, "extract"), [file("broken.pdf", "not a pdf"), textFile]);
+  const alert = page.locator('section[aria-label="PDF Studio workspace"]').getByRole("alert");
+  await alert.waitFor();
+  assert.match(await alert.textContent(), /broken\.pdf: could not open.*notes\.txt: only PDF files/s);
+  await settle(page);
+  const box = await alert.boundingBox();
+  assert.ok(box.y >= 60 && box.y + box.height <= PHONE.height, "the message is on screen");
+  await pick(page, chooseFiles(page), alpha);
+  await pagesHeading(page).waitFor();
+  assert.equal(await alert.count(), 0);
+  assert.equal(await chosenTask(page), "extract", "the task survives a failed attempt");
+}, { viewport: PHONE, touch: true });
+
+add("PDF-022-keeps-workspace", async (page) => {
+  await open(page, alpha);
+  await card(page, 1).click();
+  await page.getByRole("button", { name: "Rotate right", exact: true }).click();
+  let choosers = 0;
+  page.on("filechooser", () => { choosers += 1; });
+  await page.locator("#everyday-uses").scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Extract pages" }).last().click();
+  await settle(page);
+  assert.equal(await chosenTask(page), "extract");
+  assert.equal(await taskHelp(page).evaluate((node) => node === document.activeElement), true);
+  await taskHelp(page).getByRole("combobox").selectOption("sign");
+  assert.equal(await taskHelp(page).getByRole("button", { name: "Sign page 1" }).isEnabled(), true);
+  assert.equal(choosers, 0, "no files are asked for");
+  assert.equal(await card(page, 3).count(), 1);
+  assert.equal(await card(page, 1).getAttribute("aria-pressed"), "true", "the selection stays");
+  await pick(page, page.getByRole("button", { name: "Add PDFs" }), beta);
+  await card(page, 5).waitFor();
+  assert.equal(await chosenTask(page), "sign", "adding files keeps the task");
+  const { bytes } = await save(page, () => downloadAll(page).click());
+  assert.deepEqual((await readPdf(bytes)).map((item) => item.rotate), [90, 0, 90, 0, 0]);
+});
+
+add("PDF-023-drag-and-drop", async (page, shot) => {
+  await open(page);
+  assert.equal(await drag(page, "dragover", [single]), true);
+  await page.getByRole("heading", { name: "Drop to add PDFs" }).waitFor();
+  assert.equal(await dropState(page), "ready");
+  await shot("drag-ready");
+  await drag(page, "dragleave", [single]);
+  assert.equal(await dropState(page), "ready", "moving between elements is not leaving");
+  await drag(page, "dragleave", [single], true);
+  await page.getByRole("heading", { name: "Add your PDFs" }).waitFor();
+  await drag(page, "dragover", [textFile]);
+  await page.getByRole("heading", { name: "Only PDF files can be added" }).waitFor();
+  await shot("drag-rejected");
+  assert.equal(await drag(page, "drop", [textFile]), true, "the browser does not open the file");
+  await page.getByText("notes.txt: only PDF files can be added.").waitFor();
+  assert.equal(await dropState(page), "idle");
+  assert.equal(await drag(page, "drop", [alpha]), true);
+  await pagesHeading(page).waitFor();
+  await drag(page, "dragover", [beta]);
+  await page.getByText("Drop to add PDFs").waitFor();
+  await shot("drag-workspace");
+  await drag(page, "drop", [beta]);
+  await card(page, 5).waitFor();
+  assert.equal(await page.getByText("Drop to add PDFs").count(), 0);
+  await openEditor(page);
+  assert.equal(await drag(page, "drop", [single]), true, "still blocked from opening");
+  await page.getByRole("button", { name: "Done" }).click();
+  assert.equal(await card(page, 6).count(), 0, "nothing is added behind an open editor");
+});
+
+for (const [width, height] of VIEWPORTS) {
+  add(`PDF-024-entry-${width}x${height}`, async (page, shot) => {
+    await open(page);
+    assert.equal(await page.evaluate(() => window.scrollY), 0, "the page does not scroll by itself");
+    await shot("entry");
+    assert.equal(await pageOverflow(page), 0);
+    const choose = await chooseFiles(page).boundingBox();
+    if (height >= 560) assert.ok(choose.y + choose.height <= height, "the main button is on the first screen");
+    const cards = await page.locator("[data-pdf-task]").evaluateAll((nodes) => nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      return { bottom: box.bottom, tall: box.height >= 44, fits: node.scrollWidth <= node.clientWidth + 1 };
+    }));
+    assert.equal(cards.length, 9);
+    assert.ok(cards.every((item) => item.tall && item.fits), JSON.stringify(cards));
+    if (width >= 1280) assert.ok(cards[0].bottom <= height, "cards start on the first screen");
+    await page.evaluate(() => { for (const node of document.querySelectorAll("main details")) node.open = true; });
+    assert.equal(await pageOverflow(page), 0, "guides overflow");
+  }, { viewport: { width, height }, touch: width < 1024 });
+}
+
+for (const theme of ["light", "dark"]) {
+  add(`PDF-025-page-axe-${theme}`, async (page, shot) => {
+    await open(page);
+    await page.evaluate(() => { for (const node of document.querySelectorAll("main details")) node.open = true; });
+    await settle(page);
+    await page.screenshot({ path: join(OUTPUT, `PDF-025-full-${theme}.png`), fullPage: true, animations: "disabled" });
+    assert.deepEqual(await axe(page, "main"), []);
+    await drag(page, "dragover", [textFile]);
+    await settle(page);
+    assert.deepEqual(await axe(page, "[data-drop-state]"), []);
+    await shot("rejected");
+  }, { theme });
+}
+
+add("PDF-026-keyboard-entry", async (page) => {
+  await open(page);
+  const ring = () => taskCard(page, "merge").evaluate((node) => getComputedStyle(node).boxShadow);
+  const resting = await ring();
+  await chooseFiles(page).focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(await taskCard(page, "merge").evaluate((node) => node === document.activeElement), true, "cards follow the main button");
+  await settle(page);
+  assert.notEqual(await ring(), resting, "focus is visible");
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.keyboard.press("Enter")]);
+  await chooser.setFiles(alpha);
+  await pagesHeading(page).waitFor();
+  assert.equal(await chosenTask(page), "merge");
+  // Opens and closes a guide from the keyboard.
+  const summary = page.locator("main summary").first();
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await summary.evaluate((node) => node.parentElement.open), true);
+}, { engines: ["chromium", "firefox"] });
+
+add("PDF-027-server-html", async (page) => {
+  const html = await (await page.request.get(ORIGIN + TOOL)).text();
+  for (const text of [...Object.values(TASKS), "How to add Arabic text to a PDF", "How to upload a signature image", "Three ways to sign a PDF", "How PDF Studio helps in everyday life", "Frequently asked questions", "not a certificate-based digital signature"]) {
+    assert.ok(html.includes(text), text);
+  }
+  assert.match(html, /<link rel="canonical" href="[^"]+\/tools\/pdf-page-organizer"/);
+  assert.match(html, /<title>PDF Studio: Merge, Sign/);
+  const engine = [];
+  page.on("response", (response) => { if (/\.(mjs|js|ttf|wasm)/.test(response.url())) engine.push(response.url()); });
+  await open(page);
+  await page.waitForLoadState("networkidle");
+  const before = engine.length;
+  assert.equal(engine.some((url) => /pdf\.worker|NotoSans/.test(url)), false, "the PDF engine waits for a file");
+  await page.getByRole("button", { name: "Try sample PDFs" }).click();
+  await pagesHeading(page).waitFor();
+  assert.ok(engine.length > before, "it loads when a file is opened");
+});
+
+add("PDF-028-private-import", async (page) => {
+  await open(page);
+  const sent = [];
+  page.on("request", (request) => { if (request.method() !== "GET" || /alpha/i.test(request.url())) sent.push(`${request.method()} ${request.url()} ${request.postData()?.slice(0, 80) ?? ""}`); });
+  await pick(page, taskCard(page, "merge"), [alpha, beta]);
+  await pagesHeading(page).waitFor();
+  await save(page, () => downloadAll(page).click());
+  assert.deepEqual(sent, [], "nothing is sent");
+});
 
 // ------------------------------------------------------------------ runner
 

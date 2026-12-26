@@ -1,10 +1,12 @@
 # PDF Studio: current state and next steps
 
-Date: 2026-12-25. V1 is live. Post-release fixes are on `fix/pdf-studio-post-release-qa`. Visible name: PDF Studio (previously PDF Page Organizer). Tool id and URL unchanged: `/tools/pdf-page-organizer`.
+Date: 2026-12-26. V1 and the post-release fixes are live. The new entry screen is on `feat/pdf-studio-discoverability-ux`. Visible name: PDF Studio (previously PDF Page Organizer). Tool id and URL unchanged: `/tools/pdf-page-organizer`.
 
 ## State
 
-V1 was merged in PR 115 and is in production. The fixes in [PR 123](https://github.com/fadeomar/Darma/pull/123) are **not merged**. See [the QA report](post-release-qa/PDF-STUDIO-POST-RELEASE-QA.md).
+V1 (PR 115) and the fixes in [PR 123](https://github.com/fadeomar/Darma/pull/123) are merged and in production. See [the QA report](post-release-qa/PDF-STUDIO-POST-RELEASE-QA.md).
+
+The entry screen, task cards and help are **not merged**. See [the discoverability report](discoverability-ux/DISCOVERABILITY-UX.md).
 
 - Merge, reorder, rotate, duplicate, remove and export pages. Undo for page changes.
 - Page editor: highlight, added text (Latin and Arabic, written as real PDF text) and visible signature.
@@ -60,8 +62,8 @@ Transitive packages are MIT, Apache-2.0 or 0BSD. `@types/fontkit` is for develop
 
 ## Next steps
 
-1. Review and merge PR 123. It also repairs the production build of `main`.
-2. Smoke test PDF Studio on the Preview or production after sign-in: `QA_ORIGIN=<url> npm run qa:pdf-studio`.
+1. Review and merge the entry screen pull request.
+2. After it is live, run `QA_ORIGIN=<url> npm run qa:pdf-studio` against production.
 3. Optional, by hand: a real iPhone and Android phone, a screen reader, and Arabic copy and search in Acrobat.
 
 ## Deferred to V1.1 (not blocking V1)

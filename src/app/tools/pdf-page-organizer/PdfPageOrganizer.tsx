@@ -10,18 +10,22 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { cn } from "@/lib/cn";
 import { ModalDialog } from "@/components/ui/ModalDialog";
+import { EntryScreen } from "./EntryScreen";
 import { LeaveDialog } from "./LeaveDialog";
 import { MovePagesDialog } from "./MovePagesDialog";
-import { PageEditor, type Unapplied } from "./PageEditor";
+import { PageEditor, type EditorTool, type Unapplied } from "./PageEditor";
 import { emptyHistory, pageHistory } from "./pageHistory";
 import { PdfPagePreview } from "./PdfPagePreview";
 import { movePageSelection, type PageDestination } from "./movePageSelection";
 import { PageThumbnail } from "./PageThumbnail";
 import { parsePageRange } from "./pageRange";
+import { START_TASK_EVENT, type PdfTaskId } from "./pdfTasks";
 import type { Signature } from "./SignaturePanel";
 import type { OrganizedPage } from "./pdfPages";
 import { applyDraft, type PageMark } from "./pageMarks";
+import { TaskGuide } from "./TaskGuide";
 import { hasUnsavedChanges } from "./unsavedChanges";
+import { useFileDrop } from "./useFileDrop";
 import { useLeaveGuard } from "./useLeaveGuard";
 
 const MAX_BYTES = 50 * 1024 * 1024;
@@ -127,6 +131,13 @@ function PageCard({
 
 export default function PdfPageOrganizer() {
   const input = useRef<HTMLInputElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const guide = useRef<HTMLDivElement>(null);
+  const alert = useRef<HTMLDivElement>(null);
+  // The task chosen before a file was open. Kept until files open, or file selection is cancelled.
+  const intent = useRef<PdfTaskId | null>(null);
+  const [task, setTask] = useState<PdfTaskId | null>(null);
+  const [guideFocus, setGuideFocus] = useState(0);
   const loadingTasks = useRef(new Set<PDFDocumentLoadingTask>());
   const busy = useRef(false);
   const lifetime = useRef<AbortController | null>(null);
@@ -135,6 +146,7 @@ export default function PdfPageOrganizer() {
   const [selected, setSelected] = useState<string[]>([]);
   const [previewId, setPreviewId] = useState<string>();
   const [dialog, setDialog] = useState<"preview" | "edit" | null>(null);
+  const [editorTool, setEditorTool] = useState<EditorTool>("select");
   // Mark steps made since the editor opened, so its Undo never reaches back to page changes.
   const [steps, setSteps] = useState({ done: 0, undone: 0 });
   const [signatures, setSignatures] = useState<Signature[]>([]);
@@ -204,7 +216,7 @@ export default function PdfPageOrganizer() {
     total: pages.length,
     source: previewSource.name,
     marks: previewPage.marks ?? [],
-    onEdit: openEditor,
+    onEdit: () => openEditor(),
     onStep: (offset: number) => setPreviewId(pages[previewIndex + offset]?.id),
   } : null;
 
@@ -217,6 +229,47 @@ export default function PdfPageOrganizer() {
   const selectedPage = chosen.length === 1 ? chosen[0] : undefined;
   const selectedPosition = selectedPage ? pages.indexOf(selectedPage) : -1;
   const disabled = Boolean(pending);
+  // Only a page the person chose, or the only page there is.
+  const editPage = pages.length === 1 ? pages[0] : selectedPage;
+
+  const drop = useFileDrop(!disabled && !dialog && !moveDialog && !leaveGuard.target, (files) => void addFiles(files));
+
+  /** Never replaces open files: with a workspace open, it only shows the steps. */
+  function startTask(id: PdfTaskId) {
+    if (busy.current) return;
+    if (sources.length) {
+      setTask(id);
+      setGuideFocus((count) => count + 1);
+      return;
+    }
+    intent.current = id;
+    input.current?.click();
+  }
+
+  const latestStart = useRef(startTask);
+  useEffect(() => { latestStart.current = startTask; });
+  useEffect(() => {
+    const start = (event: Event) => latestStart.current((event as CustomEvent<PdfTaskId>).detail);
+    const forget = () => { intent.current = null; };
+    const picker = input.current;
+    window.addEventListener(START_TASK_EVENT, start);
+    picker?.addEventListener("cancel", forget);
+    return () => {
+      window.removeEventListener(START_TASK_EVENT, start);
+      picker?.removeEventListener("cancel", forget);
+    };
+  }, []);
+
+  // The button that opened the files is gone once they load, so focus moves to the next step.
+  useEffect(() => {
+    if (guideFocus) (guide.current ?? section.current)?.focus();
+  }, [guideFocus]);
+
+  // On a phone the chosen card can be far below the message.
+  const entryError = errors.length > 0 && !pages.length;
+  useEffect(() => {
+    if (entryError) alert.current?.scrollIntoView({ block: "nearest" });
+  }, [entryError, errors]);
 
   async function addFiles(inputFiles: File[] | (() => Promise<File[]>)) {
     const signal = lifetime.current?.signal;
@@ -249,6 +302,10 @@ export default function PdfPageOrganizer() {
         if (signal.aborted) break;
         if (totalBytes + file.size > MAX_BYTES) {
           rejected.push(`${file.name}: exceeds the 50 MB workspace limit.`);
+          continue;
+        }
+        if (file.type && file.type !== "application/pdf" && !/\.pdf$/i.test(file.name)) {
+          rejected.push(`${file.name}: only PDF files can be added.`);
           continue;
         }
         let task: PDFDocumentLoadingTask | undefined;
@@ -296,6 +353,9 @@ export default function PdfPageOrganizer() {
       if (!signal.aborted && addedSources.length) {
         setSources((current) => [...current, ...addedSources]);
         dispatch({ type: "append", pages: addedPages });
+        if (intent.current) setTask(intent.current);
+        intent.current = null;
+        if (!sources.length) setGuideFocus((count) => count + 1);
         setStatus(`Added ${addedPages.length} ${addedPages.length === 1 ? "page" : "pages"}.`);
       }
       if (!signal.aborted) {
@@ -358,7 +418,8 @@ export default function PdfPageOrganizer() {
     if (!window.matchMedia("(min-width: 80rem)").matches) setDialog("preview");
   }
 
-  function openEditor() {
+  function openEditor(tool: EditorTool = "select") {
+    setEditorTool(tool);
     setSteps({ done: 0, undone: 0 });
     setDialog("edit");
   }
@@ -419,18 +480,25 @@ export default function PdfPageOrganizer() {
     }
   }
 
+  const messages = (
+    <div className={cn((errors.length > 0 || (sources.length > 0 && (pending || status))) && "mb-3")}>
+      <p role="status" className={cn("text-sm text-[var(--color-text-secondary)]", (!sources.length || (!pending && !status)) && "sr-only")}>{pending || status}</p>
+      {errors.length > 0 && (
+        <div ref={alert} role="alert" className="scroll-mt-28">
+          <ul className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] p-3 pl-7 text-sm text-[var(--color-danger-text)] [overflow-wrap:anywhere]">
+            {errors.map((error, index) => <li key={index}>{error}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <section
+      ref={section}
+      tabIndex={-1}
       aria-label="PDF Studio workspace"
-      className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)]"
-      onDragOver={(event) => {
-        if (event.dataTransfer.types.includes("Files")) event.preventDefault();
-      }}
-      onDrop={(event) => {
-        if (!event.dataTransfer.types.includes("Files")) return;
-        event.preventDefault();
-        void addFiles(Array.from(event.dataTransfer.files));
-      }}
+      className="scroll-mt-28 rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] focus:outline-none"
     >
       <input
         ref={input}
@@ -444,6 +512,31 @@ export default function PdfPageOrganizer() {
           void addFiles(files);
         }}
       />
+      {sources.length > 0 && drop !== "idle" && (
+        <div aria-hidden className={cn(
+          "pointer-events-none fixed inset-2 z-50 grid place-items-center rounded-2xl border-4 border-dashed",
+          drop === "ready" ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)]" : "border-[var(--color-danger)] bg-[var(--color-danger-bg)]",
+        )}>
+          <p className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-base)] px-6 py-4 text-xl font-bold shadow-[var(--shadow-card)]">
+            {drop === "ready" ? "Drop to add PDFs" : "Only PDF files can be added"}
+          </p>
+        </div>
+      )}
+      {!sources.length ? (
+        <div className="p-3 sm:p-5">
+          {messages}
+          <EntryScreen
+            drop={drop}
+            opening={disabled}
+            onChoose={() => input.current?.click()}
+            onSamples={() => void addFiles(async () => {
+              const { createSamplePdfs } = await import("./samplePdfs");
+              return createSamplePdfs();
+              })}
+            onTask={startTask}
+          />
+        </div>
+      ) : (
       <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="min-w-0 border-b border-[var(--color-border-default)] p-3 sm:p-4 lg:border-b-0 lg:border-r">
           <h2 className="sr-only text-base font-bold lg:not-sr-only">Files</h2>
@@ -462,31 +555,29 @@ export default function PdfPageOrganizer() {
           </button>
         </aside>
         <div className="min-w-0 p-3 sm:p-4">
-          <div className="mb-3">
-            <p role="status" className={cn("text-sm text-[var(--color-text-secondary)]", !pending && !status && "sr-only")}>{pending || status}</p>
-            {errors.length > 0 && (
-              <div role="alert">
-                <ul className="mt-2 grid list-disc gap-1 rounded-lg border border-[var(--color-border-default)] p-3 pl-7 text-sm [overflow-wrap:anywhere]">
-                  {errors.map((error, index) => <li key={index}>{error}</li>)}
-                </ul>
-              </div>
-            )}
-          </div>
+          {messages}
           {pages.length === 0 ? (
             <div className="grid min-h-56 place-content-center justify-items-center gap-2 rounded-xl border border-dashed border-[var(--color-border-default)] px-4 text-center">
               <FileText aria-hidden className="size-8 text-[var(--color-primary-text-strong)]" />
-              <h2 className="text-lg font-bold">{sources.length ? "No pages in the output" : "Drop your PDFs here"}</h2>
+              <h2 className="text-lg font-bold">No pages in the output</h2>
               <p className="text-sm text-[var(--color-text-secondary)]">
-                {sources.length ? "Undo the last change to restore pages, or add another PDF." : "Or choose Add PDFs. Up to 50 MB and 300 pages per workspace."}
+                Undo the last change to restore pages, or add another PDF.
               </p>
-              {!sources.length && <button type="button" className={secondary} disabled={disabled} onClick={() => void addFiles(async () => {
-                const { createSamplePdfs } = await import("./samplePdfs");
-                return createSamplePdfs();
-              })}>Try sample PDFs</button>}
               {past.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={undo}><Undo2 aria-hidden className="size-4" /> Undo</button>}
             </div>
           ) : (
             <>
+              <TaskGuide
+                ref={guide}
+                task={task}
+                page={editPage ? pages.indexOf(editPage) + 1 : null}
+                disabled={disabled}
+                onTask={setTask}
+                onEdit={(tool) => {
+                  setPreviewId(editPage?.id);
+                  openEditor(tool);
+                }}
+              />
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">Pages</h2>
@@ -570,6 +661,7 @@ export default function PdfPageOrganizer() {
           )}
         </div>
       </div>
+      )}
       {leaveGuard.target && (
         <LeaveDialog
           unsaved={modified}
@@ -607,6 +699,7 @@ export default function PdfPageOrganizer() {
           {dialog === "edit" ? (
             <PageEditor
               {...previewProps}
+              initialTool={editorTool}
               pageId={previewPage.id}
               signatures={signatures}
               onSignatures={setSignatures}

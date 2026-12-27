@@ -1,0 +1,1 @@
+import {init} from '@embedpdf/pdfium'; export default init;

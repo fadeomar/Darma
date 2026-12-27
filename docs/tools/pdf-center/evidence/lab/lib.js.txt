@@ -1,0 +1,11 @@
+import * as pdfjs from 'pdfjs-dist'; import * as PL from 'pdf-lib'; import JSZip from 'jszip';
+pdfjs.GlobalWorkerOptions.workerSrc='/node_modules/pdfjs-dist/build/pdf.worker.min.mjs';
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return new Uint8Array(await r.arrayBuffer())};
+const openPdf=(d,o={})=>pdfjs.getDocument({data:d.slice(),enableXfa:false,useWasm:false,...o}).promise;
+const b64=async u8=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(new Blob([u8]))});
+async function render(doc,n,scale=1){const pg=await doc.getPage(n);const v=pg.getViewport({scale});const c=document.createElement('canvas');c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);await pg.render({canvas:c,viewport:v}).promise;return c}
+async function text(doc,n){const pg=await doc.getPage(n);const t=await pg.getTextContent();return t.items.map(i=>i.str+(i.hasEOL?'\n':'')).join('')}
+const blob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+function psnr(a,b){const x=a.getContext('2d').getImageData(0,0,a.width,a.height).data,y=b.getContext('2d').getImageData(0,0,b.width,b.height).data;let s=0,n=0;for(let i=0;i<x.length;i+=4)for(let k=0;k<3;k++){s+=(x[i+k]-y[i+k])**2;n++}return s?10*Math.log10(65025/(s/n)):Infinity}
+function lev(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+window.L={pdfjs,PL,JSZip,get,openPdf,b64,render,text,blob,psnr,lev};

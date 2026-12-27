@@ -1,0 +1,5 @@
+import {createFonts} from '<repo>/src/app/tools/pdf-page-organizer/textFonts';
+import {createTextWriter} from '<repo>/src/app/tools/pdf-page-organizer/textPdf';
+import {shapeText} from '<repo>/src/app/tools/pdf-page-organizer/textLayout';
+import * as docx from 'docx'; import mammoth from 'mammoth/mammoth.browser.js'; import {renderAsync} from 'docx-preview'; import ExcelJS from 'exceljs/dist/exceljs.min.js'; import pptx from 'pptxgenjs'; import * as PL2 from 'pdf-lib';
+window.L2={createFonts,createTextWriter,shapeText,docx,mammoth,renderAsync,ExcelJS,pptx,PL:PL2};

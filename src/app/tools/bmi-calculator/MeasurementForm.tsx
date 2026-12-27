@@ -111,7 +111,7 @@ function Check({ name, label, detail, checked, onChange }: { name: "pregnant" | 
         data-field={name}
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="h-5 w-5 shrink-0 accent-[var(--color-accent-text)]"
+        className="h-5 w-5 shrink-0 accent-[var(--color-accent-text)] focus-visible:outline-none"
       />
       <span>
         <span className="block font-bold">{label}</span>{" "}

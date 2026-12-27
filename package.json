@@ -57,6 +57,7 @@
     "qa:regressions": "node scripts/qa/browser-regressions.mjs",
     "qa:explore-collection": "node scripts/qa/explore-collection.mjs",
     "qa:primitives": "node scripts/qa/primitives.mjs",
+    "qa:choice-focus": "node scripts/qa/choice-focus.mjs",
     "qa:bmi": "node scripts/qa/bmi-calculator.mjs",
     "qa:date-difference": "node scripts/qa/date-difference.mjs",
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",

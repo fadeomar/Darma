@@ -134,9 +134,7 @@
 }
 
 .tts-voice-card__select:focus-visible,
-.tts-control input:focus-visible,
-.tts-checkbox-row input:focus-visible,
-.tts-normalize-toggle input:focus-visible {
+.tts-control input:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }

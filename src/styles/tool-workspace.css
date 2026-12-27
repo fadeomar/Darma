@@ -49,7 +49,8 @@
   scroll-margin-top: 8rem;
 }
 
-[data-tool-workspace] :where(button, a, input, select, textarea):focus-visible {
+/* Checkboxes and radio buttons keep the outline from base.css. */
+[data-tool-workspace] :where(button, a, input:not([type="checkbox"], [type="radio"]), select, textarea):focus-visible {
   outline: none;
 }
 

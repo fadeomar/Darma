@@ -7,9 +7,10 @@ import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SvgLibraryClient from "./SvgLibraryClient";
 import catalog from "./catalog.json";
 import tablerCatalog from "./catalog-tabler.json";
+import bioiconsCatalog from "./catalog-bioicons.json";
 import "./styles.css";
 
-const entries = [...catalog, ...tablerCatalog];
+const entries = [...catalog, ...tablerCatalog, ...bioiconsCatalog];
 
 export async function generateMetadata(): Promise<Metadata> {
   const tool = getToolRegistry().getById("svg-library");
@@ -38,6 +39,7 @@ export default function SvgLibraryPage() {
               <ul>
                 <li><strong>Build interfaces:</strong> find icons, loading states and illustrations for buttons, onboarding or empty states.</li>
                 <li><strong>Design pages:</strong> use repeatable patterns, seasonal art or scalable vector illustrations.</li>
+                <li><strong>Explain science:</strong> find illustrations for lessons, presentations, and research posters.</li>
                 <li><strong>Learn SVG:</strong> inspect gradients, masks, paths and SMIL motion in real community code, and download source specifications for static data charts.</li>
               </ul>
             </section>

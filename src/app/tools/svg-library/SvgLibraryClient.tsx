@@ -110,9 +110,9 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
             <p className="svg-library-muted">The gallery keeps the asset isolated as an image and preserves the upstream license and source link.</p>
           </section>}
           <dl className="svg-library-provenance">
-            <dt>Creator</dt><dd>{entry.author}</dd>
+            <dt>Creator</dt><dd>{entry.authorUrl ? <a href={entry.authorUrl} target="_blank" rel="noreferrer">{entry.author}</a> : entry.author}</dd>
             <dt>License</dt><dd><a href={entry.licensePath} target="_blank" rel="noreferrer">{entry.license} — notice</a></dd>
-            <dt>Collection</dt><dd><a href={entry.homepage} target="_blank" rel="noreferrer">{entry.author}</a></dd>
+            <dt>Collection</dt><dd><a href={entry.homepage} target="_blank" rel="noreferrer">{entry.collectionName ?? entry.author}</a></dd>
             <dt>Source</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noreferrer">View upstream <ExternalLink size={13} aria-hidden /></a></dd>
             <dt>Asset</dt><dd>{entry.adaptation}</dd>
             <dt>Size</dt><dd>{(entry.bytes / 1024).toFixed(1)} KB</dd>
@@ -156,7 +156,7 @@ export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
   const latestBatch = useMemo(() => entries.reduce((latest, entry) => Math.max(latest, entry.batch ?? 1), 1), [entries]);
   const categories = useMemo(() => [...new Set(entries.map((entry) => entry.category))], [entries]);
   const categoryCounts = useMemo(() => Object.fromEntries(categories.map((name) => [name, entries.filter((entry) => entry.category === name).length])), [categories, entries]);
-  const collections = useMemo(() => [...new Map(entries.map((entry) => [entry.collection, entry.author])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
+  const collections = useMemo(() => [...new Map(entries.map((entry) => [entry.collection, entry.collectionName ?? entry.author])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);

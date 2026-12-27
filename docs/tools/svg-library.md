@@ -49,3 +49,9 @@ Expand toward 1,000 curated distinct elements in small batches. Prioritize origi
 
 - 500 standalone, 24px outline icons across 24 topics, bringing the catalog to 1,694 SVGs. The batch excludes direct Heroicons name matches and uses one outline file per selected subject. Browse it under UI icons, the Tabler Icons collection, or New additions.
 - The originals are vendored from Tabler Icons at `169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621`. Each entry in `src/app/tools/svg-library/catalog-tabler.json` records the upstream file and blob SHA, local file hash, creator, MIT notice and searchable topic tags.
+
+## Expansion 9 (Bioicons)
+
+- Adds 500 SVGs across animals, anatomy, plants, cells, laboratory equipment, scientific data illustrations and safety signs. Browse them under Science & education, Bioicons or New additions.
+- The source files are pinned to Bioicons revision `30f1dd71314bf99d22668318769e5f91834660ee`. Each entry in `src/app/tools/svg-library/catalog-bioicons.json` records the creator, upstream SVG link and blob SHA, local file hash, and the original CC0 or CC BY 4.0 notice. Keep attribution and identify edits when reusing CC BY 4.0 files.
+- Optimized files are marked in the asset details. The import was checked for standalone SVG markup, nonblank rendering and distinct rendered assets. Optimizations were compared against the source render and reverted where the difference exceeded the selected tolerance.

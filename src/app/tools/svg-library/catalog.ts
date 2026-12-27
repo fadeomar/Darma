@@ -3,7 +3,9 @@ export type SvgEntry = {
   title: string;
   category: string;
   collection: string;
+  collectionName?: string;
   author: string;
+  authorUrl?: string;
   license: string;
   licensePath: string;
   sourceUrl: string;

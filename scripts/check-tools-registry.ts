@@ -5,7 +5,7 @@ import { getToolRegistry } from "../src/features/tools/registry/index";
 import { isPublicReadyTool } from "../src/features/tools/domain/publication";
 import type { ToolLayoutType, ToolPrivacy } from "../src/features/tools/domain/tool";
 
-const KNOWN_NON_TOOL_FOLDERS = new Set(["_shared", "audience", "category", "fun", "privacy", "workflows"]);
+const KNOWN_NON_TOOL_FOLDERS = new Set(["_shared", "audience", "category", "fun", "pdf-center", "privacy", "workflows"]);
 const VALID_LAYOUTS: ToolLayoutType[] = ["text-workbench", "visual-generator", "fullscreen-studio", "single-utility", "interactive-challenge", "directory"];
 const VALID_PRIVACY: ToolPrivacy[] = ["client-only", "local-storage", "server-assisted", "external-api"];
 

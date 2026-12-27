@@ -1,7 +1,7 @@
 import { degrees, PDFArray, PDFDocument, PDFName, rgb, type PDFImage } from "pdf-lib";
 import { pdfMarkPlacement, type PageMark } from "./pageMarks";
-import { loadTextFonts, type LoadedFonts } from "./textFonts";
-import { createTextWriter } from "./textPdf";
+import { loadTextFonts, type LoadedFonts } from "@/features/pdf/textFonts";
+import { createTextWriter } from "@/features/pdf/textPdf";
 
 export type OrganizedPage = {
   id: string;

@@ -18,14 +18,14 @@ import { emptyHistory, pageHistory } from "./pageHistory";
 import { PdfPagePreview } from "./PdfPagePreview";
 import { movePageSelection, type PageDestination } from "./movePageSelection";
 import { PageThumbnail } from "./PageThumbnail";
-import { parsePageRange } from "./pageRange";
+import { parsePageRange } from "@/features/pdf/pageRange";
 import { START_TASK_EVENT, type PdfTaskId } from "./pdfTasks";
 import type { Signature } from "./SignaturePanel";
 import type { OrganizedPage } from "./pdfPages";
 import { applyDraft, type PageMark } from "./pageMarks";
 import { TaskGuide } from "./TaskGuide";
 import { hasUnsavedChanges } from "./unsavedChanges";
-import { useFileDrop } from "./useFileDrop";
+import { useFileDrop } from "@/features/pdf/useFileDrop";
 import { useLeaveGuard } from "./useLeaveGuard";
 
 const MAX_BYTES = 50 * 1024 * 1024;
@@ -294,7 +294,7 @@ export default function PdfPageOrganizer() {
       // The export code is fetched now too, so a download still works if the connection drops later.
       const [{ PDFDocument }, { openPdfPreview }] = await Promise.all([
         import("pdf-lib"),
-        import("./pdfPreview"),
+        import("@/features/pdf/openPdf"),
         import("./pdfPages"),
       ]);
 
@@ -530,7 +530,7 @@ export default function PdfPageOrganizer() {
             opening={disabled}
             onChoose={() => input.current?.click()}
             onSamples={() => void addFiles(async () => {
-              const { createSamplePdfs } = await import("./samplePdfs");
+              const { createSamplePdfs } = await import("@/features/pdf/samplePdfs");
               return createSamplePdfs();
               })}
             onTask={startTask}

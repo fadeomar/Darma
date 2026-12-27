@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { inkBounds, textDirection, wrapLines } from "./markImages";
+import { textDirection } from "@/features/pdf/textLayout";
+import { inkBounds, wrapLines } from "./markImages";
 
 describe("mark images", () => {
   it("takes each line's direction from its first letter", () => {

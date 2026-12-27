@@ -972,6 +972,15 @@ add("PDF-018-offline-private", async (page) => {
   await page.context().setOffline(false);
 });
 
+add("PDF-019-scan-previews", async (page) => {
+  // Scanners often store pages this way. Without the pdf.js image decoders they look blank.
+  const samples = JSON.parse(await readFile(new URL("./fixtures/pdf-samples.json", import.meta.url), "utf8"));
+  await open(page, ["jpeg2000", "fax"].map((key) => file(`${key}.pdf`, Buffer.from(samples[key], "base64"))));
+  await page.waitForFunction(() => document.querySelectorAll("ol > li canvas.visible").length === 2, undefined, { timeout: 20000 });
+  const colors = await page.locator("ol > li canvas").evaluateAll((nodes) => nodes.map((node) => [...node.getContext("2d").getImageData(node.width / 2, node.height / 2, 1, 1).data].slice(0, 3)));
+  for (const [at, wanted] of [[220, 30, 30], [0, 0, 0]].entries()) assert.ok(colors[at].every((value, i) => Math.abs(value - wanted[i]) <= 12), `${colors[at]}`);
+});
+
 add("PDF-018-cleanup", async (page) => {
   await page.addInitScript(() => {
     const live = window.__qaLive = { beforeunload: 0, popstate: 0, urls: 0 };
@@ -985,6 +994,9 @@ add("PDF-018-cleanup", async (page) => {
     const [create, revoke] = [URL.createObjectURL, URL.revokeObjectURL];
     URL.createObjectURL = (blob) => { live.urls += 1; return create.call(URL, blob); };
     URL.revokeObjectURL = (url) => { live.urls -= 1; revoke.call(URL, url); };
+    // Download links are kept for 40 seconds on purpose. Shortened here.
+    const timer = window.setTimeout;
+    window.setTimeout = (run, delay, ...rest) => timer.call(window, run, delay === 40000 ? 400 : delay, ...rest);
   });
   await open(page, "samples");
   const start = await page.evaluate(() => ({ ...window.__qaLive, length: window.history.length }));

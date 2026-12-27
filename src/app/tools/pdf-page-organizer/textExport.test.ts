@@ -4,8 +4,8 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { PageMark, TextAlign } from "./pageMarks";
 import { createOrganizedPdf } from "./pdfPages";
-import { createFonts, FONT_FILES, type LoadedFonts } from "./textFonts";
-import { shapeText, unsupportedCharacters } from "./textLayout";
+import { createFonts, FONT_FILES, type LoadedFonts } from "@/features/pdf/textFonts";
+import { shapeText, unsupportedCharacters } from "@/features/pdf/textLayout";
 
 let loaded: LoadedFonts;
 

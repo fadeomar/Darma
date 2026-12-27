@@ -3,7 +3,7 @@
 import { ArrowRight, FileUp, FileX2, LoaderCircle, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PDF_TASKS, type PdfTaskId } from "./pdfTasks";
-import type { DropState } from "./useFileDrop";
+import type { DropState } from "@/features/pdf/useFileDrop";
 
 // Set here because a card's own shadow would replace the site-wide focus ring.
 const focus = "focus-visible:shadow-[var(--focus-ring)]";

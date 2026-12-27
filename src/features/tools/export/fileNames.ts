@@ -1,9 +1,11 @@
+/** Keeps letters and numbers of every script, so Arabic and accented names survive. */
 export function safeFileName(input: string, fallback = "download") {
   const cleaned = input
+    .normalize("NFC")
     .trim()
     .toLowerCase()
     .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9._-]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\u200c\u200d._-]/gu, "")
     .replace(/^-+|-+$/g, "")
     .slice(0, 120);
 

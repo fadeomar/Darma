@@ -5,16 +5,16 @@ import { useEffect, useRef, useState } from "react";
 export type DropState = "idle" | "ready" | "rejected";
 
 /** Browsers name the file types during a drag, or leave them blank. Only a clear mismatch is rejected. */
-function onlyOtherFiles(items: DataTransferItemList) {
+function onlyOtherFiles(items: DataTransferItemList, type: string) {
   const files = Array.from(items).filter((item) => item.kind === "file");
-  return files.length > 0 && files.every((item) => item.type && item.type !== "application/pdf");
+  return files.length > 0 && files.every((item) => item.type && !item.type.startsWith(type));
 }
 
 /**
  * Accepts files dropped anywhere in the window. A file that misses the drop area
  * would otherwise make the browser open it and replace the page.
  */
-export function useFileDrop(accepting: boolean, onFiles: (files: File[]) => void) {
+export function useFileDrop(accepting: boolean, onFiles: (files: File[]) => void, type = "application/pdf") {
   const [state, setState] = useState<DropState>("idle");
   const latest = useRef({ accepting, onFiles });
   useEffect(() => { latest.current = { accepting, onFiles }; });
@@ -25,7 +25,7 @@ export function useFileDrop(accepting: boolean, onFiles: (files: File[]) => void
       if (!data?.types.includes("Files")) return;
       event.preventDefault();
       data.dropEffect = latest.current.accepting ? "copy" : "none";
-      setState(!latest.current.accepting ? "idle" : onlyOtherFiles(data.items) ? "rejected" : "ready");
+      setState(!latest.current.accepting ? "idle" : onlyOtherFiles(data.items, type) ? "rejected" : "ready");
     };
     const leave = (event: DragEvent) => {
       // Without a related target the pointer has left the window, or the drag was cancelled.
@@ -45,7 +45,7 @@ export function useFileDrop(accepting: boolean, onFiles: (files: File[]) => void
       window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", drop);
     };
-  }, []);
+  }, [type]);
 
   return state;
 }

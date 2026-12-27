@@ -6,8 +6,8 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import { HighlightSettings, MarkActions, MarkList, TextSettings } from "./EditorPanels";
 import { editorButton, editorHint, editorPrimary, pressed } from "./editorStyles";
 import { drawText } from "./markImages";
-import { loadTextFonts, textFonts } from "./textFonts";
-import { shapeText, unsupportedCharacters } from "./textLayout";
+import { loadTextFonts, textFonts } from "@/features/pdf/textFonts";
+import { shapeText, unsupportedCharacters } from "@/features/pdf/textLayout";
 import { DEFAULT_HIGHLIGHT, MarkLayer, type MarkAction } from "./MarkLayer";
 import { markName } from "./markNames";
 import {

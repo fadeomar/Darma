@@ -145,11 +145,15 @@ function closeList(listType: "ul" | "ol" | null): string {
   return listType ? `</${listType}>` : "";
 }
 
+/**
+ * Fails closed. DOMPurify has no `sanitize` on the server, and returns its input untouched in a browser it
+ * does not support, so in both cases the markup is escaped and can only be shown as text.
+ */
 export function sanitizeRenderedHtml(html: string): string {
-  if (typeof DOMPurify.sanitize !== "function") return html;
+  if (!DOMPurify.isSupported) return escapeHtml(html);
   return DOMPurify.sanitize(html, {
     USE_PROFILES: { html: true },
-    ADD_ATTR: ["target", "rel", "loading", "checked", "disabled", "style", "id", "class"],
+    ADD_ATTR: ["target", "rel", "loading", "checked", "disabled", "style", "id", "class", "data-preview-heading"],
     FORBID_TAGS: ["script", "iframe", "object", "embed", "style"],
     ALLOW_DATA_ATTR: false,
   });
@@ -526,6 +530,11 @@ export function buildMarkdownReport(input: string, rendered: MarkdownRenderResul
     sourceCharacters: input.length,
     generatedHtmlCharacters: rendered.sanitizedHtml.length,
   }, null, 2);
+}
+
+/** Sanitizing must stay the last step: editing the HTML afterwards can turn a safe attribute value into live markup. */
+export function renderEmbeddedPreviewHtml(html: string): string {
+  return sanitizeRenderedHtml(embedMarkdownPreviewHtml(html));
 }
 
 /** Keep the embedded preview subordinate to the tool heading; exported HTML keeps the original document headings. */

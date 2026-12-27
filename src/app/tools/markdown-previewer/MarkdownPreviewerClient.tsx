@@ -22,11 +22,12 @@ import {
 import { Button, CopyButton, Tabs, Textarea } from "@/components/ui";
 import { downloadText } from "../_shared/clientUtils";
 import { ToolMobileActions } from "@/features/tools/components/ToolMobileActions";
+import { useBrowserReady } from "@/features/tools/hooks/useBrowserReady";
 import {
   analyzeMarkdown,
-  embedMarkdownPreviewHtml,
   buildMarkdownReport,
   buildStandaloneHtml,
+  renderEmbeddedPreviewHtml,
   renderMarkdownToHtml,
 } from "./markdown";
 import {
@@ -142,6 +143,9 @@ export default function MarkdownPreviewerClient() {
     [selectedPreset, showAllPresets],
   );
   const rendered = useMemo(() => renderMarkdownToHtml(committedInput, options), [committedInput, options]);
+  // The sanitizer needs a browser DOM, and React does not repair mismatched inner HTML, so the preview starts after hydration.
+  const browserReady = useBrowserReady();
+  const previewHtml = useMemo(() => (browserReady ? renderEmbeddedPreviewHtml(rendered.html) : ""), [browserReady, rendered.html]);
   const analysis = useMemo(() => analyzeMarkdown(input), [input]);
   const previewAnalysis = useMemo(() => analyzeMarkdown(committedInput), [committedInput]);
   const previewStale = !options.livePreview && input !== committedInput;
@@ -388,7 +392,7 @@ export default function MarkdownPreviewerClient() {
                   </div>
                 ) : null}
                 {committedInput.trim() ? (
-                  <div className={PREVIEW_THEME_CLASSES[options.previewTheme]} dangerouslySetInnerHTML={{ __html: embedMarkdownPreviewHtml(rendered.sanitizedHtml) }} />
+                  <div className={PREVIEW_THEME_CLASSES[options.previewTheme]} dangerouslySetInnerHTML={{ __html: previewHtml }} />
                 ) : (
                   <div className="flex min-h-[330px] items-center justify-center text-center text-sm text-[var(--color-text-tertiary)]">Add Markdown to see a sanitized preview.</div>
                 )}

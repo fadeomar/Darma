@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const TimezoneConverterClient = dynamic(() => import("./TimezoneConverterClient"), {
-  loading: () => <div className="h-[620px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
+  loading: () => <div className="min-h-[28rem] motion-safe:animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
 });
 const Article = dynamic(() => import("./Article"));
 
@@ -27,7 +27,7 @@ export default function TimezoneConverterPage() {
       maxWidth="wide"
       intro={
         <p className="max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)]">
-          Resolve local wall times with daylight-saving checks, compare international meeting windows, rank nearby overlap slots, process schedule batches, and export CSV, ICS, JSON, JavaScript, Markdown, or ZIP locally.
+          Find the right local time for a call, webinar, launch, trip or international team. The studio checks for clock changes and creates calendar-ready files.
         </p>
       }
       article={
@@ -38,8 +38,8 @@ export default function TimezoneConverterPage() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ToolContentCard
-        title="Time Zone Planning Studio"
-        description="DST-aware comparison, working-hours overlap, nearby slot ranking, batch schedules, production checks, and practical exports — all processed in your browser."
+        title="Plan across time zones"
+        description="Choose a task to get started. Your dates and schedules stay in your browser."
       >
         <TimezoneConverterClient />
       </ToolContentCard>

@@ -68,6 +68,7 @@ export const TIMEZONE_PRESETS: TimezonePreset[] = [
   },
   {
     id: "dst-review",
+    recurrence: "eu-autumn-change",
     label: "DST review",
     description: "Inspect a date near European daylight-saving changes.",
     icon: "🕰️",
@@ -172,6 +173,7 @@ export const TIMEZONE_PRESETS: TimezonePreset[] = [
   },
   {
     id: "new-year-rollout",
+    recurrence: "new-year",
     label: "New Year rollout",
     description: "Compare a UTC deployment around New Year across several regions.",
     icon: "🎆",
@@ -185,6 +187,7 @@ export const TIMEZONE_PRESETS: TimezonePreset[] = [
   },
   {
     id: "dst-us-review",
+    recurrence: "us-autumn-change",
     label: "US DST review",
     description: "Inspect a date near the North American daylight-saving transition.",
     icon: "⏰",

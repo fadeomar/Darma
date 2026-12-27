@@ -104,6 +104,10 @@ export function CodeOutputPanel({
               style={vscDarkPlus}
               showLineNumbers
               wrapLongLines={wrapLines}
+              // Long lines scroll sideways, so keyboard users need to be able to reach the block.
+              tabIndex={0}
+              role="group"
+              aria-label="Code"
               customStyle={{
                 margin: 0,
                 minHeight: "18rem",

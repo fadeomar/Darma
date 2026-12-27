@@ -5,12 +5,14 @@ import { ToolPage } from "@/features/tools/layouts";
 import { buildToolMetadata, buildToolJsonLd } from "@/features/tools/seo";
 import ToolContentCard from "@/features/tools/ui/ToolContentCard";
 import SvgLibraryClient from "./SvgLibraryClient";
-import catalog from "./catalog.json";
-import tablerCatalog from "./catalog-tabler.json";
-import bioiconsCatalog from "./catalog-bioicons.json";
+import { buildFacets, filterEntries, PAGE_SIZE, type SvgIndex } from "./catalog";
+import indexData from "./catalog/index.json";
 import "./styles.css";
 
-const entries = [...catalog, ...tablerCatalog, ...bioiconsCatalog];
+// The page carries only the first screen. The browser loads the full index after that.
+const index = indexData as unknown as SvgIndex;
+const firstPage = filterEntries(index.entries).slice(0, PAGE_SIZE);
+const facets = buildFacets(index);
 
 export async function generateMetadata(): Promise<Metadata> {
   const tool = getToolRegistry().getById("svg-library");
@@ -45,13 +47,13 @@ export default function SvgLibraryPage() {
             </section>
             <section>
               <h3>Licenses and attribution</h3>
-              <p>Every item lists its creator, original source and license notice. MIT and BSD-3-Clause require retaining applicable license and copyright notices; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
+              <p>Every item lists its creator, original source and license notice. MIT, ISC and BSD-3-Clause require retaining applicable license and copyright notices; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
             </section>
           </div>
         </ToolContentCard>
       }>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(tool)) }} />
-      <SvgLibraryClient entries={entries} />
+      <SvgLibraryClient firstPage={firstPage} facets={facets} total={index.total} latestBatch={index.latestBatch} collections={index.collections} />
     </ToolPage>
   );
 }

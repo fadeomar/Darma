@@ -56,6 +56,7 @@ export const toolSearchCopy: Record<string, { title: string; description: string
   "sitemap-xml-generator": { title: "XML Sitemap Generator", description: "Build an XML sitemap from your website URLs, review entries and export a sitemap file for crawlers." },
   "slug-generator": { title: "URL Slug Generator & Bulk Slugs", description: "Convert titles and text into URL slugs, process multiple routes, detect collisions and export redirect or route data." },
   "statistics-calculator": { title: "Statistics Calculator", description: "Calculate mean, median, standard deviation and other summary statistics from your data. Review calculations and export results." },
+  "svg-library": { title: "Free SVG Library with Open-Source Icons", description: "Search free open-source SVG icons, illustrations, patterns and animations. Check the license and source, then copy the code or download the file." },
   "svg-path-editor": { title: "SVG Path Editor", description: "Edit SVG path commands visually, import local SVG, inspect geometry and export standalone SVG, React, CSS masks or project data." },
   "text-cleaner": { title: "Online Text Cleaner", description: "Clean text by removing extra spaces, duplicate lines and unwanted formatting. Review the output and copy or export your cleaned text." },
   "text-to-speech": { title: "Free Online Text to Speech", description: "Turn text into spoken audio with the available browser and local voice options. Adjust settings and preview speech before export." },

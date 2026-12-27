@@ -31,3 +31,17 @@ The brief for this work expected 1,194 items and a target of 1,694. Batches 8 an
 ## Files that must not change
 
 Existing SVG files, IDs and records, the favorites storage key, the shared code panel, other tools, the site header and footer, the database schema and dependencies.
+
+## Baseline for batch 11
+
+Taken from the batch 10 branch at `2e6a3ca2` on 27 December 2026.
+
+| | |
+| --- | --- |
+| Items | 2,694 (94 animated) in 18 collections |
+| Largest collections | Tabler Icons 670, Heroicons 636, Bioicons 500, Phosphor 170, Lucide 160, Pattern Monster 150, Kitbitz 103 |
+| Licences | MIT, ISC, CC0-1.0, CC BY 4.0, BSD-3-Clause and two dual licences |
+| Index | 1.0 MB, 90 KB gzipped |
+| Target | 5,000 or more |
+
+Checks before the change: audit, typecheck, build and 17 browser checks passed. One unit test failed, in `src/app/elements/[slug]/page.test.ts`, as it does on `main`.

@@ -1,0 +1,5 @@
+Streamline Freehand color icons by Streamline, licensed under CC BY 4.0.
+Website: https://streamlinehq.com
+Source: https://github.com/webalys-hq/streamline-vectors, exported by Iconify
+Licence: https://creativecommons.org/licenses/by/4.0/legalcode
+Changes: comments and spacing removed. Artwork unchanged.

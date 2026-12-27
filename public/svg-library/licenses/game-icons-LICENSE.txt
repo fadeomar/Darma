@@ -1,0 +1,5 @@
+Icons from Game-icons.net, licensed under CC BY 3.0.
+Creators: Delapouite (https://delapouite.com) and Lorc (https://lorcblog.blogspot.com). Each item in the library names its creator.
+Source: https://github.com/game-icons/icons
+Licence: https://creativecommons.org/licenses/by/3.0/legalcode
+Changes: the black background was removed and the white drawing now uses the current text colour.

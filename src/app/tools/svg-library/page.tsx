@@ -47,7 +47,7 @@ export default function SvgLibraryPage() {
             </section>
             <section>
               <h3>Licenses and attribution</h3>
-              <p>Every item lists its creator, original source and license notice. MIT, ISC and BSD-3-Clause require retaining applicable license and copyright notices; CC BY 4.0 requires attribution and noting modifications. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
+              <p>Every item lists its creator, original source and license notice. MIT, ISC, BSD-3-Clause and Apache-2.0 require retaining applicable license and copyright notices; CC BY requires attribution and noting modifications, and those items show a credit line to copy. CC0 permits reuse subject to any rights outside copyright. Background and preview size do not modify the exported SVG. Color customization is included only in customized exports. No registration is required; favorites are stored on this device only.</p>
             </section>
           </div>
         </ToolContentCard>

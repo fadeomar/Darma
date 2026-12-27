@@ -53,9 +53,9 @@ export function WorkdaySum({ business }: { business: BusinessDayResult | null })
   const cell = "min-w-0 rounded-[var(--radius-md)] border p-3";
   const label = "flex items-center gap-1.5 text-sm font-medium";
   const number = "mt-1 break-words text-2xl font-black tabular-nums text-[var(--color-text-primary)]";
-  const sign = "hidden h-5 w-5 shrink-0 self-center text-[var(--color-text-secondary)] sm:block";
+  const sign = "hidden h-5 w-5 shrink-0 self-center text-[var(--color-text-secondary)] sm:block lg:hidden xl:block";
   return (
-    <div className="grid grid-cols-2 gap-2 sm:flex sm:items-stretch">
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:items-stretch lg:grid xl:flex">
       <div className={`${cell} flex-1 border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)]`}>
         <p className={`${label} text-[var(--color-text-secondary)]`}>Dates counted</p><p className={number}>{value(business?.calendarDays)}</p>
       </div>

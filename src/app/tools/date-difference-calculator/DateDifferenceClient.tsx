@@ -43,6 +43,8 @@ const QUICK_SHIFTS: { label: string; amount: string; unit: ShiftUnit }[] = [
 const panel = "min-w-0 rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)] p-4 sm:p-6";
 const muted = "text-sm leading-6 text-[var(--color-text-secondary)]";
 const focus = "outline-none focus-visible:shadow-[var(--focus-ring)]";
+/** Safari ignores box-shadow on native checkboxes, so the shared focus ring would be invisible there. */
+const checkbox = "h-5 w-5 shrink-0 accent-[var(--color-primary)] focus-visible:![outline:2px_solid_var(--color-primary)] focus-visible:outline-offset-2";
 const sectionTitle = "text-lg font-bold text-[var(--color-text-primary)]";
 const jump = "scroll-mt-28";
 const inlineLink = `inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-sm)] px-1 text-sm font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 ${focus}`;
@@ -394,9 +396,9 @@ function DateStudio() {
               <option value="sat-sun">Saturday and Sunday</option><option value="fri-sat">Friday and Saturday</option><option value="sun-only">Sunday only</option><option value="custom">Choose my own days, or none</option>
             </Select>
           </Field>
-          {weekendPreset==="custom" && <fieldset><legend className="text-sm font-semibold">Days that are not worked</legend><div className="mt-2 flex flex-wrap gap-2">{DAYS.map((day,i)=><label key={day} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border-default)] px-3 text-sm"><input type="checkbox" checked={customWeekendDays.includes(i)} className={`h-5 w-5 accent-[var(--color-primary)] ${focus}`} onChange={e=>setCustomWeekendDays(previous=>e.target.checked?[...previous,i].sort((a,b)=>a-b):previous.filter(n=>n!==i))}/>{day}</label>)}</div></fieldset>}
+          {weekendPreset==="custom" && <fieldset><legend className="text-sm font-semibold">Days that are not worked</legend><div className="mt-2 flex flex-wrap gap-2">{DAYS.map((day,i)=><label key={day} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border-default)] px-3 text-sm"><input type="checkbox" checked={customWeekendDays.includes(i)} className={checkbox} onChange={e=>setCustomWeekendDays(previous=>e.target.checked?[...previous,i].sort((a,b)=>a-b):previous.filter(n=>n!==i))}/>{day}</label>)}</div></fieldset>}
           <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-[var(--radius-md)] bg-[var(--color-surface-subtle)] p-3 text-sm">
-            <input className={`mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-primary)] ${focus}`} type="checkbox" checked={inclusive} aria-describedby="date-inclusive-hint" onChange={e=>setInclusive(e.target.checked)}/>
+            <input className={`mt-0.5 ${checkbox}`} type="checkbox" checked={inclusive} aria-describedby="date-inclusive-hint" onChange={e=>setInclusive(e.target.checked)}/>
             <span><strong className="text-[var(--color-text-primary)]">Count both the start and end dates</strong><span id="date-inclusive-hint" className={`block ${muted}`}>If this is off, the later date is left out of the working-day count.</span></span>
           </label>
           <Field id="date-holiday" label="Add a holiday">

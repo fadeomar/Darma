@@ -23,17 +23,17 @@ export default function PdfToImagesPage() {
     <ToolPage
       tool={tool}
       headerSize="minimal"
-      description="Turn PDF pages into JPG or PNG images in your browser. Choose the pages and size, then download them one by one or as a ZIP."
+      description="Turn PDF pages into JPG, PNG or WebP images in your browser. Choose the pages and size, then download them one by one or as a ZIP."
       article={(
         <section className="max-w-3xl space-y-3 text-base leading-7 text-[var(--color-text-secondary)]">
           <h2 className={heading}>How to turn a PDF into images</h2>
           <ol className="list-decimal space-y-1 pl-5">
             <li>Choose a PDF, or drop it on the page.</li>
-            <li>Pick JPG or PNG, the pages you want and the resolution.</li>
+            <li>Pick JPG, PNG or WebP, the pages you want and the resolution.</li>
             <li>Choose Convert, then download one image or all of them as a ZIP.</li>
           </ol>
-          <h2 className={heading}>JPG or PNG?</h2>
-          <p>Choose JPG for photos, scans and anything you want to email or upload. Choose PNG when small text, charts or line drawings must stay sharp. PNG files are usually larger, and scans can be many times larger.</p>
+          <h2 className={heading}>JPG, PNG or WebP?</h2>
+          <p>Choose JPG for photos, scans and anything you want to email or upload. Choose PNG when small text, charts or line drawings must stay sharp. PNG files are usually larger, and scans can be many times larger. WebP makes small files for websites, but some older programs cannot open it. If your browser cannot save WebP, the choice does not appear. Firefox may also open the image in a new tab.</p>
           <h2 className={heading}>Which resolution should I use?</h2>
           <p>An A4 page at each setting:</p>
           <ul className="list-disc space-y-1 pl-5">

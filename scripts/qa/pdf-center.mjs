@@ -9,6 +9,7 @@ import JSZip from "jszip";
 import { degrees, PDFDocument, PDFName, PDFRawStream, rgb } from "pdf-lib";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import * as playwright from "playwright";
+import { addMoreCases } from "./pdf-center-cases.mjs";
 
 const ORIGIN = new URL(process.env.QA_ORIGIN ?? "http://127.0.0.1:3100").origin;
 const ENGINE = process.env.QA_BROWSER ?? "chromium";
@@ -491,11 +492,12 @@ add("HUB-content-and-redirects", async (page) => {
   await openTool(page, "pdf-center");
   assert.match(await page.locator("main").textContent(), /files stay on your device/);
   const links = await page.locator("main ul a").evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute("href")))]);
-  assert.ok(links.length >= 11, `${links.length} tools`);
+  assert.ok(links.length >= 41, `${links.length} services`);
+  assert.ok(!links.some((link) => link.includes("redact")), "redaction is held back");
   for (const link of links) assert.equal((await page.request.get(ORIGIN + link)).status(), 200, link);
   const search = page.getByRole("searchbox", { name: "What do you need to do?" });
   await search.fill("smaller");
-  assert.deepEqual(await page.locator("main ul a").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href"))), ["/tools/compress-pdf"]);
+  assert.deepEqual(await page.locator('main section[aria-labelledby^="pdf-"] ul a').evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href"))), ["/tools/compress-pdf"]);
   await search.fill("zzz");
   await page.getByText("No tool matches that.").waitFor();
   for (const tag of ["pdf", "documents", "merge", "sign", "extract", "reorder"]) {
@@ -762,9 +764,14 @@ for (const [theme, viewport] of [["light", DESKTOP], ["dark", { width: 320, heig
   }, { theme, viewport, touch: theme === "dark" });
 }
 
+addMoreCases({
+  add, open: openTool, picker, alert, submit, finish, result, save, saveOne, saveZip, readPdf, textPdf, photo, look, near, axe, overflow, file, sample, report, mixed, MARKER, ORIGIN, DESKTOP,
+});
+
 // ------------------------------------------------------------------ runner
 
-const browser = await playwright[ENGINE].launch();
+// Firefox shows WebP files in a tab. Turned off so the file can be read.
+const browser = await playwright[ENGINE].launch(ENGINE === "firefox" ? { firefoxUserPrefs: { "browser.download.viewableInternally.enabledTypes": "" } } : {});
 const results = [];
 const wanted = cases.filter((item) => (!ONLY || ONLY.test(item.id)) && (!item.engines || item.engines.includes(ENGINE)));
 

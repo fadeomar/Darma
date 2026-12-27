@@ -14,6 +14,10 @@ const sections = [
     body: <><ol><li>Choose Booklet. The pages will look out of order on screen. That is right.</li><li>Print on both sides and choose flip on short edge.</li><li>Fold the stack in half and staple the fold.</li></ol><p>A booklet uses four pages for each sheet of paper, so there may be blank pages at the end. Printers differ, so test a few pages first.</p></>,
   },
   {
+    title: "How to make a contact sheet",
+    body: <><p>Choose Contact sheet to see many pages at once, with their numbers. Set how many go across and down, and choose pages if you do not need them all.</p></>,
+  },
+  {
     title: "Arabic documents",
     body: <><p>Choose right to left. Pages then run from the right of the sheet, and a booklet opens from the right.</p></>,
   },
@@ -28,7 +32,7 @@ const limits = [
 
 export default function Page() {
   return (
-    <PdfToolPage id={id} description="Save paper with 2, 4 or 9 pages on each side, or make a booklet to fold." sections={sections} limits={limits}>
+    <PdfToolPage id={id} description="Save paper with 2, 4 or 9 pages on each side, make a booklet to fold, or print a contact sheet." sections={sections} limits={limits}>
       <PdfNUp />
     </PdfToolPage>
   );

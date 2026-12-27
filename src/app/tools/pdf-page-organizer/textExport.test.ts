@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { PDFDocument } from "pdf-lib";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PageMark, TextAlign } from "./pageMarks";
+import type { PageMark, TextAlign } from "@/features/pdf/page/pageMarks";
 import { createOrganizedPdf } from "./pdfPages";
 import { createFonts, FONT_FILES, type LoadedFonts } from "@/features/pdf/textFonts";
 import { shapeText, unsupportedCharacters } from "@/features/pdf/textLayout";

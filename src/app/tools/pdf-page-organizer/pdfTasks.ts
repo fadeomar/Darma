@@ -1,6 +1,6 @@
-import { Combine, Copy, FileOutput, Highlighter, ListOrdered, PenLine, RotateCw, Trash2, Type, type LucideIcon } from "lucide-react";
+import { Combine, Copy, FileOutput, Highlighter, ImageIcon, ListOrdered, PenLine, PenTool, RotateCw, Trash2, Type, type LucideIcon } from "lucide-react";
 
-export type PdfTaskId = "merge" | "sign" | "extract" | "reorder" | "remove" | "rotate" | "text" | "highlight" | "duplicate";
+export type PdfTaskId = "merge" | "sign" | "extract" | "reorder" | "remove" | "rotate" | "text" | "highlight" | "image" | "draw" | "duplicate";
 
 export type PdfTask = {
   id: PdfTaskId;
@@ -12,7 +12,7 @@ export type PdfTask = {
   icon: LucideIcon;
   tint: string;
   /** Tasks done in the page editor open it at this tool, on one chosen page. */
-  editor?: { tool: "text" | "highlight" | "signature"; action: (page: number) => string };
+  editor?: { tool: "text" | "highlight" | "signature" | "image" | "draw"; action: (page: number) => string };
 };
 
 const TINTS = {
@@ -67,6 +67,18 @@ export const PDF_TASKS: readonly PdfTask[] = [
     description: "Mark the important parts of a page.",
     steps: "Select the one page you want to highlight. A highlight covers an area. It does not select the words underneath.",
     editor: { tool: "highlight", action: (page) => `Highlight page ${page}` },
+  },
+  {
+    id: "image", title: "Add an image", icon: ImageIcon, tint: TINTS.teal,
+    description: "Put a logo, photo or stamp on a page.",
+    steps: "Select the one page that needs the image. The editor then lets you choose a file, move it and change its size.",
+    editor: { tool: "image", action: (page) => `Add an image to page ${page}` },
+  },
+  {
+    id: "draw", title: "Draw on a page", icon: PenTool, tint: TINTS.orange,
+    description: "Use a pen, or add lines, arrows, boxes and circles.",
+    steps: "Select the one page you want to draw on. Drawings are added on top of the page. They do not hide what is underneath for good.",
+    editor: { tool: "draw", action: (page) => `Draw on page ${page}` },
   },
   {
     id: "duplicate", title: "Duplicate pages", icon: Copy, tint: TINTS.green,

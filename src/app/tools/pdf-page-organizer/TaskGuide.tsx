@@ -1,7 +1,7 @@
 "use client";
 
 import type { Ref } from "react";
-import { editorInput, editorPrimary } from "./editorStyles";
+import { editorInput, editorPrimary } from "@/features/pdf/page/editorStyles";
 import { PDF_TASKS, type PdfTask, type PdfTaskId } from "./pdfTasks";
 
 /** One compact line of help above the pages. Changing the task never changes the pages. */

@@ -18,7 +18,7 @@ export async function textProblems(text: string, loadFonts: () => Promise<Loaded
 }
 
 /** Cuts words, such as long addresses, that are wider than the page. */
-function breakLongWords(fonts: TextFonts, paragraph: string, size: number, width: number) {
+export function breakLongWords(fonts: TextFonts, paragraph: string, size: number, width: number) {
   const fits = (word: string) => shapeText(fonts, { text: word, fontSize: size, align: "left", color: "" }, Infinity).width - size * 0.4 <= width;
   const cut = (word: string): string[] => {
     const characters = Array.from(word);
@@ -30,7 +30,7 @@ function breakLongWords(fonts: TextFonts, paragraph: string, size: number, width
   return paragraph.split(" ").flatMap((word) => word.length * size < width ? [word] : cut(word)).join(" ");
 }
 
-function takeLines(shaped: ShapedText, from: number, to: number, lineHeight: number): ShapedText {
+export function takeLines(shaped: ShapedText, from: number, to: number, lineHeight: number): ShapedText {
   return {
     width: shaped.width,
     height: (to - from) * lineHeight,

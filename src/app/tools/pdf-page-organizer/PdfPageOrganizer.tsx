@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Copy, Download, Eye, FileText, GripVertical, Move, Plus, RotateCcw, RotateCw, Trash2, Undo2 } from "lucide-react";
+import { ArrowDown, ArrowDownUp, ArrowUp, Copy, Download, Eye, FileText, GripVertical, Move, Plus, RotateCcw, RotateCw, Trash2, Undo2 } from "lucide-react";
 import { closestCenter, DndContext, MouseSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -11,22 +11,22 @@ import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { cn } from "@/lib/cn";
 import { ModalDialog } from "@/components/ui/ModalDialog";
 import { EntryScreen } from "./EntryScreen";
-import { LeaveDialog } from "./LeaveDialog";
+import { LeaveDialog } from "@/features/pdf/page/LeaveDialog";
 import { MovePagesDialog } from "./MovePagesDialog";
 import { PageEditor, type EditorTool, type Unapplied } from "./PageEditor";
 import { emptyHistory, pageHistory } from "./pageHistory";
 import { PdfPagePreview } from "./PdfPagePreview";
 import { movePageSelection, type PageDestination } from "./movePageSelection";
-import { PageThumbnail } from "./PageThumbnail";
+import { PageThumbnail } from "@/features/pdf/page/PageThumbnail";
 import { parsePageRange } from "@/features/pdf/pageRange";
-import { START_TASK_EVENT, type PdfTaskId } from "./pdfTasks";
+import { PDF_TASKS, START_TASK_EVENT, type PdfTaskId } from "./pdfTasks";
 import type { Signature } from "./SignaturePanel";
 import type { OrganizedPage } from "./pdfPages";
-import { applyDraft, type PageMark } from "./pageMarks";
+import { applyDraft, type PageMark } from "@/features/pdf/page/pageMarks";
 import { TaskGuide } from "./TaskGuide";
 import { hasUnsavedChanges } from "./unsavedChanges";
 import { useFileDrop } from "@/features/pdf/useFileDrop";
-import { useLeaveGuard } from "./useLeaveGuard";
+import { useLeaveGuard } from "@/features/pdf/page/useLeaveGuard";
 
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_PAGES = 300;
@@ -137,6 +137,9 @@ export default function PdfPageOrganizer() {
   // The task chosen before a file was open. Kept until files open, or file selection is cancelled.
   const intent = useRef<PdfTaskId | null>(null);
   const [task, setTask] = useState<PdfTaskId | null>(null);
+  // A task named in the address, from a link such as Sign a PDF in the PDF Center.
+  const linked = useRef<PdfTaskId | null>(null);
+  const [linkedTask, setLinkedTask] = useState<PdfTaskId | null>(null);
   const [guideFocus, setGuideFocus] = useState(0);
   const loadingTasks = useRef(new Set<PDFDocumentLoadingTask>());
   const busy = useRef(false);
@@ -250,7 +253,7 @@ export default function PdfPageOrganizer() {
   useEffect(() => { latestStart.current = startTask; });
   useEffect(() => {
     const start = (event: Event) => latestStart.current((event as CustomEvent<PdfTaskId>).detail);
-    const forget = () => { intent.current = null; };
+    const forget = () => { intent.current = linked.current; };
     const picker = input.current;
     window.addEventListener(START_TASK_EVENT, start);
     picker?.addEventListener("cancel", forget);
@@ -258,6 +261,13 @@ export default function PdfPageOrganizer() {
       window.removeEventListener(START_TASK_EVENT, start);
       picker?.removeEventListener("cancel", forget);
     };
+  }, []);
+
+  useEffect(() => {
+    const wanted = PDF_TASKS.find(({ id }) => id === new URLSearchParams(window.location.search).get("task"));
+    if (!wanted) return;
+    linked.current = intent.current = wanted.id;
+    setLinkedTask(wanted.id);
   }, []);
 
   // The button that opened the files is gone once they load, so focus moves to the next step.
@@ -424,6 +434,14 @@ export default function PdfPageOrganizer() {
     setDialog("edit");
   }
 
+  function reversePages() {
+    // Every page, or only the chosen ones in the places they already have.
+    const turning = chosen.length > 1 ? chosen : pages;
+    const reversed = [...turning].reverse();
+    const ids = new Set(turning.map((page) => page.id));
+    applyEdit(pages.map((page) => ids.has(page.id) ? reversed.shift()! : page), turning === pages ? "Reversed the order of all pages." : "Reversed the order of the selected pages.");
+  }
+
   function duplicateSelected() {
     if (!chosen.length || pages.length + chosen.length > MAX_PAGES) return;
     const copies = new Map(chosen.map((page) => [page.id, { ...page, id: crypto.randomUUID() }]));
@@ -528,6 +546,7 @@ export default function PdfPageOrganizer() {
           <EntryScreen
             drop={drop}
             opening={disabled}
+            task={linkedTask}
             onChoose={() => input.current?.click()}
             onSamples={() => void addFiles(async () => {
               const { createSamplePdfs } = await import("@/features/pdf/samplePdfs");
@@ -623,11 +642,21 @@ export default function PdfPageOrganizer() {
                   setSelected(pages.map((page) => page.id));
                   setRangeError("");
                 }}>Select all</button>
+                {pages.length > 1 && (["odd", "even"] as const).map((kind) => (
+                  // Counted by position in the output, which is the number shown on each page.
+                  <button key={kind} type="button" className={secondary} disabled={disabled} onClick={() => {
+                    const picked = pages.filter((_, index) => index % 2 === (kind === "odd" ? 0 : 1));
+                    setSelected(picked.map((page) => page.id));
+                    setRangeError("");
+                    setStatus(`Selected ${picked.length} ${kind} ${picked.length === 1 ? "page" : "pages"}, counted by position.`);
+                  }}>Select {kind}</button>
+                ))}
                 {chosen.length > 0 && <button type="button" className={secondary} disabled={disabled} onClick={() => {
                   setSelected([]);
                   setRangeError("");
                 }}>Clear selection</button>}
                 <button type="button" className={secondary} onClick={() => setMoveDialog(true)} disabled={disabled || !chosen.length || chosen.length === pages.length}><Move aria-hidden className="size-4" /> Move selected</button>
+                {pages.length > 1 && <button type="button" className={secondary} disabled={disabled} onClick={reversePages}><ArrowDownUp aria-hidden className="size-4" /> Reverse {chosen.length > 1 ? "selected" : "order"}</button>}
                 {rangeError && <p id="pdf-page-range-error" role="alert" className="basis-full text-sm text-[var(--color-text-secondary)]">{rangeError}</p>}
               </div>
               {chosen.length > 0 && pages.length + chosen.length > MAX_PAGES && (

@@ -33,17 +33,27 @@ export class SettingError extends Error {
   constructor(message: string, readonly field: string) { super(message); }
 }
 
-type Source = { file: File; pageCount: number; details?: unknown };
+type Source = { file: File; pageCount: number; document: PDFDocumentProxy; details?: unknown };
 
 /** One PDF in, settings, one button, one result. Every one-step PDF tool uses this. */
-export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run, children }: {
+export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run, keepOpen = false, canRun = true, onOpen, children }: {
   action: string;
+  /** For tools that show pages: cancelling a job leaves the PDF open. */
+  keepOpen?: boolean;
+  /** False when the settings show that there is nothing to do. */
+  canRun?: boolean;
+  /** Called for each new file, so settings from the last one can be cleared. */
+  onOpen?: (details: Details, pageCount: number) => void;
   /** Loads anything else the tool needs, such as fonts. */
   prepare?: () => Promise<unknown>;
   /** Reads something from the file for the settings to use. */
   inspect?: (pdf: OpenPdf, file: File) => Promise<Details>;
   run: (context: JobContext) => Promise<JobOutput>;
-  children?: (source: { pageCount: number; details: Details; settingError: { field: string; message: string } | null }) => ReactNode;
+  children?: (source: {
+    pageCount: number; details: Details; settingError: { field: string; message: string } | null; file: File; document: PDFDocumentProxy;
+    /** For changes that are not made in a form field. The finished file no longer matches. */
+    changed: () => void;
+  }) => ReactNode;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -96,7 +106,8 @@ export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run
       const details = await inspect?.(next, file);
       controller.signal.throwIfAborted();
       opened.current = next;
-      setSource({ file, pageCount: next.pageCount, details });
+      onOpen?.(details as Details, next.pageCount);
+      setSource({ file, pageCount: next.pageCount, document: next.document, details });
       setStatus(`Opened. ${count(next.pageCount, "page")}.`);
       setFocus("heading");
     } catch (problem) {
@@ -154,7 +165,7 @@ export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run
   function cancel() {
     const wasOpening = work === "opening";
     job.current?.abort();
-    closePdf();
+    if (wasOpening || !keepOpen) closePdf();
     setWork(null);
     setStatus("Cancelled.");
     if (!wasOpening) setFocus("button");
@@ -228,7 +239,7 @@ export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run
             {children ? (
               // Only here to turn every setting off at once. The form has the name.
               <fieldset disabled={Boolean(work)} role="presentation" className="min-w-0">
-                {children({ pageCount: source.pageCount, details: source.details as Details, settingError })}
+                {children({ pageCount: source.pageCount, details: source.details as Details, settingError, file: source.file, document: source.document, changed: () => setOutput(null) })}
               </fieldset>
             ) : null}
             {work && work !== "opening" ? (
@@ -239,7 +250,7 @@ export function PdfToolForm<Details = undefined>({ action, prepare, inspect, run
                 </div>
                 <Button variant="secondary" onClick={cancel}>Cancel</Button>
               </div>
-            ) : (
+            ) : !canRun ? null : (
               <Button ref={button} type="submit" size="lg" variant={output ? "secondary" : "primary"} disabled={zipping}>{action}{output ? " again" : ""}</Button>
             )}
           </form>

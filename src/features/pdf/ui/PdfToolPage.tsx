@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { getToolRegistry } from "@/features/tools";
 import { ToolPage } from "@/features/tools/layouts";
@@ -14,11 +15,12 @@ export function pdfToolMetadata(id: string): Metadata {
 }
 
 /** Page around a one-step PDF tool. `sections` are written for that tool. */
-export function PdfToolPage({ id, description, sections, limits, children }: {
+export function PdfToolPage({ id, description, sections, limits, faqs = [], children }: {
   id: string;
   description: string;
   sections: ReadonlyArray<{ title: string; body: ReactNode }>;
   limits: ReadonlyArray<ReactNode>;
+  faqs?: ReadonlyArray<{ question: string; answer: ReactNode }>;
   children: ReactNode;
 }) {
   const tool = getToolRegistry().getById(id);
@@ -37,6 +39,29 @@ export function PdfToolPage({ id, description, sections, limits, children }: {
               {body}
             </div>
           ))}
+          {tool.useCases?.length ? (
+            <div className="space-y-2">
+              <h2 className={heading}>When this helps</h2>
+              <ul className="!list-none !pl-0 grid grid-cols-[minmax(0,1fr)] gap-2 !space-y-0 sm:grid-cols-2">
+                {tool.useCases.map((useCase) => (
+                  <li key={useCase} className="flex items-start gap-2 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] px-3 py-2 text-[var(--color-text-primary)]">
+                    <Check aria-hidden className="mt-1.5 size-4 shrink-0 text-[var(--color-accent-text)]" />{useCase}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {faqs.length ? (
+            <div className="space-y-2">
+              <h2 className={heading}>Questions</h2>
+              {faqs.map(({ question, answer }) => (
+                <details key={question} className="rounded-lg border border-[var(--color-border-default)] px-3 py-2">
+                  <summary className="min-h-8 cursor-pointer font-semibold text-[var(--color-text-primary)] focus-visible:shadow-[var(--focus-ring)]">{question}</summary>
+                  <div className="pt-1">{answer}</div>
+                </details>
+              ))}
+            </div>
+          ) : null}
           <h2 className={heading}>Limits</h2>
           <ul>{limits.map((limit, index) => <li key={index}>{limit}</li>)}</ul>
           <p>Your browser does the work on your device. We do not receive your file or its name, and nothing is saved for you. See <Link className={articleLink} href="/tools/pdf-center">all PDF tools</Link>.</p>

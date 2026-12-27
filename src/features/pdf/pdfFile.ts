@@ -11,13 +11,16 @@ const MESSAGES = {
   empty: "This file is empty. Choose another PDF.",
   "too-large": "This file is too large. The limit is 50 MB.",
   "too-many-pages": "This PDF has too many pages. The limit is 300.",
-  "needs-password": "This PDF has a password, so we cannot open it. Use a copy without a password.",
+  "needs-password": "This PDF has a password, so we cannot open it here. If you know the password, use Unlock PDF first.",
+  "already-protected": "This PDF already has a password. Use Unlock PDF first if you want to change it.",
   restricted: "This PDF limits what can be changed, so this tool cannot save a new version of it.",
   "no-text": "We found no text in this PDF. It may be a scan, which is a picture of a page.",
   broken: "We could not open this PDF. It may be damaged.",
   timeout: "This PDF is taking too long to open. It may be damaged or very complex.",
   "engine-failed": "Part of this tool did not load. Check your connection and try again.",
   "out-of-memory": "Your device ran out of memory. Choose fewer pages or a lower resolution.",
+  "format-unsupported": "Your browser cannot save this kind of image. Choose JPG or PNG.",
+  "attachments-too-large": "The files attached to this PDF are too large to open here. The limit is 100 MB.",
   "output-too-large": "These images are too large to make together. Choose fewer pages, a lower resolution or JPG.",
 } as const;
 

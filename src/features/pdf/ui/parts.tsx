@@ -108,3 +108,17 @@ export function FileEntry({ drop, opening, title, dropTitle, rejectedTitle, butt
     </section>
   );
 }
+
+/** Something people should know before they go on. */
+export function Notice({ children }: { children: ReactNode }) {
+  return <p className="rounded-lg border border-[var(--color-warning-border,var(--color-border-strong))] bg-[var(--color-warning-bg)] px-3 py-2 text-sm leading-6 text-[var(--color-text-primary)]">{children}</p>;
+}
+
+export function Check({ checked, onChange, children, id }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode; id?: string }) {
+  return (
+    <label className={cn(labelText, "flex min-h-11 items-center gap-2.5")}>
+      <input id={id} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-5 shrink-0 accent-[var(--color-primary)]" />
+      <span className="min-w-0">{children}</span>
+    </label>
+  );
+}

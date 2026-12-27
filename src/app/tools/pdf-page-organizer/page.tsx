@@ -24,7 +24,7 @@ export default function PdfPageOrganizerPage() {
       tool={tool}
       maxWidth="wide"
       headerSize="minimal"
-      description="Merge, organise and sign PDFs in your browser. Add text or highlights, then download the result."
+      description="Merge, organise and sign PDFs in your browser. Add text, images or drawings, then download the result."
       article={<PdfStudioGuide />}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

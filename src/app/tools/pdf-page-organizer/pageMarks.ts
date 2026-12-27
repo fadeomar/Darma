@@ -1,11 +1,10 @@
 export type Point = { x: number; y: number };
 export type MarkRect = Point & { width: number; height: number };
 export type PageBox = readonly [number, number, number, number];
-import type { ShapedText } from "./textLayout";
+import type { ShapedText, TextStyle } from "@/features/pdf/textLayout";
 
 export type MarkSurface = { angle: number; box: PageBox; aspect: number };
-export type TextAlign = "left" | "center" | "right";
-export type TextStyle = { text: string; fontSize: number; color: string; align: TextAlign };
+export type { TextAlign, TextStyle } from "@/features/pdf/textLayout";
 type MarkPosition = { id: string; angle: number; box: PageBox; rect: MarkRect };
 
 export type PageMark = MarkPosition & (

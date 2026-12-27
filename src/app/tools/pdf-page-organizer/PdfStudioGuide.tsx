@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { PdfTaskId } from "./pdfTasks";
 import { StartTaskButton } from "./StartTaskButton";
@@ -201,6 +202,8 @@ export function PdfStudioGuide() {
           ))}
         </ul>
       </Section>
+
+      <p className="max-w-3xl leading-7">Need to split, compress, convert or number a PDF? See <Link href="/tools/pdf-center" className={`font-semibold underline underline-offset-4 ${strong}`}>all PDF tools</Link>.</p>
 
       <Section id="privacy-and-limits" title="Privacy and limits">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

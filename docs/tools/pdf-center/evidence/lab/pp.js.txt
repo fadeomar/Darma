@@ -1,0 +1,1 @@
+import {init} from 'pptx-preview'; window.PPT=init;

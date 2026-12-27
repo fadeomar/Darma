@@ -1,0 +1,1 @@
+import m from '@neslinesli93/qpdf-wasm'; export default m;

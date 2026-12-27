@@ -1,12 +1,12 @@
 import bidiFactory from "bidi-js";
 import type { Font } from "fontkit";
-import { textDirection } from "./markImages";
-import type { TextStyle } from "./pageMarks";
 
 /**
  * Shapes added text once. The editor draws these glyphs as outlines and the
  * export writes the same glyphs as PDF text, so the two cannot disagree.
  */
+export type TextAlign = "left" | "center" | "right";
+export type TextStyle = { text: string; fontSize: number; color: string; align: TextAlign };
 export type FontKey = "latin" | "arabic";
 export type ShaperGlyph = { id: number; cluster: number; xAdvance: number; xOffset: number; yOffset: number };
 export type TextFont = {
@@ -26,6 +26,11 @@ const bidi = bidiFactory();
 const ARABIC = /[\u0600-\u06ff\u0750-\u077f\u0870-\u08ff\ufb50-\ufdff\ufe70-\ufefc]/u;
 // Joiners, marks and direction controls stay with the character before them.
 const INHERITS = /[\p{M}\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u;
+
+/** Direction of a line, taken from its first letter so mixed text reads correctly. */
+export function textDirection(line: string): "rtl" | "ltr" {
+  return /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(line.match(/\p{L}/u)?.[0] ?? "") ? "rtl" : "ltr";
+}
 
 /** Characters neither bundled font can draw. */
 export function unsupportedCharacters(fonts: TextFonts, text: string) {

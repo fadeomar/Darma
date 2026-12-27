@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PortalHero } from "@/components/portals";
 import { ToolLayoutDirectory } from "@/features/tools/layouts";
 import ToolDirectoryLinks from "./ToolDirectoryLinks";
@@ -33,6 +34,9 @@ export default function ToolsDirectoryPage({ tools }: { tools: ToolDefinition[] 
           { label: "Discovery", value: "Search by task" },
         ]}
       />
+      <p className="mx-auto max-w-[var(--container-page)] px-4 pt-6 text-base leading-7 text-[var(--color-text-secondary)] sm:px-6 lg:px-8">
+        Working with a PDF? <Link href="/tools/pdf-center" className="font-semibold text-[var(--color-text-primary)] underline underline-offset-4">See all PDF tools in the PDF Center</Link>.
+      </p>
       <ToolLayoutDirectory tools={tools} />
       <ToolDirectoryLinks tools={tools} />
     </>

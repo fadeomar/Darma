@@ -1,0 +1,1017 @@
+{
+ "basic": {
+  "nup": {
+   "pages": 1,
+   "text": 5,
+   "rotatedSourceIgnored": true
+  },
+  "crop": {
+   "view": [
+    0,
+    700,
+    595,
+    842
+   ],
+   "hiddenTextStillThere": false
+  },
+  "form": {
+   "arabicDefaultFont": "WinAnsi cannot encode \"د\" (0x062f)",
+   "fieldsAfter": 0,
+   "text": "Synthetic formSample PersonTuesday"
+  },
+  "formAfterCopyPages": {
+   "fields": 0,
+   "annotations": 3
+  },
+  "meta": {
+   "before": "Test Author QZX",
+   "after": null,
+   "leftInFile": false
+  },
+  "copyDropsMeta": {
+   "attachments": false,
+   "subject": null
+  },
+  "text300": {
+   "ms": 591,
+   "chars": 733830
+  },
+  "images30": {
+   "ms": 794,
+   "zipMB": 9
+  }
+ },
+ "compress": [
+  {
+   "file": "photos.pdf",
+   "q": 0.75,
+   "maxDpi": 150,
+   "before": 13853777,
+   "after": 1630019,
+   "saved": 88.2,
+   "images": 6,
+   "skipped": 0,
+   "ms": 1343,
+   "psnr": 35.7,
+   "sameText": true,
+   "pages": 6
+  },
+  {
+   "file": "photos.pdf",
+   "q": 0.6,
+   "maxDpi": 110,
+   "before": 13853777,
+   "after": 650448,
+   "saved": 95.3,
+   "images": 6,
+   "skipped": 0,
+   "ms": 1118,
+   "psnr": 37.5,
+   "sameText": true,
+   "pages": 6
+  },
+  {
+   "file": "photos.pdf",
+   "q": 0.85,
+   "maxDpi": 220,
+   "before": 13853777,
+   "after": 5111963,
+   "saved": 63.1,
+   "images": 6,
+   "skipped": 0,
+   "ms": 2104,
+   "psnr": 43.7,
+   "sameText": true,
+   "pages": 6
+  },
+  {
+   "file": "png.pdf",
+   "q": 0.75,
+   "maxDpi": 150,
+   "before": 3467301,
+   "after": 3467301,
+   "saved": 0,
+   "images": 0,
+   "skipped": 1,
+   "ms": 37,
+   "psnr": null,
+   "sameText": true,
+   "pages": 1
+  },
+  {
+   "file": "scan-en-300.pdf",
+   "q": 0.6,
+   "maxDpi": 150,
+   "before": 646248,
+   "after": 53243,
+   "saved": 91.8,
+   "images": 1,
+   "skipped": 0,
+   "ms": 168,
+   "psnr": 38,
+   "sameText": true,
+   "pages": 1
+  },
+  {
+   "file": "text-en.pdf",
+   "q": 0.75,
+   "maxDpi": 150,
+   "before": 1324,
+   "after": 1324,
+   "saved": 0,
+   "images": 0,
+   "skipped": 0,
+   "ms": 4,
+   "psnr": null,
+   "sameText": true,
+   "pages": 1
+  },
+  {
+   "file": "pages-300.pdf",
+   "q": 0.75,
+   "maxDpi": 150,
+   "before": 386175,
+   "after": 386175,
+   "saved": 0,
+   "images": 0,
+   "skipped": 0,
+   "ms": 410,
+   "psnr": null,
+   "sameText": true,
+   "pages": 300
+  }
+ ],
+ "convert": {
+  "word": [
+   {
+    "n": "en",
+    "paragraphs": 5,
+    "expected": 5,
+    "headings": 2,
+    "cer": 0,
+    "sample": "Community garden handbook Volunteers open the garden gate at nine each morning and check the water tank before"
+   },
+   {
+    "n": "ar",
+    "paragraphs": 5,
+    "expected": 5,
+    "headings": 2,
+    "cer": 0,
+    "sample": "دليل حديقة الحي يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزراعة. تحفظ الأدوات في "
+   }
+  ],
+  "scanWord": {
+   "textItems": 0
+  },
+  "tables": {
+   "ruled": "20/20",
+   "xlsx": {
+    "bytes": 6577,
+    "cell": 35,
+    "type": "number"
+   },
+   "plain": "20/20",
+   "hardExpectedRows": 4,
+   "hardRows": 5,
+   "hard": [
+    [
+     "Description of the item",
+     "Qty",
+     "Notes"
+    ],
+    [
+     "Large watering can with",
+     "2",
+     "For the"
+    ],
+    [
+     "removable brass rose",
+     "",
+     "north beds"
+    ],
+    [
+     "Seed trays",
+     "",
+     "None"
+    ],
+    [
+     "Compost",
+     "9",
+     ""
+    ]
+   ]
+  },
+  "office": {
+   "docxPreview": {
+    "ms": 91,
+    "sections": 1,
+    "heightPx": 3518,
+    "a4HeightPx": 1123,
+    "tables": 1,
+    "rtl": true,
+    "header": true
+   },
+   "mammoth": {
+    "tables": 1,
+    "header": false,
+    "dirKept": false,
+    "arabicText": true
+   },
+   "pptx": {
+    "bytes": 124891,
+    "text": "",
+    "arabic": false,
+    "canvases": 0
+   },
+   "printed": {
+    "pages": 4,
+    "english": true,
+    "arabicExact": false,
+    "last": true,
+    "sample": "Header text Report .ﺔﻋراﺰﻟء اﺪﺑ ﻞﺒﻗ ءﺎﻤﻟان اﺰﺧ ونﺪﻘﻔﺘﯾم وﻮﯾ ﻞﻛ حﺎﺒﺻ ﺔﻘﯾﺪﺤﻟا ﺔﺑاﻮﺑ نﻮﻋﻮﻄﺘﻤﻟا ﺢﺘﻔﯾ r1c1 r1c2 r1c3 r2c1 r2c2 r2c3 Paragraph 1. "
+   }
+  },
+  "external": []
+ },
+ "crypto": {
+  "R": [
+   {
+    "f": "text-en.pdf",
+    "encMs": 167,
+    "code": 0,
+    "size": [
+     1324,
+     2135
+    ],
+    "aes": true,
+    "none": "PasswordException: No password given",
+    "wrong": "PasswordException: Incorrect Password",
+    "right": "opened 1 Community garden handbook",
+    "wrongPw": {
+     "code": 2,
+     "err": [],
+     "out": false
+    },
+    "decMs": 98,
+    "decCode": 0,
+    "after": "opened 1 Community garden handbook",
+    "userDecryptSize": 1508
+   },
+   {
+    "f": "text-ar.pdf",
+    "encMs": 105,
+    "code": 0,
+    "size": [
+     25769,
+     26670
+    ],
+    "aes": true,
+    "none": "PasswordException: No password given",
+    "wrong": "PasswordException: Incorrect Password",
+    "right": "opened 1 دليل حديقة الحي\nيفتح المت",
+    "wrongPw": {
+     "code": 2,
+     "err": [],
+     "out": false
+    },
+    "decMs": 102,
+    "decCode": 0,
+    "after": "opened 1 دليل حديقة الحي\nيفتح المت",
+    "userDecryptSize": 25952
+   },
+   {
+    "f": "photos.pdf",
+    "encMs": 740,
+    "code": 0,
+    "size": [
+     13853777,
+     13854797
+    ],
+    "aes": true,
+    "none": "PasswordException: No password given",
+    "wrong": "PasswordException: Incorrect Password",
+    "right": "opened 6 Photo report page 1 marke",
+    "wrongPw": {
+     "code": 2,
+     "err": [],
+     "out": false
+    },
+    "decMs": 937,
+    "decCode": 0,
+    "after": "opened 6 Photo report page 1 marke",
+    "userDecryptSize": 13853907
+   },
+   {
+    "f": "pages-300.pdf",
+    "encMs": 259,
+    "code": 0,
+    "size": [
+     386175,
+     392184
+    ],
+    "aes": true,
+    "none": "PasswordException: No password given",
+    "wrong": "PasswordException: Incorrect Password",
+    "right": "opened 300 Page 1 line 0 synthetic f",
+    "wrongPw": {
+     "code": 2,
+     "err": [],
+     "out": false
+    },
+    "decMs": 224,
+    "decCode": 0,
+    "after": "opened 300 Page 1 line 0 synthetic f",
+    "userDecryptSize": 384470
+   },
+   {
+    "restrictOnly": "opened 1 Community garden handbook"
+   },
+   {
+    "pdflibOnRestricted": "Input document to `PDFDocument.load` is encrypted. You can u"
+   },
+   {
+    "structuralPhotos": [
+     13853777,
+     13853812
+    ]
+   },
+   {
+    "structuralText": [
+     386175,
+     376606
+    ]
+   }
+  ],
+  "reqs": [
+   "GET /dist/qpdf.js",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm",
+   "GET /node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.wasm"
+  ]
+ },
+ "engine-chromium": {
+  "render300dpi": {
+   "size": "2480x3509",
+   "arabic": true,
+   "ms": 134
+  },
+  "jpegRecompress": {
+   "from": 645300,
+   "to": 51301,
+   "type": "image/jpeg",
+   "ms": 82
+  },
+  "ocrArabic": {
+   "ok": true,
+   "conf": 91,
+   "ms": 1471
+  },
+  "qpdfAes256": {
+   "code": 0,
+   "noPassword": "PasswordException",
+   "withPassword": 1,
+   "ms": 391
+  },
+  "docxRender": {
+   "ok": true,
+   "ms": 44
+  },
+  "large55MB": {
+   "mb": 55.4,
+   "pages": 24,
+   "ms": 1608
+  },
+  "version": "161.0.8219.4"
+ },
+ "engine-firefox": {
+  "render300dpi": {
+   "size": "2480x3509",
+   "arabic": true,
+   "ms": 250
+  },
+  "jpegRecompress": {
+   "from": 645300,
+   "to": 67942,
+   "type": "image/jpeg",
+   "ms": 88
+  },
+  "ocrArabic": {
+   "ok": true,
+   "conf": 91,
+   "ms": 1344
+  },
+  "qpdfAes256": {
+   "code": 0,
+   "noPassword": "PasswordException",
+   "withPassword": 1,
+   "ms": 526
+  },
+  "docxRender": {
+   "ok": true,
+   "ms": 32
+  },
+  "large55MB": {
+   "mb": 55.4,
+   "pages": 24,
+   "ms": 2466
+  },
+  "version": "162.0.1"
+ },
+ "engine-webkit": {
+  "render300dpi": {
+   "size": "2480x3509",
+   "arabic": true,
+   "ms": 187
+  },
+  "jpegRecompress": {
+   "from": 645300,
+   "to": 47438,
+   "type": "image/jpeg",
+   "ms": 262
+  },
+  "ocrArabic": {
+   "ok": true,
+   "conf": 91,
+   "ms": 1005
+  },
+  "qpdfAes256": {
+   "code": 0,
+   "noPassword": "PasswordException",
+   "withPassword": 1,
+   "ms": 390
+  },
+  "docxRender": {
+   "ok": true,
+   "ms": 403
+  },
+  "large55MB": {
+   "mb": 55.4,
+   "pages": 24,
+   "ms": 11271
+  },
+  "version": "27.2"
+ },
+ "extra": {
+  "bombDestroy": {
+   "dead": "destroyed",
+   "ms": 6318
+  },
+  "workerTerminateMs": 0,
+  "twoColumn": "Left column starts here and Right column is a separate\ncontinues down the page until story that must be read after\nthe left story ends. the left column.",
+  "canvas": [
+   [
+    4096,
+    true
+   ],
+   [
+    8192,
+    true
+   ],
+   [
+    16384,
+    true
+   ]
+  ]
+ },
+ "hostile": [
+  {
+   "f": "truncated",
+   "pdfjs": " InvalidPDFException: Invalid PDF structure.",
+   "pdfjsMs": 267,
+   "pdflib": " Failed to parse PDF document (line:40 col:516 offset=556): Failed to parse invalid PDF obj",
+   "pdflibMs": 10,
+   "heapMB": 5,
+   "external": []
+  },
+  {
+   "f": "garbage",
+   "pdfjs": " InvalidPDFException: Invalid PDF structure.",
+   "pdfjsMs": 224,
+   "pdflib": " Cannot read properties of undefined (reading 'Pages')",
+   "pdflibMs": 42,
+   "heapMB": 7,
+   "external": []
+  },
+  {
+   "f": "empty",
+   "pdfjs": " InvalidPDFException: The PDF file is empty, i.e. its size is zero bytes.",
+   "pdfjsMs": 190,
+   "pdflib": " Failed to parse PDF document (line:0 col:0 offset=0): No PDF header found",
+   "pdflibMs": 2,
+   "heapMB": 5,
+   "external": []
+  },
+  {
+   "f": "js",
+   "pdfjs": "opened 1",
+   "render": "300x300",
+   "jsActions": true,
+   "openAction": null,
+   "pdfjsMs": 338,
+   "pdflib": "loaded 1",
+   "jsSurvives": true,
+   "pdflibMs": 30,
+   "jsAfterCopy": false,
+   "heapMB": 7,
+   "external": []
+  },
+  {
+   "f": "badxref",
+   "pdfjs": "opened 1",
+   "render": "595x842",
+   "jsActions": false,
+   "openAction": null,
+   "pdfjsMs": 336,
+   "pdflib": "loaded 1",
+   "jsSurvives": false,
+   "pdflibMs": 42,
+   "heapMB": 7,
+   "external": []
+  },
+  {
+   "f": "encrypted",
+   "pdfjs": " PasswordException: No password given",
+   "pdfjsMs": 437,
+   "pdflib": " Input document to `PDFDocument.load` is encrypted. You can use `PDFDocument.load(..., { ig",
+   "pdflibMs": 16,
+   "heapMB": 5,
+   "external": []
+  },
+  {
+   "f": "bomb",
+   "pdfjs": "opened 1",
+   "render": "300x300",
+   "jsActions": false,
+   "openAction": null,
+   "pdfjsMs": 11793,
+   "pdflib": "loaded 1",
+   "jsSurvives": false,
+   "pdflibMs": 46,
+   "heapMB": 11,
+   "external": []
+  }
+ ],
+ "large-desktop": [
+  {
+   "f": "photos.pdf",
+   "n": 1,
+   "mb": 13.9,
+   "pdflibLoadMs": 16,
+   "pdfjsOpenMs": 121,
+   "pages": 6,
+   "thumbMsPerPage": 101,
+   "exportMs": 66,
+   "outMB": 13.9,
+   "heapMB": 62,
+   "peakProcessMB": 290
+  },
+  {
+   "f": "photos.pdf",
+   "n": 4,
+   "mb": 55.4,
+   "pdflibLoadMs": 44,
+   "pdfjsOpenMs": 614,
+   "pages": 24,
+   "thumbMsPerPage": 69,
+   "exportMs": 209,
+   "outMB": 55.4,
+   "heapMB": 312,
+   "peakProcessMB": 792
+  },
+  {
+   "f": "photos.pdf",
+   "n": 8,
+   "mb": 110.8,
+   "pdflibLoadMs": 62,
+   "pdfjsOpenMs": 464,
+   "pages": 48,
+   "thumbMsPerPage": 83,
+   "exportMs": 225,
+   "outMB": 110.8,
+   "heapMB": 479,
+   "peakProcessMB": 1043
+  },
+  {
+   "f": "photos.pdf",
+   "n": 15,
+   "mb": 207.8,
+   "pdflibLoadMs": 108,
+   "pdfjsOpenMs": 154,
+   "pages": 90,
+   "thumbMsPerPage": 77,
+   "exportMs": 550,
+   "outMB": 207.8,
+   "heapMB": 865,
+   "peakProcessMB": 1434
+  },
+  {
+   "f": "pages-300.pdf",
+   "n": 1,
+   "mb": 0.4,
+   "pdflibLoadMs": 157,
+   "pdfjsOpenMs": 111,
+   "pages": 300,
+   "thumbMsPerPage": 17,
+   "exportMs": 112,
+   "outMB": 0.4,
+   "heapMB": 17,
+   "peakProcessMB": 1427
+  },
+  {
+   "f": "pages-300.pdf",
+   "n": 4,
+   "mb": 1.5,
+   "pdflibLoadMs": 202,
+   "pdfjsOpenMs": 137,
+   "pages": 1200,
+   "thumbMsPerPage": 17,
+   "exportMs": 483,
+   "outMB": 1.5,
+   "heapMB": 50,
+   "peakProcessMB": 684
+  }
+ ],
+ "large-phone": [
+  {
+   "f": "photos.pdf",
+   "n": 1,
+   "mb": 13.9,
+   "pdflibLoadMs": 81,
+   "pdfjsOpenMs": 432,
+   "pages": 6,
+   "thumbMsPerPage": 170,
+   "exportMs": 210,
+   "outMB": 13.9,
+   "heapMB": 62,
+   "peakProcessMB": 240
+  },
+  {
+   "f": "photos.pdf",
+   "n": 3,
+   "mb": 41.6,
+   "pdflibLoadMs": 149,
+   "pdfjsOpenMs": 406,
+   "pages": 18,
+   "thumbMsPerPage": 144,
+   "exportMs": 932,
+   "outMB": 41.6,
+   "heapMB": 200,
+   "peakProcessMB": 775
+  },
+  {
+   "f": "pages-300.pdf",
+   "n": 1,
+   "mb": 0.4,
+   "pdflibLoadMs": 304,
+   "pdfjsOpenMs": 492,
+   "pages": 300,
+   "thumbMsPerPage": 53,
+   "exportMs": 624,
+   "outMB": 0.4,
+   "heapMB": 17,
+   "peakProcessMB": 679
+  }
+ ],
+ "live-pdf-studio": {
+  "suggested": "organized.pdf",
+  "phases": {
+   "load": {
+    "n": 53,
+    "bytes": 1122600
+   },
+   "open": {
+    "n": 9,
+    "bytes": 337779
+   }
+  },
+  "nonGet": [
+   {
+    "phase": "load",
+    "u": "https://www.google-analytics.com/g/collect",
+    "bytes": 0,
+    "leak": false
+   }
+  ],
+  "openRequests": [
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/0u-xagq904o3x.js 855",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/1qvkh5zr1qj2d.js 3204",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/30tr0ygvdtax3.js 4782",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/0k999ae-jxgut.js 168166",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/038b5y_qr-6nl.js 14625",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/2qlo3b68_wptn.js 7685",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/chunks/0m5q7_br28_0j.js 138804",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/media/pdf.worker.min.2u430029u18rp.mjs 241",
+   "open GET https://darma-lake.vercel.app/_next/static/immutable/media/pdf.worker.min.2u430029u18rp.mjs -583"
+  ],
+  "leakInUrl": false
+ },
+ "ocr-cpu1": {
+  "R": [
+   {
+    "n": "en",
+    "dpi": 300,
+    "initMs": 1830,
+    "ocrMs": 3943,
+    "cer": 0,
+    "wer": 0,
+    "conf": 95,
+    "pdfBytes": 771571,
+    "pdfTextCer": 0,
+    "sample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t",
+    "pdfSample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t"
+   },
+   {
+    "n": "ar",
+    "dpi": 300,
+    "initMs": 344,
+    "ocrMs": 3793,
+    "cer": 0,
+    "wer": 0,
+    "conf": 91,
+    "pdfBytes": 740036,
+    "pdfTextCer": 80.56,
+    "sample": "دليل حديقة الحي يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزرا",
+    "pdfSample": "ليلد ةقيدح يحلا .ةعارزلا ءدب لبق ءاملا نازخ نودقفتيو موي لك حابص ةقيدحلا ةباوب نوعوطتملا ح"
+   },
+   {
+    "n": "en",
+    "dpi": 200,
+    "initMs": 411,
+    "ocrMs": 2018,
+    "cer": 0,
+    "wer": 0,
+    "conf": 96,
+    "pdfBytes": 557963,
+    "pdfTextCer": 0,
+    "sample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t",
+    "pdfSample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t"
+   },
+   {
+    "n": "ar",
+    "dpi": 200,
+    "initMs": 319,
+    "ocrMs": 1950,
+    "cer": 1.59,
+    "wer": 9.3,
+    "conf": 86,
+    "pdfBytes": 543108,
+    "pdfTextCer": 71.83,
+    "sample": "دليل حديقة الحى يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزرا",
+    "pdfSample": "ليلد ةقيدح ىحلا حتفي نوعوطتملا ةباوب ةقيدحلا حابص لك موي نودقفتيو نازخ ءاملا لبق ءدب .ةعار"
+   },
+   {
+    "n": "en",
+    "dpi": 110,
+    "initMs": 443,
+    "ocrMs": 1126,
+    "cer": 0.31,
+    "wer": 1.79,
+    "conf": 94,
+    "pdfBytes": 182705,
+    "pdfTextCer": 0.31,
+    "sample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t",
+    "pdfSample": "Community garden handbook Volunteers open the garden gate at nine each morning and check t"
+   },
+   {
+    "n": "ar",
+    "dpi": 110,
+    "initMs": 395,
+    "ocrMs": 1149,
+    "cer": 0,
+    "wer": 0,
+    "conf": 90,
+    "pdfBytes": 179404,
+    "pdfTextCer": 71.43,
+    "sample": "دليل حديقة الحي يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزرا",
+    "pdfSample": "ليلد ةقيدح يحلا حتفي نوعوطتملا ةباوب ةقيدحلا حابص لك موي نودقفتيو نازخ ءاملا لبق ءدب.ةعارز"
+   }
+  ],
+  "reqs": [
+   "GET /node_modules/tesseract.js/dist/tesseract.min.js",
+   "GET /node_modules/tesseract.js/dist/worker.min.js",
+   "GET /node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+   "GET /tess/eng.traineddata",
+   "GET /tess/ara.traineddata"
+  ]
+ },
+ "pdfium-redact-chromium": {
+  "simple": {
+   "ok": true,
+   "gen": true,
+   "ms": 11,
+   "text": "Public line stays here. Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "partial": {
+   "text": "Public line stays here. QZX-90817 must be removed Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "arabic": {
+   "ok": true,
+   "title": false,
+   "rest": "يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزراعة. تحفظ الأدوات"
+  },
+  "pix": {
+   "inside": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "outside": [
+    [
+     246,
+     243,
+     234
+    ],
+    [
+     242,
+     239,
+     230
+    ],
+    [
+     242,
+     240,
+     232
+    ]
+   ]
+  },
+  "image": {
+   "ok": true,
+   "imageStreamUnchanged": false,
+   "filter": "/FlateDecode",
+   "sizes": [
+    469007,
+    2885163
+   ]
+  },
+  "cropReversible": true
+ },
+ "pdfium-redact-firefox": {
+  "simple": {
+   "ok": true,
+   "gen": true,
+   "ms": 2,
+   "text": "Public line stays here. Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "partial": {
+   "text": "Public line stays here. QZX-90817 must be removed Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "arabic": {
+   "ok": true,
+   "title": false,
+   "rest": "يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزراعة. تحفظ الأدوات"
+  },
+  "image": {
+   "ok": true,
+   "imageStreamUnchanged": false,
+   "filter": "/FlateDecode",
+   "sizes": [
+    469007,
+    2885163
+   ]
+  },
+  "cropReversible": true
+ },
+ "pdfium-redact-webkit": {
+  "simple": {
+   "ok": true,
+   "gen": true,
+   "ms": 9,
+   "text": "Public line stays here. Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "partial": {
+   "text": "Public line stays here. QZX-90817 must be removed Another public line.",
+   "textHas": false,
+   "streamHas": true,
+   "attach": true,
+   "subject": "SECRET-QZX-90817 in metadata"
+  },
+  "arabic": {
+   "ok": true,
+   "title": false,
+   "rest": "يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزراعة. تحفظ الأدوات"
+  },
+  "image": {
+   "ok": true,
+   "imageStreamUnchanged": false,
+   "filter": "/FlateDecode",
+   "sizes": [
+    469007,
+    2885163
+   ]
+  },
+  "cropReversible": true
+ },
+ "pptx-chart": {
+  "e": null,
+  "text": "Slide oneدليل حديقة الحي 25ab12123401A图表标题",
+  "nodes": 74,
+  "html": "<div class=\"pptx-preview-wrapper\" position=\"relative\" style=\"background: rgb(0, 0, 0); width: 960px; height: 540px; position: relative; margin: 0px auto; overflow-y: auto;\"><div class=\"pptx-preview-slide-wrapper pptx-preview-slide-wrapper-0\" style=\"width: 960px; height: 540px; position: relative; ma"
+ },
+ "pptx": {
+  "e": null,
+  "text": "Slide oneدليل حديقة الحي 25ab12",
+  "nodes": 44,
+  "html": "<div class=\"pptx-preview-wrapper\" position=\"relative\" style=\"background: rgb(0, 0, 0); width: 960px; height: 540px; position: relative; margin: 0px auto; overflow-y: auto;\"><div class=\"pptx-preview-slide-wrapper pptx-preview-slide-wrapper-0\" style=\"width: 960px; height: 540px; position: relative; ma"
+ },
+ "redact-combined": {
+  "original": [
+   "3 0 R object",
+   "6 0 R stream << /Filter /FlateDecode /Length 197 >>",
+   "8 0 R stream << /Type /EmbeddedFile /Subtype /text#2Fplain /Params << /Size 25 >> /"
+  ],
+  "afterPdfium": [
+   "3 0 R object",
+   "8 0 R stream << /Filter /FlateDecode /Length 33 /Params << /Size 25 >> /Subtype /te",
+   "raw bytes"
+  ],
+  "afterRebuild": [],
+  "text": "Public line stays here.\nAnother public line."
+ },
+ "redact": {
+  "overlay": {
+   "textLayer": true,
+   "objects": true,
+   "attachments": true,
+   "publicTextKept": true,
+   "bytes": 1616
+  },
+  "raster": {
+   "textLayer": false,
+   "objects": false,
+   "attachments": false,
+   "publicTextKept": false,
+   "bytes": 41191
+  }
+ },
+ "searchable": [
+  {
+   "n": "en",
+   "lines": 8,
+   "cerVsTruth": 0,
+   "cerVsOcr": 0,
+   "visuallyIdentical": true,
+   "sizes": [
+    469955,
+    474364
+   ],
+   "sample": "Community garden handbook Volunteers open the garden gate at nine each morning and check the water tank before planting ",
+   "find": true
+  },
+  {
+   "n": "ar",
+   "lines": 5,
+   "cerVsTruth": 1.59,
+   "cerVsOcr": 0,
+   "visuallyIdentical": true,
+   "sizes": [
+    452213,
+    458511
+   ],
+   "sample": "دليل حديقة الحى يفتح المتطوعون بوابة الحديقة صباح كل يوم ويتفقدون خزان الماء قبل بدء الزراعة. تحفظ الأدوات في المخزن الأ",
+   "find": true
+  }
+ ]
+}

@@ -53,6 +53,14 @@ const nextConfig: NextConfig = {
       { key: "X-Robots-Tag", value: "noindex, nofollow" },
     ] }];
   },
+  async redirects() {
+    // These lists were made from PDF Studio's tags. The PDF Center replaces them.
+    return ["pdf", "documents", "merge", "sign", "extract", "reorder"].map((tag) => ({
+      source: `/tools/category/${tag}`,
+      destination: "/tools/pdf-center",
+      permanent: true,
+    }));
+  },
   async rewrites() {
     return [
       {

@@ -1,0 +1,13 @@
+import http from 'http'; import fs from 'fs'; import path from 'path'; import {chromium,firefox,webkit} from 'playwright'; import {fileURLToPath} from 'url';
+export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const T={'.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.html':'text/html','.pdf':'application/pdf'};
+export function serve(){return new Promise(r=>{const s=http.createServer((q,a)=>{const p=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname)); if(!p.startsWith(ROOT)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){a.writeHead(404);return a.end()} a.writeHead(200,{'content-type':T[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(a)});s.listen(0,'127.0.0.1',()=>r(s))})}
+const HS=path.join(process.env.LOCALAPPDATA,'ms-playwright','chromium_headless_shell-1260','chrome-headless-shell-win64','chrome-headless-shell.exe');
+export async function open({engine='chromium',context={},cpu=1}={}){const s=await serve();const o=`http://127.0.0.1:${s.address().port}`;
+ const b=engine==='chromium'?await chromium.launch({executablePath:HS,args:['--enable-precise-memory-info','--js-flags=--expose-gc']}):await ({firefox,webkit})[engine].launch();
+ const c=await b.newContext(context);const p=await c.newPage();const reqs=[];p.on('request',q=>{if(!q.url().startsWith('blob:')&&!q.url().startsWith('data:'))reqs.push(q.method()+' '+q.url().replace(o,''))});p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+ await p.goto(o+'/lib.html');await p.waitForFunction(()=>window.L,null,{timeout:30000});
+ if(cpu>1){const d=await c.newCDPSession(p);await d.send('Emulation.setCPUThrottlingRate',{rate:cpu})}
+ return {p,b,c,reqs,o,close:async()=>{await b.close();s.close()}}}
+export const save=(f,x)=>fs.writeFileSync(path.join(ROOT,f),typeof x==='string'?Buffer.from(x,'base64'):x);
+export const out=(n,x)=>{fs.mkdirSync(path.join(ROOT,'results'),{recursive:true});fs.writeFileSync(path.join(ROOT,'results',n+'.json'),JSON.stringify(x,null,1));console.log(JSON.stringify(x,null,1))};

@@ -1,3 +1,4 @@
+import { textDirection } from "@/features/pdf/textLayout";
 import type { TextStyle } from "./pageMarks";
 
 export type MarkImage = { png: string; aspect: number };
@@ -9,11 +10,6 @@ const SCRIPT_FONT = '"Segoe Script", "Snell Roundhand", "Brush Script MT", "Danc
 
 function readCanvas(canvas: HTMLCanvasElement): MarkImage {
   return { png: canvas.toDataURL("image/png"), aspect: canvas.width / canvas.height };
-}
-
-/** Direction of a line, taken from its first letter so mixed text reads correctly. */
-export function textDirection(line: string): "rtl" | "ltr" {
-  return /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(line.match(/\p{L}/u)?.[0] ?? "") ? "rtl" : "ltr";
 }
 
 /** Breaks typed lines at spaces so none is wider than `maxWidth`. */

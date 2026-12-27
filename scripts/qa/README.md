@@ -38,3 +38,12 @@ QA_BROWSER=webkit QA_CASE='PDF-00[1-3]' npm run qa:pdf-studio
 ```
 
 Uses sample documents made in the script. Covers the entry screen, task cards, drag and drop, leaving and staying, drafts, export content (read back with pdf.js and pdf-lib), phone layouts, touch, keyboard, axe, limits and offline export. Run it against a production build (`npm run build`, then `npm run start`): the development server is much slower. `QA_ORIGIN` may also be a Vercel Preview. `QA_WORKERS` sets how many cases run at once (default 4). Phone cases are browser emulation, not real devices.
+
+## PDF tools (one-step tools)
+
+```bash
+QA_ORIGIN=http://127.0.0.1:3100 npm run qa:pdf-center
+QA_BROWSER=webkit QA_CASE='IMG-output' npm run qa:pdf-center
+```
+
+Covers PDF to Images: the images and ZIP themselves (type, size, page order, colours), Arabic names, scan formats, broken and locked files, cancelling, privacy, offline use, clean-up, keyboard, axe and layouts. Uses the same settings as the PDF Studio suite and needs a production build. `fixtures/pdf-samples.json` holds small synthetic PDFs. Two cases do not run in WebKit: dropping a file, and the hostile file. Timing runs last, on its own. Phones are emulated.

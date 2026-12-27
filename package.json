@@ -7,9 +7,9 @@
     "npm": ">=11.0.0"
   },
   "scripts": {
-    "predev": "node scripts/monaco/copy-assets.mjs",
+    "predev": "node scripts/monaco/copy-assets.mjs && node scripts/pdfjs/copy-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/monaco/copy-assets.mjs",
+    "prebuild": "node scripts/monaco/copy-assets.mjs && node scripts/pdfjs/copy-assets.mjs",
     "build": "node scripts/minipaint/build.mjs && prisma generate && next build",
     "start": "next start",
     "lint": "eslint src",
@@ -60,6 +60,7 @@
     "qa:bmi": "node scripts/qa/bmi-calculator.mjs",
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
+    "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
     "perf:analyze": "next experimental-analyze --output",
     "perf:assets": "node scripts/performance/audit-assets.mjs"
   },

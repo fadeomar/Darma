@@ -1,6 +1,5 @@
 export type DateCalculationMode = "calendar" | "datetime";
-export type DateTab = "overview" | "business" | "milestones" | "exports";
-export type WeekendPreset = "sat-sun" | "fri-sat" | "sun-only";
+export type WeekendPreset = "sat-sun" | "fri-sat" | "sun-only" | "custom";
 export type DateCheckLevel = "success" | "info" | "warning" | "danger";
 
 export type DateBreakdown = {
@@ -93,6 +92,7 @@ export type DateAuditReport = {
     fromOffsetMinutes: number;
     toOffsetMinutes: number;
     weekendPreset: WeekendPreset;
+    customWeekendDays?: number[];
     holidays: string[];
   };
   calendarResult: DateDifference | null;

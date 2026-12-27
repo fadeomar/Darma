@@ -8,17 +8,17 @@ const title = "text-lg font-bold text-[var(--color-text-primary)]";
 const card = "flex min-w-0 items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-4";
 const link = "inline-flex min-h-6 items-center font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 outline-none focus-visible:shadow-[var(--focus-ring)]";
 
-/** #example-<id> loads that example in the calculator. Other links jump to the matching section. */
-const useCases: { icon: LucideIcon; tone: Tone; name: string; text: string; href: string; action: string }[] = [
+/** Links jump to the matching section. With `example`, the calculator also loads that example. */
+const useCases: { icon: LucideIcon; tone: Tone; name: string; text: string; href: string; example?: string; action: string }[] = [
   { icon: CalendarRange, tone: "primary", name: "Days between two dates", text: "See the gap in days, weeks, and years, months and days.", href: "#date-calculate", action: "Enter two dates" },
-  { icon: Cake, tone: "accent", name: "Someone's exact age", text: "Use a birth date as the start and today as the end.", href: "#example-exact-age", action: "Try the age example" },
-  { icon: Plane, tone: "info", name: "A holiday or trip", text: "Read “Counting both dates” to include the day you leave and the day you return.", href: "#example-trip-length", action: "Try a 10-day trip" },
-  { icon: BriefcaseBusiness, tone: "warning", name: "A notice period", text: "Count the working days left in one month's notice.", href: "#example-notice-period", action: "Try a notice period" },
-  { icon: Target, tone: "primary", name: "A project deadline", text: "See how many working days are left before you have to deliver.", href: "#example-project-deadline", action: "Try a six-week project" },
-  { icon: Coffee, tone: "info", name: "Weekends and holidays", text: "Pick any weekend and add public holidays, so only real working days count.", href: "#example-holiday-window", action: "Try a month with holidays" },
+  { icon: Cake, tone: "accent", name: "Someone's exact age", text: "Use a birth date as the start and today as the end.", href: "#date-calculate", example: "exact-age", action: "Try the age example" },
+  { icon: Plane, tone: "info", name: "A holiday or trip", text: "Read “Counting both dates” to include the day you leave and the day you return.", href: "#date-calculate", example: "trip-length", action: "Try a 10-day trip" },
+  { icon: BriefcaseBusiness, tone: "warning", name: "A notice period", text: "Count the working days left in one month's notice.", href: "#date-calculate", example: "notice-period", action: "Try a notice period" },
+  { icon: Target, tone: "primary", name: "A project deadline", text: "See how many working days are left before you have to deliver.", href: "#date-calculate", example: "project-deadline", action: "Try a six-week project" },
+  { icon: Coffee, tone: "info", name: "Weekends and holidays", text: "Pick any weekend and add public holidays, so only real working days count.", href: "#date-calculate", example: "holiday-window", action: "Try a month with holidays" },
   { icon: CalendarPlus, tone: "success", name: "30 or 90 days from now", text: "Count forwards or backwards in days, weeks, months or working days.", href: "#date-find-date", action: "Find a date" },
-  { icon: AlarmClock, tone: "warning", name: "An overnight shift", text: "Get the exact hours and minutes, even when the shift passes midnight.", href: "#example-overnight-maintenance", action: "Try 22:30 to 02:15" },
-  { icon: Globe2, tone: "accent", name: "Times in two places", text: "Give each time its own UTC offset to find the real gap between them.", href: "#example-cross-zone-meeting", action: "Try two UTC offsets" },
+  { icon: AlarmClock, tone: "warning", name: "An overnight shift", text: "Get the exact hours and minutes, even when the shift passes midnight.", href: "#date-calculate", example: "overnight-maintenance", action: "Try 22:30 to 02:15" },
+  { icon: Globe2, tone: "accent", name: "Times in two places", text: "Give each time its own UTC offset to find the real gap between them.", href: "#date-calculate", example: "cross-zone-meeting", action: "Try two UTC offsets" },
   { icon: Flag, tone: "success", name: "Project check-ins", text: "Get the quarter points and midpoint, and download them as a spreadsheet.", href: "#date-milestones", action: "See milestones" },
 ];
 
@@ -37,7 +37,7 @@ export default function DateDifferenceArticle() {
     </section>
     <section>
       <h3 className={title}>What can I use this calculator for?</h3>
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{useCases.map(({ icon, tone, name, text, href, action }) => <li key={name} className={card}><IconBadge icon={icon} tone={tone} /><div className="min-w-0"><h4 className="font-bold text-[var(--color-text-primary)]">{name}</h4><p className="leading-6">{text}</p><a href={href} className={link}>{action}</a></div></li>)}</ul>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{useCases.map(({ icon, tone, name, text, href, example, action }) => <li key={name} className={card}><IconBadge icon={icon} tone={tone} /><div className="min-w-0"><h4 className="font-bold text-[var(--color-text-primary)]">{name}</h4><p className="leading-6">{text}</p><a href={href} data-date-example={example} className={link}>{action}</a></div></li>)}</ul>
     </section>
     <section>
       <h3 className={title}>How days are counted</h3>

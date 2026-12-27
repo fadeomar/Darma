@@ -26,7 +26,6 @@ const OFFSETS = Array.from({ length: 105 }, (_, index) => (index - 48) * 15);
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const FEATURED = ["exact-age", "trip-length", "notice-period", "project-deadline", "overnight-maintenance", "cross-zone-meeting"];
 const MAX_HOLIDAY_CHIPS = 12;
-const EXAMPLE_HASH = "#example-";
 /** Notes already shown beside the result, or that only say nothing is wrong. They stay in the downloaded report. */
 const HIDDEN_NOTES = new Set(["ready", "invalid-input"]);
 const EXAMPLE_ICONS: Record<string, LucideIcon> = {
@@ -225,19 +224,17 @@ function DateStudio() {
     return !!preset;
   }
 
-  // The guide below the calculator links to #example-<id>, so its examples work without sharing state with this component.
+  // The guide below the calculator is server-rendered. Its example links point here and name an example to load.
   const loadExampleRef = useRef(loadExample);
   useEffect(() => { loadExampleRef.current = loadExample; });
   useEffect(() => {
-    const openFromHash = () => {
-      if (!window.location.hash.startsWith(EXAMPLE_HASH)) return;
-      loadExampleRef.current(window.location.hash.slice(EXAMPLE_HASH.length));
-      // Clear the hash so choosing the same example again still fires hashchange.
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    const onClick = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = event.target instanceof Element ? event.target.closest<HTMLElement>("a[data-date-example]")?.dataset.dateExample : undefined;
+      if (id && loadExampleRef.current(id)) event.preventDefault();
     };
-    const frame = window.requestAnimationFrame(openFromHash);
-    window.addEventListener("hashchange", openFromHash);
-    return () => { window.cancelAnimationFrame(frame); window.removeEventListener("hashchange", openFromHash); };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   function swap() {
@@ -479,13 +476,14 @@ function DateStudio() {
   </div>;
 }
 
-/** Same outline as the calculator, tall enough that the guide below does not jump when it loads. */
+/** Same outline and section links as the calculator, tall enough that the guide below does not jump when it loads. */
 function CalculatorPlaceholder() {
   const block = "rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)]";
   return <div className="min-h-[200rem] space-y-5 lg:min-h-[140rem]">
     <p role="status" className={`${panel} flex items-center gap-3 text-sm font-semibold`}><IconBadge icon={CalendarDays}/>Loading the date calculator…</p>
     <noscript><p className={panel}>This calculator runs in your browser and needs JavaScript turned on.</p></noscript>
-    <div aria-hidden className="grid gap-4 lg:grid-cols-2"><div className={`${block} h-96`}/><div className={`${block} h-96`}/></div>
+    <div aria-hidden className="grid gap-4 lg:grid-cols-2"><div id="date-calculate" className={`${block} ${jump} h-96`}/><div className={`${block} h-96`}/></div>
+    {["date-workdays", "date-find-date", "date-milestones"].map(id=><div key={id} id={id} aria-hidden className={`${block} ${jump} h-72`}/>)}
   </div>;
 }
 

@@ -20,7 +20,7 @@ const end = (page) => page.locator("#date-studio-end");
 const text = (page, id) => page.getByTestId(id).innerText();
 const result = (page) => page.locator("#date-result").innerText();
 
-async function open(browser, options = {}, hash = "") {
+async function open(browser, options = {}) {
   const context = await browser.newContext({ timezoneId: "Asia/Gaza", acceptDownloads: true, ...options });
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);
@@ -31,7 +31,7 @@ async function open(browser, options = {}, hash = "") {
     window.__cls = 0;
     try { new PerformanceObserver((list) => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__cls += entry.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* Chromium only */ }
   });
-  await page.goto(url + hash, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45_000 });
   await start(page).waitFor();
   return { page, context, errors };
 }
@@ -263,13 +263,12 @@ async function features(browser, engine, width) {
     await button(page, "Reset").click();
     assert.equal(await text(page, "date-answer"), "7 days");
   }
+  const links = await page.locator("a[data-date-example]").evaluateAll((els) => els.map((el) => el.dataset.dateExample));
+  assert.ok(links.length >= 5 && links.every((id) => ids.includes(id)), "guide links must name real examples");
   assert.deepEqual(uploads.filter((line) => /2026-07-1\d/.test(line)), [], "entered dates must not leave the browser");
   assert.deepEqual(errors, []);
   await context.close();
 
-  const linked = await open(browser, {}, "#example-exact-age");
-  await linked.page.waitForFunction(() => document.querySelector("#date-studio-start").value === "2000-01-01");
-  await linked.context.close();
   console.log(`PASS ${engine} ${width}px features, exports, examples, no uploads`);
 }
 

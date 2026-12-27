@@ -68,11 +68,13 @@ describe("categories", () => {
 
 describe("display rounding", () => {
   it("never shows a number that belongs to another category", () => {
+    // Collected first: tens of thousands of separate assertions are slow enough to time out.
+    const contradictions: number[] = [];
     for (let bmi = 10; bmi < 45; bmi = Number((bmi + 0.001).toFixed(3))) {
       const shown = Number(formatBmi(bmi));
-      expect(bmiCategory(shown), `BMI ${bmi}`).toBe(bmiCategory(bmi));
-      expect(obesityClass(shown), `BMI ${bmi}`).toBe(obesityClass(bmi));
+      if (bmiCategory(shown) !== bmiCategory(bmi) || obesityClass(shown) !== obesityClass(bmi)) contradictions.push(bmi);
     }
+    expect(contradictions).toEqual([]);
   });
 
   it("cuts to two decimals only next to a threshold", () => {

@@ -1,4 +1,5 @@
 import type { DatePreset } from "./types";
+import { addMonthsClamped, parseDateInput, toDateInputValue } from "./dateMath";
 
 function localDateValue(date: Date): string {
   const year = String(date.getFullYear()).padStart(4, "0");
@@ -16,9 +17,10 @@ function localDateTimeValue(date: Date): string {
 
 export function buildDatePresets(now = new Date()): DatePreset[] {
   const today = localDateValue(now);
-  const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate());
-  const nextQuarter = new Date(now.getFullYear(), now.getMonth() + 3, now.getDate());
-  const sprintStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 1);
+  const todayCivil = parseDateInput(today)!;
+  const nextMonth = toDateInputValue(addMonthsClamped(todayCivil, 1));
+  const nextQuarter = toDateInputValue(addMonthsClamped(todayCivil, 3));
+  const sprintStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
   const sprintEnd = new Date(sprintStart);
   sprintEnd.setDate(sprintStart.getDate() + 13);
 
@@ -31,7 +33,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "exact-age",
       name: "Exact age",
-      description: "Measure a birth date up to today using calendar years, months, and days.",
+      description: "Enter a birth date to see the age today in years, months and days.",
       mode: "calendar",
       fromDate: "2000-01-01",
       toDate: today,
@@ -51,10 +53,20 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "notice-period",
       name: "Notice period",
-      description: "Review a one-month notice window including both boundary dates.",
+      description: "Count the working days in a one-month notice period.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextMonth),
+      toDate: nextMonth,
+      inclusive: true,
+      weekendPreset: "sat-sun",
+    },
+    {
+      id: "trip-length",
+      name: "Holiday or trip",
+      description: "Count every day of a trip, including the day you leave and the day you return.",
+      mode: "calendar",
+      fromDate: localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14)),
+      toDate: localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 23)),
       inclusive: true,
       weekendPreset: "sat-sun",
     },
@@ -64,7 +76,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
       description: "Track calendar progress and milestones over the next three months.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextQuarter),
+      toDate: nextQuarter,
       inclusive: false,
       weekendPreset: "sat-sun",
     },
@@ -74,7 +86,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
       description: "Calculate working days using a Friday–Saturday weekend pattern.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextMonth),
+      toDate: nextMonth,
       inclusive: true,
       weekendPreset: "fri-sat",
       holidays: "",
@@ -82,7 +94,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "cross-zone-meeting",
       name: "Cross-zone meeting",
-      description: "Compare two wall-clock times with different UTC offsets.",
+      description: "Compare two clock times that use different UTC offsets.",
       mode: "datetime",
       fromDateTime: localDateTimeValue(meetingFrom),
       toDateTime: localDateTimeValue(meetingTo),
@@ -94,7 +106,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "project-deadline",
       name: "Project deadline",
-      description: "Count the remaining calendar and working days over a six-week delivery window.",
+      description: "See how many working days are left before a deadline six weeks away.",
       mode: "calendar",
       fromDate: today,
       toDate: localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 42)),
@@ -114,7 +126,7 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "invoice-due",
       name: "Invoice due date",
-      description: "Measure a standard 14-day payment window and its working-day impact.",
+      description: "Measure a 14-day payment window and the working days in it.",
       mode: "calendar",
       fromDate: today,
       toDate: localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14)),
@@ -124,17 +136,17 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
     {
       id: "probation-period",
       name: "Probation period",
-      description: "Review a three-month employment period in calendar units and business days.",
+      description: "See a three-month employment period in calendar and working days.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextQuarter),
+      toDate: nextQuarter,
       inclusive: true,
       weekendPreset: "sat-sun",
     },
     {
       id: "conference-countdown",
       name: "Conference countdown",
-      description: "Track a 90-day event countdown without including the starting day.",
+      description: "Track the 90 elapsed days until an event.",
       mode: "calendar",
       fromDate: today,
       toDate: localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 90)),
@@ -168,17 +180,17 @@ export function buildDatePresets(now = new Date()): DatePreset[] {
       description: "Count working days for schedules that only exclude Sunday.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextMonth),
+      toDate: nextMonth,
       inclusive: true,
       weekendPreset: "sun-only",
     },
     {
       id: "holiday-window",
       name: "Holiday-aware window",
-      description: "Start with a month-long business-day calculation ready for holiday entries.",
+      description: "Count a month of working days with two example holidays that you can replace.",
       mode: "calendar",
       fromDate: today,
-      toDate: localDateValue(nextMonth),
+      toDate: nextMonth,
       inclusive: true,
       weekendPreset: "sat-sun",
       holidays: `${localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7))}
@@ -199,7 +211,7 @@ ${localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 21)
     {
       id: "overnight-maintenance",
       name: "Overnight maintenance",
-      description: "Measure a deployment window that crosses midnight.",
+      description: "Measure a shift or maintenance window that crosses midnight.",
       mode: "datetime",
       fromDateTime: `${today}T22:30`,
       toDateTime: `${localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))}T02:15`,
@@ -211,7 +223,7 @@ ${localDateValue(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 21)
     {
       id: "global-handoff",
       name: "Global handoff",
-      description: "Compare a handoff from UTC+10 to UTC−7 using explicit wall-clock offsets.",
+      description: "Compare a handoff from UTC+10 to UTC−7 using a fixed offset for each time.",
       mode: "datetime",
       fromDateTime: `${today}T17:00`,
       toDateTime: `${today}T09:30`,

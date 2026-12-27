@@ -1,73 +1,63 @@
-const sectionTitle = "mb-3 text-xl font-bold text-[var(--color-text-primary)] dark:text-[var(--color-code-text)]";
+import {
+  AlarmClock, BriefcaseBusiness, Cake, CalendarPlus, CalendarRange, Clock3, Coffee, Download, Flag, Globe2,
+  MousePointerClick, PackageCheck, Plane, ShieldCheck, SlidersHorizontal, Target, type LucideIcon,
+} from "lucide-react";
+import { IconBadge, type Tone } from "./DateVisuals";
+
+const title = "text-lg font-bold text-[var(--color-text-primary)]";
+const card = "flex min-w-0 items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-4";
+const link = "inline-flex min-h-6 items-center font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4 outline-none focus-visible:shadow-[var(--focus-ring)]";
+
+/** #example-<id> loads that example in the calculator. Other links jump to the matching section. */
+const useCases: { icon: LucideIcon; tone: Tone; name: string; text: string; href: string; action: string }[] = [
+  { icon: CalendarRange, tone: "primary", name: "Days between two dates", text: "See the gap in days, weeks, and years, months and days.", href: "#date-calculate", action: "Enter two dates" },
+  { icon: Cake, tone: "accent", name: "Someone's exact age", text: "Use a birth date as the start and today as the end.", href: "#example-exact-age", action: "Try the age example" },
+  { icon: Plane, tone: "info", name: "A holiday or trip", text: "Read “Counting both dates” to include the day you leave and the day you return.", href: "#example-trip-length", action: "Try a 10-day trip" },
+  { icon: BriefcaseBusiness, tone: "warning", name: "A notice period", text: "Count the working days left in one month's notice.", href: "#example-notice-period", action: "Try a notice period" },
+  { icon: Target, tone: "primary", name: "A project deadline", text: "See how many working days are left before you have to deliver.", href: "#example-project-deadline", action: "Try a six-week project" },
+  { icon: Coffee, tone: "info", name: "Weekends and holidays", text: "Pick any weekend and add public holidays, so only real working days count.", href: "#example-holiday-window", action: "Try a month with holidays" },
+  { icon: CalendarPlus, tone: "success", name: "30 or 90 days from now", text: "Count forwards or backwards in days, weeks, months or working days.", href: "#date-find-date", action: "Find a date" },
+  { icon: AlarmClock, tone: "warning", name: "An overnight shift", text: "Get the exact hours and minutes, even when the shift passes midnight.", href: "#example-overnight-maintenance", action: "Try 22:30 to 02:15" },
+  { icon: Globe2, tone: "accent", name: "Times in two places", text: "Give each time its own UTC offset to find the real gap between them.", href: "#example-cross-zone-meeting", action: "Try two UTC offsets" },
+  { icon: Flag, tone: "success", name: "Project check-ins", text: "Get the quarter points and midpoint, and download them as a spreadsheet.", href: "#date-milestones", action: "See milestones" },
+];
+
+const steps: { icon: LucideIcon; name: string; text: string }[] = [
+  { icon: MousePointerClick, name: "Choose dates", text: "Enter a start and end date. Pick “Date & time” if you need hours and minutes." },
+  { icon: Clock3, name: "Read the result", text: "It updates as you type. The large figure is the gap in years, months and days." },
+  { icon: SlidersHorizontal, name: "Set working days", text: "Choose your weekend and add holidays if you need working days." },
+  { icon: Download, name: "Keep it", text: "Copy the result, or download a report or spreadsheet." },
+];
 
 export default function DateDifferenceArticle() {
-  return (
-    <div className="space-y-7 text-sm leading-7 text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary)]">
-      <section>
-        <h2 className={sectionTitle}>Calendar difference versus elapsed duration</h2>
-        <p>
-          Calendar mode explains a range in whole years, months, and remaining days. That is useful
-          for ages, notice periods, anniversaries, and project plans because month lengths are
-          respected. Date &amp; time mode instead converts both wall-clock inputs to UTC and measures
-          the absolute elapsed duration in days, hours, minutes, and seconds.
-        </p>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Inclusive and exclusive date counting</h2>
-        <p>
-          An elapsed date difference normally excludes the ending boundary: July 1 to July 2 is one
-          elapsed day. Inclusive counting includes both calendar dates, so the same range contains
-          two dates. The studio shows both totals and lets you decide which rule should be used for
-          workday planning.
-        </p>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Business-day calculation</h2>
-        <p>
-          Choose a Saturday–Sunday, Friday–Saturday, or Sunday-only weekend pattern, then add custom
-          holidays as YYYY-MM-DD values. Weekend dates are excluded first; a holiday that already
-          falls on a weekend is not deducted twice. Invalid and duplicate holiday entries remain
-          visible in the production checks instead of being silently ignored.
-        </p>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Fixed UTC offsets and daylight saving</h2>
-        <p>
-          Date &amp; time mode accepts a fixed UTC offset for each boundary. This is useful for
-          cross-zone meeting calculations and server timestamps when the applicable offset is known.
-          Fixed offsets do not automatically infer daylight-saving changes from named regions such
-          as Europe/London or America/New_York, so confirm the offset for historical or future dates.
-        </p>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Production-ready exports</h2>
-        <ul className="list-inside list-disc space-y-2">
-          <li><strong>Markdown report</strong> for project notes, tickets, and handoffs.</li>
-          <li><strong>JSON audit</strong> with inputs, totals, milestones, workdays, and checks.</li>
-          <li><strong>Milestones CSV</strong> for spreadsheets and lightweight schedules.</li>
-          <li><strong>JavaScript helper</strong> for date-only and fixed-offset calculations.</li>
-          <li><strong>ZIP pack</strong> containing all outputs in one local download.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Privacy</h2>
-        <p>
-          All calculations, holiday parsing, report generation, and ZIP creation run locally in your
-          browser. The dates you enter are not uploaded to Darma or another service.
-        </p>
-      </section>
-
-      <section>
-        <h2 className={sectionTitle}>Choose the date workflow first</h2>
-        <p>
-          The expanded presets cover deadlines, trials, invoices, employment periods, release cycles, holiday-aware workdays, overnight windows, and cross-offset handoffs. Start from the scenario closest to your task, then change the dates, weekend rule, holidays, or offsets instead of rebuilding the calculation from scratch.
-        </p>
-      </section>
-    </div>
-  );
+  return <div className="space-y-8 text-sm leading-7 text-[var(--color-text-secondary)]">
+    <section>
+      <h3 className={title}>How to use it</h3>
+      <ol className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{steps.map(({ icon, name, text }, index) => <li key={name} className={card}><IconBadge icon={icon} /><div className="min-w-0"><h4 className="font-bold text-[var(--color-text-primary)]">{index + 1}. {name}</h4><p className="leading-6">{text}</p></div></li>)}</ol>
+    </section>
+    <section>
+      <h3 className={title}>What can I use this calculator for?</h3>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{useCases.map(({ icon, tone, name, text, href, action }) => <li key={name} className={card}><IconBadge icon={icon} tone={tone} /><div className="min-w-0"><h4 className="font-bold text-[var(--color-text-primary)]">{name}</h4><p className="leading-6">{text}</p><a href={href} className={link}>{action}</a></div></li>)}</ul>
+    </section>
+    <section>
+      <h3 className={title}>How days are counted</h3>
+      <p>1 July to 2 July is one day between, or two days counting both dates. If the end is before the start, the totals stay positive and a note tells you. Years and months follow the calendar, so one month after 31 January is the last day of February.</p>
+    </section>
+    <section>
+      <h3 className={title}>Working days, weekends and holidays</h3>
+      <p>The working-day count includes the earlier date and leaves out the later one, unless you choose to count both. Pick a common weekend, choose your own days, or have no weekend at all. A holiday that falls on a weekend is not taken off twice, and a repeated holiday counts once. Dates that are not valid are listed so you can fix them. When you look for a date a number of working days away, counting starts from the day after (or before) your start date.</p>
+    </section>
+    <section>
+      <h3 className={title}>Dates only, or date and time?</h3>
+      <p>“Dates only” compares calendar dates and gives the same answer wherever you are. “Date &amp; time” measures exact elapsed time, using the fixed UTC offset you choose for each time. A fixed offset does not know when a place changes its clocks for daylight saving. For named places and clock changes, use the <a href="/tools/timezone-converter" className={link}>Time Zone Planning Studio</a>.</p>
+    </section>
+    <section>
+      <h3 className={`flex items-center gap-2 ${title}`}><PackageCheck aria-hidden className="h-5 w-5" />Files you can download</h3>
+      <p>A text report (Markdown), a milestones spreadsheet (CSV), a data file (JSON) and date functions for developers (JavaScript). The ZIP contains all of them.</p>
+    </section>
+    <section>
+      <h3 className={`flex items-center gap-2 ${title}`}><ShieldCheck aria-hidden className="h-5 w-5" />Privacy</h3>
+      <p>The sums and files are made in your browser. The calculator does not upload the dates or holidays you enter.</p>
+    </section>
+  </div>;
 }

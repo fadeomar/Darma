@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import dynamic from "next/dynamic";
+import DateDifferenceClient from "./DateDifferenceClient";
+import Article from "./Article";
 import { getToolRegistry } from "@/features/tools";
 import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { ToolPage } from "@/features/tools/layouts";
@@ -12,11 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildToolMetadata(tool);
 }
 
-const DateDifferenceClient = dynamic(() => import("./DateDifferenceClient"), {
-  loading: () => <div className="h-[720px] animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-subtle)]" />,
-});
-const Article = dynamic(() => import("./Article"));
-
 export default function DateDifferenceCalculatorPage() {
   const tool = getToolRegistry().getById("date-difference-calculator");
   if (!tool) notFound();
@@ -26,15 +22,9 @@ export default function DateDifferenceCalculatorPage() {
   return (
     <ToolPage
       tool={tool}
-      maxWidth="full"
-      eyebrow="Calendar and scheduling utility"
-      headerSize="compact"
-      intro={
-        <p className="max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)] dark:text-[var(--color-text-secondary)]">
-          Compare calendar dates or fixed-offset date-times, calculate inclusive and working-day totals,
-          inspect milestones, and export a complete local audit without uploading your schedule.
-        </p>
-      }
+      maxWidth="wide"
+      headerSize="minimal"
+      description="Compare two dates, calculate age or elapsed time, count working days, and find deadlines. Free, private and local to your browser."
       article={
         <ToolContentCard title="About date, duration, and workday calculations">
           <Article />

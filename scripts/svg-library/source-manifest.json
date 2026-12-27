@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "sources": {
+    "tabler": {
+      "status": "active",
+      "repository": "https://github.com/tabler/tabler-icons",
+      "homepage": "https://tabler.io/icons",
+      "sourceType": "git",
+      "pinnedCommit": "169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/tabler/tabler-icons/blob/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/LICENSE",
+      "licenseFile": "LICENSE",
+      "collection": "tabler-icons",
+      "idPrefix": "tabler",
+      "author": "Tabler Icons / Paweł Kuna",
+      "metadata": "tabler",
+      "metadataPaths": [
+        "icons/outline"
+      ],
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "icons/outline",
+          "style": "line"
+        },
+        "filled": {
+          "sourceDirectory": "icons/filled",
+          "style": "solid"
+        }
+      },
+      "excludeNames": [
+        "^brand-",
+        "^(xbox|playstation|mickey|shareplay|empty)(-|$)",
+        "airpods|imac"
+      ],
+      "importerVersion": "1.0.0",
+      "importDate": "2026-12-27",
+      "notes": "Batch 8 (500 outline icons) was imported before this pipeline and keeps its tabler-icons-* IDs. Brand logos and names are left out because trademarks are not covered by the MIT licence."
+    },
+    "lucide": {
+      "status": "active",
+      "repository": "https://github.com/lucide-icons/lucide",
+      "homepage": "https://lucide.dev",
+      "sourceType": "git",
+      "pinnedCommit": "d12716834ef2abe45c351e72f023ab69b6738fe2",
+      "license": "ISC",
+      "licenseUrl": "https://github.com/lucide-icons/lucide/blob/d12716834ef2abe45c351e72f023ab69b6738fe2/LICENSE",
+      "licenseFile": "LICENSE",
+      "dualLicense": {
+        "license": "ISC + MIT",
+        "namesAfter": "derived from the Feather project:"
+      },
+      "collection": "lucide",
+      "idPrefix": "lucide",
+      "author": "Lucide Contributors",
+      "metadata": "lucide",
+      "metadataPaths": [
+        "icons"
+      ],
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "icons",
+          "style": "line"
+        }
+      },
+      "excludeNames": [],
+      "importerVersion": "1.0.0",
+      "importDate": "2026-12-27",
+      "notes": "Icons that Lucide's LICENSE lists as derived from Feather are recorded as ISC + MIT. The bundled notice holds both texts."
+    },
+    "phosphor": {
+      "status": "active",
+      "repository": "https://github.com/phosphor-icons/core",
+      "homepage": "https://phosphoricons.com",
+      "sourceType": "git",
+      "pinnedCommit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/phosphor-icons/core/blob/2b75f3ad12b420c9504ef05df8d2564a28f8500e/LICENSE",
+      "licenseFile": "LICENSE",
+      "collection": "phosphor",
+      "idPrefix": "phosphor",
+      "author": "Phosphor Icons",
+      "metadata": "phosphor",
+      "metadataPaths": [
+        "src/icons.ts"
+      ],
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "assets/regular",
+          "style": "line"
+        },
+        "filled": {
+          "sourceDirectory": "assets/fill",
+          "style": "solid",
+          "nameSuffix": "-fill"
+        }
+      },
+      "excludeNames": [
+        "-logo$"
+      ],
+      "importerVersion": "1.0.0",
+      "importDate": "2026-12-27",
+      "notes": "Phosphor's regular weight is recorded as outline and its fill weight as filled. Brand logos and names are left out because trademarks are not covered by the MIT licence."
+    },
+    "material-design": {
+      "status": "held",
+      "repository": "https://github.com/Templarian/MaterialDesign-SVG",
+      "homepage": "https://pictogrammers.com/library/mdi/",
+      "sourceType": "git",
+      "pinnedCommit": "9e04201d4557e729822fb57f62a316c3dea1d4a8",
+      "license": "Pictogrammers Free License (mixed)",
+      "licenseUrl": "https://github.com/Templarian/MaterialDesign-SVG/blob/9e04201d4557e729822fb57f62a316c3dea1d4a8/LICENSE",
+      "licenseFile": "LICENSE",
+      "collection": "material-design",
+      "idPrefix": "material-design",
+      "author": "Pictogrammers contributors",
+      "metadata": null,
+      "metadataPaths": [],
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "svg",
+          "style": "line"
+        },
+        "filled": {
+          "sourceDirectory": "svg",
+          "style": "solid"
+        }
+      },
+      "excludeNames": [],
+      "importerVersion": null,
+      "importDate": null,
+      "notes": "Held. The LICENSE says some icons are redistributed under their respective licences, and neither it nor meta.json says which icons those are. Do not import until the licence of each icon can be shown."
+    }
+  }
+}

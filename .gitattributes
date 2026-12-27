@@ -4,3 +4,6 @@
 content/explorer/**/*.json text eol=lf
 scripts/content/** text eol=lf
 docs/migrations/explorer-db-export-report.md text eol=lf
+
+# SVG Library assets are hash-checked, so Git must never rewrite their line endings.
+public/svg-library/** -text

@@ -10,11 +10,26 @@ Route: /tools/svg-library. This is an independent, repository-backed Tools galle
 - Individual popularity and demand have not been measured. Existing 25 teaching examples are not yet imported; their source and dependencies need item-level review. Standalone charts, orbit systems and wave motion are high-priority next content areas.
 
 ## Adding another batch
-1. Choose distinct, community-designed artwork with a license that permits redistribution. Record creator, exact upstream URL/ref and blob SHA. Avoid counting variants or duplicate bytes.
-2. Check original XML and all references; reject scripts, event handlers, external resource references, foreignObject and other active content. Do not directly insert arbitrary SVG into the page DOM. Add exact source notice.
-3. Put the original SVG under public/svg-library/<collection>/<slug>.svg and fill the catalog entry in src/app/tools/svg-library/catalog.json. The catalog stores SHA-256, bytes, techniques, category, source and license. For animated assets add a separately checked static preview and mark animated.
-4. Run node scripts/svg-library/audit.mjs. Inspect a contact sheet and test motion, search, filters, local favorites, copy/download and keyboard/mobile in a browser. Run normal repository typecheck/lint/build once after changes; use CI for the merged application.
-5. Keep the public registry entry and route stable. No bucket, DB, account or external iframe is required.
+
+The importer needs Git and the repository's Node version. It reads only sources that `scripts/svg-library/source-manifest.json` lists as active, at the commit pinned there.
+
+1. Preview the selection: `npm run svg-library:import -- --source=lucide --variant=outline --limit=100 --batch=11 --dry-run`. The output lists what would be added.
+2. Run it again without `--dry-run`. This writes the SVGs, the licence notice, the catalog entries, the index, and the duplicate and rejection reports. Repeating the same command adds nothing.
+3. Update the expected totals in `scripts/svg-library/audit.mjs`, then run `npm run svg-library:audit`.
+4. Print the batch summary with `node scripts/svg-library/report-import.mjs --batch=11`.
+5. Run the browser checks once against a production build (`npm run qa:svg-library`, see `scripts/qa/README.md`).
+
+To add a source, record it in the manifest and add its display name and style to `COLLECTIONS` in `scripts/svg-library/taxonomy.mjs`. Check that its licence covers every icon. To move to a newer revision, change `pinnedCommit`.
+
+The importer refuses unsafe or malformed SVGs, skips artwork the library already has (by file hash, source file, ID or drawn geometry), and imports each subject once, so a batch is not made of variants of one drawing. Items added by hand still go into the matching file in `catalog/`, followed by `npm run svg-library:build`.
+
+## Catalog files
+
+- `src/app/tools/svg-library/catalog/<collection>.json` holds the full records and is the source of truth. The gallery loads one of these files when a visitor opens an item from that collection.
+- `src/app/tools/svg-library/catalog/index.json` is generated. It holds only what listing, search and filters need. Do not edit it by hand.
+- The page itself carries the first 24 items and the filter counts. The browser loads the index after that.
+- `assetSha256` is the hash of the file we serve. For items from batch 10 on, `rawSourceSha256` is the hash of the upstream file before comments and spacing were removed.
+- IDs never change, because saved favorites use them. New IDs follow `<source>-<variant>-<name>`.
 
 ## Initial validation
 182 source/converted SVGs passed XML parsing, static safety checks, unique asset integrity and static render with librsvg. Contact sheets reviewed; dark backgrounds provided for white loaders. Browser runtime and full Next.js typecheck/build were not run locally because the current environment lacks a usable checkout, dependencies and Chromium binary. Review via PR CI and a preview before merge. No production deployment in this task.
@@ -55,3 +70,20 @@ Expand toward 1,000 curated distinct elements in small batches. Prioritize origi
 - Adds 500 SVGs across animals, anatomy, plants, cells, laboratory equipment, scientific data illustrations and safety signs. Browse them under Science & education, Bioicons or New additions.
 - The source files are pinned to Bioicons revision `30f1dd71314bf99d22668318769e5f91834660ee`. Each entry in `src/app/tools/svg-library/catalog-bioicons.json` records the creator, upstream SVG link and blob SHA, local file hash, and the original CC0 or CC BY 4.0 notice. Keep attribution and identify edits when reusing CC BY 4.0 files.
 - Optimized files are marked in the asset details. The import was checked for standalone SVG markup, nonblank rendering and distinct rendered assets. Optimizations were compared against the source render and reverted where the difference exceeded the selected tolerance.
+
+## Expansion 10 (import pipeline, Tabler, Lucide and Phosphor)
+
+- 500 icons, bringing the catalog from 2,194 to 2,694: 170 from Tabler Icons (100 outline, 70 filled), 160 from Lucide (outline) and 170 from Phosphor (100 outline, 70 filled). They cover 20 categories and 500 different subjects.
+- Pinned revisions: Tabler Icons `169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621` (MIT), Lucide `d12716834ef2abe45c351e72f023ab69b6738fe2` (ISC, or ISC + MIT for the 8 icons its licence lists as derived from Feather), Phosphor `2b75f3ad12b420c9504ef05df8d2564a28f8500e` (MIT).
+- 505 candidates were duplicates of artwork already here, 500 of them the icons from expansion 8. None of the 12,292 candidate files failed the safety checks. The audit also proves that the validator refuses 29 unsafe or broken samples.
+- Material Design Icons is held, not imported. Its licence says some icons keep their own licences and does not say which.
+- Brand logos and product names were left out, because an icon licence does not cover trademarks.
+- The three catalog files became one file per collection plus a light index. No existing record or ID changed.
+- The gallery gained variant, style and license filters, search aliases, best-match order, collection and variant badges, and clearer empty and loading states.
+
+### Known limits
+
+- Icons drawn in `currentColor` show black in previews, so they are hard to see on the dark preview background. This also affects the older Heroicons and Tabler items.
+- Older items keep their categories. For example, 480 Heroicons are still listed under Color icons.
+- Three Bioicons colour variants repeat the shape of a fourth.
+- The importer picks subjects by rule. Nobody has measured which icons people look for.

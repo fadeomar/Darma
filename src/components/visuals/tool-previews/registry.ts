@@ -618,6 +618,14 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     code: "C 40 18, 78 96, 104 42",
     caption: "3 anchors · 4 commands",
   },
+  "svg-library": {
+    family: "geometry",
+    path: "M80 16 C98 16 104 36 92 48 C108 44 122 60 110 74 C98 86 82 74 80 60 C78 74 62 86 50 74 C38 60 52 44 68 48 C56 36 62 16 80 16 Z",
+    fill: true,
+    anchors: [[80, 16], [110, 74], [50, 74]],
+    code: "<svg viewBox=\"0 0 24 24\">",
+    caption: "Search · preview · download",
+  },
   "clip-path-generator": {
     family: "geometry",
     path: "M80 10 L146 44 L128 84 L32 84 L14 44 Z",

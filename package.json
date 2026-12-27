@@ -61,6 +61,10 @@
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
+    "qa:svg-library": "node scripts/qa/svg-library.mjs",
+    "svg-library:import": "node scripts/svg-library/import-source.mjs",
+    "svg-library:build": "node scripts/svg-library/build-catalog.mjs",
+    "svg-library:audit": "node scripts/svg-library/audit.mjs",
     "perf:analyze": "next experimental-analyze --output",
     "perf:assets": "node scripts/performance/audit-assets.mjs"
   },

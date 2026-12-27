@@ -29,6 +29,10 @@ Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:bmi` for the BMI calculator. It 
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a production build. It covers pasting, files, samples, formatting, downloads, unsaved work, JavaScript permission, isolation, blocked network requests, full screen, layout from 320 to 1440 pixels, themes and automated accessibility checks. It starts its own local server to prove that no request leaves the preview. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
 
+## SVG Library
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:svg-library` against a production build. It covers what the first load requests, search and aliases, filters, pages, favorites, details, copy, download, licence and source links, a failed catalog load, layout at 320, 360, 390, 412, 768 and 1440 pixels, dark mode and automated accessibility checks. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
+
 ## PDF Studio
 
 ```bash

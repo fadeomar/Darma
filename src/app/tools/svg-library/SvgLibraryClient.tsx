@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronLeft, ChevronRight, Download, ExternalLink, Heart, Search, X } from "lucide-react";
 import { CodeOutputPanel } from "@/features/tools/components/CodeOutputPanel";
-import { editableColors, filterEntries, fullHex, PAGE_SIZE, parseFavorites, previewPath, recolorSvg, type SvgEntry } from "./catalog";
+import { editableColors, filterEntries, fullHex, NO_FILTERS, PAGE_SIZE, parseFavorites, previewPath, recolorSvg, type SvgDetails, type SvgFacets, type SvgFilters, type SvgIndex, type SvgIndexEntry } from "./catalog";
 
 const STORAGE_KEY = "darma:svg-library:favorites:v1";
 const STORAGE_EVENT = "darma:svg-library:favorites";
@@ -29,7 +29,18 @@ function saveFavorites(ids: string[]) {
   window.dispatchEvent(new Event(STORAGE_EVENT));
 }
 
-function Preview({ entry, motion, scale = 100, customPath }: { entry: SvgEntry; motion: boolean; scale?: number; customPath?: string }) {
+async function loadIndex() {
+  const file = await import("./catalog/index.json");
+  return (file.default as unknown as SvgIndex).entries;
+}
+async function loadDetails(entry: SvgIndexEntry) {
+  const file: { default: SvgDetails[] } = await import(`./catalog/${entry.collection}.json`);
+  const details = file.default.find((item) => item.id === entry.id);
+  if (!details) throw new Error(`No details for ${entry.id}`);
+  return details;
+}
+
+function Preview({ entry, motion, scale = 100, customPath }: { entry: SvgIndexEntry; motion: boolean; scale?: number; customPath?: string }) {
   const path = customPath ?? previewPath(entry, motion);
   if (entry.category === "Patterns") {
     return <div className="svg-library-tile" role="img" aria-label={`${entry.title} repeating pattern`} style={{ backgroundImage: `url("${path}")`, backgroundSize: scale === 100 ? "auto" : `${scale * 2}px auto` }} />;
@@ -39,13 +50,15 @@ function Preview({ entry, motion, scale = 100, customPath }: { entry: SvgEntry; 
   return <img src={path} alt={entry.title} loading="lazy" decoding="async" style={{ maxWidth: `${Math.min(scale, 100)}%`, maxHeight: `${Math.min(scale, 100)}%` }} />;
 }
 
-function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; onClose: () => void }) {
+function Detail({ entry, collectionName, motion, onClose }: { entry: SvgIndexEntry; collectionName: string; motion: boolean; onClose: () => void }) {
+  const [details, setDetails] = useState<SvgDetails | null>(null);
+  const [detailsFailed, setDetailsFailed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [background, setBackground] = useState(entry.category === "Loaders" ? "dark" : "light");
-  const [scale, setScale] = useState(entry.specPath ? 100 : 80);
+  const [scale, setScale] = useState(entry.style === "chart" ? 100 : 80);
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [replay, setReplay] = useState(0);
   const [detailMotion, setDetailMotion] = useState(motion);
@@ -73,6 +86,11 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
       .catch((err: unknown) => { if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Could not load SVG"); });
     return () => controller.abort();
   }, [entry.assetPath]);
+  useEffect(() => {
+    let active = true;
+    loadDetails(entry).then((value) => { if (active) setDetails(value); }, () => { if (active) setDetailsFailed(true); });
+    return () => { active = false; };
+  }, [entry]);
 
   return (
     <dialog ref={dialog} className="svg-library-dialog" aria-labelledby="svg-library-detail-title" onClose={onClose}>
@@ -95,30 +113,37 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
             <div className="svg-library-swatches">{colors.map((color) => <label key={color}><input type="color" aria-label={`Replace ${color}`} value={changes[color] ?? fullHex(color)} onChange={(e) => { const value = e.target.value; setChanges((prev) => ({ ...prev, [color]: value })); setCopyStatus(""); }} /><span>{changes[color] ?? fullHex(color)}</span></label>)}</div>
             <button className="svg-library-small-action" type="button" disabled={!edited} onClick={() => { setChanges({}); setCopyStatus(""); }}>Reset colors</button>
           </fieldset>}
-          {entry.specPath && <section className="svg-library-chart-info" aria-label="Chart example">
+          {details?.specPath && <section className="svg-library-chart-info" aria-label="Chart example">
             <h3>Learn from this example</h3>
-            {entry.description && <p>{entry.description}</p>}
+            {details.description && <p>{details.description}</p>}
             <p className="svg-library-muted">This SVG is a static chart. The original Vega-Lite specification includes the example data and visual encoding; use it with Vega-Lite to change the data.</p>
             <div className="svg-library-actions">
-              <a href={entry.specPath} download={`${entry.id}.vl.json`}><Download size={16} aria-hidden /> Download chart spec</a>
-              {entry.specSourceUrl && <a href={entry.specSourceUrl} target="_blank" rel="noreferrer">View example source <ExternalLink size={14} aria-hidden /></a>}
+              <a href={details.specPath} download={`${entry.id}.vl.json`}><Download size={16} aria-hidden /> Download chart spec</a>
+              {details.specSourceUrl && <a href={details.specSourceUrl} target="_blank" rel="noreferrer">View example source <ExternalLink size={14} aria-hidden /></a>}
             </div>
           </section>}
-          {entry.learningTopic && <section className="svg-library-chart-info" aria-label="Learning example">
+          {details?.learningTopic && <section className="svg-library-chart-info" aria-label="Learning example">
             <h3>Learn from this example</h3>
-            <p><strong>{entry.learningTopic}</strong> — inspect the source panel to see the SVG structure, then copy or download the standalone asset for your own experiments.</p>
+            <p><strong>{details.learningTopic}</strong>. Inspect the source panel to see the SVG structure, then copy or download the standalone asset for your own experiments.</p>
             <p className="svg-library-muted">The gallery keeps the asset isolated as an image and preserves the upstream license and source link.</p>
           </section>}
           <dl className="svg-library-provenance">
-            <dt>Creator</dt><dd>{entry.authorUrl ? <a href={entry.authorUrl} target="_blank" rel="noreferrer">{entry.author}</a> : entry.author}</dd>
-            <dt>License</dt><dd><a href={entry.licensePath} target="_blank" rel="noreferrer">{entry.license} — notice</a></dd>
-            <dt>Collection</dt><dd><a href={entry.homepage} target="_blank" rel="noreferrer">{entry.collectionName ?? entry.author}</a></dd>
-            <dt>Source</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noreferrer">View upstream <ExternalLink size={13} aria-hidden /></a></dd>
-            <dt>Asset</dt><dd>{entry.adaptation}</dd>
-            <dt>Size</dt><dd>{(entry.bytes / 1024).toFixed(1)} KB</dd>
+            <dt>Creator</dt><dd>{details?.authorUrl ? <a href={details.authorUrl} target="_blank" rel="noreferrer">{entry.author}</a> : entry.author}</dd>
+            <dt>License</dt><dd>{details ? <a href={details.licensePath} target="_blank" rel="noreferrer">{entry.license} (notice)</a> : entry.license}</dd>
+            <dt>Collection</dt><dd>{details ? <a href={details.homepage} target="_blank" rel="noreferrer">{collectionName}</a> : collectionName}</dd>
+            {details && <>
+              <dt>Source</dt><dd><a href={details.sourceUrl} target="_blank" rel="noreferrer">View upstream <ExternalLink size={13} aria-hidden /></a></dd>
+              <dt>Asset</dt><dd>{details.adaptation}</dd>
+              <dt>Size</dt><dd>{(details.bytes / 1024).toFixed(1)} KB</dd>
+            </>}
           </dl>
-          <h3>SVG techniques</h3>
-          <div className="svg-library-tags">{entry.techniques.map((tag) => <code key={tag}>{tag}</code>)}</div>
+          {!details && (detailsFailed
+            ? <p role="alert">The source link and license notice could not be loaded. Check your connection, then close this and try again.</p>
+            : <p className="svg-library-muted">Loading source and license details…</p>)}
+          {details && <>
+            <h3>SVG techniques</h3>
+            <div className="svg-library-tags">{details.techniques.map((tag) => <code key={tag}>{tag}</code>)}</div>
+          </>}
         </section>
         <section className="svg-library-code-panel" aria-label="SVG source">
           {error ? <p role="alert">{error}. You can still open the original source link.</p> : code ? (
@@ -139,79 +164,121 @@ function Detail({ entry, motion, onClose }: { entry: SvgEntry; motion: boolean; 
   );
 }
 
-export default function SvgLibraryClient({ entries }: { entries: SvgEntry[] }) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-  const [collection, setCollection] = useState("all");
-  const [newOnly, setNewOnly] = useState(false);
-  const [sort, setSort] = useState("featured");
-  const [motionOnly, setMotionOnly] = useState(false);
+const VARIANT_LABEL = { outline: "Outline", filled: "Filled" };
+
+const Card = memo(function Card({ entry, collectionName, isNew, favorite, motion, onOpen, onToggleFavorite }: {
+  entry: SvgIndexEntry; collectionName: string; isNew: boolean; favorite: boolean; motion: boolean;
+  onOpen: (entry: SvgIndexEntry) => void; onToggleFavorite: (id: string) => void;
+}) {
+  return (
+    <article className="svg-library-card">
+      <button type="button" className={`svg-library-preview svg-library-card-preview ${entry.category === "Loaders" ? "svg-library-bg-dark" : ""}`} aria-label={`View ${entry.title}`} onClick={() => onOpen(entry)}><Preview entry={entry} motion={motion} /></button>
+      <div className="svg-library-card-body">
+        <div className="svg-library-card-title"><button type="button" className="svg-library-title-button" onClick={() => onOpen(entry)}>{entry.title}</button><button type="button" className="svg-library-icon-button" aria-label={`${favorite ? "Remove saved" : "Save"} ${entry.title}`} aria-pressed={favorite} onClick={() => onToggleFavorite(entry.id)}>{favorite ? <Check size={19} aria-hidden /> : <Heart size={19} aria-hidden />}</button></div>
+        <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}{isNew ? " · New" : ""}</p>
+        <ul className="svg-library-badges" aria-label="Collection and variant"><li>{collectionName}</li>{entry.variant && <li>{VARIANT_LABEL[entry.variant]}</li>}</ul>
+        <p className="svg-library-attribution">{entry.author} · {entry.license}</p>
+        <a className="svg-library-download" href={entry.assetPath} download={`${entry.id}.svg`}><Download size={15} aria-hidden /> SVG download<span className="sr-only"> {entry.title}</span></a>
+      </div>
+    </article>
+  );
+});
+
+type ListFilter = "category" | "collection" | "variant" | "style" | "license";
+
+export default function SvgLibraryClient({ firstPage, facets, total, latestBatch, collections }: {
+  firstPage: SvgIndexEntry[]; facets: SvgFacets; total: number; latestBatch: number; collections: Record<string, string>;
+}) {
+  const [entries, setEntries] = useState<SvgIndexEntry[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [filters, setFilters] = useState<SvgFilters>(NO_FILTERS);
   const [motion, setMotion] = useState(false);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState<SvgEntry | null>(null);
+  const [selected, setSelected] = useState<SvgIndexEntry | null>(null);
   const rawFavorites = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
   const favorites = useMemo(() => parseFavorites(rawFavorites), [rawFavorites]);
-  const filtered = useMemo(() => filterEntries(entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort), [entries, query, category, motionOnly, favoritesOnly, favorites, collection, newOnly, sort]);
-  const latestBatch = useMemo(() => entries.reduce((latest, entry) => Math.max(latest, entry.batch ?? 1), 1), [entries]);
-  const categories = useMemo(() => [...new Set(entries.map((entry) => entry.category))], [entries]);
-  const categoryCounts = useMemo(() => Object.fromEntries(categories.map((name) => [name, entries.filter((entry) => entry.category === name).length])), [categories, entries]);
-  const collections = useMemo(() => [...new Map(entries.map((entry) => [entry.collection, entry.collectionName ?? entry.author])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const current = Math.min(page, pages);
-  const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  // Typing stays responsive because results may lag one step behind the search box.
+  const applied = useDeferredValue(filters);
+  // Saving an item only changes the results when they are limited to saved items.
+  const savedIds = applied.favoritesOnly ? favorites : undefined;
+  const filtered = useMemo(() => (entries ? filterEntries(entries, applied, savedIds, latestBatch) : null), [entries, applied, savedIds, latestBatch]);
   const gallery = useRef<HTMLElement>(null);
 
-  function toggleFavorite(id: string) {
+  useEffect(() => {
+    let active = true;
+    loadIndex().then((list) => { if (active) setEntries(list); }, () => { if (active) setLoadFailed(true); });
+    return () => { active = false; };
+  }, []);
+
+  // Until the index arrives, the first page is all there is to show.
+  const waiting = !filtered && (page > 1 || Object.keys(NO_FILTERS).some((key) => applied[key as keyof SvgFilters] !== NO_FILTERS[key as keyof SvgFilters]));
+  const count = filtered?.length ?? total;
+  const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  const visible = filtered ? filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE) : waiting ? [] : firstPage;
+
+  function change(next: Partial<SvgFilters>) {
+    setFilters((previous) => ({ ...previous, ...next }));
+    setPage(1);
+  }
+  const toggleFavorite = useCallback((id: string) => {
     const latest = parseFavorites(snapshot());
     saveFavorites(latest.includes(id) ? latest.filter((item) => item !== id) : [...latest, id]);
-  }
+  }, []);
   function changePage(value: number) {
     setPage(value);
     gallery.current?.scrollIntoView({ block: "start" });
   }
   function reset() {
-    setQuery(""); setCategory("all"); setCollection("all"); setNewOnly(false); setSort("featured"); setFavoritesOnly(false); setMotionOnly(false); setPage(1);
+    setFilters(NO_FILTERS);
+    setPage(1);
   }
+  const listFilter = (name: ListFilter, label: string, all: string, options: SvgFacets["categories"], className = "") => (
+    <label className={`svg-library-filter ${className}`}><span>{label}</span>
+      <select value={filters[name]} onChange={(event) => change({ [name]: event.target.value })}>
+        <option value="all">{all}</option>
+        {options.map((option) => <option key={option.value} value={option.value}>{option.label} ({option.count})</option>)}
+      </select>
+    </label>
+  );
+  const emptyHint = filters.favoritesOnly && !favorites.length
+    ? "You have not saved any SVGs on this device yet. Use the heart on a card to save one."
+    : filters.query ? "Try a different or shorter keyword, or clear your filters." : "No SVG matches all of these filters. Remove one, or clear them all.";
 
   return (
     <div className="svg-library">
-      <div className="svg-library-intro"><p><strong>{entries.length} open SVGs</strong> · No registration · Free to download · Local favorites</p><span>Community artwork and reusable chart examples with source and license on every item.</span></div>
+      <div className="svg-library-intro"><p><strong>{total} open SVGs</strong> · No registration · Free to download · Local favorites</p><span>Community artwork and reusable chart examples with source and license on every item.</span></div>
       <nav className="svg-library-categories" aria-label="Browse by category">
-        <button type="button" aria-pressed={category === "all"} onClick={() => { setCategory("all"); setPage(1); }}>All <span>{entries.length}</span></button>
-        {categories.map((name) => <button type="button" key={name} aria-pressed={category === name} onClick={() => { setCategory(name); setPage(1); }}>{name} <span>{categoryCounts[name]}</span></button>)}
+        <button type="button" aria-pressed={filters.category === "all"} onClick={() => change({ category: "all" })}>All <span>{total}</span></button>
+        {facets.categories.map(({ value, label, count: size }) => <button type="button" key={value} aria-pressed={filters.category === value} onClick={() => change({ category: value })}>{label} <span>{size}</span></button>)}
       </nav>
       <div className="svg-library-toolbar">
-        <label className="svg-library-search"><Search size={18} aria-hidden /><span className="sr-only">Search SVGs</span><input value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search car, flower, gradient, creator…" /></label>
-        <label className="svg-library-filter"><span>Collection</span><select value={collection} onChange={(e) => { setCollection(e.target.value); setPage(1); }}><option value="all">All collections</option>{collections.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
-        <label className="svg-library-filter"><span>Sort</span><select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }}><option value="featured">Featured mix</option><option value="newest">Newest</option><option value="title">A–Z</option></select></label>
+        <label className="svg-library-search"><Search size={18} aria-hidden /><span className="sr-only">Search SVGs</span><input type="search" value={filters.query} onChange={(event) => change({ query: event.target.value })} placeholder="Search car, flower, gradient, creator…" /></label>
+        <div className="svg-library-filters">
+          {listFilter("category", "Category", "All categories", facets.categories, "svg-library-category-select")}
+          {listFilter("collection", "Collection", "All collections", facets.collections)}
+          {listFilter("variant", "Variant", "All variants", facets.variants)}
+          {listFilter("style", "Style", "All styles", facets.styles)}
+          {listFilter("license", "License", "All licenses", facets.licenses)}
+          <label className="svg-library-filter"><span>Sort</span><select value={filters.sort} onChange={(event) => change({ sort: event.target.value })}><option value="featured">{filters.query.trim() ? "Best match" : "Featured mix"}</option><option value="newest">Newest</option><option value="title">A–Z</option></select></label>
+        </div>
         <div className="svg-library-toggles">
-          <label><input type="checkbox" checked={newOnly} onChange={(e) => { setNewOnly(e.target.checked); setPage(1); }} /> New additions</label>
-          <label><input type="checkbox" checked={motionOnly} onChange={(e) => { setMotionOnly(e.target.checked); setPage(1); }} /> Animated only</label>
-          <label><input type="checkbox" checked={favoritesOnly} onChange={(e) => { setFavoritesOnly(e.target.checked); setPage(1); }} /> Saved ({favorites.length})</label>
-          <label><input type="checkbox" checked={motion} onChange={(e) => setMotion(e.target.checked)} /> Play motion</label>
+          <label><input type="checkbox" checked={filters.newOnly} onChange={(event) => change({ newOnly: event.target.checked })} /> New additions</label>
+          <label><input type="checkbox" checked={filters.motionOnly} onChange={(event) => change({ motionOnly: event.target.checked })} /> Animated only</label>
+          <label><input type="checkbox" checked={filters.favoritesOnly} onChange={(event) => change({ favoritesOnly: event.target.checked })} /> Saved ({favorites.length})</label>
+          <label><input type="checkbox" checked={motion} onChange={(event) => setMotion(event.target.checked)} /> Play motion</label>
         </div>
       </div>
-      <div className="svg-library-result-line"><p role="status"><strong>{filtered.length}</strong> of {entries.length} SVGs{filtered.length > 0 && ` · Page ${current} of ${pages}`}</p><button type="button" onClick={reset}>Clear filters</button></div>
+      <div className="svg-library-result-line"><p role="status">{waiting ? (loadFailed ? "Results are not available." : "Loading the full library…") : <><strong>{count}</strong> of {total} SVGs{count > 0 && ` · Page ${current} of ${pages}`}</>}</p><button type="button" onClick={reset}>Clear filters</button></div>
       <section ref={gallery} className="svg-library-grid" aria-label="SVG gallery">
-        {visible.map((entry) => {
-          const favorite = favorites.includes(entry.id);
-          return (
-            <article className="svg-library-card" key={entry.id}>
-              <button type="button" className={`svg-library-preview svg-library-card-preview ${entry.category === "Loaders" ? "svg-library-bg-dark" : ""}`} aria-label={`View ${entry.title}`} onClick={() => setSelected(entry)}><Preview entry={entry} motion={motion} /></button>
-              <div className="svg-library-card-body">
-                <div className="svg-library-card-title"><button type="button" className="svg-library-title-button" onClick={() => setSelected(entry)}>{entry.title}</button><button type="button" className="svg-library-icon-button" aria-label={`${favorite ? "Remove saved" : "Save"} ${entry.title}`} aria-pressed={favorite} onClick={() => toggleFavorite(entry.id)}>{favorite ? <Check size={19} aria-hidden /> : <Heart size={19} aria-hidden />}</button></div>
-                <p className="svg-library-muted">{entry.category}{entry.animated ? " · Motion" : ""}{(entry.batch ?? 1) === latestBatch ? " · New" : ""}</p>
-                <p className="svg-library-attribution">{entry.author} · {entry.license}</p>
-                <a className="svg-library-download" href={entry.assetPath} download={`${entry.id}.svg`}><Download size={15} aria-hidden /> SVG download<span className="sr-only"> {entry.title}</span></a>
-              </div>
-            </article>
-          );
-        })}
+        {visible.map((entry) => (
+          <Card key={entry.id} entry={entry} collectionName={collections[entry.collection]} isNew={(entry.batch ?? 1) === latestBatch} favorite={favorites.includes(entry.id)} motion={motion} onOpen={setSelected} onToggleFavorite={toggleFavorite} />
+        ))}
       </section>
-      {!visible.length && <div className="svg-library-empty"><h2>No matching SVGs</h2><p>Try a different keyword or clear your filters.</p><button type="button" onClick={reset}>Clear filters</button></div>}
-      {pages > 1 && <nav className="svg-library-pagination" aria-label="Gallery pages"><button type="button" disabled={current === 1} onClick={() => changePage(current - 1)}><ChevronLeft size={18} aria-hidden /> Previous</button><span>Page {current} of {pages}</span><button type="button" disabled={current === pages} onClick={() => changePage(current + 1)}>Next <ChevronRight size={18} aria-hidden /></button></nav>}
-      {selected && <Detail key={selected.id} entry={selected} motion={motion} onClose={() => setSelected(null)} />}
+      {loadFailed && <div className="svg-library-empty" role="alert"><h2>The full library did not load</h2><p>Search, filters and other pages need it. Check your connection, then reload the page.</p><button type="button" onClick={() => window.location.reload()}>Reload the page</button></div>}
+      {filtered && !visible.length && <div className="svg-library-empty"><h2>No matching SVGs</h2><p>{emptyHint}</p><button type="button" onClick={reset}>Clear filters</button></div>}
+      {pages > 1 && !waiting && <nav className="svg-library-pagination" aria-label="Gallery pages"><button type="button" disabled={current === 1} onClick={() => changePage(current - 1)}><ChevronLeft size={18} aria-hidden /> Previous</button><span>Page {current} of {pages}</span><button type="button" disabled={current === pages} onClick={() => changePage(current + 1)}>Next <ChevronRight size={18} aria-hidden /></button></nav>}
+      {selected && <Detail key={selected.id} entry={selected} collectionName={collections[selected.collection]} motion={motion} onClose={() => setSelected(null)} />}
     </div>
   );
 }

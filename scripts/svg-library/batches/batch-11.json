@@ -1,0 +1,27 @@
+{
+  "batch": 11,
+  "runs": [
+    { "source": "svg-spinners", "variant": "default", "limit": 40, "family": 40 },
+    { "source": "meteocons", "variant": "default", "limit": 130, "family": 12 },
+    { "source": "line-md", "variant": "default", "limit": 60, "family": 6 },
+    { "source": "pattern-monster", "variant": "default", "limit": 120, "family": 6 },
+    { "source": "flowbite", "variant": "default", "limit": 14, "family": 8 },
+    { "source": "kitbitz", "variant": "default", "limit": 190, "family": 6 },
+    { "source": "iconito", "variant": "default", "limit": 70 },
+    { "source": "fluent-emoji", "variant": "default", "limit": 340, "family": 5 },
+    { "source": "streamline-freehand", "variant": "default", "limit": 180, "family": 5 },
+    { "source": "streamline-kameleon", "variant": "default", "limit": 160 },
+    { "source": "streamline-stickies", "variant": "default", "limit": 70 },
+    { "source": "streamline-ultimate", "variant": "default", "limit": 120 },
+    { "source": "fluent-color", "variant": "default", "limit": 40 },
+    { "source": "carbon-pictograms", "variant": "default", "limit": 200 },
+    { "source": "healthicons", "variant": "filled", "limit": 160, "family": 5 },
+    { "source": "maki", "variant": "filled", "limit": 50 },
+    { "source": "temaki", "variant": "filled", "limit": 100 },
+    { "source": "game-icons", "variant": "filled", "limit": 130 },
+    { "source": "bootstrap-icons", "variant": "outline", "limit": 60 },
+    { "source": "iconoir", "variant": "outline", "limit": 60 },
+    { "source": "octicons", "variant": "outline", "limit": 30 },
+    { "source": "material-symbols", "variant": "outline", "limit": 100 }
+  ]
+}

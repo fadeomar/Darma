@@ -2560,5 +2560,1677 @@
     "imported": 70,
     "duplicateCount": 0,
     "duplicates": []
+  },
+  "batch-11/svg-spinners/default": {
+    "version": "@iconify-json/svg-spinners@1.2.4",
+    "candidates": 46,
+    "imported": 30,
+    "duplicateCount": 5,
+    "duplicates": [
+      {
+        "sourcePath": "icons.json#bars-scale-middle",
+        "reason": "geometry",
+        "kept": "svg-spinners-bars-scale"
+      },
+      {
+        "sourcePath": "icons.json#bars-scale-fade",
+        "reason": "geometry",
+        "kept": "svg-spinners-bars-fade"
+      },
+      {
+        "sourcePath": "icons.json#3-dots-bounce",
+        "reason": "geometry",
+        "kept": "svg-spinners-3-dots-fade"
+      },
+      {
+        "sourcePath": "icons.json#3-dots-rotate",
+        "reason": "looks the same",
+        "kept": "svg-spinners-3-dots-move",
+        "difference": 0
+      },
+      {
+        "sourcePath": "icons.json#6-dots-scale-middle",
+        "reason": "looks the same",
+        "kept": "svg-spinners-12-dots-scale-rotate",
+        "difference": 0
+      }
+    ]
+  },
+  "batch-11/meteocons/default": {
+    "version": "@meteocons/svg@0.1.0",
+    "candidates": 475,
+    "imported": 130,
+    "duplicateCount": 26,
+    "duplicates": [
+      {
+        "sourcePath": "fill/thunderstorms-haze.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-thunderstorms-fog"
+      },
+      {
+        "sourcePath": "fill/extreme-night.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-night"
+      },
+      {
+        "sourcePath": "fill/haze-night.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-fog-night"
+      },
+      {
+        "sourcePath": "fill/overcast-day.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-extreme-day"
+      },
+      {
+        "sourcePath": "fill/extreme-rain.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-rain"
+      },
+      {
+        "sourcePath": "fill/extreme-hail.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-hail"
+      },
+      {
+        "sourcePath": "fill/extreme-fog.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-fog"
+      },
+      {
+        "sourcePath": "fill/extreme-sleet.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-sleet"
+      },
+      {
+        "sourcePath": "fill/thunderstorms-drizzle.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-thunderstorms-hail",
+        "difference": 0.026
+      },
+      {
+        "sourcePath": "fill/extreme-snow.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-extreme",
+        "difference": 0.018
+      },
+      {
+        "sourcePath": "fill/overcast-haze.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-overcast-fog",
+        "difference": 0.018
+      },
+      {
+        "sourcePath": "fill/overcast-snow.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-overcast-hail",
+        "difference": 0.016
+      },
+      {
+        "sourcePath": "fill/thunderstorms-snow.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-thunderstorms-hail",
+        "difference": 0.012
+      },
+      {
+        "sourcePath": "fill/extreme-haze.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-extreme",
+        "difference": 0.03
+      },
+      {
+        "sourcePath": "fill/overcast-drizzle.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-extreme-drizzle"
+      },
+      {
+        "sourcePath": "fill/extreme-smoke.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-overcast-smoke"
+      },
+      {
+        "sourcePath": "fill/haze-day.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-fog-day"
+      },
+      {
+        "sourcePath": "fill/overcast-night-hail.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-overcast-night",
+        "difference": 0.019
+      },
+      {
+        "sourcePath": "fill/overcast-night-fog.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-overcast-night-haze",
+        "difference": 0.017
+      },
+      {
+        "sourcePath": "fill/extreme-day-drizzle.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-extreme-day",
+        "difference": 0.028
+      },
+      {
+        "sourcePath": "fill/extreme-thunderstorms-extreme.svg",
+        "reason": "geometry",
+        "kept": "meteocons-motion-extreme-thunderstorms-overcast"
+      },
+      {
+        "sourcePath": "fill/extreme-day-hail.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-extreme-day",
+        "difference": 0.011
+      },
+      {
+        "sourcePath": "fill/extreme-day-snow.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-extreme-day",
+        "difference": 0.017
+      },
+      {
+        "sourcePath": "fill/partly-cloudy-day-hail.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-partly-cloudy-day-snow",
+        "difference": 0.015
+      },
+      {
+        "sourcePath": "fill/mostly-clear-day-hail.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-mostly-clear-day",
+        "difference": 0.029
+      },
+      {
+        "sourcePath": "fill/partly-cloudy-day-haze.svg",
+        "reason": "looks the same",
+        "kept": "meteocons-motion-partly-cloudy-day-fog",
+        "difference": 0.017
+      }
+    ]
+  },
+  "batch-11/line-md/default": {
+    "version": "@iconify-json/line-md@1.2.16",
+    "candidates": 1218,
+    "imported": 22,
+    "duplicateCount": 14,
+    "duplicates": [
+      {
+        "sourcePath": "icons.json#alert-loop",
+        "reason": "geometry",
+        "kept": "line-md-alert"
+      },
+      {
+        "sourcePath": "icons.json#bell-loop",
+        "reason": "geometry",
+        "kept": "line-md-bell"
+      },
+      {
+        "sourcePath": "icons.json#cog-loop",
+        "reason": "geometry",
+        "kept": "line-md-cog"
+      },
+      {
+        "sourcePath": "icons.json#compass-loop",
+        "reason": "geometry",
+        "kept": "line-md-compass"
+      },
+      {
+        "sourcePath": "icons.json#download-loop",
+        "reason": "geometry",
+        "kept": "line-md-download"
+      },
+      {
+        "sourcePath": "icons.json#download-outline-loop",
+        "reason": "geometry",
+        "kept": "line-md-download"
+      },
+      {
+        "sourcePath": "icons.json#gauge-loop",
+        "reason": "geometry",
+        "kept": "line-md-gauge"
+      },
+      {
+        "sourcePath": "icons.json#phone-loop",
+        "reason": "geometry",
+        "kept": "line-md-phone"
+      },
+      {
+        "sourcePath": "icons.json#speed-loop",
+        "reason": "geometry",
+        "kept": "line-md-speed"
+      },
+      {
+        "sourcePath": "icons.json#sunny-loop",
+        "reason": "geometry",
+        "kept": "line-md-sunny"
+      },
+      {
+        "sourcePath": "icons.json#upload-loop",
+        "reason": "geometry",
+        "kept": "line-md-upload"
+      },
+      {
+        "sourcePath": "icons.json#upload-outline-loop",
+        "reason": "geometry",
+        "kept": "line-md-upload"
+      },
+      {
+        "sourcePath": "icons.json#my-location-loop",
+        "reason": "looks the same",
+        "kept": "tabler-filled-current-location",
+        "difference": 0.003
+      },
+      {
+        "sourcePath": "icons.json#phone-call-loop",
+        "reason": "looks the same",
+        "kept": "line-md-phone",
+        "difference": 0
+      }
+    ]
+  },
+  "batch-11/pattern-monster/default": {
+    "version": "803e30bfde106cf094581aabfc80ced2062c5ab7",
+    "candidates": 330,
+    "imported": 117,
+    "duplicateCount": 147,
+    "duplicates": [
+      {
+        "sourcePath": "src/routes/_index.js#waves-1",
+        "reason": "id",
+        "kept": "pattern-monster-waves-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#waves-2",
+        "reason": "id",
+        "kept": "pattern-monster-waves-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#waves-3",
+        "reason": "id",
+        "kept": "pattern-monster-waves-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chevron-1",
+        "reason": "id",
+        "kept": "pattern-monster-chevron-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chevron-2",
+        "reason": "id",
+        "kept": "pattern-monster-chevron-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chevron-3",
+        "reason": "id",
+        "kept": "pattern-monster-chevron-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#straight-lines",
+        "reason": "id",
+        "kept": "pattern-monster-straight-lines"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#cross-section",
+        "reason": "id",
+        "kept": "pattern-monster-cross-section"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#brick-wall-1",
+        "reason": "id",
+        "kept": "pattern-monster-brick-wall-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#brick-wall-2",
+        "reason": "id",
+        "kept": "pattern-monster-brick-wall-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#herringbone-1",
+        "reason": "id",
+        "kept": "pattern-monster-herringbone-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#herringbone-2",
+        "reason": "id",
+        "kept": "pattern-monster-herringbone-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#herringbone-3",
+        "reason": "id",
+        "kept": "pattern-monster-herringbone-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#flower-1",
+        "reason": "id",
+        "kept": "pattern-monster-flower-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#flower-2",
+        "reason": "id",
+        "kept": "pattern-monster-flower-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#flower-3",
+        "reason": "id",
+        "kept": "pattern-monster-flower-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plus-1",
+        "reason": "id",
+        "kept": "pattern-monster-plus-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plus-2",
+        "reason": "id",
+        "kept": "pattern-monster-plus-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plus-3",
+        "reason": "id",
+        "kept": "pattern-monster-plus-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#circles-1",
+        "reason": "id",
+        "kept": "pattern-monster-circles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#circles-2",
+        "reason": "id",
+        "kept": "pattern-monster-circles-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#circles-3",
+        "reason": "id",
+        "kept": "pattern-monster-circles-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#concentric-circles-1",
+        "reason": "id",
+        "kept": "pattern-monster-concentric-circles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#concentric-circles-2",
+        "reason": "id",
+        "kept": "pattern-monster-concentric-circles-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#concentric-circles-3",
+        "reason": "id",
+        "kept": "pattern-monster-concentric-circles-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#adjointed-circles",
+        "reason": "id",
+        "kept": "pattern-monster-adjointed-circles"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#adjointed-diamonds",
+        "reason": "id",
+        "kept": "pattern-monster-adjointed-diamonds"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#diamonds-1",
+        "reason": "id",
+        "kept": "pattern-monster-diamonds-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#diamonds-2",
+        "reason": "id",
+        "kept": "pattern-monster-diamonds-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#diamonds-3",
+        "reason": "id",
+        "kept": "pattern-monster-diamonds-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#hexagon-1",
+        "reason": "id",
+        "kept": "pattern-monster-hexagon-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#hexagon-2",
+        "reason": "id",
+        "kept": "pattern-monster-hexagon-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#hexagon-3",
+        "reason": "id",
+        "kept": "pattern-monster-hexagon-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#overlapping-hexagons",
+        "reason": "id",
+        "kept": "pattern-monster-overlapping-hexagons"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-squares-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-squares-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-squares-2",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-squares-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-diamonds",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-diamonds"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-circles-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-circles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-circles-2",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-circles-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-plus-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-plus-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-plus-2",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-plus-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-stars-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-stars-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-stars-2",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-stars-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stars-and-lines-1",
+        "reason": "id",
+        "kept": "pattern-monster-stars-and-lines-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stars-and-lines-2",
+        "reason": "id",
+        "kept": "pattern-monster-stars-and-lines-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#triangles-1",
+        "reason": "id",
+        "kept": "pattern-monster-triangles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#triangles-2",
+        "reason": "id",
+        "kept": "pattern-monster-triangles-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#triangles-3",
+        "reason": "id",
+        "kept": "pattern-monster-triangles-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#inverted-triangles",
+        "reason": "id",
+        "kept": "pattern-monster-inverted-triangles"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#checkerboard",
+        "reason": "id",
+        "kept": "pattern-monster-checkerboard"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#japanese-pattern-1",
+        "reason": "id",
+        "kept": "pattern-monster-japanese-pattern-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#japanese-pattern-2",
+        "reason": "id",
+        "kept": "pattern-monster-japanese-pattern-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#japanese-pattern-3",
+        "reason": "id",
+        "kept": "pattern-monster-japanese-pattern-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#eyes-1",
+        "reason": "id",
+        "kept": "pattern-monster-eyes-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#eyes-2",
+        "reason": "id",
+        "kept": "pattern-monster-eyes-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#eyes-3",
+        "reason": "id",
+        "kept": "pattern-monster-eyes-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#jigsaw",
+        "reason": "id",
+        "kept": "pattern-monster-jigsaw"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#railroad",
+        "reason": "id",
+        "kept": "pattern-monster-railroad"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#octagons-1",
+        "reason": "id",
+        "kept": "pattern-monster-octagons-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#octagons-2",
+        "reason": "id",
+        "kept": "pattern-monster-octagons-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#lines-1",
+        "reason": "id",
+        "kept": "pattern-monster-lines-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#lines-2",
+        "reason": "id",
+        "kept": "pattern-monster-lines-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#scales-1",
+        "reason": "id",
+        "kept": "pattern-monster-scales-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#scales-2",
+        "reason": "id",
+        "kept": "pattern-monster-scales-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#scales-3",
+        "reason": "id",
+        "kept": "pattern-monster-scales-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#leaves-1",
+        "reason": "id",
+        "kept": "pattern-monster-leaves-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#leaves-2",
+        "reason": "id",
+        "kept": "pattern-monster-leaves-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#leaves-3",
+        "reason": "id",
+        "kept": "pattern-monster-leaves-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#pipes",
+        "reason": "id",
+        "kept": "pattern-monster-pipes"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#zebra",
+        "reason": "id",
+        "kept": "pattern-monster-zebra"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#memphis-1",
+        "reason": "id",
+        "kept": "pattern-monster-memphis-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#memphis-2",
+        "reason": "id",
+        "kept": "pattern-monster-memphis-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#memphis-3",
+        "reason": "id",
+        "kept": "pattern-monster-memphis-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#greek-key",
+        "reason": "id",
+        "kept": "pattern-monster-greek-key"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chinese-1",
+        "reason": "id",
+        "kept": "pattern-monster-chinese-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chinese-2",
+        "reason": "id",
+        "kept": "pattern-monster-chinese-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#chinese-3",
+        "reason": "id",
+        "kept": "pattern-monster-chinese-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#double-bubble-1",
+        "reason": "id",
+        "kept": "pattern-monster-double-bubble-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#double-bubble-2",
+        "reason": "id",
+        "kept": "pattern-monster-double-bubble-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stars-1",
+        "reason": "id",
+        "kept": "pattern-monster-stars-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stars-2",
+        "reason": "id",
+        "kept": "pattern-monster-stars-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stars-3",
+        "reason": "id",
+        "kept": "pattern-monster-stars-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#semicircles-1",
+        "reason": "id",
+        "kept": "pattern-monster-semicircles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#songket-1",
+        "reason": "id",
+        "kept": "pattern-monster-songket-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-tree-1",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-tree-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#candy-cane-1",
+        "reason": "id",
+        "kept": "pattern-monster-candy-cane-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-bells-1",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-bells-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-pattern-2",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-pattern-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-pattern-3",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-pattern-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#snowflakes-1",
+        "reason": "id",
+        "kept": "pattern-monster-snowflakes-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-tree-balls",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-tree-balls"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#santa-claus",
+        "reason": "id",
+        "kept": "pattern-monster-santa-claus"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#christmas-gift",
+        "reason": "id",
+        "kept": "pattern-monster-christmas-gift"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#cubes-1",
+        "reason": "id",
+        "kept": "pattern-monster-cubes-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#cubes-2",
+        "reason": "id",
+        "kept": "pattern-monster-cubes-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#cubes-3",
+        "reason": "id",
+        "kept": "pattern-monster-cubes-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stained-glass",
+        "reason": "id",
+        "kept": "pattern-monster-stained-glass"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tiles-1",
+        "reason": "id",
+        "kept": "pattern-monster-tiles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#rectangles-and-squares-1",
+        "reason": "id",
+        "kept": "pattern-monster-rectangles-and-squares-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#mexican-pattern-1",
+        "reason": "id",
+        "kept": "pattern-monster-mexican-pattern-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#mexican-pattern-2",
+        "reason": "id",
+        "kept": "pattern-monster-mexican-pattern-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#ethnic-pattern-1",
+        "reason": "id",
+        "kept": "pattern-monster-ethnic-pattern-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#ethnic-pattern-2",
+        "reason": "id",
+        "kept": "pattern-monster-ethnic-pattern-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#ethnic-pattern-3",
+        "reason": "id",
+        "kept": "pattern-monster-ethnic-pattern-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plaid-pattern-1",
+        "reason": "id",
+        "kept": "pattern-monster-plaid-pattern-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plaid-pattern-2",
+        "reason": "id",
+        "kept": "pattern-monster-plaid-pattern-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#plaid-pattern-3",
+        "reason": "id",
+        "kept": "pattern-monster-plaid-pattern-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#doodle-1",
+        "reason": "id",
+        "kept": "pattern-monster-doodle-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#doodle-2",
+        "reason": "id",
+        "kept": "pattern-monster-doodle-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#batik-1",
+        "reason": "id",
+        "kept": "pattern-monster-batik-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#batik-2",
+        "reason": "id",
+        "kept": "pattern-monster-batik-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#batik-3",
+        "reason": "id",
+        "kept": "pattern-monster-batik-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#african-1",
+        "reason": "id",
+        "kept": "pattern-monster-african-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#african-2",
+        "reason": "id",
+        "kept": "pattern-monster-african-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#african-3",
+        "reason": "id",
+        "kept": "pattern-monster-african-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tiles-2",
+        "reason": "id",
+        "kept": "pattern-monster-tiles-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tiles-3",
+        "reason": "id",
+        "kept": "pattern-monster-tiles-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tribal-1",
+        "reason": "id",
+        "kept": "pattern-monster-tribal-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tribal-2",
+        "reason": "id",
+        "kept": "pattern-monster-tribal-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#blobs",
+        "reason": "id",
+        "kept": "pattern-monster-blobs"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-triangles-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-triangles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#tribal-3",
+        "reason": "id",
+        "kept": "pattern-monster-tribal-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stripes-1",
+        "reason": "id",
+        "kept": "pattern-monster-stripes-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#stripes-2",
+        "reason": "id",
+        "kept": "pattern-monster-stripes-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#geometric-1",
+        "reason": "id",
+        "kept": "pattern-monster-geometric-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#halloween-2",
+        "reason": "id",
+        "kept": "pattern-monster-halloween-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#halloween-3",
+        "reason": "id",
+        "kept": "pattern-monster-halloween-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-1",
+        "reason": "id",
+        "kept": "pattern-monster-squares-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-2",
+        "reason": "id",
+        "kept": "pattern-monster-squares-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#sprinkles-1",
+        "reason": "id",
+        "kept": "pattern-monster-sprinkles-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#geometric-2",
+        "reason": "id",
+        "kept": "pattern-monster-geometric-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#geometric-3",
+        "reason": "id",
+        "kept": "pattern-monster-geometric-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squiggle-1",
+        "reason": "id",
+        "kept": "pattern-monster-squiggle-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#moroccan-1",
+        "reason": "id",
+        "kept": "pattern-monster-moroccan-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#moroccan-2",
+        "reason": "id",
+        "kept": "pattern-monster-moroccan-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#interlocked-hexagons-1",
+        "reason": "id",
+        "kept": "pattern-monster-interlocked-hexagons-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#interlocked-hexagons-2",
+        "reason": "id",
+        "kept": "pattern-monster-interlocked-hexagons-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#lanterns-1",
+        "reason": "id",
+        "kept": "pattern-monster-lanterns-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#lines-3",
+        "reason": "id",
+        "kept": "pattern-monster-lines-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#rope-1",
+        "reason": "id",
+        "kept": "pattern-monster-rope-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#circles-and-diamonds",
+        "reason": "id",
+        "kept": "pattern-monster-circles-and-diamonds"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#double-bubble-3",
+        "reason": "id",
+        "kept": "pattern-monster-double-bubble-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#patches",
+        "reason": "id",
+        "kept": "pattern-monster-patches"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-3",
+        "reason": "id",
+        "kept": "pattern-monster-squares-3"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#egyptian-1",
+        "reason": "id",
+        "kept": "pattern-monster-egyptian-1"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#egyptian-2",
+        "reason": "id",
+        "kept": "pattern-monster-egyptian-2"
+      },
+      {
+        "sourcePath": "src/routes/_index.js#squares-and-circles-3",
+        "reason": "id",
+        "kept": "pattern-monster-squares-and-circles-3"
+      }
+    ]
+  },
+  "batch-11/flowbite/default": {
+    "version": "8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81",
+    "candidates": 54,
+    "imported": 11,
+    "duplicateCount": 34,
+    "duplicates": [
+      {
+        "sourcePath": "src/3d/light/404-not-found-smiley.svg",
+        "reason": "source-path",
+        "kept": "flowbite-404-not-found-smiley"
+      },
+      {
+        "sourcePath": "src/3d/light/authentication-form-fields.svg",
+        "reason": "source-path",
+        "kept": "flowbite-authentication-form-fields"
+      },
+      {
+        "sourcePath": "src/3d/light/balloon-package-flying.svg",
+        "reason": "source-path",
+        "kept": "flowbite-balloon-package-flying"
+      },
+      {
+        "sourcePath": "src/3d/light/couple-dancing-music.svg",
+        "reason": "source-path",
+        "kept": "flowbite-couple-dancing-music"
+      },
+      {
+        "sourcePath": "src/3d/light/credit-card-payment-receipt.svg",
+        "reason": "source-path",
+        "kept": "flowbite-credit-card-payment-receipt"
+      },
+      {
+        "sourcePath": "src/3d/light/document-folders.svg",
+        "reason": "source-path",
+        "kept": "flowbite-document-folders"
+      },
+      {
+        "sourcePath": "src/3d/light/employees-working-charts.svg",
+        "reason": "source-path",
+        "kept": "flowbite-employees-working-charts"
+      },
+      {
+        "sourcePath": "src/3d/light/employees-working-office.svg",
+        "reason": "source-path",
+        "kept": "flowbite-employees-working-office"
+      },
+      {
+        "sourcePath": "src/3d/light/group-brainstorming.svg",
+        "reason": "source-path",
+        "kept": "flowbite-group-brainstorming"
+      },
+      {
+        "sourcePath": "src/3d/light/laptop-404-not-found-error.svg",
+        "reason": "source-path",
+        "kept": "flowbite-laptop-404-not-found-error"
+      },
+      {
+        "sourcePath": "src/3d/light/laptop-server-error.svg",
+        "reason": "source-path",
+        "kept": "flowbite-laptop-server-error"
+      },
+      {
+        "sourcePath": "src/3d/light/man-adjusting-settings.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-adjusting-settings"
+      },
+      {
+        "sourcePath": "src/3d/light/man-car-service-repairing.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-car-service-repairing"
+      },
+      {
+        "sourcePath": "src/3d/light/man-drawing.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-drawing"
+      },
+      {
+        "sourcePath": "src/3d/light/man-pointing-smartphone.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-pointing-smartphone"
+      },
+      {
+        "sourcePath": "src/3d/light/man-repairing.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-repairing"
+      },
+      {
+        "sourcePath": "src/3d/light/man-vr-headset.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-vr-headset"
+      },
+      {
+        "sourcePath": "src/3d/light/man-working-programs.svg",
+        "reason": "source-path",
+        "kept": "flowbite-man-working-programs"
+      },
+      {
+        "sourcePath": "src/3d/light/password-lock-key.svg",
+        "reason": "source-path",
+        "kept": "flowbite-password-lock-key"
+      },
+      {
+        "sourcePath": "src/3d/light/people-connecting.svg",
+        "reason": "source-path",
+        "kept": "flowbite-people-connecting"
+      },
+      {
+        "sourcePath": "src/3d/light/smartphone-charts.svg",
+        "reason": "source-path",
+        "kept": "flowbite-smartphone-charts"
+      },
+      {
+        "sourcePath": "src/3d/light/smartphone-crypto-charts.svg",
+        "reason": "source-path",
+        "kept": "flowbite-smartphone-crypto-charts"
+      },
+      {
+        "sourcePath": "src/3d/light/store-discount-open.svg",
+        "reason": "source-path",
+        "kept": "flowbite-store-discount-open"
+      },
+      {
+        "sourcePath": "src/3d/light/wallet-money.svg",
+        "reason": "source-path",
+        "kept": "flowbite-wallet-money"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-earth-hugging.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-earth-hugging"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-fitness-gym.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-fitness-gym"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-laptop-chart.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-laptop-chart"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-laptop-chatting.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-laptop-chatting"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-real-estate-selling.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-real-estate-selling"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-rocket-flying.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-rocket-flying"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-scooter-transporting.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-scooter-transporting"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-tutoring-classroom.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-tutoring-classroom"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-vr-headset.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-vr-headset"
+      },
+      {
+        "sourcePath": "src/3d/light/woman-working-servers.svg",
+        "reason": "source-path",
+        "kept": "flowbite-woman-working-servers"
+      }
+    ]
+  },
+  "batch-11/kitbitz/default": {
+    "version": "c67532ddf21cef61827de203344282cc9c2cecae",
+    "candidates": 2056,
+    "imported": 187,
+    "duplicateCount": 66,
+    "duplicates": [
+      {
+        "sourcePath": "kits/city-kit/FireHydrant-Metal-V-M-Red600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-city-kit-firehydrant"
+      },
+      {
+        "sourcePath": "kits/city-kit/Strainer.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-strainer"
+      },
+      {
+        "sourcePath": "kits/city-kit/StreetlightClassic-Metal-V-M-Slate600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-city-kit-streetlightclassic"
+      },
+      {
+        "sourcePath": "kits/city-kit/TrafficCone-Plastic-V-M-Orange500.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-city-kit-trafficcone"
+      },
+      {
+        "sourcePath": "kits/city-kit/TrafficLightLeft-Metal-V-L-Slate600-W.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-city-kit-trafficlightleft"
+      },
+      {
+        "sourcePath": "kits/city-kit/TrashCan-Metal-V-M-Slate300.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-city-kit-trashcan"
+      },
+      {
+        "sourcePath": "kits/cyberpunk-kit/solar flat vertical.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-solar-panel-2"
+      },
+      {
+        "sourcePath": "kits/food-kit/Apple 5.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-apple-5"
+      },
+      {
+        "sourcePath": "kits/food-kit/Art Latte.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-art-latte"
+      },
+      {
+        "sourcePath": "kits/food-kit/Carrot.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-carrot"
+      },
+      {
+        "sourcePath": "kits/food-kit/Cherry.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-cherry"
+      },
+      {
+        "sourcePath": "kits/food-kit/Chocolate 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-chocolate-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Coconut 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-coconut-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Coffee Takeaway.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-coffee-takeaway"
+      },
+      {
+        "sourcePath": "kits/food-kit/Croissant.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-croissant"
+      },
+      {
+        "sourcePath": "kits/food-kit/Cup 4.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-cup-4"
+      },
+      {
+        "sourcePath": "kits/food-kit/Cupcake.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-cupcake"
+      },
+      {
+        "sourcePath": "kits/food-kit/Dish 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-dish-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Popcorn.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-popcorn"
+      },
+      {
+        "sourcePath": "kits/food-kit/Pumpkin 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-pumpkin-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Strawberry 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-strawberry-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Tomato 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-food-kit-tomato-1"
+      },
+      {
+        "sourcePath": "kits/interior-kit/ArmchairFront-Textile-V-M-Pink700.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-armchairfront"
+      },
+      {
+        "sourcePath": "kits/interior-kit/Bench long.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-bench-long"
+      },
+      {
+        "sourcePath": "kits/interior-kit/ClockRoundClassic-Plastic-H-S-Blue700-1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-clockroundclassic"
+      },
+      {
+        "sourcePath": "kits/interior-kit/ClockRoundClassic-Plastic-H-S-Blue700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-interior-kit-clockroundclassic"
+      },
+      {
+        "sourcePath": "kits/interior-kit/ClockRoundClassic-Plastic-H-S-Brown700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-interior-kit-clockroundclassic"
+      },
+      {
+        "sourcePath": "kits/interior-kit/ClockRoundClassic-Plastic-H-S-Slate700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-interior-kit-clockroundclassic"
+      },
+      {
+        "sourcePath": "kits/interior-kit/CoffeeTable-Wood-H-M-Brown600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-coffeetable"
+      },
+      {
+        "sourcePath": "kits/interior-kit/DoubleBedRoundPillow-Textile-V-M-Blue600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-doublebedroundpillow"
+      },
+      {
+        "sourcePath": "kits/interior-kit/FridgeRetroFront-Metal-V-M-Pink400.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-fridgeretrofront"
+      },
+      {
+        "sourcePath": "kits/interior-kit/OldFashionSofaFront-Textile-H-M-Brown600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-interior-kit-oldfashionsofafront"
+      },
+      {
+        "sourcePath": "kits/interior-kit/Rug2.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-rug"
+      },
+      {
+        "sourcePath": "kits/nature-kit/Alocasia Big dark.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-nature-kit-alocasia-big-dark"
+      },
+      {
+        "sourcePath": "kits/nature-kit/Crystal 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-crystal-1"
+      },
+      {
+        "sourcePath": "kits/nature-kit/Cypress Tree-V-L-Grass600-1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-nature-kit-cypress-tree-v-l-grass600-1"
+      },
+      {
+        "sourcePath": "kits/nature-kit/DeadTree-Wood-V-M-Brown800.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-nature-kit-deadtree"
+      },
+      {
+        "sourcePath": "kits/nature-kit/Mountain 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-nature-kit-mountain-1"
+      },
+      {
+        "sourcePath": "kits/nature-kit/Stone 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-stone-1"
+      },
+      {
+        "sourcePath": "kits/space-kit/AlienCreature-Unknown-H-S-Pink600.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-space-kit-aliencreature"
+      },
+      {
+        "sourcePath": "kits/space-kit/Planet1-Gas-H-L-Teal400.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-space-kit-planet1"
+      },
+      {
+        "sourcePath": "kits/space-kit/Planet4-Rock-H-L-Orange400.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-space-kit-planet4"
+      },
+      {
+        "sourcePath": "kits/space-kit/Stars.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-space-kit-stars"
+      },
+      {
+        "sourcePath": "kits/western-kit/Lantern 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-western-kit-lantern-1"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Candy cane single.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-winter-kit-candy-cane-single"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Icycle.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-icicle"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Penguin.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-winter-kit-penguin"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Sled.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-winter-kit-sled"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Snow pile 2.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-snow-pile-2"
+      },
+      {
+        "sourcePath": "kits/winter-kit/Snowmobile 1.svg",
+        "reason": "source-path",
+        "kept": "kitbitz-winter-kit-snowmobile-1"
+      },
+      {
+        "sourcePath": "kits/food-kit/Corn Basket.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-ruins-kit-basket",
+        "difference": 0
+      },
+      {
+        "sourcePath": "kits/medieval-kit/ShieldPointedClub-Metal-V-M-Grass800.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-medieval-kit-shield-pointed-moon-metal-v-m-slate500"
+      },
+      {
+        "sourcePath": "kits/medieval-kit/ShieldPointedHeart-Metal-V-M-Yellow500.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-medieval-kit-shield-pointed-moon-metal-v-m-slate500"
+      },
+      {
+        "sourcePath": "kits/medieval-kit/ShieldPointedDiamond-Metal-V-M-Red700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-medieval-kit-shield-pointed-moon-metal-v-m-slate500"
+      },
+      {
+        "sourcePath": "kits/medieval-kit/ShieldPointedSpade-Metal-V-M-Blue700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-medieval-kit-shield-pointed-moon-metal-v-m-slate500"
+      },
+      {
+        "sourcePath": "kits/ruins-kit/Arrows-1.svg",
+        "reason": "looks the same",
+        "kept": "bioicons-equipment-dropper-plastic",
+        "difference": 0.016
+      },
+      {
+        "sourcePath": "kits/ruins-kit/Arrows-2.svg",
+        "reason": "looks the same",
+        "kept": "bioicons-cell-illustrations-cd4",
+        "difference": 0.023
+      },
+      {
+        "sourcePath": "kits/halloween-kit/Spooky Tree 2.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-nature-kit-deadtree",
+        "difference": 0.026
+      },
+      {
+        "sourcePath": "kits/ruins-kit/Arrows.svg",
+        "reason": "looks the same",
+        "kept": "bioicons-equipment-dropper-plastic",
+        "difference": 0.019
+      },
+      {
+        "sourcePath": "kits/nature-kit/Cypress Tree-V-S-Grass600.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-nature-kit-cypress-tree-v-s-lime600"
+      },
+      {
+        "sourcePath": "kits/pirate-kit/Oar-Wood-H-M-Brown700.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-ruins-kit-bow-1",
+        "difference": 0.03
+      },
+      {
+        "sourcePath": "kits/medieval-kit/TriangularBanner-Metal-V-L-Stone700.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-medieval-kit-banner-metal-v-l-red700",
+        "difference": 0.026
+      },
+      {
+        "sourcePath": "kits/medieval-kit/TriangularBanner-Metal-V-L-Yellow400.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-medieval-kit-banner-metal-v-l-red700",
+        "difference": 0.026
+      },
+      {
+        "sourcePath": "kits/medieval-kit/CauldronPosion-Metal-V-M-Slate700.svg",
+        "reason": "geometry",
+        "kept": "kitbitz-medieval-kit-cauldron-soup-metal-v-m-slate700"
+      },
+      {
+        "sourcePath": "kits/medieval-kit/FlourSackPatch-Fabric-V-M-Brown400.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-medieval-kit-flour-sack-fabric-v-m-brown400",
+        "difference": 0.007
+      },
+      {
+        "sourcePath": "kits/medieval-kit/FlourSackStain-Fabric-V-M-Brown400.svg",
+        "reason": "looks the same",
+        "kept": "kitbitz-medieval-kit-flour-sack-fabric-v-m-brown400",
+        "difference": 0.001
+      }
+    ]
+  },
+  "batch-11/iconito/default": {
+    "version": "@iconify-json/iconito@1.2.0",
+    "candidates": 120,
+    "imported": 70,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/fluent-emoji/default": {
+    "version": "@iconify-json/fluent-emoji-flat@1.2.6",
+    "candidates": 3139,
+    "imported": 340,
+    "duplicateCount": 2,
+    "duplicates": [
+      {
+        "sourcePath": "icons.json#new-moon-face",
+        "reason": "geometry",
+        "kept": "fluent-emoji-full-moon-face"
+      },
+      {
+        "sourcePath": "icons.json#blue-book",
+        "reason": "geometry",
+        "kept": "fluent-emoji-green-book"
+      }
+    ]
+  },
+  "batch-11/streamline-freehand/default": {
+    "version": "@iconify-json/streamline-freehand-color@1.2.2",
+    "candidates": 1000,
+    "imported": 180,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/streamline-kameleon/default": {
+    "version": "@iconify-json/streamline-kameleon-color@1.2.3",
+    "candidates": 600,
+    "imported": 144,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/streamline-stickies/default": {
+    "version": "@iconify-json/streamline-stickies-color@1.2.2",
+    "candidates": 200,
+    "imported": 70,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/streamline-ultimate/default": {
+    "version": "@iconify-json/streamline-ultimate-color@1.2.2",
+    "candidates": 998,
+    "imported": 120,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/fluent-color/default": {
+    "version": "@iconify-json/fluent-color@1.2.21",
+    "candidates": 890,
+    "imported": 40,
+    "duplicateCount": 1,
+    "duplicates": [
+      {
+        "sourcePath": "icons.json#animal-paw-print-24",
+        "reason": "normalized-hash",
+        "kept": "fluent-color-paw"
+      }
+    ]
+  },
+  "batch-11/carbon-pictograms/default": {
+    "version": "@carbon/pictograms@12.90.0",
+    "candidates": 1584,
+    "imported": 200,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/healthicons/filled": {
+    "version": "healthicons@3.1.0",
+    "candidates": 776,
+    "imported": 160,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/maki/filled": {
+    "version": "@mapbox/maki@8.2.0",
+    "candidates": 215,
+    "imported": 50,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/temaki/filled": {
+    "version": "@rapideditor/temaki@5.13.0",
+    "candidates": 557,
+    "imported": 100,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/game-icons/filled": {
+    "version": "82d948812bfe3f269ef8f731dcdb07b08160edc4",
+    "candidates": 3451,
+    "imported": 130,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/bootstrap-icons/outline": {
+    "version": "bootstrap-icons@1.13.2",
+    "candidates": 2078,
+    "imported": 60,
+    "duplicateCount": 1,
+    "duplicates": [
+      {
+        "sourcePath": "icons/building-dash.svg",
+        "reason": "looks the same",
+        "kept": "bootstrap-icons-outline-building-add",
+        "difference": 0.025
+      }
+    ]
+  },
+  "batch-11/iconoir/outline": {
+    "version": "iconoir@7.12.2",
+    "candidates": 1383,
+    "imported": 60,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/octicons/outline": {
+    "version": "@primer/octicons@19.44.0",
+    "candidates": 788,
+    "imported": 30,
+    "duplicateCount": 0,
+    "duplicates": []
+  },
+  "batch-11/material-symbols/outline": {
+    "version": "@material-symbols/svg-400@0.51.0",
+    "candidates": 7898,
+    "imported": 100,
+    "duplicateCount": 0,
+    "duplicates": []
   }
 }

@@ -107,7 +107,7 @@ export function validateSvg(source) {
     if (!ELEMENTS.has(node.name)) problems.add(`element not allowed: ${node.name}`);
     if (node.name === "style") checkCss(node.text);
     if (node.name === "path") {
-      const d = node.attributes.d?.trim();
+      const d = node.attributes.d && decode(node.attributes.d).trim();
       if (!d) problems.add("empty path data");
       else if (!/^[Mm][MmZzLlHhVvCcSsQqTtAa\d\s.,eE+-]*$/.test(d)) problems.add("invalid path data");
     }

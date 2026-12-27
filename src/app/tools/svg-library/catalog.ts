@@ -16,6 +16,8 @@ export type SvgIndexEntry = {
   /** Only when it differs from assetPath. */
   stillPath?: string;
   animated?: boolean;
+  /** Drawn only in black or the current text colour. */
+  mono?: boolean;
   batch?: number;
 };
 
@@ -24,6 +26,8 @@ export type SvgDetails = {
   id: string;
   authorUrl?: string;
   licensePath: string;
+  /** The credit line that CC BY licences ask for. */
+  attribution?: string;
   sourceUrl: string;
   techniques: string[];
   bytes: number;

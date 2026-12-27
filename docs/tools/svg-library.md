@@ -11,23 +11,42 @@ Route: /tools/svg-library. This is an independent, repository-backed Tools galle
 
 ## Adding another batch
 
-The importer needs Git and the repository's Node version. It reads only sources that `scripts/svg-library/source-manifest.json` lists as active, at the commit pinned there.
+| Command | What it does |
+| --- | --- |
+| `npm run svg-library:discover` | Lists every source with its licence and status, and checks each record against the licence policy. Add `-- --online` to see newer versions |
+| `npm run svg-library:import -- --plan=scripts/svg-library/batches/batch-11.json` | Imports what the plan asks for. Add `--dry-run` to preview it, or `--only=maki,temaki` for some sources |
+| `npm run svg-library:validate` | Audits all files, records, licences, IDs and filters |
+| `npm run svg-library:dedupe` | Looks for repeated artwork in the whole catalog |
+| `npm run svg-library:build` | Writes `catalog/index.json` again |
 
-1. Preview the selection: `npm run svg-library:import -- --source=lucide --variant=outline --limit=100 --batch=11 --dry-run`. The output lists what would be added.
-2. Run it again without `--dry-run`. This writes the SVGs, the licence notice, the catalog entries, the index, and the duplicate and rejection reports. Repeating the same command adds nothing.
-3. Update the expected totals in `scripts/svg-library/audit.mjs`, then run `npm run svg-library:audit`.
-4. Print the batch summary with `node scripts/svg-library/report-import.mjs --batch=11`.
-5. Run the browser checks once against a production build (`npm run qa:svg-library`, see `scripts/qa/README.md`).
+1. Copy the latest plan in `scripts/svg-library/batches/`, change the batch number and set the limits.
+2. Preview it with `--dry-run --report=preview.json` and read the titles and categories.
+3. Run it. Each source is saved when it is finished, so a run that stops can be started again and carries on. A finished plan adds nothing.
+4. Update `TOTAL` and the latest batch number in `scripts/svg-library/audit.mjs`, then run `npm run svg-library:validate`.
+5. Look at the new items, then run `npm run qa:svg-library` once against a production build.
 
-To add a source, record it in the manifest and add its display name and style to `COLLECTIONS` in `scripts/svg-library/taxonomy.mjs`. Check that its licence covers every icon. To move to a newer revision, change `pinnedCommit`.
+### Adding a source
 
-The importer refuses unsafe or malformed SVGs, skips artwork the library already has (by file hash, source file, ID or drawn geometry), and imports each subject once, so a batch is not made of variants of one drawing. Items added by hand still go into the matching file in `catalog/`, followed by `npm run svg-library:build`.
+Read the licence file itself. The licence field on npm or Iconify can be out of date: both still call Remix Icon Apache-2.0, though it moved to its own licence in January 2026.
+
+Add a record to `source-manifest.json`. Active sources need an accepted licence (`license-policy.mjs`), a pinned commit or an npm version with its integrity hash, and a licence notice. Record a refused source too, as `paused` or `excluded` with the reason. Then add its name and style to `COLLECTIONS` in `taxonomy.mjs`.
+
+Four adapters exist in `scripts/svg-library/adapters/`: Git repositories, npm packages with SVG files, Iconify packages, and Pattern Monster. A source with its own category or tag files also needs a reader in `metadata.mjs`.
+
+### What the importer refuses
+
+- Unsafe, malformed or empty SVGs, files above the size limit, and drawings that show nothing.
+- Artwork the library already has: the same file, source, ID or shapes, or a drawing that looks the same at 24 by 24 pixels.
+- A second item for the same subject in the same look. A line icon and a colour drawing of a car are different looks. Two line icons of a car are not.
+- Brand logos, product names, film and game characters, weapons and violent subjects, through the `excludeNames` lists.
 
 ## Catalog files
 
 - `src/app/tools/svg-library/catalog/<collection>.json` holds the full records and is the source of truth. The gallery loads one of these files when a visitor opens an item from that collection.
 - `src/app/tools/svg-library/catalog/index.json` is generated. It holds only what listing, search and filters need. Do not edit it by hand.
 - The page itself carries the first 24 items and the filter counts. The browser loads the index after that.
+- Items from batch 11 on also record `licenseUrl`, `sourceVersion`, `importedAt`, `provenance` and, for CC BY, the credit line to use.
+- The gallery files Heroicons by subject. Their older records keep the category they were imported with, and the index builder replaces it.
 - `assetSha256` is the hash of the file we serve. For items from batch 10 on, `rawSourceSha256` is the hash of the upstream file before comments and spacing were removed.
 - IDs never change, because saved favorites use them. New IDs follow `<source>-<variant>-<name>`.
 
@@ -81,9 +100,142 @@ Expand toward 1,000 curated distinct elements in small batches. Prioritize origi
 - The three catalog files became one file per collection plus a light index. No existing record or ID changed.
 - The gallery gained variant, style and license filters, search aliases, best-match order, collection and variant badges, and clearer empty and loading states.
 
+## Expansion 11 (22 sources, 5,000 items)
+
+Adds 2,351 items (2,694 to 5,045).
+
+| Source and variant | Version | Candidates | Imported | Duplicates | Rejected | Not chosen by rule |
+| --- | --- | --- | --- | --- | --- | --- |
+| svg-spinners | @iconify-json/svg-spinners@1.2.4 | 46 | 30 | 5 | 11 | 0 |
+| meteocons | @meteocons/svg@0.1.0 | 475 | 130 | 26 | 0 | 236 |
+| line-md | @iconify-json/line-md@1.2.16 | 1218 | 22 | 14 | 0 | 1182 |
+| pattern-monster | 803e30bfde106cf094581aabfc80ced2062c5ab7 | 330 | 117 | 147 | 3 | 63 |
+| flowbite | 8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81 | 54 | 11 | 34 | 8 | 1 |
+| kitbitz | c67532ddf21cef61827de203344282cc9c2cecae | 2056 | 187 | 66 | 290 | 1513 |
+| iconito | @iconify-json/iconito@1.2.0 | 120 | 70 | 0 | 0 | 3 |
+| fluent-emoji | @iconify-json/fluent-emoji-flat@1.2.6 | 3139 | 340 | 2 | 3 | 1751 |
+| streamline-freehand | @iconify-json/streamline-freehand-color@1.2.2 | 1000 | 180 | 0 | 0 | 70 |
+| streamline-kameleon | @iconify-json/streamline-kameleon-color@1.2.3 | 600 | 144 | 0 | 0 | 456 |
+| streamline-stickies | @iconify-json/streamline-stickies-color@1.2.2 | 200 | 70 | 0 | 0 | 123 |
+| streamline-ultimate | @iconify-json/streamline-ultimate-color@1.2.2 | 998 | 120 | 0 | 0 | 165 |
+| fluent-color | @iconify-json/fluent-color@1.2.21 | 890 | 40 | 1 | 0 | 745 |
+| carbon-pictograms | @carbon/pictograms@12.90.0 | 1584 | 200 | 0 | 0 | 319 |
+| healthicons filled | healthicons@3.1.0 | 776 | 160 | 0 | 0 | 346 |
+| maki filled | @mapbox/maki@8.2.0 | 215 | 50 | 0 | 0 | 73 |
+| temaki filled | @rapideditor/temaki@5.13.0 | 557 | 100 | 0 | 0 | 110 |
+| game-icons filled | 82d948812bfe3f269ef8f731dcdb07b08160edc4 | 3451 | 130 | 0 | 0 | 3001 |
+| bootstrap-icons outline | bootstrap-icons@1.13.2 | 2078 | 60 | 1 | 0 | 1360 |
+| iconoir outline | iconoir@7.12.2 | 1383 | 60 | 0 | 0 | 486 |
+| octicons outline | @primer/octicons@19.44.0 | 788 | 30 | 0 | 0 | 613 |
+| material-symbols outline | @material-symbols/svg-400@0.51.0 | 7898 | 100 | 0 | 0 | 7299 |
+
+| Licence | Items |
+| --- | --- |
+| Apache-2.0 | 300 |
+| CC BY 3.0 | 130 |
+| CC BY 4.0 | 514 |
+| CC0-1.0 | 497 |
+| MIT | 910 |
+
+| Category | Items |
+| --- | --- |
+| Abstract & decorative | 87 |
+| Accessibility | 29 |
+| Animals | 54 |
+| Animated icons | 22 |
+| Commerce & finance | 137 |
+| Communication | 82 |
+| Data visualization | 37 |
+| Development & technology | 100 |
+| Files & documents | 98 |
+| Food & drink | 178 |
+| Health & medicine | 89 |
+| Illustrations | 11 |
+| Interior & furniture | 50 |
+| Loaders | 30 |
+| Maps & infrastructure | 184 |
+| Media | 98 |
+| Objects & transport | 90 |
+| Patterns | 117 |
+| People & emotions | 129 |
+| Plants & nature | 82 |
+| Science & education | 88 |
+| Space & science fiction | 13 |
+| Sports & games | 53 |
+| Transport & travel | 133 |
+| UI states | 109 |
+| Weather | 208 |
+| Winter & holidays | 43 |
+
+| Collection | Items |
+| --- | --- |
+| bootstrap-icons | 60 |
+| carbon-pictograms | 200 |
+| flowbite | 11 |
+| fluent-color | 40 |
+| fluent-emoji | 340 |
+| game-icons | 130 |
+| healthicons | 160 |
+| iconito | 70 |
+| iconoir | 60 |
+| kitbitz | 187 |
+| line-md | 22 |
+| maki | 50 |
+| material-symbols | 100 |
+| meteocons | 130 |
+| octicons | 30 |
+| pattern-monster | 117 |
+| streamline-freehand | 180 |
+| streamline-kameleon | 144 |
+| streamline-stickies | 70 |
+| streamline-ultimate | 120 |
+| svg-spinners | 30 |
+| temaki | 100 |
+
+| Variant | Items |
+| --- | --- |
+| filled | 440 |
+| outline | 250 |
+| none | 1661 |
+
+| Style | Items |
+| --- | --- |
+| colour | 914 |
+| hand-drawn | 180 |
+| illustration | 198 |
+| line | 450 |
+| motion | 52 |
+| pattern | 117 |
+| solid | 440 |
+
+| Reason for rejection | Files |
+| --- | --- |
+| larger than 30000 bytes | 289 |
+| draws nothing visible | 12 |
+| invalid path data | 11 |
+| larger than 20000 bytes | 2 |
+| larger than 150000 bytes | 1 |
+
+Items that need a credit line: 644
+
+| Source not imported | Status | Reason |
+| --- | --- | --- |
+| Material Design Icons (Pictogrammers) | paused | The LICENSE says some icons are redistributed under their respective licences, and neither it nor meta.json says which icons those are. Do not import until the licence of each icon can be shown. |
+| Remix Icon | excluded | Moved to its own custom licence in January 2026. npm and Iconify still describe it as Apache-2.0. |
+| Noto Emoji | paused | The README says most images are Apache-2.0 without naming the exceptions. |
+| Flat Color Icons | paused | The licence file offers MIT or a custom licence in informal wording and does not include the MIT text. |
+| OpenMoji | paused | Share-alike also covers edited copies. The library lets people recolour and download an SVG, and that download carries no licence notice. |
+| Simple Icons | excluded | Every item is a brand logo. CC0 does not cover trademarks. |
+| SVG Repo | paused | Each collection has its own licence, and there is no versioned download to pin. The original publisher of a set is a better source. |
+| Weather Icons | paused | The font licence is not on the list of accepted licences. Meteocons covers the same subjects. |
+| css.gg | excluded | The repository now uses its own licence agreement. Iconify still describes the icons as MIT. |
+
 ### Known limits
 
-- Icons drawn in `currentColor` show black in previews, so they are hard to see on the dark preview background. This also affects the older Heroicons and Tabler items.
-- Older items keep their categories. For example, 480 Heroicons are still listed under Color icons.
+- The importer picks subjects by rule, and some titles come straight from file names. Nobody has read all of them, or measured what people look for.
+- Data visualization grew least. Most open chart examples use data with no clear licence.
+- The library has no logo category, because an icon licence does not cover trademarks.
+- Health Icons includes medical and anatomical subjects.
+- The 500 Tabler icons from batch 8 are still under UI icons.
 - Three Bioicons colour variants repeat the shape of a fourth.
-- The importer picks subjects by rule. Nobody has measured which icons people look for.
+- `public/svg-library` is now about 64 MB, most of it from before batch 10.

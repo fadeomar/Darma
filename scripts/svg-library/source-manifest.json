@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "sources": {
     "tabler": {
+      "name": "Tabler Icons",
       "status": "active",
       "repository": "https://github.com/tabler/tabler-icons",
       "homepage": "https://tabler.io/icons",
@@ -34,9 +35,12 @@
       ],
       "importerVersion": "1.0.0",
       "importDate": "2026-12-27",
-      "notes": "Batch 8 (500 outline icons) was imported before this pipeline and keeps its tabler-icons-* IDs. Brand logos and names are left out because trademarks are not covered by the MIT licence."
+      "notes": "Batch 8 (500 outline icons) was imported before this pipeline and keeps its tabler-icons-* IDs. Brand logos and names are left out because trademarks are not covered by the MIT licence.",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice."
     },
     "lucide": {
+      "name": "Lucide",
       "status": "active",
       "repository": "https://github.com/lucide-icons/lucide",
       "homepage": "https://lucide.dev",
@@ -65,9 +69,12 @@
       "excludeNames": [],
       "importerVersion": "1.0.0",
       "importDate": "2026-12-27",
-      "notes": "Icons that Lucide's LICENSE lists as derived from Feather are recorded as ISC + MIT. The bundled notice holds both texts."
+      "notes": "Icons that Lucide's LICENSE lists as derived from Feather are recorded as ISC + MIT. The bundled notice holds both texts.",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice."
     },
     "phosphor": {
+      "name": "Phosphor",
       "status": "active",
       "repository": "https://github.com/phosphor-icons/core",
       "homepage": "https://phosphoricons.com",
@@ -99,10 +106,13 @@
       ],
       "importerVersion": "1.0.0",
       "importDate": "2026-12-27",
-      "notes": "Phosphor's regular weight is recorded as outline and its fill weight as filled. Brand logos and names are left out because trademarks are not covered by the MIT licence."
+      "notes": "Phosphor's regular weight is recorded as outline and its fill weight as filled. Brand logos and names are left out because trademarks are not covered by the MIT licence.",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice."
     },
     "material-design": {
-      "status": "held",
+      "name": "Material Design Icons (Pictogrammers)",
+      "status": "paused",
       "repository": "https://github.com/Templarian/MaterialDesign-SVG",
       "homepage": "https://pictogrammers.com/library/mdi/",
       "sourceType": "git",
@@ -128,7 +138,961 @@
       "excludeNames": [],
       "importerVersion": null,
       "importDate": null,
-      "notes": "Held. The LICENSE says some icons are redistributed under their respective licences, and neither it nor meta.json says which icons those are. Do not import until the licence of each icon can be shown."
+      "notes": "Checked for batch 10.",
+      "redistribution": "Not established for every icon.",
+      "attribution": "Not established.",
+      "reason": "The LICENSE says some icons are redistributed under their respective licences, and neither it nor meta.json says which icons those are. Do not import until the licence of each icon can be shown."
+    },
+    "kitbitz": {
+      "name": "Kitbitz",
+      "status": "active",
+      "repository": "https://github.com/CaptExcellent/kits-library-assets",
+      "homepage": "https://kitbitz.art/",
+      "sourceType": "git",
+      "pinnedCommit": "c67532ddf21cef61827de203344282cc9c2cecae",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://github.com/CaptExcellent/kits-library-assets/blob/c67532ddf21cef61827de203344282cc9c2cecae/LICENSE.md",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "kitbitz",
+      "idPrefix": "kitbitz",
+      "author": "Kitbitz / Kits Library",
+      "expectedVariants": {
+        "default": {
+          "sourceDirectory": [
+            "kits/nature-kit",
+            "kits/city-kit",
+            "kits/interior-kit",
+            "kits/space-kit",
+            "kits/food-kit",
+            "kits/halloween-kit",
+            "kits/winter-kit",
+            "kits/western-kit",
+            "kits/medieval-kit",
+            "kits/pirate-kit",
+            "kits/ruins-kit",
+            "kits/cyberpunk-kit"
+          ],
+          "style": "illustration"
+        }
+      },
+      "excludeNames": [
+        "ghost-trap|vorhees|jason|poison|blood|bomb|cannon|sabre|sword|pistol|rum-|rum$|alcohol|dots|indented|tvstand|tvfurniture|target-shot|sorter|chocol[oa]te-bar|soda|floating|castledoor|ruby|energy-cell-(full|half|depleted)|happy-hands|ice-berg|treat"
+      ],
+      "licenseFile": "LICENSE.md",
+      "metadata": "kitbitz",
+      "maxBytes": 30000,
+      "notes": "Terrain tiles are left out because they only make sense together. The barbieland and dungeon kits are left out (a trademarked name, and near repeats of other kits). So are weapons, and drawings that copy film characters or product packaging.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "pattern-monster": {
+      "name": "Pattern Monster",
+      "status": "active",
+      "repository": "https://github.com/catchspider2002/svelte-svg-patterns",
+      "homepage": "https://pattern.monster/",
+      "sourceType": "git",
+      "pinnedCommit": "803e30bfde106cf094581aabfc80ced2062c5ab7",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/catchspider2002/svelte-svg-patterns/blob/803e30bfde106cf094581aabfc80ced2062c5ab7/LICENSE.md",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "pattern-monster",
+      "idPrefix": "pattern-monster",
+      "author": "Pattern Monster",
+      "expectedVariants": {
+        "default": {
+          "sourceDirectory": [],
+          "style": "pattern"
+        }
+      },
+      "excludeNames": [],
+      "adapter": "pattern-monster",
+      "metadataPaths": [
+        "src/routes/_index.js"
+      ],
+      "licenseFile": "LICENSE.md",
+      "maxBytes": 30000,
+      "category": {
+        "fixed": "Patterns"
+      },
+      "adaptation": "Tile drawn from the original path data with the light preset at scale 2.",
+      "numbered": true,
+      "notes": "The same drawing rules reproduce the tiles imported by hand in batch 2.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "flowbite": {
+      "name": "Flowbite Illustrations",
+      "status": "active",
+      "repository": "https://github.com/themesberg/flowbite-illustrations",
+      "homepage": "https://flowbite.com/illustrations/",
+      "sourceType": "git",
+      "pinnedCommit": "8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/themesberg/flowbite-illustrations/blob/8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "flowbite",
+      "idPrefix": "flowbite",
+      "author": "Themesberg / Flowbite Illustrations",
+      "expectedVariants": {
+        "default": {
+          "sourceDirectory": "src/3d/light",
+          "style": "illustration"
+        }
+      },
+      "excludeNames": [],
+      "licenseFile": "LICENSE",
+      "maxBytes": 150000,
+      "category": {
+        "fixed": "Illustrations"
+      },
+      "notes": "Light versions only. The dark versions repeat the same artwork.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "game-icons": {
+      "name": "Game-icons.net",
+      "status": "active",
+      "repository": "https://github.com/game-icons/icons",
+      "homepage": "https://game-icons.net/",
+      "sourceType": "git",
+      "pinnedCommit": "82d948812bfe3f269ef8f731dcdb07b08160edc4",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/license.txt",
+      "redistribution": "Allowed with attribution and a note of any changes.",
+      "attribution": "Required on reuse: title, creator, source and licence.",
+      "collection": "game-icons",
+      "idPrefix": "game-icons",
+      "author": "Game-icons.net contributors",
+      "expectedVariants": {
+        "filled": {
+          "sourceDirectory": [
+            "delapouite",
+            "lorc"
+          ],
+          "style": "solid"
+        }
+      },
+      "excludeNames": [
+        "blood|dead|death|skull|bone|gun|rifle|pistol|bomb|bullet|sword|dagger|blade|axe|arrow|weapon|shot|kill|corpse|impal|pierc|bleed|sever|decap|slav|prison|handcuff|gallow|guillotin|tortur|noose|poison|evil|devil|demon|nazi|swastika|crucif|bow$|cannon|grenade|missile|warhead|fist|punch|whip|knife|nuclear",
+        "deku|stab|spike|trap|explod|attack|ray$|psychic|cleaver|shield|mail|^at-|-at$|scale|hanging|cracked|slashed|burning|alien|elf|golem|worm|mushroom-cloud|spell|robot-grab|snake|tentacle|lightning-(tear|slash)"
+      ],
+      "notice": "Icons from Game-icons.net, licensed under CC BY 3.0.\nCreators: Delapouite (https://delapouite.com) and Lorc (https://lorcblog.blogspot.com). Each item in the library names its creator.\nSource: https://github.com/game-icons/icons\nLicence: https://creativecommons.org/licenses/by/3.0/legalcode\nChanges: the black background was removed and the white drawing now uses the current text colour.\n",
+      "authors": {
+        "delapouite": {
+          "name": "Delapouite",
+          "url": "https://delapouite.com"
+        },
+        "lorc": {
+          "name": "Lorc",
+          "url": "https://lorcblog.blogspot.com"
+        }
+      },
+      "transform": "game-icons",
+      "adaptation": "Black background removed and white changed to the current text colour. Shapes unchanged.",
+      "category": {
+        "mode": "named-only"
+      },
+      "notes": "Only the two main contributors, so each item can name one creator. Violent and weapon subjects are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "healthicons": {
+      "name": "Health Icons",
+      "status": "active",
+      "repository": "https://github.com/resolvetosavelives/healthicons",
+      "homepage": "https://healthicons.org/",
+      "sourceType": "npm",
+      "package": "healthicons",
+      "version": "3.1.0",
+      "integrity": "sha512-QcDZvHGCQG5HMszQcN5e5UKoQu9T46lEsw1eVHlEenDmAOu7f5LK9p2/xST1465q+iJRsPcrQNZm9Oz8/6SFng==",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://unpkg.com/healthicons@3.1.0/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "healthicons",
+      "idPrefix": "healthicons",
+      "author": "Health Icons / Resolve to Save Lives",
+      "expectedVariants": {
+        "filled": {
+          "sourceDirectory": "public/icons/svg/filled",
+          "style": "solid"
+        },
+        "outline": {
+          "sourceDirectory": "public/icons/svg/outline",
+          "style": "line"
+        }
+      },
+      "excludeNames": [
+        "^typography/",
+        "^shapes/",
+        "^symbols/",
+        "^graphs/",
+        "prisoner|traveller"
+      ],
+      "licenseFile": "LICENSE",
+      "metadata": "healthicons",
+      "category": {
+        "mode": "source-first",
+        "default": "Health & medicine",
+        "map": {
+          "devices": "Health & medicine",
+          "objects": "Health & medicine",
+          "graphs": "Data visualization"
+        }
+      },
+      "notes": "The LICENSE file puts the icons under CC0. Its MIT section covers only the website code.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "carbon-pictograms": {
+      "name": "Carbon Pictograms",
+      "status": "active",
+      "repository": "https://github.com/carbon-design-system/carbon",
+      "homepage": "https://carbondesignsystem.com/elements/pictograms/library/",
+      "sourceType": "npm",
+      "package": "@carbon/pictograms",
+      "version": "12.90.0",
+      "integrity": "sha512-Pmlpfta3lhEWbbKtpC4OZ5Jnt3ex44crK+Xt3oEjTG10DbUxiukDkI+nYXaFoOvemQoM3KDb/5Pzx2Vfq+PruQ==",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://unpkg.com/@carbon/pictograms@12.90.0/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "carbon-pictograms",
+      "idPrefix": "carbon-pictograms",
+      "author": "IBM / Carbon Design System",
+      "expectedVariants": {
+        "default": {
+          "sourceDirectory": "svg",
+          "style": "line"
+        }
+      },
+      "excludeNames": [
+        "ibm|watson|red-hat|redhat|openshift|ansible|quantum|kubernetes|z16|z17|linux|logo|microsoft|google|aws|sap|salesforce|oracle",
+        "^(db2|hpi)"
+      ],
+      "licenseFile": "LICENSE",
+      "metadata": "carbonPictograms",
+      "excludeCategories": [
+        "ibm",
+        "red hat",
+        "watsonx",
+        "third-party logos",
+        "quantum",
+        "cities"
+      ],
+      "notes": "Product names, logos and city landmarks are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "fluent-emoji": {
+      "name": "Fluent Emoji (flat)",
+      "status": "active",
+      "repository": "https://github.com/microsoft/fluentui-emoji",
+      "homepage": "https://github.com/microsoft/fluentui-emoji",
+      "sourceType": "iconify",
+      "package": "@iconify-json/fluent-emoji-flat",
+      "version": "1.2.6",
+      "integrity": "sha512-RY47RgPb47fYUiyrA64sIOL0+UU02s29sXpNBbIQRBUlPlfNFTKUmZDERGuxDs/7yNGWqQYvuaSYM1M4fRXlUw==",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "fluent-emoji",
+      "idPrefix": "fluent-emoji",
+      "author": "Microsoft Fluent Emoji team",
+      "expectedVariants": {
+        "default": {
+          "style": "colour"
+        }
+      },
+      "excludeNames": [
+        "-(light|medium|medium-light|medium-dark|dark)$",
+        "oclock|-thirty$",
+        "keycap|^input-|button$",
+        "^(middle-finger|pistol|water-pistol|bomb|crossed-swords|dagger|kitchen-knife|coffin|cigarette|no-one-under)"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "category": {
+        "mode": "source-first"
+      },
+      "excludeCategories": [
+        "flags"
+      ],
+      "notes": "Skin tone versions repeat the same drawing, so only the default is used. Flags are left out.",
+      "licenseText": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/LICENSE"
+      },
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "iconito": {
+      "name": "Iconito Food",
+      "status": "active",
+      "repository": "https://github.com/iconi-to/free-food",
+      "homepage": "https://iconi.to/",
+      "sourceType": "iconify",
+      "package": "@iconify-json/iconito",
+      "version": "1.2.0",
+      "integrity": "sha512-aclNlJAnp6PQiHIeZGDlj8/K/BixyJEG0PyZa/XbdV63RxGJcFudjgrTq7HAhfy6tkzMRIHdNEr8Yj1/Y67ekA==",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/iconi-to/free-food/blob/c0fa2d9e926654dbca889512d425976d06157d91/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "iconito",
+      "idPrefix": "iconito",
+      "author": "Iconito",
+      "expectedVariants": {
+        "default": {
+          "style": "colour"
+        }
+      },
+      "excludeNames": [],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "category": {
+        "fixed": "Food & drink"
+      },
+      "notes": "Food only.",
+      "licenseText": {
+        "url": "https://raw.githubusercontent.com/iconi-to/free-food/c0fa2d9e926654dbca889512d425976d06157d91/LICENSE"
+      },
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "fluent-color": {
+      "name": "Fluent UI colour icons",
+      "status": "active",
+      "repository": "https://github.com/microsoft/fluentui-system-icons",
+      "homepage": "https://github.com/microsoft/fluentui-system-icons",
+      "sourceType": "iconify",
+      "package": "@iconify-json/fluent-color",
+      "version": "1.2.21",
+      "integrity": "sha512-VETjGx7BMpVsCR3HV5g5t6oBGZ92XKzIRClS5xUvDn1YHAkQTF9OyF/aFdtxYOC8JROoI1SNO/Ql6jZeK7mroA==",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/microsoft/fluentui-system-icons/blob/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "fluent-color",
+      "idPrefix": "fluent-color",
+      "author": "Microsoft Fluent UI team",
+      "expectedVariants": {
+        "default": {
+          "style": "colour",
+          "namePattern": "^(.+)-24$"
+        }
+      },
+      "excludeNames": [],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "notes": "Only the 24 pixel size of each icon.",
+      "licenseText": {
+        "url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/acc9fdaa5aa29883ff9acf9b5c944c18d2eb7331/LICENSE"
+      },
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "svg-spinners": {
+      "name": "SVG Spinners",
+      "status": "active",
+      "repository": "https://github.com/n3r4zzurr0/svg-spinners",
+      "homepage": "https://github.com/n3r4zzurr0/svg-spinners",
+      "sourceType": "iconify",
+      "package": "@iconify-json/svg-spinners",
+      "version": "1.2.4",
+      "integrity": "sha512-ayn0pogFPwJA1WFZpDnoq9/hjDxN+keeCMyThaX4d3gSJ3y0mdKUxIA/b1YXWGtY9wVtZmxwcvOIeEieG4+JNg==",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/n3r4zzurr0/svg-spinners/blob/abfa05c49acf005b8b1e0ef8eb25a67a7057eb20/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "svg-spinners",
+      "idPrefix": "svg-spinners",
+      "author": "Utkarsh Verma",
+      "expectedVariants": {
+        "default": {
+          "style": "motion"
+        }
+      },
+      "excludeNames": [],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "category": {
+        "fixed": "Loaders"
+      },
+      "still": "freeze",
+      "numbered": true,
+      "notes": "Animated. A still version is made for people who prefer less motion.",
+      "licenseText": {
+        "url": "https://raw.githubusercontent.com/n3r4zzurr0/svg-spinners/abfa05c49acf005b8b1e0ef8eb25a67a7057eb20/LICENSE"
+      },
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "line-md": {
+      "name": "Line MD",
+      "status": "active",
+      "repository": "https://github.com/cyberalien/line-md",
+      "homepage": "https://github.com/cyberalien/line-md",
+      "sourceType": "iconify",
+      "package": "@iconify-json/line-md",
+      "version": "1.2.16",
+      "integrity": "sha512-esHPUQUp30NyqJWa7MNu6ExdG8z/aEFC5r56rVyRGhtJ7acOme6YtYPnDOgVu6p+kk24rM8602xkFuBC6g6x+w==",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/cyberalien/line-md/blob/2ed22555cee9c1e50d4269865681d01ee8cffd7c/license.txt",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "line-md",
+      "idPrefix": "line-md",
+      "author": "Vjacheslav Trushkin / Line MD",
+      "expectedVariants": {
+        "default": {
+          "style": "motion"
+        }
+      },
+      "excludeNames": [
+        "-(filled|twotone|out|transition)(-|$)",
+        "-to-",
+        "github|twitter|facebook|instagram|linkedin|discord|reddit|telegram|tiktok|youtube|mastodon|patreon|valorant|bluesky|threads"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "category": {
+        "fixed": "Animated icons"
+      },
+      "still": "freeze",
+      "requireMotion": "repeat",
+      "excludeCategories": [
+        "social"
+      ],
+      "notes": "Only icons with continuous motion, because an icon that draws itself once looks still in the gallery.",
+      "licenseText": {
+        "url": "https://raw.githubusercontent.com/cyberalien/line-md/2ed22555cee9c1e50d4269865681d01ee8cffd7c/license.txt"
+      },
+      "titleStrip": "-loop$",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "streamline-freehand": {
+      "name": "Streamline Freehand colour",
+      "status": "active",
+      "repository": "https://github.com/webalys-hq/streamline-vectors",
+      "homepage": "https://streamlinehq.com",
+      "sourceType": "iconify",
+      "package": "@iconify-json/streamline-freehand-color",
+      "version": "1.2.2",
+      "integrity": "sha512-ql3aN0gPHIClR74SkG89oykRB1LxmwhIWYDM425bVsoZRNhl2uHtNMmIs6CADrCcyhdNQwtieaj49BIT0Idu5A==",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistribution": "Allowed with attribution and a note of any changes.",
+      "attribution": "Required on reuse: title, creator, source and licence.",
+      "collection": "streamline-freehand",
+      "idPrefix": "streamline-freehand",
+      "author": "Streamline",
+      "expectedVariants": {
+        "default": {
+          "style": "hand-drawn"
+        }
+      },
+      "excludeNames": [
+        "logo|google|facebook|twitter|instagram|apple|android|windows|youtube|whatsapp|paypal|amazon|visa|mastercard|wall-e|mac-|imac|iphone|ipad|ipod|playstation|xbox|pokemon|mario|pacman|gun|bomb|skull|cigarette",
+        "r2d2|spongebob|pokeball|captain|darth|yoda|minion|batman|superman|spiderman|ninja-turtle|homer|simpson|mickey|nuclear-mushroom|begging|bluetooth|muslim"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "notice": "Streamline Freehand color icons by Streamline, licensed under CC BY 4.0.\nWebsite: https://streamlinehq.com\nSource: https://github.com/webalys-hq/streamline-vectors, exported by Iconify\nLicence: https://creativecommons.org/licenses/by/4.0/legalcode\nChanges: comments and spacing removed. Artwork unchanged.\n",
+      "category": {
+        "mode": "source-first",
+        "map": {
+          "interfaceessential": "UI states"
+        }
+      },
+      "excludeCategories": [
+        "logos",
+        "socialmedias"
+      ],
+      "notes": "The free Streamline set, which its publisher releases under CC BY 4.0. Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "streamline-kameleon": {
+      "name": "Streamline Kameleon colour",
+      "status": "active",
+      "repository": "https://github.com/webalys-hq/streamline-vectors",
+      "homepage": "https://streamlinehq.com",
+      "sourceType": "iconify",
+      "package": "@iconify-json/streamline-kameleon-color",
+      "version": "1.2.3",
+      "integrity": "sha512-aM1OjHpO7ZUfRdoRSojFzTL8Asu1HoBJVXuItjS6WvdLUI4asEmYdeQlyRuTdpL+iVMWcr0WM0X3aJRq4AqIxQ==",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistribution": "Allowed with attribution and a note of any changes.",
+      "attribution": "Required on reuse: title, creator, source and licence.",
+      "collection": "streamline-kameleon",
+      "idPrefix": "streamline-kameleon",
+      "author": "Streamline",
+      "expectedVariants": {
+        "default": {
+          "style": "colour"
+        }
+      },
+      "excludeNames": [
+        "-(duo|pop)$",
+        "logo|google|facebook|twitter|instagram|apple|android|windows|youtube|whatsapp|paypal|amazon|visa|mastercard|wall-e|mac-|imac|iphone|ipad|ipod|playstation|xbox|pokemon|mario|pacman|gun|bomb|skull|cigarette",
+        "r2d2|spongebob|pokeball|captain|darth|yoda|minion|batman|superman|spiderman|ninja-turtle|homer|simpson|mickey|nuclear-mushroom|begging|bluetooth|muslim"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "notice": "Streamline Kameleon color icons by Streamline, licensed under CC BY 4.0.\nWebsite: https://streamlinehq.com\nSource: https://github.com/webalys-hq/streamline-vectors, exported by Iconify\nLicence: https://creativecommons.org/licenses/by/4.0/legalcode\nChanges: comments and spacing removed. Artwork unchanged.\n",
+      "category": {
+        "mode": "source-first",
+        "map": {
+          "interfaceessential": "UI states"
+        }
+      },
+      "excludeCategories": [
+        "logos",
+        "socialmedias"
+      ],
+      "notes": "The free Streamline set, which its publisher releases under CC BY 4.0. Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "streamline-ultimate": {
+      "name": "Streamline Ultimate colour",
+      "status": "active",
+      "repository": "https://github.com/webalys-hq/streamline-vectors",
+      "homepage": "https://streamlinehq.com",
+      "sourceType": "iconify",
+      "package": "@iconify-json/streamline-ultimate-color",
+      "version": "1.2.2",
+      "integrity": "sha512-NAbD3xLtg3069865B5CLUulp/eowPNCiDfJBxVAmA+LKLPpxU7EIEJ2+mSfWriPd+ahORWyqjRnoPVkTJopEgg==",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistribution": "Allowed with attribution and a note of any changes.",
+      "attribution": "Required on reuse: title, creator, source and licence.",
+      "collection": "streamline-ultimate",
+      "idPrefix": "streamline-ultimate",
+      "author": "Streamline",
+      "expectedVariants": {
+        "default": {
+          "style": "colour"
+        }
+      },
+      "excludeNames": [
+        "logo|google|facebook|twitter|instagram|apple|android|windows|youtube|whatsapp|paypal|amazon|visa|mastercard|wall-e|mac-|imac|iphone|ipad|ipod|playstation|xbox|pokemon|mario|pacman|gun|bomb|skull|cigarette",
+        "r2d2|spongebob|pokeball|captain|darth|yoda|minion|batman|superman|spiderman|ninja-turtle|homer|simpson|mickey|nuclear-mushroom|begging|bluetooth|muslim"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "notice": "Streamline Ultimate color icons by Streamline, licensed under CC BY 4.0.\nWebsite: https://streamlinehq.com\nSource: https://github.com/webalys-hq/streamline-vectors, exported by Iconify\nLicence: https://creativecommons.org/licenses/by/4.0/legalcode\nChanges: comments and spacing removed. Artwork unchanged.\n",
+      "category": {
+        "mode": "source-first",
+        "map": {
+          "interfaceessential": "UI states"
+        }
+      },
+      "excludeCategories": [
+        "logos",
+        "socialmedias"
+      ],
+      "notes": "The free Streamline set, which its publisher releases under CC BY 4.0. Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "streamline-stickies": {
+      "name": "Streamline Stickies colour",
+      "status": "active",
+      "repository": "https://github.com/webalys-hq/streamline-vectors",
+      "homepage": "https://streamlinehq.com",
+      "sourceType": "iconify",
+      "package": "@iconify-json/streamline-stickies-color",
+      "version": "1.2.2",
+      "integrity": "sha512-OisPU3Q/VMAHTtJbzRa2lmK8UN+n7D5US0txeL488yrEmoALvRerzIOS8zTNiojNDghJ2/6cp0eh5IK4ezukpA==",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistribution": "Allowed with attribution and a note of any changes.",
+      "attribution": "Required on reuse: title, creator, source and licence.",
+      "collection": "streamline-stickies",
+      "idPrefix": "streamline-stickies",
+      "author": "Streamline",
+      "expectedVariants": {
+        "default": {
+          "style": "colour"
+        }
+      },
+      "excludeNames": [
+        "-duo$",
+        "logo|google|facebook|twitter|instagram|apple|android|windows|youtube|whatsapp|paypal|amazon|visa|mastercard|wall-e|mac-|imac|iphone|ipad|ipod|playstation|xbox|pokemon|mario|pacman|gun|bomb|skull|cigarette",
+        "r2d2|spongebob|pokeball|captain|darth|yoda|minion|batman|superman|spiderman|ninja-turtle|homer|simpson|mickey|nuclear-mushroom|begging|bluetooth|muslim"
+      ],
+      "adaptation": "Exported from the Iconify package. Shapes unchanged.",
+      "notice": "Streamline Stickies color icons by Streamline, licensed under CC BY 4.0.\nWebsite: https://streamlinehq.com\nSource: https://github.com/webalys-hq/streamline-vectors, exported by Iconify\nLicence: https://creativecommons.org/licenses/by/4.0/legalcode\nChanges: comments and spacing removed. Artwork unchanged.\n",
+      "category": {
+        "mode": "source-first",
+        "default": "Objects & transport",
+        "map": {
+          "interfaceessential": "UI states"
+        }
+      },
+      "excludeCategories": [
+        "logos",
+        "socialmedias"
+      ],
+      "notes": "The free Streamline set, which its publisher releases under CC BY 4.0. Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "meteocons": {
+      "name": "Meteocons",
+      "status": "active",
+      "repository": "https://github.com/basmilius/meteocons",
+      "homepage": "https://meteocons.com/",
+      "sourceType": "npm",
+      "package": "@meteocons/svg",
+      "version": "0.1.0",
+      "integrity": "sha512-Z/40RR6YzIjdN8qLUzRcZDaEYHfekU5rnHTH45EDVZQF1NyldIRpiFprcUKduIv4VK0kd6Uy+OOya4NWwuc2Bg==",
+      "license": "MIT",
+      "licenseUrl": "https://unpkg.com/@meteocons/svg-static@0.1.0/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "meteocons",
+      "idPrefix": "meteocons-motion",
+      "author": "Bas Milius / Meteocons",
+      "expectedVariants": {
+        "default": {
+          "sourceDirectory": "fill",
+          "style": "colour"
+        }
+      },
+      "excludeNames": [
+        "^(compass|barometer|uv-index|wind-beaufort|pressure|time|code|number|pollen)-",
+        "^wind-direction-"
+      ],
+      "stillPackage": {
+        "package": "@meteocons/svg-static",
+        "version": "0.1.0",
+        "integrity": "sha512-dnuXOkt1W5q+XZbyj54dzjuBcKmsC0eLv51IVaW9kzzvzwnhwv9KgNXHKgpvmdN6cX2stMo+k95iMFbcyM4x5Q=="
+      },
+      "licenseText": {
+        "url": "https://unpkg.com/@meteocons/svg-static@0.1.0/LICENSE"
+      },
+      "licenseName": "meteocons-basmilius",
+      "requireMotion": "any",
+      "category": {
+        "fixed": "Weather"
+      },
+      "notes": "Animated, with the publisher's own still version. Items from batch 1 came from an older copy and keep their IDs.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "maki": {
+      "name": "Maki",
+      "status": "active",
+      "repository": "https://github.com/mapbox/maki",
+      "homepage": "https://labs.mapbox.com/maki-icons/",
+      "sourceType": "npm",
+      "package": "@mapbox/maki",
+      "version": "8.2.0",
+      "integrity": "sha512-sTd/fEBfkBSidVwwtbijHZYJC7NhqvgLrXzSRHgxbLi52x4IciyTVUufqvJr8oIChw7hT7MIBHu5fyqrrpfFdA==",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://unpkg.com/@mapbox/maki@8.2.0/LICENSE.txt",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "maki",
+      "idPrefix": "maki",
+      "author": "Mapbox / Maki",
+      "expectedVariants": {
+        "filled": {
+          "sourceDirectory": "icons",
+          "style": "solid"
+        }
+      },
+      "excludeNames": [
+        "-jp$",
+        "slaughter"
+      ],
+      "licenseFile": "LICENSE.txt",
+      "category": {
+        "default": "Maps & infrastructure"
+      },
+      "notes": "Map symbols.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "temaki": {
+      "name": "Temaki",
+      "status": "active",
+      "repository": "https://github.com/rapideditor/temaki",
+      "homepage": "https://rapideditor.github.io/temaki/docs/",
+      "sourceType": "npm",
+      "package": "@rapideditor/temaki",
+      "version": "5.13.0",
+      "integrity": "sha512-XiNmm2omwp9UVeJi2QWEz7FpyRUEwhiUSfN/s3POazkzB+6vz8JM88YBGNIHA1DCtcEA3J2WR7YcfgKYE05pug==",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://unpkg.com/@rapideditor/temaki@5.13.0/LICENSE.md",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "temaki",
+      "idPrefix": "temaki",
+      "author": "Temaki contributors",
+      "expectedVariants": {
+        "filled": {
+          "sourceDirectory": "icons",
+          "style": "solid"
+        }
+      },
+      "excludeNames": [
+        "gun|weapon|military|fighter",
+        "hunting|cleaver|army"
+      ],
+      "licenseFile": "LICENSE.md",
+      "category": {
+        "default": "Maps & infrastructure"
+      },
+      "notes": "Map symbols that extend Maki.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "material-symbols": {
+      "name": "Material Symbols",
+      "status": "active",
+      "repository": "https://github.com/google/material-design-icons",
+      "homepage": "https://fonts.google.com/icons",
+      "sourceType": "npm",
+      "package": "@material-symbols/svg-400",
+      "version": "0.51.0",
+      "integrity": "sha512-PYDkdBO+hmIkI+2+AKXdQChuF7r+s6YvjfOJG9HaNE8K6e2t6lYb5xjTt+iu8LwJQsc0oOBwKj0n97wgge/Uxg==",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://unpkg.com/@material-symbols/svg-400@0.51.0/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "material-symbols",
+      "idPrefix": "material-symbols",
+      "author": "Google / Material Symbols",
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "outlined",
+          "style": "line",
+          "skipPattern": "-fill$"
+        }
+      },
+      "excludeNames": [
+        "apple|google|android|windows|microsoft|amazon|alexa|facebook|messenger|twitter|instagram|tiktok|youtube|linkedin|github|gitlab|bitbucket|discord|slack|skype|telegram|whatsapp|wechat|reddit|pinterest|snapchat|spotify|twitch|vimeo|medium|dribbble|behance|figma|sketch|adobe|dropbox|paypal|stripe|visa|mastercard|bitcoin|ethereum|litecoin|playstation|xbox|nintendo|steam|unity|ubuntu|safari|chrome|firefox|edge-browser|opera|browser-(edge|safari|chrome|firefox)|mastodon|bluesky|threads|signal$|trello|line$|quora|yelp|strava|sina|tencent|wikipedia|wordpress|bootstrap|javascript|openai|claude|anthropic|perplexity|gemini|copilot|dependabot|hubot|octoface|logo|mark-github|codespaces|airplay|carplay|airpods|imac|macbook|iphone|ipad|antigravity|nest-|chromecast|fitbit|deezer|tidal|soundcloud|suno|peerlist|meta$|app-store|play-store",
+        "sword|gun|fork-(left|right)|donut-(small|large)|g-translate|dog-barking|^(co|file|cancel)-present|present-to",
+        "^mouse$"
+      ],
+      "licenseFile": "LICENSE",
+      "category": {
+        "mode": "named-only"
+      },
+      "notes": "Google's own set, not the community Material Design Icons. The package has no categories, so only names that match a category rule are used.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "bootstrap-icons": {
+      "name": "Bootstrap Icons",
+      "status": "active",
+      "repository": "https://github.com/twbs/icons",
+      "homepage": "https://icons.getbootstrap.com/",
+      "sourceType": "npm",
+      "package": "bootstrap-icons",
+      "version": "1.13.2",
+      "integrity": "sha512-fAU1Ly3dH7hwRg+CB8EZ0Vl0fF80zgXHeUVJyfUOKzoURr+TbwISbCW5tKUoQLERaWYG2emTCybcPbD96hdD1A==",
+      "license": "MIT",
+      "licenseUrl": "https://unpkg.com/bootstrap-icons@1.13.2/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "bootstrap-icons",
+      "idPrefix": "bootstrap-icons",
+      "author": "The Bootstrap Authors",
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "icons",
+          "style": "line",
+          "skipPattern": "-fill$"
+        }
+      },
+      "excludeNames": [
+        "apple|google|android|windows|microsoft|amazon|alexa|facebook|messenger|twitter|instagram|tiktok|youtube|linkedin|github|gitlab|bitbucket|discord|slack|skype|telegram|whatsapp|wechat|reddit|pinterest|snapchat|spotify|twitch|vimeo|medium|dribbble|behance|figma|sketch|adobe|dropbox|paypal|stripe|visa|mastercard|bitcoin|ethereum|litecoin|playstation|xbox|nintendo|steam|unity|ubuntu|safari|chrome|firefox|edge-browser|opera|browser-(edge|safari|chrome|firefox)|mastodon|bluesky|threads|signal$|trello|line$|quora|yelp|strava|sina|tencent|wikipedia|wordpress|bootstrap|javascript|openai|claude|anthropic|perplexity|gemini|copilot|dependabot|hubot|octoface|logo|mark-github|codespaces|airplay|carplay|airpods|imac|macbook|iphone|ipad|antigravity|nest-|chromecast|fitbit|deezer|tidal|soundcloud|suno|peerlist|meta$|app-store|play-store",
+        "^filetype-"
+      ],
+      "licenseFile": "LICENSE",
+      "notes": "Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "iconoir": {
+      "name": "Iconoir",
+      "status": "active",
+      "repository": "https://github.com/iconoir-icons/iconoir",
+      "homepage": "https://iconoir.com/",
+      "sourceType": "npm",
+      "package": "iconoir",
+      "version": "7.12.2",
+      "integrity": "sha512-epJjWmNUn0zddyShKgYPlE8m8cqwNLR5Zr2UmIHV1iZJr7uYGHDi/7dM4brOjLBXRP8lx0Q8N1gcWadizQgEMQ==",
+      "license": "MIT",
+      "licenseUrl": "https://unpkg.com/iconoir@7.12.2/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "iconoir",
+      "idPrefix": "iconoir",
+      "author": "Luca Burgio / Iconoir",
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "icons/regular",
+          "style": "line"
+        }
+      },
+      "excludeNames": [
+        "apple|google|android|windows|microsoft|amazon|alexa|facebook|messenger|twitter|instagram|tiktok|youtube|linkedin|github|gitlab|bitbucket|discord|slack|skype|telegram|whatsapp|wechat|reddit|pinterest|snapchat|spotify|twitch|vimeo|medium|dribbble|behance|figma|sketch|adobe|dropbox|paypal|stripe|visa|mastercard|bitcoin|ethereum|litecoin|playstation|xbox|nintendo|steam|unity|ubuntu|safari|chrome|firefox|edge-browser|opera|browser-(edge|safari|chrome|firefox)|mastodon|bluesky|threads|signal$|trello|line$|quora|yelp|strava|sina|tencent|wikipedia|wordpress|bootstrap|javascript|openai|claude|anthropic|perplexity|gemini|copilot|dependabot|hubot|octoface|logo|mark-github|codespaces|airplay|carplay|airpods|imac|macbook|iphone|ipad|antigravity|nest-|chromecast|fitbit|deezer|tidal|soundcloud|suno|peerlist|meta$|app-store|play-store",
+        "css|html5"
+      ],
+      "licenseFile": "LICENSE",
+      "notes": "Brand logos are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "octicons": {
+      "name": "Octicons",
+      "status": "active",
+      "repository": "https://github.com/primer/octicons",
+      "homepage": "https://primer.style/octicons/",
+      "sourceType": "npm",
+      "package": "@primer/octicons",
+      "version": "19.44.0",
+      "integrity": "sha512-QkvD8hhD3/9NW2PazZe1zUAjnsO0HjYriofbShIKwnzZ8s/XOeKn1RsEU9h1zIqxqUx+0rGsVTOBuzxpRgcc9w==",
+      "license": "MIT",
+      "licenseUrl": "https://unpkg.com/@primer/octicons@19.44.0/LICENSE",
+      "redistribution": "Allowed. Keep the licence notice with the files.",
+      "attribution": "Not required beyond the licence notice.",
+      "collection": "octicons",
+      "idPrefix": "octicons",
+      "author": "GitHub / Primer",
+      "expectedVariants": {
+        "outline": {
+          "sourceDirectory": "build/svg",
+          "style": "line",
+          "namePattern": "^(.+)-24$",
+          "skipPattern": "-fill-\\d+$"
+        }
+      },
+      "excludeNames": [
+        "apple|google|android|windows|microsoft|amazon|alexa|facebook|messenger|twitter|instagram|tiktok|youtube|linkedin|github|gitlab|bitbucket|discord|slack|skype|telegram|whatsapp|wechat|reddit|pinterest|snapchat|spotify|twitch|vimeo|medium|dribbble|behance|figma|sketch|adobe|dropbox|paypal|stripe|visa|mastercard|bitcoin|ethereum|litecoin|playstation|xbox|nintendo|steam|unity|ubuntu|safari|chrome|firefox|edge-browser|opera|browser-(edge|safari|chrome|firefox)|mastodon|bluesky|threads|signal$|trello|line$|quora|yelp|strava|sina|tencent|wikipedia|wordpress|bootstrap|javascript|openai|claude|anthropic|perplexity|gemini|copilot|dependabot|hubot|octoface|logo|mark-github|codespaces|airplay|carplay|airpods|imac|macbook|iphone|ipad|antigravity|nest-|chromecast|fitbit|deezer|tidal|soundcloud|suno|peerlist|meta$|app-store|play-store"
+      ],
+      "licenseFile": "LICENSE",
+      "category": {
+        "default": "Development & technology"
+      },
+      "notes": "Only the 24 pixel size. GitHub logos and mascots are left out.",
+      "importerVersion": "2.0.0",
+      "importDate": "2026-12-27"
+    },
+    "remix-icon": {
+      "name": "Remix Icon",
+      "status": "excluded",
+      "reason": "Moved to its own custom licence in January 2026. npm and Iconify still describe it as Apache-2.0.",
+      "repository": "https://github.com/Remix-Design/RemixIcon",
+      "homepage": "https://remixicon.com/",
+      "sourceType": "none",
+      "license": "Remix Icon License 1.0",
+      "licenseUrl": "https://github.com/Remix-Design/RemixIcon/blob/master/License",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "noto-emoji": {
+      "name": "Noto Emoji",
+      "status": "paused",
+      "reason": "The README says most images are Apache-2.0 without naming the exceptions.",
+      "repository": "https://github.com/googlefonts/noto-emoji",
+      "homepage": "https://fonts.google.com/noto/specimen/Noto+Color+Emoji",
+      "sourceType": "none",
+      "license": "Mixed (Apache-2.0, OFL-1.1)",
+      "licenseUrl": "https://github.com/googlefonts/noto-emoji#license",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "flat-color-icons": {
+      "name": "Flat Color Icons",
+      "status": "paused",
+      "reason": "The licence file offers MIT or a custom licence in informal wording and does not include the MIT text.",
+      "repository": "https://github.com/icons8/flat-color-icons",
+      "homepage": "https://icons8.com/",
+      "sourceType": "none",
+      "license": "MIT or Good Boy License",
+      "licenseUrl": "https://github.com/icons8/flat-color-icons/blob/master/LICENSE.md",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "openmoji": {
+      "name": "OpenMoji",
+      "status": "paused",
+      "reason": "Share-alike also covers edited copies. The library lets people recolour and download an SVG, and that download carries no licence notice.",
+      "repository": "https://github.com/hfg-gmuend/openmoji",
+      "homepage": "https://openmoji.org/",
+      "sourceType": "none",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://github.com/hfg-gmuend/openmoji/blob/master/LICENSE.txt",
+      "redistribution": "Allowed with attribution and share-alike.",
+      "attribution": "Required, with share-alike.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "simple-icons": {
+      "name": "Simple Icons",
+      "status": "excluded",
+      "reason": "Every item is a brand logo. CC0 does not cover trademarks.",
+      "repository": "https://github.com/simple-icons/simple-icons",
+      "homepage": "https://simpleicons.org/",
+      "sourceType": "none",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "svg-repo": {
+      "name": "SVG Repo",
+      "status": "paused",
+      "reason": "Each collection has its own licence, and there is no versioned download to pin. The original publisher of a set is a better source.",
+      "repository": "https://www.svgrepo.com/",
+      "homepage": "https://www.svgrepo.com/",
+      "sourceType": "none",
+      "license": "Different for each collection",
+      "licenseUrl": "https://www.svgrepo.com/page/licensing/",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "weather-icons": {
+      "name": "Weather Icons",
+      "status": "paused",
+      "reason": "The font licence is not on the list of accepted licences. Meteocons covers the same subjects.",
+      "repository": "https://github.com/erikflowers/weather-icons",
+      "homepage": "https://erikflowers.github.io/weather-icons/",
+      "sourceType": "none",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://github.com/erikflowers/weather-icons#licensing",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
+    },
+    "css-gg": {
+      "name": "css.gg",
+      "status": "excluded",
+      "reason": "The repository now uses its own licence agreement. Iconify still describes the icons as MIT.",
+      "repository": "https://github.com/astrit/css.gg",
+      "homepage": "https://css.gg/",
+      "sourceType": "none",
+      "license": "Custom licence",
+      "licenseUrl": "https://github.com/astrit/css.gg#license",
+      "redistribution": "Not established for this library.",
+      "attribution": "Not established.",
+      "expectedVariants": {},
+      "notes": "Checked on 27 December 2026."
     }
   }
 }

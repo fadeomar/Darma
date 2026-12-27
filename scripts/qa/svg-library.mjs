@@ -15,7 +15,7 @@ const origin = process.env.QA_ORIGIN ?? "http://127.0.0.1:3100";
 const url = new URL("/tools/svg-library", origin).href;
 const shots = process.env.QA_SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
-const { total, entries } = JSON.parse(readFileSync(new URL("../../src/app/tools/svg-library/catalog/index.json", import.meta.url), "utf8"));
+const { total, latestBatch, entries } = JSON.parse(readFileSync(new URL("../../src/app/tools/svg-library/catalog/index.json", import.meta.url), "utf8"));
 const cases = [];
 const test = (name, run, options = {}) => cases.push({ name, run, options });
 
@@ -99,7 +99,7 @@ test("filters", async (page) => {
   assert.notEqual(await image.getAttribute("src"), before, "Motion preview did not change");
   await page.getByRole("button", { name: "Clear filters" }).click();
   await toggle(page, "New additions").check();
-  await shows(page, 500);
+  await shows(page, count((item) => item.batch === latestBatch));
 });
 
 test("pages", async (page) => {
@@ -151,6 +151,72 @@ test("older items open too", async (page) => {
   });
   await dialog.getByRole("link", { name: /Download chart spec/ }).waitFor();
 });
+
+test("black icons show on a dark preview, and the file is unchanged", async (page) => {
+  await open(page);
+  const dialog = await openItem(page, "squirrel lucide", "Squirrel");
+  await dialog.getByRole("combobox", { name: "Background" }).selectOption("dark");
+  const image = dialog.locator(".svg-library-detail-preview img");
+  assert.equal(await image.evaluate((node) => getComputedStyle(node).filter), "invert(1)");
+  const item = entries.find((entry) => entry.id === "lucide-outline-squirrel");
+  assert.equal(new URL(await image.evaluate((node) => node.src)).pathname, item.assetPath);
+  await dialog.getByRole("combobox", { name: "Background" }).selectOption("light");
+  assert.equal(await image.evaluate((node) => getComputedStyle(node).filter), "none");
+  await page.keyboard.press("Escape");
+  const color = await openItem(page, "hedgehog fluent", "Hedgehog");
+  await color.getByRole("combobox", { name: "Background" }).selectOption("dark");
+  assert.equal(await color.locator(".svg-library-detail-preview img").evaluate((node) => getComputedStyle(node).filter), "none");
+});
+
+test("credit line for CC BY items", async (page) => {
+  await open(page);
+  const item = entries.find((entry) => entry.collection === "streamline-freehand" && entry.title === "Calculator") ?? entries.find((entry) => entry.collection === "streamline-freehand");
+  await filter(page, "Collection").selectOption("streamline-freehand");
+  const dialog = await openItem(page, item.title, item.title);
+  await dialog.getByText("Credit to include").waitFor();
+  await dialog.getByText(`"${item.title}" by Streamline, licensed under CC BY 4.0.`).waitFor();
+});
+
+test("keyboard only", async (page) => {
+  await open(page);
+  await search(page).fill("squirrel lucide");
+  await shows(page, 1);
+  await page.getByRole("button", { name: "View Squirrel", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("pre").first().waitFor();
+  const reached = new Set();
+  for (let i = 0; i < 25; i += 1) {
+    await page.keyboard.press("Tab");
+    const at = await page.evaluate(() => { const node = document.activeElement; const style = getComputedStyle(node); return { tag: node.tagName, inside: Boolean(node.closest("dialog")), visible: style.outlineStyle !== "none" || style.boxShadow !== "none" }; });
+    if (!at.inside) continue;
+    reached.add(at.tag);
+    assert(at.visible, `No focus style on ${at.tag}`);
+  }
+  assert(reached.has("PRE"), "The code block cannot be reached");
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "View Squirrel");
+});
+
+test("search stays quick", async (page) => {
+  await open(page);
+  const times = [];
+  for (const query of ["tree", "car", "error", "loading", "weather rain", "people"]) {
+    times.push(await page.evaluate(async (text) => {
+      const input = document.querySelector(".svg-library-search input");
+      const line = document.querySelector(".svg-library-result-line [role=status]");
+      const before = line.textContent;
+      const started = performance.now();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, text);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      while (line.textContent === before && performance.now() - started < 5000) await new Promise(requestAnimationFrame);
+      return Math.round(performance.now() - started);
+    }, query));
+  }
+  assert(Math.max(...times) < 1000, `Slowest search took ${Math.max(...times)} ms`);
+  return { ms: times };
+}, { alone: true });
 
 test("failed index load is explained", async (page) => {
   // The index is the only large script chunk that names every asset.
@@ -205,8 +271,10 @@ async function runCase({ name, run, options }) {
   }
   await context.close();
 }
-const queue = [...wanted];
+const queue = wanted.filter((item) => !item.options.alone);
 await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await runCase(queue.shift()); }));
+// Timings mean little while other cases are running.
+for (const item of wanted.filter((entry) => entry.options.alone)) await runCase(item);
 await browser.close();
 console.log(`${wanted.length - failed} of ${wanted.length} passed.`);
 process.exitCode = failed ? 1 : 0;

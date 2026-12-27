@@ -47,7 +47,7 @@ function Preview({ entry, motion, scale = 100, customPath }: { entry: SvgIndexEn
   }
   // SVGs are inspected and served as isolated images, never injected as markup.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={path} alt={entry.title} loading="lazy" decoding="async" style={{ maxWidth: `${Math.min(scale, 100)}%`, maxHeight: `${Math.min(scale, 100)}%` }} />;
+  return <img src={path} alt={entry.title} className={entry.mono && !customPath?.startsWith("data:") ? "svg-library-mono" : undefined} loading="lazy" decoding="async" style={{ maxWidth: `${Math.min(scale, 100)}%`, maxHeight: `${Math.min(scale, 100)}%` }} />;
 }
 
 function Detail({ entry, collectionName, motion, onClose }: { entry: SvgIndexEntry; collectionName: string; motion: boolean; onClose: () => void }) {
@@ -130,6 +130,7 @@ function Detail({ entry, collectionName, motion, onClose }: { entry: SvgIndexEnt
           <dl className="svg-library-provenance">
             <dt>Creator</dt><dd>{details?.authorUrl ? <a href={details.authorUrl} target="_blank" rel="noreferrer">{entry.author}</a> : entry.author}</dd>
             <dt>License</dt><dd>{details ? <a href={details.licensePath} target="_blank" rel="noreferrer">{entry.license} (notice)</a> : entry.license}</dd>
+            {details?.attribution && <><dt>Credit to include</dt><dd>{details.attribution}</dd></>}
             <dt>Collection</dt><dd>{details ? <a href={details.homepage} target="_blank" rel="noreferrer">{collectionName}</a> : collectionName}</dd>
             {details && <>
               <dt>Source</dt><dd><a href={details.sourceUrl} target="_blank" rel="noreferrer">View upstream <ExternalLink size={13} aria-hidden /></a></dd>

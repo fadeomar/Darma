@@ -4,15 +4,20 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { indexIsCurrent } from "./build-catalog.mjs";
-import { gitBlobSha, MANIFEST_PATH, readCatalog, readJson, shardPath, sha256 } from "./catalog-store.mjs";
+import { DUPLICATES_PATH, gitBlobSha, MANIFEST_PATH, readCatalog, readJson, REJECTIONS_PATH, shardPath, sha256 } from "./catalog-store.mjs";
 import { DuplicateIndex, withSource } from "./dedupe-svg.mjs";
+import { LICENSES, sourceProblems } from "./license-policy.mjs";
 import { NORMALIZATION_VERSION, normalizeSvg } from "./normalize-svg.mjs";
+import { freezeSvg, hasMotion } from "./still.mjs";
+import { lookOf, subjectKey } from "./taxonomy.mjs";
 import { validateSvg } from "./validate-svg.mjs";
 import { buildFacets, editableColors, filterEntries, fullHex, PAGE_SIZE, parseFavorites, previewPath, recolorSvg } from "../../src/app/tools/svg-library/catalog.ts";
 
 // Older items keep the checks they were imported under. Items from this batch on also need the pipeline's fields.
 const PIPELINE_BATCH = 10;
+const MULTI_SOURCE_BATCH = 11;
 const catalog = readCatalog();
+const TOTAL = 5045;
 const index = readJson(shardPath("index"));
 const list = index.entries;
 const latest = index.latestBatch;
@@ -56,8 +61,9 @@ for (const item of checked) {
   const hash = createHash("sha256").update(file).digest("hex");
   assert.equal(hash, item.assetSha256);
   assert(!hashes.has(hash)); hashes.add(hash);
-  assert.match(item.sourceBlobSha, /^[a-f0-9]{40}$/);
-  assert.match(item.sourceUrl, /^https:\/\/github\.com\//);
+  // Items from npm packages are pinned by version and integrity hash, not by a Git hash.
+  if (item.sourceBlobSha || (item.batch ?? 1) < MULTI_SOURCE_BATCH) assert.match(item.sourceBlobSha, /^[a-f0-9]{40}$/);
+  assert.match(item.sourceUrl, item.sourceBlobSha ? /^https:\/\/github\.com\// : /^https:\/\/(github\.com|unpkg\.com|icon-sets\.iconify\.design)\//);
   assert(item.author && item.license && item.techniques.length);
   assert(readLocal(item.licensePath).length);
   inspectSvg(file);
@@ -82,25 +88,46 @@ assert.equal(legacyIds.length, 2194);
 assert.equal(sha256(legacyIds.join("\n")), "fbab4fdf99096117087f977e1d5029a225ff6210d6db77fb2e3cffca09cbb980");
 
 const manifest = readJson(MANIFEST_PATH);
-for (const [name, source] of Object.entries(manifest.sources)) {
-  for (const field of ["repository", "homepage", "sourceType", "license", "licenseUrl", "expectedVariants", "notes"]) assert(source[field], `${name}: ${field}`);
-  assert.match(source.pinnedCommit, /^[a-f0-9]{40}$/);
-}
-const REQUIRED = "id title description category collection author license licensePath sourceUrl sourceRepo sourceCommit sourcePath sourceBlobSha rawSourceSha256 assetSha256 assetPath stillPath variant style techniques tags bytes adaptation homepage batch normalizationVersion".split(" ");
+for (const [name, source] of Object.entries(manifest.sources)) assert.deepEqual(sourceProblems(source), [], name);
+const REQUIRED = "id title description category collection author license licensePath sourceUrl sourceRepo sourcePath rawSourceSha256 assetSha256 assetPath stillPath style techniques tags bytes adaptation homepage batch normalizationVersion".split(" ");
+const REQUIRED_SINCE_11 = "authorUrl licenseUrl sourceVersion importedAt".split(" ");
 const piped = catalog.filter((item) => (item.batch ?? 1) >= PIPELINE_BATCH);
+const active = Object.values(manifest.sources).filter((source) => source.status === "active");
 for (const item of piped) {
-  for (const field of REQUIRED) assert(item[field] !== undefined && item[field] !== "", `${item.id}: ${field}`);
+  const recent = item.batch >= MULTI_SOURCE_BATCH;
+  for (const field of recent ? [...REQUIRED, ...REQUIRED_SINCE_11] : REQUIRED) assert(item[field] !== undefined && item[field] !== "", `${item.id}: ${field}`);
   assert(Array.isArray(item.aliases) && typeof item.animated === "boolean", item.id);
-  const source = Object.values(manifest.sources).find((entry) => entry.repository === item.sourceRepo);
-  assert.equal(source?.status, "active", `${item.id}: source is not active in the manifest`);
-  assert(source.expectedVariants[item.variant], `${item.id}: ${item.variant}`);
-  assert.equal(item.sourceUrl, `${item.sourceRepo}/blob/${item.sourceCommit}/${item.sourcePath}`);
-  assert.match(item.sourceCommit, /^[a-f0-9]{40}$/);
+  const source = active.find((entry) => entry.collection === item.collection && entry.repository === item.sourceRepo);
+  assert(source, `${item.id}: source is not active in the manifest`);
+  assert(source.expectedVariants[item.variant ?? "default"], `${item.id}: ${item.variant}`);
+  assert(item.id.startsWith(`${source.idPrefix}-${item.variant ? `${item.variant}-` : ""}`), item.id);
   assert.match(item.rawSourceSha256, /^[a-f0-9]{64}$/);
-  assert(item.id.startsWith(`${source.idPrefix}-${item.variant}-`), item.id);
+  if (item.sourceCommit) assert(decodeURIComponent(item.sourceUrl).startsWith(`${item.sourceRepo}/blob/${item.sourceCommit}/${item.sourcePath.split("#")[0]}`), item.id);
+  if (recent) {
+    assert.equal(item.provenance, "verified");
+    assert.equal(item.sourceVersion, source.pinnedCommit ?? `${source.package}@${source.version}`, item.id);
+    const license = LICENSES[source.license];
+    assert.equal(item.license, license.label, item.id);
+    assert.equal(item.licenseUrl, source.licenseUrl, item.id);
+    assert.equal(Boolean(item.attribution), license.attribution, `${item.id}: attribution`);
+  }
   const svg = readLocal(item.assetPath).toString("utf8");
   assert.deepEqual(validateSvg(svg), [], item.id);
+  assert.equal(hasMotion(svg), item.animated, `${item.id}: animated`);
+  if (item.animated) {
+    const still = readLocal(item.stillPath).toString("utf8");
+    assert.deepEqual(validateSvg(still), [], item.stillPath);
+    assert.equal(hasMotion(still), false, item.stillPath);
+  }
   if (item.normalizationVersion === NORMALIZATION_VERSION) assert.equal(normalizeSvg(svg), svg, `${item.id} is not normalized`);
+}
+// The reports must describe what is in the catalog.
+for (const path of [REJECTIONS_PATH, DUPLICATES_PATH]) {
+  for (const [run, record] of Object.entries(readJson(path))) {
+    const [batch, name, variant] = run.split("/");
+    const found = piped.filter((item) => `batch-${item.batch}` === batch && item.collection === manifest.sources[name].collection && (item.variant ?? "default") === variant);
+    assert.equal(found.length, record.imported, `${run} in ${path}`);
+  }
 }
 const { repeats } = new DuplicateIndex(withSource(catalog));
 assert.deepEqual(repeats.filter(({ id }) => piped.some((item) => item.id === id)), [], "Repeated artwork");
@@ -126,7 +153,7 @@ assert.equal(gitBlobSha(Buffer.from("hello\n")), "ce013625030ba8dba906f756967f9e
 assert.equal(PAGE_SIZE, 24);
 assert.equal(index.total, catalog.length);
 assert.equal(list.length, catalog.length);
-assert.equal(catalog.length, 2694);
+assert.equal(catalog.length, TOTAL);
 assert.equal(search().length, catalog.length);
 assert.equal(search({ query: "car" })[0].title.toLowerCase().split(" ").includes("car"), true);
 assert(search({ query: "linearGradient" }).length > 0);
@@ -145,10 +172,20 @@ const still = list.find((x) => !x.animated);
 assert.equal(previewPath(still, true), still.assetPath);
 
 const added = search({ newOnly: true });
-assert.equal(latest, 10);
-assert.equal(added.length, 500);
-assert.deepEqual(new Set(added.map((item) => item.collection)), new Set(["tabler-icons", "lucide", "phosphor"]));
-assert.equal(new Set(added.map((item) => item.title.toLowerCase())).size, 500, "One subject was imported twice");
+assert.equal(latest, 11);
+assert.equal(added.length, catalog.filter((item) => item.batch === latest).length);
+assert(new Set(added.map((item) => item.collection)).size >= 10, "The batch leans on too few sources");
+const perSubject = new Map();
+for (const item of catalog.filter((entry) => entry.batch === latest && !["pattern", "motion", "illustration"].includes(entry.style))) {
+  const key = `${lookOf(item)}:${subjectKey(item.title)}`;
+  perSubject.set(key, (perSubject.get(key) ?? 0) + 1);
+}
+assert.deepEqual([...perSubject].filter(([, count]) => count > 1), [], "One subject was imported twice in the same look");
+// The gallery files Heroicons by subject. The older records keep the category they were imported with.
+assert.equal(search({ collection: "heroicons", category: "Color icons" }).length, 0);
+assert(list.find((item) => item.id === "heroicons-outline-home").mono);
+assert(!list.find((item) => item.collection === "fluent-emoji").mono);
+assert.equal(freezeSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path d="M0 0h2" opacity="0"><animate attributeName="opacity" fill="freeze" values="0;1"/></path></svg>'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path d="M0 0h2" opacity="1"/></svg>\n');
 assert(search({ sort: "newest" })[0].batch === latest);
 const facets = buildFacets(index);
 for (const [facet, filter] of [["categories", "category"], ["collections", "collection"], ["variants", "variant"], ["styles", "style"], ["licenses", "license"]]) {
@@ -170,7 +207,7 @@ assert(search({ query: "accessibility", collection: "tabler-icons" }).length > 0
 assert.equal(catalog.filter((x) => x.specPath).length, 54);
 assert.equal(search({ category: "Data visualization", collection: "vega-lite" }).length, 54);
 assert(search({ query: "donut", category: "Data visualization" }).some((x) => x.id === "vega-lite-arc-donut"));
-assert.equal(search({ collection: "pattern-monster" }).length, 150);
+assert.equal(catalog.filter((item) => item.collection === "pattern-monster" && item.batch === 2).length, 150);
 assert(search({ query: "waves", category: "Patterns", collection: "pattern-monster" }).length > 0);
 assert.equal(new Set(search().slice(0, 10).map((x) => x.collection)).size, 10);
 const sample = '<svg><path fill="#fff" stroke="#123456" d="M0 0" id="hex"/><path fill="url(#fff)"/></svg>';

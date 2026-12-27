@@ -3,11 +3,13 @@
  *
  *   QA_ORIGIN=http://127.0.0.1:3100 node scripts/qa/bmi-calculator.mjs
  *   QA_CASE="fits 375" runs matching checks only.
+ *   QA_CHROMIUM=/path/to/chromium uses a browser that is already installed.
  *   QA_BROWSERS=chromium,firefox,webkit (default: all three; a missing one fails)
  */
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { AxeBuilder } from "@axe-core/playwright";
+import JSZip from "jszip";
 import playwright from "playwright";
 
 const origin = process.env.QA_ORIGIN ?? "http://127.0.0.1:3100";
@@ -56,7 +58,7 @@ test("calculates with only a keyboard and moves focus to the result", async (pag
   await value(page).waitFor();
   assert.equal(await text(value(page)), "22.9");
   assert.equal(await text(category(page)), "Healthy weight");
-  assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ""), /Your BMI\s*22\.9\s*Healthy weight/);
+  assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ""), /Your BMI\s*22\.9\s*kg\/m²\s*Healthy weight/);
 });
 
 test("keeps answers typed before scripts have loaded", async (page) => {
@@ -106,13 +108,14 @@ test("explains mistakes, focuses the first one and shows no result", async (page
 
 test("shows a focus ring on every control, including fields with errors", async (page) => {
   await more(page);
+  await page.getByText("Compare another weight (optional)").click();
   await button(page, "Calculate BMI").click();
   await page.waitForFunction(() => document.activeElement?.getAttribute("data-field") === "height");
   const seen = [];
   await page.getByRole("radio", { name: /Metric/ }).focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowLeft");
-  for (let i = 0; i < 12; i += 1) {
+  for (let i = 0; i < 16; i += 1) {
     // Rings fade in, so wait for one instead of reading it straight away.
     await page.waitForFunction(() => {
       const node = document.activeElement;
@@ -122,7 +125,7 @@ test("shows a focus ring on every control, including fields with errors", async 
       throw new Error(`No focus ring on ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 160))}`);
     });
     seen.push(await page.evaluate(() => document.activeElement?.getAttribute("data-field") ?? document.activeElement?.tagName));
-    if (i < 11) await page.keyboard.press("Tab");
+    if (i < 15) await page.keyboard.press("Tab");
   }
   for (const name of ["INPUT", "height", "weight", "age", "waist", "pregnant", "highMuscle", "otherWeight", "BUTTON"]) assert(seen.includes(name), name);
 });
@@ -132,7 +135,11 @@ test("removes an old result as soon as a measurement changes", async (page) => {
   await value(page).waitFor();
   await weight(page).fill("7");
   assert.equal(await value(page).count(), 0);
-  await page.getByText("Your answers changed").waitFor();
+  await page.getByRole("heading", { name: "Result needs updating" }).waitFor();
+  assert.equal(await button(page, "See an example").count(), 0);
+  await weight(page).fill("80");
+  await button(page, "Update result").click();
+  assert.equal(await text(value(page)), "26.1");
 });
 
 test("switches units repeatedly without changing the result", async (page) => {
@@ -150,7 +157,7 @@ test("switches units repeatedly without changing the result", async (page) => {
 test("accepts feet, inches and pounds", async (page) => {
   await page.getByRole("radio", { name: /Imperial/ }).check();
   await page.getByLabel("Height: feet").fill("5");
-  await page.getByLabel("Inches", { exact: true }).fill("9");
+  await page.getByLabel("Height: inches").fill("9");
   await page.getByLabel("Weight in pounds", { exact: true }).fill("154");
   await button(page, "Calculate BMI").click();
   assert.equal(await text(value(page)), "22.7");
@@ -159,10 +166,12 @@ test("accepts feet, inches and pounds", async (page) => {
 test("withholds adult categories in pregnancy and under 20", async (page) => {
   await more(page);
   await page.getByLabel("I am pregnant").check();
+  await page.getByLabel("Waist in centimetres").fill("90");
   await calculate(page);
   const result = page.getByTestId("bmi-result");
   assert.equal(await text(category(page)), "Adult categories do not apply");
-  assert.doesNotMatch(await result.innerText(), /healthy weight|reference weight range|adult scale/i);
+  assert.doesNotMatch(await result.innerText(), /healthy weight|reference weight range|BMI scale|0\.51/i);
+  await result.getByText("Waist-to-height ratio is not calculated here").waitFor();
   await page.getByLabel("I am pregnant").uncheck();
   await page.getByLabel("Age in years").fill("19");
   await button(page, "Calculate BMI").click();
@@ -170,10 +179,50 @@ test("withholds adult categories in pregnancy and under 20", async (page) => {
   assert.equal(await button(page, "Save on this device").count(), 0);
 });
 
-test("labels the example and does not offer to save it", async (page) => {
+test("labels the example, does not offer to save it and leaves the form alone", async (page) => {
+  await height(page).fill("160");
   await button(page, "See an example").click();
   await page.getByText("Example BMI").waitFor();
   assert.equal(await button(page, "Save on this device").count(), 0);
+  assert.equal(await height(page).inputValue(), "160");
+  assert.equal(await weight(page).inputValue(), "");
+  await button(page, "Close example").click();
+  assert.equal(await value(page).count(), 0);
+});
+
+test("opens the measuring pictures with a keyboard", async (page) => {
+  const form = page.locator("[data-bmi-form]");
+  await more(page);
+  for (const [name, title] of [["height", "How to stand to measure your height"], ["waist", "Where to measure your waist"]]) {
+    const picture = form.getByRole("img", { name: title });
+    assert.equal(await picture.isVisible(), false);
+    await form.locator("summary", { hasText: `How to measure your ${name}` }).focus();
+    await page.keyboard.press("Enter");
+    await picture.waitFor();
+  }
+});
+
+test("copies the same limits the page shows", async (page) => {
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (copied) => { window.copied = copied; } } });
+  });
+  const copy = async () => {
+    await button(page, "Copy summary").click();
+    await page.getByText("Summary copied.").waitFor();
+    return page.evaluate(() => window.copied);
+  };
+  await calculate(page);
+  assert.match(await copy(), /assumes an adult aged 20 or over/);
+  await page.getByTestId("bmi-result").getByText("assumes an adult aged 20 or over").waitFor();
+  await more(page);
+  await page.getByLabel("Waist in centimetres").fill("110");
+  await calculate(page, "200", "140");
+  assert.match(await copy(), /arithmetic only/);
+  await page.getByLabel("I am pregnant").check();
+  await button(page, "Calculate BMI").click();
+  const summary = await copy();
+  assert.match(summary, /not designed for use during pregnancy/);
+  assert.doesNotMatch(summary, /ratio: 0/);
 });
 
 test("saves only on request, survives a reload, restores and deletes", async (page) => {
@@ -196,6 +245,11 @@ test("saves only on request, survives a reload, restores and deletes", async (pa
   await page.getByText("Saved results (2)").click();
   await page.getByRole("button", { name: /^Use again/ }).last().click();
   assert.equal(await text(value(page)), "22.9");
+  await more(page);
+  await page.getByLabel("Age in years").fill("500");
+  await page.getByRole("button", { name: /^Use again/ }).last().click();
+  const refused = await page.getByText("These saved measurements could not be used").boundingBox();
+  assert(refused.height > 10, "the reason is visible");
   await page.getByRole("button", { name: /^Delete result/ }).first().click();
   await page.getByText("Saved results (1)").waitFor();
 
@@ -247,7 +301,22 @@ test("downloads files that match the result", async (page) => {
   assert.equal(JSON.parse((await pick(/^Measurements file/)).body).config.weightKg, 70);
   const zip = await pick(/^Everything/);
   assert.equal(zip.name, "bmi-result.zip");
-  assert.equal(zip.body.subarray(0, 2).toString(), "PK");
+  const files = (await JSZip.loadAsync(zip.body)).files;
+  assert.deepEqual(Object.keys(files).sort(), ["bmi-measurements.json", "bmi-result.csv", "bmi-result.md", "method-and-sources.txt"]);
+  for (const name of ["bmi-measurements.json", "bmi-result.csv", "bmi-result.md"]) {
+    assert.match(await files[name].async("string"), /assumes an adult aged 20 or over/, name);
+  }
+  assert.match(await files["method-and-sources.txt"].async("string"), /If no age is entered/);
+
+  // The downloaded file opens again and gives the same result.
+  await button(page, "Clear").click();
+  await page.getByText("Open a measurements file").click();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "bmi-measurements.json", mimeType: "application/json", buffer: await files["bmi-measurements.json"].async("nodebuffer"),
+  });
+  await value(page).waitFor();
+  assert.equal(await text(value(page)), "22.9");
+  assert.equal(await weight(page).inputValue(), "70");
 });
 
 test("prints only the result", async (page) => {
@@ -256,6 +325,7 @@ test("prints only the result", async (page) => {
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator(".bmi-print-area").isVisible(), true);
   assert.equal(await page.locator("h1").isVisible(), false);
+  assert.match(await page.locator(".bmi-print-area").innerText(), /22\.9[\s\S]*assumes an adult aged 20 or over[\s\S]*not a diagnosis/);
 });
 
 test("never sends measurements or puts them in the address or storage", async (page) => {
@@ -278,13 +348,20 @@ test("still calculates after the connection is lost", async (page) => {
 
 for (const [width, h] of [[320, 700], [375, 812], [390, 844], [768, 1024], [1024, 768], [1440, 900], [667, 375]]) {
   test(`fits ${width}x${h} with 44px main controls`, async (page) => {
+    const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    if (width < 400) {
+      const input = await height(page).boundingBox();
+      assert(input.y + input.height <= h, `the first field is on the first screen (y=${input.y})`);
+    }
     await more(page);
+    for (const summary of await page.locator("[data-bmi-form] summary", { hasText: "How to measure" }).all()) await summary.click();
+    await fits();
     await calculate(page);
     await value(page).waitFor();
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+    await fits();
     const box = await value(page).boundingBox();
     assert(box.y >= 0 && box.y < h, `result is on screen (y=${box.y})`);
-    for (const control of [button(page, "Calculate BMI"), button(page, "Clear"), weight(page), button(page, "Print")]) {
+    for (const control of [button(page, "Calculate BMI"), button(page, "Clear"), weight(page), button(page, "Copy summary"), button(page, "Print")]) {
       assert((await control.boundingBox()).height >= 44);
     }
   }, { viewport: { width, height: h } });
@@ -301,6 +378,7 @@ for (const theme of ["light", "dark"]) {
     await button(page, "Calculate BMI").click();
     await scan("errors");
     await more(page);
+    for (const summary of await page.locator("[data-bmi-form] summary", { hasText: "How to measure" }).all()) await summary.click();
     await page.getByLabel(/lot of muscle/).check();
     await calculate(page);
     await button(page, "Save on this device").click();
@@ -309,12 +387,26 @@ for (const theme of ["light", "dark"]) {
     await scan("result");
     await button(page, "Delete all").click();
     await scan("dialog");
+    await button(page, "Keep them").click();
+    await weight(page).fill("95");
+    await scan("needs updating");
+    for (const kg of ["50", "85", "110"]) {
+      await weight(page).fill(kg);
+      await button(page, "Calculate BMI").click();
+      await scan(`${kg} kg`);
+    }
+    await page.getByLabel("I am pregnant").check();
+    await button(page, "Calculate BMI").click();
+    await scan("pregnant");
+    const { violations } = await new AxeBuilder({ page }).include(".bmi-article")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    assert.deepEqual(violations.map((v) => `article: ${v.id} ${v.nodes[0].target}`), []);
   }, { theme });
 }
 
 let failed = 0;
 async function runBrowser(name) {
-  const browser = await playwright[name].launch();
+  const browser = await playwright[name].launch(name === "chromium" && process.env.QA_CHROMIUM ? { executablePath: process.env.QA_CHROMIUM } : {});
   const queue = cases.filter(({ name: title }) => !process.env.QA_CASE || new RegExp(process.env.QA_CASE).test(title));
   await Promise.all(Array.from({ length: 2 }, async () => {
     for (let item = queue.shift(); item; item = queue.shift()) {

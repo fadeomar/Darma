@@ -1,4 +1,4 @@
-/** Public guidance behind the calculator. Checked 25 December 2026. */
+/** Public guidance behind the calculator. Checked 25 and 26 December 2026. */
 export const SOURCES = {
   cdcCategories: {
     label: "CDC: adult BMI categories",
@@ -27,6 +27,14 @@ export const SOURCES = {
   nhsWaist: {
     label: "NHS: waist to height ratio",
     href: "https://www.nhs.uk/health-assessment-tools/calculate-your-waist-to-height-ratio",
+  },
+  nhsWaistMethod: {
+    label: "NHS: how to measure your waist",
+    href: "https://www.nhs.uk/health-assessment-tools/calculate-your-waist-to-height-ratio/how-to-measure-your-waist",
+  },
+  cdcHeight: {
+    label: "CDC: measuring height at home",
+    href: "https://www.cdc.gov/healthyweight/assessing/bmi/childrens_BMI/measuring_children.html",
   },
   niceAssessment: {
     label: "NICE NG246: identifying and assessing overweight and obesity",

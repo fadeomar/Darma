@@ -1,0 +1,100 @@
+/*
+ * Calm category colours for the BMI calculator. They label categories, so none
+ * of them reuses the site's danger, warning or success colours. Set `data-tone`
+ * on an element, then use --tone-* inside it. Text on --tone-bg meets 4.5:1 and
+ * --tone-solid meets 3:1 against the card in both themes.
+ */
+.bmi-theme {
+  --bmi-body: #c9d6d1;
+  --bmi-line: #5d6f69;
+  --bmi-cloth: #8fa8ae;
+  --bmi-tape: #e8b04a;
+  --bmi-tape-line: #5c3d05;
+  --bmi-wall: #ddd5c6;
+}
+
+.bmi-theme [data-tone="underweight"] {
+  --tone-bg: #e9f0f8;
+  --tone-border: #a9c3dd;
+  --tone-solid: #4a7fb5;
+  --tone-text: #24527f;
+}
+
+.bmi-theme [data-tone="normal"] {
+  --tone-bg: #e4f3ee;
+  --tone-border: #9fcfbf;
+  --tone-solid: #2f8f78;
+  --tone-text: #14604d;
+}
+
+.bmi-theme [data-tone="overweight"] {
+  --tone-bg: #fbf0da;
+  --tone-border: #dfbe7f;
+  --tone-solid: #b07a1f;
+  --tone-text: #734a0a;
+}
+
+.bmi-theme [data-tone="obese"] {
+  --tone-bg: #fbebe5;
+  --tone-border: #e3b3a2;
+  --tone-solid: #bd6449;
+  --tone-text: #87391f;
+}
+
+.bmi-theme [data-tone="info"] {
+  --tone-bg: #eeeff7;
+  --tone-border: #bcc2dc;
+  --tone-solid: #636da3;
+  --tone-text: #3f4879;
+}
+
+:root[data-mode="dark"] .bmi-theme {
+  --bmi-body: #47564f;
+  --bmi-line: #a9bbb4;
+  --bmi-cloth: #35474d;
+  --bmi-tape: #e8b04a;
+  --bmi-tape-line: #3a2703;
+  --bmi-wall: #3a3731;
+}
+
+:root[data-mode="dark"] .bmi-theme [data-tone="underweight"] {
+  --tone-bg: #17222d;
+  --tone-border: #35526e;
+  --tone-solid: #7fb0de;
+  --tone-text: #b3d4f2;
+}
+
+:root[data-mode="dark"] .bmi-theme [data-tone="normal"] {
+  --tone-bg: #14251f;
+  --tone-border: #2f5c4e;
+  --tone-solid: #5fc0a5;
+  --tone-text: #a5e3d0;
+}
+
+:root[data-mode="dark"] .bmi-theme [data-tone="overweight"] {
+  --tone-bg: #2a2113;
+  --tone-border: #66502a;
+  --tone-solid: #d9a94f;
+  --tone-text: #f2d59c;
+}
+
+:root[data-mode="dark"] .bmi-theme [data-tone="obese"] {
+  --tone-bg: #2c1c17;
+  --tone-border: #6e4335;
+  --tone-solid: #dd8b6f;
+  --tone-text: #f5bfab;
+}
+
+:root[data-mode="dark"] .bmi-theme [data-tone="info"] {
+  --tone-bg: #1e202b;
+  --tone-border: #434965;
+  --tone-solid: #969fd0;
+  --tone-text: #c9cfee;
+}
+
+/* Windows high contrast mode drops backgrounds, so keep the scale visible. */
+@media (forced-colors: active) {
+  .bmi-segment {
+    forced-color-adjust: none;
+  }
+}

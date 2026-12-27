@@ -31,7 +31,10 @@ export type Assessment = {
   /** Null whenever adult categories are withheld. */
   category: BmiCategory | null;
   range: WeightRange | null;
+  /** Null when no waist was entered, and whenever adult categories are withheld. */
   waistRatio: number | null;
+  /** True when adult categories are shown without knowing the person's age. */
+  ageAssumed: boolean;
   /** False when the half-of-height guide should not be applied. */
   waistGuideApplies: boolean;
   otherWeight: { bmi: number; category: BmiCategory | null } | null;
@@ -47,7 +50,7 @@ export function assess(measurements: Measurements): Assessment {
       ? "under-20"
       : null;
   const applies = notApplicable === null;
-  const waistRatio = waistCm === null ? null : waistToHeightRatio(waistCm, heightCm);
+  const waistRatio = waistCm === null || !applies ? null : waistToHeightRatio(waistCm, heightCm);
 
   const notes: string[] = [];
   if (bmi < 12 || bmi > 70) {
@@ -64,6 +67,10 @@ export function assess(measurements: Measurements): Assessment {
     );
   }
 
+  if (!applies && otherWeightKg !== null) {
+    notes.push("The other weight is not compared, because adult categories do not apply.");
+  }
+
   const otherBmi =
     applies && otherWeightKg !== null ? calculateBmi(otherWeightKg, heightCm) : null;
 
@@ -74,6 +81,7 @@ export function assess(measurements: Measurements): Assessment {
     category: applies ? bmiCategory(bmi) : null,
     range: applies ? referenceWeightRange(heightCm, system) : null,
     waistRatio,
+    ageAssumed: applies && age === null,
     waistGuideApplies: applies && bmi < 35,
     otherWeight:
       otherBmi === null ? null : { bmi: otherBmi, category: bmiCategory(otherBmi) },
@@ -104,16 +112,30 @@ export function explainResult(a: Assessment): string {
 }
 
 export function explainWaist(a: Assessment): string {
-  if (a.waistRatio === null) return "";
-  if (a.notApplicable) {
-    return "The adult guide for this ratio is not applied to this result.";
+  if (a.measurements.waistCm === null) return "";
+  if (a.waistRatio === null) {
+    return "Waist-to-height ratio is not calculated here, because the adult guide does not apply.";
   }
   if (!a.waistGuideApplies) {
-    return "The NHS guide for this ratio is meant for people with a BMI under 35, so it is not applied here.";
+    return "This ratio is arithmetic only. The guide for it is meant for adults with a BMI below 35, so it is not applied here.";
   }
   return a.waistRatio < 0.5
     ? "Your waist is less than half your height, which is what the NHS suggests aiming for. This is a guide, not a diagnosis."
     : "Your waist is half your height or more. The NHS suggests trying to keep it below half. This is a guide, not a diagnosis.";
+}
+
+export const AGE_ASSUMPTION =
+  "Age was not entered, so this result assumes an adult aged 20 or over. That has not been checked.";
+const ETHNICITY_LIMIT =
+  "Health risks can start at a lower BMI for people from some ethnic backgrounds.";
+
+/** Limits that belong next to the result, on screen and in every export. */
+export function resultLimits(a: Assessment): string[] {
+  return [
+    ...(a.ageAssumed ? [AGE_ASSUMPTION] : []),
+    ...(a.category ? [ETHNICITY_LIMIT] : []),
+    BMI_DISCLAIMER,
+  ];
 }
 
 export function formatRange(range: WeightRange, system: UnitSystem): string {
@@ -137,9 +159,12 @@ export function resultRows(a: Assessment): Array<[label: string, value: string]>
   if (a.range) {
     rows.push(["Adult reference weight range for this height", formatRange(a.range, m.system)]);
   }
-  if (m.waistCm !== null && a.waistRatio !== null) {
-    rows.push(["Waist", formatWaist(m.waistCm, m.system)]);
-    rows.push(["Waist-to-height ratio", formatWaistRatio(a.waistRatio)]);
+  if (m.waistCm !== null) rows.push(["Waist", formatWaist(m.waistCm, m.system)]);
+  if (a.waistRatio !== null) {
+    rows.push([
+      "Waist-to-height ratio",
+      `${formatWaistRatio(a.waistRatio)}${a.waistGuideApplies ? "" : " (arithmetic only)"}`,
+    ]);
   }
   if (m.otherWeightKg !== null && a.otherWeight) {
     rows.push([
@@ -147,19 +172,21 @@ export function resultRows(a: Assessment): Array<[label: string, value: string]>
       `${formatBmi(a.otherWeight.bmi)} at ${formatWeight(m.otherWeightKg, m.system)} (a calculation, not a target)`,
     ]);
   }
-  if (m.age !== null) rows.push(["Age", formatNumber(m.age)]);
+  rows.push(["Age", m.age === null ? "Not entered" : formatNumber(m.age)]);
   return rows;
 }
 
-function explanations(a: Assessment): string[] {
+/** Everything the result says in sentences, apart from the limits. */
+export function explanations(a: Assessment): string[] {
   return [explainResult(a), explainWaist(a), ...a.notes].filter(Boolean);
 }
 
 export function buildSummary(a: Assessment): string {
   return [
     ...resultRows(a).map(([label, value]) => `${label}: ${value}`),
-    ...(a.notApplicable ? [explainResult(a)] : []),
-    BMI_DISCLAIMER,
+    "",
+    ...explanations(a),
+    ...resultLimits(a),
   ].join("\n");
 }
 
@@ -169,11 +196,14 @@ export function buildMethod(): string {
     "",
     "BMI = weight in kilograms / (height in metres x height in metres).",
     "Pounds, feet and inches are first converted exactly: 1 lb = 0.45359237 kg, 1 in = 2.54 cm.",
-    "Calculations use full precision. BMI is shown to one decimal place, or two when one decimal would suggest the next category.",
+    "Calculations use full precision. BMI is shown to one decimal place. If that would reach the next category, it is cut (not rounded) to two decimals: 24.96 stays 24.96 and 24.999 is shown as 24.99.",
+    "The category always comes from the full, unrounded BMI.",
     "",
     "Adult categories (CDC, age 20 and over): below 18.5 underweight, 18.5 to below 25 healthy weight, 25 to below 30 overweight, 30 and above obesity.",
+    "If no age is entered, the result assumes an adult aged 20 or over. The calculator does not check this.",
+    "Under 20 or during pregnancy, the category, reference weight range, waist-to-height ratio and weight comparison are not given.",
     "The reference weight range is every weight that gives a BMI from 18.5 to below 25 at this height. It is not a personal target.",
-    "Waist-to-height ratio = waist / height, in the same unit. The NHS guide is to keep it below 0.5. It is not for use in pregnancy or with a BMI over 35.",
+    "Waist-to-height ratio = waist / height, in the same unit. The NHS guide is to keep it below 0.5. It is applied only to adults with a BMI below 35 and not in pregnancy. At 35 or above the ratio is arithmetic only.",
     "",
     BMI_DISCLAIMER,
     "",
@@ -194,7 +224,9 @@ export function buildMarkdown(a: Assessment, now = new Date()): string {
     "## What this means",
     "",
     ...explanations(a).flatMap((text) => [text, ""]),
-    `> ${BMI_DISCLAIMER}`,
+    "## Limits of this result",
+    "",
+    ...resultLimits(a).map((text) => `- ${text}`),
     "",
     "This file contains personal measurements. Take care where you store or share it.",
     "",
@@ -216,6 +248,10 @@ export function toCsv(rows: Array<Array<string | number | null>>): string {
   return `${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
 }
 
+/** How we know the adult categories are the right ones. */
+const adultAgeBasis = (a: Assessment) =>
+  a.notApplicable ? "not_applicable" : a.ageAssumed ? "assumed" : "age_entered";
+
 const to2 = (value: number) => Number(value.toFixed(2));
 
 export function buildCsv(a: Assessment, now = new Date()): string {
@@ -227,6 +263,8 @@ export function buildCsv(a: Assessment, now = new Date()): string {
       "adult_category", "adult_categories_apply", "reference_min_kg",
       "reference_max_kg", "waist_to_height_ratio", "other_weight_kg",
       "other_weight_bmi", "note",
+      // New columns go last, so existing spreadsheets keep working.
+      "adult_age_basis", "waist_guide_applies",
     ],
     [
       now.toISOString(), to2(m.weightKg), to2(m.heightCm),
@@ -237,7 +275,10 @@ export function buildCsv(a: Assessment, now = new Date()): string {
       a.waistRatio === null ? null : Number(formatWaistRatio(a.waistRatio)),
       a.otherWeight && m.otherWeightKg !== null ? to2(m.otherWeightKg) : null,
       a.otherWeight ? Number(formatBmi(a.otherWeight.bmi)) : null,
-      a.notApplicable ? explainResult(a) : BMI_DISCLAIMER,
+      [...(a.notApplicable ? [explainResult(a)] : []), explainWaist(a), ...a.notes, ...resultLimits(a)]
+        .filter(Boolean).join(" "),
+      adultAgeBasis(a),
+      m.waistCm === null ? null : a.waistGuideApplies ? "yes" : "no",
     ],
   ]);
 }
@@ -245,6 +286,7 @@ export function buildCsv(a: Assessment, now = new Date()): string {
 /**
  * Version 1 of the file format is unchanged, so files saved by earlier
  * versions of this tool still open here, and new files still open there.
+ * `scope` was added later. Readers ignore properties they do not know.
  */
 export function buildProjectJson(a: Assessment, now = new Date()): string {
   const { measurements: m } = a;
@@ -271,9 +313,13 @@ export function buildProjectJson(a: Assessment, now = new Date()): string {
           a.waistRatio === null ? null : Number(formatWaistRatio(a.waistRatio)),
         targetBmi: a.otherWeight ? Number(formatBmi(a.otherWeight.bmi)) : null,
       },
-      disclaimer: a.notApplicable
-        ? `${explainResult(a)} ${BMI_DISCLAIMER}`
-        : BMI_DISCLAIMER,
+      scope: {
+        adultCategoriesApply: a.notApplicable === null,
+        adultAgeBasis: adultAgeBasis(a),
+        waistGuideApplies: m.waistCm === null ? null : a.waistGuideApplies,
+        notes: [explainWaist(a), ...a.notes].filter(Boolean),
+      },
+      disclaimer: [...(a.notApplicable ? [explainResult(a)] : []), ...resultLimits(a)].join(" "),
     },
     null,
     2,

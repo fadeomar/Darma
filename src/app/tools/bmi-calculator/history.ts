@@ -126,7 +126,7 @@ export function entryCategory(entry: HistoryEntry): string {
 
 export function historyToCsv(entries: HistoryEntry[]): string {
   return toCsv([
-    ["date", "bmi", "adult_category", "weight", "weight_unit", "height_cm", "waist_to_height_ratio"],
+    ["date", "bmi", "adult_category", "weight", "weight_unit", "height_cm", "waist_to_height_ratio", "note"],
     ...entries.map((entry) => [
       entry.createdAt,
       Number(formatBmi(entry.bmi)),
@@ -137,6 +137,7 @@ export function historyToCsv(entries: HistoryEntry[]): string {
       typeof entry.waistToHeightRatio === "number"
         ? Number(formatWaistRatio(entry.waistToHeightRatio))
         : null,
+      "Adult categories assume age 20 or over. Age is not stored with saved results.",
     ]),
   ]);
 }

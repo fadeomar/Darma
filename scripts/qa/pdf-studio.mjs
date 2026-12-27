@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { degrees, PDFDocument, StandardFonts } from "pdf-lib";
 import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { createCanvas } from "@napi-rs/canvas";
 import * as playwright from "playwright";
 
 const ORIGIN = new URL(process.env.QA_ORIGIN ?? "http://127.0.0.1:3100").origin;
@@ -1012,11 +1013,125 @@ add("PDF-018-cleanup", async (page) => {
   assert.deepEqual(await page.evaluate(() => ({ ...window.__qaLive, length: window.history.length })), start);
 }, { viewport: { width: 1440, height: 900 } });
 
+// ------------------------------------------------- images, drawing and page order
+
+/** Draws a page of a finished PDF outside the browser and reads colours at fractions of the page. */
+async function look(bytes, number, points) {
+  const task = getDocument({ data: new Uint8Array(bytes), verbosity: 0 });
+  const page = await (await task.promise).getPage(number);
+  const viewport = page.getViewport({ scale: 2 });
+  const canvas = createCanvas(Math.round(viewport.width), Math.round(viewport.height));
+  await page.render({ canvas, viewport }).promise;
+  const context = canvas.getContext("2d");
+  const colors = points.map(([x, y]) => [...context.getImageData(Math.floor(x * canvas.width), Math.floor(y * canvas.height), 1, 1).data].slice(0, 3));
+  await task.destroy();
+  return colors;
+}
+const penLine = async (page, points) => {
+  const box = await page.locator("[data-mark-layer]").boundingBox();
+  const at = ([x, y]) => [box.x + box.width * x, box.y + box.height * y];
+  await page.mouse.move(...at(points[0]));
+  await page.mouse.down();
+  for (const point of points.slice(1)) await page.mouse.move(...at(point), { steps: 5 });
+  await page.mouse.up();
+};
+const isRed = ([r, g, b]) => r > 140 && g < 110 && b < 110;
+
+add("PDF-030-image", async (page, shot) => {
+  const picture = createCanvas(200, 100);
+  const context = picture.getContext("2d");
+  context.fillStyle = "#00c800";
+  context.fillRect(0, 0, 100, 100);
+  const png = { name: "logo.png", mimeType: "image/png", buffer: picture.toBuffer("image/png") };
+  await open(page, [single]);
+  await openEditor(page);
+  await tool(page, "image").click();
+  await page.locator("[data-image-input]").setInputFiles({ name: "bad.png", mimeType: "image/png", buffer: Buffer.from("no") });
+  await page.getByText("could not open this image").waitFor();
+  await page.locator("[data-image-input]").setInputFiles(png);
+  await marks(page).first().waitFor();
+  await inEditor(page, "Turn right").click();
+  await settle(page);
+  await inEditor(page, "Undo").click();
+  const place = await marks(page).first().evaluate((node) => ["left", "top", "width", "height"].map((key) => parseFloat(node.style[key]) / 100));
+  await marks(page).first().focus();
+  await page.keyboard.press("Shift+ArrowDown");
+  await shot("image");
+  await inEditor(page, "Done").click();
+  const { bytes } = await save(page, () => downloadAll(page).click());
+  const [left, right] = await look(bytes, 1, [[place[0] + place[2] * 0.25, place[1] + 0.05 + place[3] / 2], [place[0] + place[2] * 0.75, place[1] + 0.05 + place[3] / 2]]);
+  assert.ok(left[1] > 180 && left[0] < 40, `the picture is where the editor showed it: ${left}`);
+  assert.ok(Math.min(...right) > 200, `see-through parts stay see-through: ${right}`);
+});
+
+add("PDF-031-draw", async (page, shot) => {
+  await open(page, [alpha]);
+  // Every page of the sample, because they are turned in different ways.
+  for (const position of [1, 2, 3]) {
+    await openEditor(page, position);
+    await tool(page, "draw").click();
+    await inEditor(page, "Red").click();
+    await page.getByRole("combobox", { name: "Line thickness" }).selectOption("8");
+    await penLine(page, [[0.2, 0.6], [0.4, 0.6]]);
+    await penLine(page, [[0.2, 0.7], [0.4, 0.7]]);
+    assert.equal(await marks(page).count(), 1, "pen lines join one drawing");
+    await inEditor(page, "Undo").click();
+    assert.equal(await marks(page).count(), 1, "undo takes back one line");
+    await inEditor(page, "Rectangle").click();
+    await penLine(page, [[0.6, 0.6], [0.8, 0.8]]);
+    await inEditor(page, "Circle").click();
+    await inEditor(page, "Add circle without drawing").click();
+    assert.equal(await marks(page).count(), 3);
+    await page.keyboard.press("Delete");
+    if (position === 1) await shot("draw");
+    await inEditor(page, "Done").click();
+  }
+  const { bytes } = await save(page, () => downloadAll(page).click());
+  for (const number of [1, 2, 3]) {
+    const colors = await look(bytes, number, [[0.3, 0.6], [0.3, 0.7], [0.6, 0.7], [0.7, 0.8], [0.7, 0.7]]);
+    assert.deepEqual(colors.map(isRed), [true, false, true, true, false], `page ${number}: ${colors.join(" | ")}`);
+  }
+});
+
+add("PDF-032-draw-touch", async (page) => {
+  await open(page, [single]);
+  await openEditor(page);
+  await tool(page, "draw").click();
+  const before = await page.getByRole("region", { name: "Scrollable PDF page" }).evaluate((node) => node.scrollTop);
+  const box = await page.locator("[data-mark-layer]").boundingBox();
+  const client = await page.context().newCDPSession(page);
+  const send = (type, x, y) => client.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: box.x + box.width * x, y: box.y + box.height * y }] });
+  await send("touchStart", 0.3, 0.3);
+  for (let at = 1; at <= 8; at += 1) await send("touchMove", 0.3 + at * 0.03, 0.3 + at * 0.03);
+  await send("touchEnd");
+  await marks(page).first().waitFor();
+  assert.equal(await page.getByRole("region", { name: "Scrollable PDF page" }).evaluate((node) => node.scrollTop), before, "drawing does not scroll the page");
+}, { viewport: PHONE, touch: true, engines: ["chromium"] });
+
+add("PDF-033-order-and-link", async (page) => {
+  await page.goto(`${ORIGIN}${TOOL}?task=sign`, { waitUntil: "load" });
+  await page.getByRole("heading", { name: "Sign a PDF", exact: true }).first().waitFor();
+  await page.waitForFunction(() => Object.keys(document.querySelector('input[type="file"]') ?? {}).some((key) => key.startsWith("__react")));
+  await settle(page, 500);
+  await page.locator('input[type="file"]').first().setInputFiles([alpha, beta]);
+  await page.getByRole("heading", { name: "Pages", exact: true }).waitFor();
+  assert.equal(await page.getByRole("group", { name: "Task help" }).getByRole("combobox").inputValue(), "sign");
+  const order = async (trigger) => (await readPdf((await save(page, trigger)).bytes)).map((item) => item.text ?? item);
+  const first = await order(() => downloadAll(page).click());
+  await page.getByRole("button", { name: "Reverse order" }).click();
+  assert.deepEqual(await order(() => downloadAll(page).click()), [...first].reverse());
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await page.getByRole("button", { name: "Select even" }).click();
+  assert.deepEqual(await order(() => exportSelected(page).click()), [first[1], first[3]]);
+  await page.getByRole("button", { name: "Select odd" }).click();
+  assert.deepEqual(await order(() => exportSelected(page).click()), [first[0], first[2], first[4]]);
+});
+
 // -------------------------------------------- entry screen and discovery
 
 const TASKS = {
   merge: "Merge PDFs", sign: "Sign a PDF", extract: "Extract pages", reorder: "Reorder pages", remove: "Remove pages",
-  rotate: "Rotate pages", text: "Add text", highlight: "Highlight areas", duplicate: "Duplicate pages",
+  rotate: "Rotate pages", text: "Add text", highlight: "Highlight areas", image: "Add an image", draw: "Draw on a page", duplicate: "Duplicate pages",
 };
 const pagesHeading = (page) => page.getByRole("heading", { name: "Pages", exact: true });
 const chosenTask = (page) => taskHelp(page).getByRole("combobox").inputValue();
@@ -1048,7 +1163,7 @@ for (const [id, title] of Object.entries(TASKS)) {
     assert.equal(await taskHelp(page).evaluate((node) => node === document.activeElement), true, "focus moves to the next step");
     assert.equal(await card(page, 5).count(), 1, "both files are open");
     assert.equal(await page.locator("dialog[open]").count(), 0, "nothing opens by itself");
-    const editing = { sign: "signature", text: "text", highlight: "highlight" }[id];
+    const editing = { sign: "signature", text: "text", highlight: "highlight", image: "image", draw: "draw" }[id];
     if (!editing) return;
     assert.equal(await taskHelp(page).getByRole("button", { name: "Select one page first" }).isDisabled(), true, "no page is assumed");
     await card(page, 2).click();
@@ -1166,7 +1281,7 @@ for (const [width, height] of VIEWPORTS) {
       const box = node.getBoundingClientRect();
       return { bottom: box.bottom, tall: box.height >= 44, fits: node.scrollWidth <= node.clientWidth + 1 };
     }));
-    assert.equal(cards.length, 9);
+    assert.equal(cards.length, 11);
     assert.ok(cards.every((item) => item.tall && item.fits), JSON.stringify(cards));
     if (width >= 1280) assert.ok(cards[0].bottom <= height, "cards start on the first screen");
     await page.evaluate(() => { for (const node of document.querySelectorAll("main details")) node.open = true; });

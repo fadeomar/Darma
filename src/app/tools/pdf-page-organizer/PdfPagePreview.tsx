@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Minus, PenLine, Plus, X } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import { editorButton, editorPrimary } from "./editorStyles";
-import { MarkShapes } from "./MarkLayer";
-import type { PageMark } from "./pageMarks";
-import { PageView } from "./PageView";
+import { editorButton, editorPrimary } from "@/features/pdf/page/editorStyles";
+import { MarkShapes } from "@/features/pdf/page/MarkLayer";
+import type { PageMark } from "@/features/pdf/page/pageMarks";
+import { PageView } from "@/features/pdf/page/PageView";
 
 /** Read-only preview. Changes happen in the page editor. */
 export function PdfPagePreview({

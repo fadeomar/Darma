@@ -46,6 +46,13 @@ export default function PdfToImages() {
   const [format, setFormat] = useState<ImageFormat>("jpg");
   const [dpi, setDpi] = useState(150);
   const [quality, setQuality] = useState(0.85);
+  const [webp, setWebp] = useState(false);
+  // Some browsers can show WebP but not write it, so the choice appears only where it works.
+  useEffect(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    canvas.toBlob((blob) => setWebp(blob?.type === "image/webp"), "image/webp");
+  }, []);
   const [allPages, setAllPages] = useState(true);
   const [range, setRange] = useState("");
   const [rangeError, setRangeError] = useState("");
@@ -146,7 +153,7 @@ export default function PdfToImages() {
       const withUrls = images.map((image) => ({ ...image, url: URL.createObjectURL(image.thumbnail) }));
       urls.current = withUrls.map((image) => image.url);
       const size = formatBytes(images.reduce((sum, image) => sum + image.blob.size, 0));
-      setResult({ images: withUrls, base: baseName(source.file.name), summary: `${count(images.length, `${format.toUpperCase()} image`)}, ${size} in total.` });
+      setResult({ images: withUrls, base: baseName(source.file.name), summary: `${count(images.length, `${format === "webp" ? "WebP" : format.toUpperCase()} image`)}, ${size} in total.` });
       setStatus("");
       setFocus("heading");
     } catch (problem) {
@@ -246,6 +253,7 @@ export default function PdfToImages() {
                   <legend className={labelText}>Image type</legend>
                   <Choice name="format" value="jpg" title="JPG" checked={format === "jpg"} onChange={() => setFormat("jpg")}>Smaller files. Good for photos and sharing.</Choice>
                   <Choice name="format" value="png" title="PNG" checked={format === "png"} onChange={() => setFormat("png")}>Sharper text and lines. Larger files.</Choice>
+                  {webp ? <Choice name="format" value="webp" title="WebP" checked={format === "webp"} onChange={() => setFormat("webp")}>Small files for websites. Some older programs cannot open them.</Choice> : null}
                 </fieldset>
                 <fieldset className="min-w-0 space-y-2">
                   <legend className={labelText}>Pages</legend>
@@ -281,9 +289,9 @@ export default function PdfToImages() {
                     </p>
                   ) : null}
                 </div>
-                {format === "jpg" ? (
+                {format !== "png" ? (
                   <div className="min-w-0 space-y-1.5">
-                    <label htmlFor="pdf-image-quality" className={labelText}>JPG quality</label>
+                    <label htmlFor="pdf-image-quality" className={labelText}>{format === "webp" ? "WebP" : "JPG"} quality</label>
                     <Select id="pdf-image-quality" value={quality} onChange={(event) => setQuality(Number(event.target.value))}>
                       {QUALITIES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </Select>
@@ -302,7 +310,7 @@ export default function PdfToImages() {
               </div>
             ) : (
               <Button ref={convertButton} type="submit" size="lg" variant={result ? "secondary" : "primary"} disabled={zipping}>
-                {result ? "Convert again" : `Convert to ${format.toUpperCase()}`}
+                {result ? "Convert again" : `Convert to ${format === "webp" ? "WebP" : format.toUpperCase()}`}
               </Button>
             )}
           </form>

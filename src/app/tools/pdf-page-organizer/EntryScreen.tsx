@@ -9,14 +9,17 @@ import type { DropState } from "@/features/pdf/useFileDrop";
 const focus = "focus-visible:shadow-[var(--focus-ring)]";
 
 /** Shown until the first file opens: one clear way in, and everything the tool can do. */
-export function EntryScreen({ drop, opening, onChoose, onSamples, onTask }: {
+export function EntryScreen({ drop, opening, task, onChoose, onSamples, onTask }: {
   drop: DropState;
   opening: boolean;
+  /** Chosen on another page, so people see that their choice was kept. */
+  task?: PdfTaskId | null;
   onChoose: () => void;
   onSamples: () => void;
   onTask: (task: PdfTaskId) => void;
 }) {
   const Icon = opening ? LoaderCircle : drop === "rejected" ? FileX2 : FileUp;
+  const chosen = PDF_TASKS.find(({ id }) => id === task);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
       <div
@@ -32,8 +35,9 @@ export function EntryScreen({ drop, opening, onChoose, onSamples, onTask }: {
           <Icon aria-hidden className={cn("size-7", opening && "animate-spin motion-reduce:animate-none")} />
         </span>
         <h2 className="text-xl font-bold">
-          {opening ? "Opening PDFs…" : drop === "ready" ? "Drop to add PDFs" : drop === "rejected" ? "Only PDF files can be added" : "Add your PDFs"}
+          {opening ? "Opening PDFs…" : drop === "ready" ? "Drop to add PDFs" : drop === "rejected" ? "Only PDF files can be added" : chosen ? chosen.title : "Add your PDFs"}
         </h2>
+        {chosen && !opening && drop === "idle" ? <p className="text-sm">{chosen.description} Choose your PDF to begin.</p> : null}
         {/* Touch screens cannot drop files. */}
         <p className="hidden text-sm text-[var(--color-text-secondary)] [@media(pointer:fine)]:block">Drop them anywhere on this page, or choose them from your device.</p>
         <button

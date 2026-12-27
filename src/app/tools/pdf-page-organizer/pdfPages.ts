@@ -1,5 +1,8 @@
-import { degrees, PDFArray, PDFDocument, PDFName, rgb, type PDFImage } from "pdf-lib";
-import { pdfMarkPlacement, type PageMark } from "./pageMarks";
+import {
+  concatTransformationMatrix, degrees, lineTo, LineCapStyle, LineJoinStyle, moveTo, PDFArray, PDFDocument, PDFName, popGraphicsState, pushGraphicsState, rgb,
+  setGraphicsState, setLineCap, setLineJoin, setLineWidth, setStrokingRgbColor, stroke, type PDFImage, type PDFPage,
+} from "pdf-lib";
+import { pdfMarkPlacement, type MarkOf, type PageMark } from "@/features/pdf/page/pageMarks";
 import { loadTextFonts, type LoadedFonts } from "@/features/pdf/textFonts";
 import { createTextWriter } from "@/features/pdf/textPdf";
 
@@ -10,6 +13,24 @@ export type OrganizedPage = {
   rotation: number;
   marks?: PageMark[];
 };
+
+const channels = (color: string) => [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16) / 255);
+
+/** Pen lines and shapes, as real lines that stay sharp at any size. */
+function drawInk(page: PDFPage, mark: MarkOf<"ink">) {
+  const { x, y, width, height } = pdfMarkPlacement(mark);
+  const radians = mark.angle * Math.PI / 180;
+  const [cos, sin] = [Math.cos(radians), Math.sin(radians)];
+  const [red, green, blue] = channels(mark.color);
+  const { context } = page.doc;
+  const state = page.node.newExtGState("DarmaInk", context.register(context.obj({ Type: "ExtGState", CA: mark.opacity })));
+  page.pushOperators(
+    pushGraphicsState(), setGraphicsState(state), concatTransformationMatrix(cos, sin, -sin, cos, x, y),
+    setStrokingRgbColor(red, green, blue), setLineWidth(mark.width), setLineCap(LineCapStyle.Round), setLineJoin(LineJoinStyle.Round),
+    ...mark.strokes.flatMap((points) => points.map((point, at) => (at ? lineTo : moveTo)(point.x * width, (1 - point.y) * height))),
+    stroke(), popGraphicsState(),
+  );
+}
 
 export async function createOrganizedPdf(
   pages: OrganizedPage[],
@@ -54,19 +75,22 @@ export async function createOrganizedPdf(
     for (const mark of page.marks ?? []) {
       const placement = { ...pdfMarkPlacement(mark), rotate: degrees(mark.angle) };
       if (mark.kind === "highlight") {
-        const [red, green, blue] = [1, 3, 5].map((at) => parseInt(mark.color.slice(at, at + 2), 16) / 255);
+        const [red, green, blue] = channels(mark.color);
         copy.drawRectangle({ ...placement, color: rgb(red, green, blue), opacity: mark.opacity });
+      } else if (mark.kind === "ink") {
+        drawInk(copy, mark);
       } else if (mark.kind === "text" && mark.shaped) {
         writer!.draw(copy, mark.shaped, mark.fontSize, mark.color, placement, mark.angle);
       } else {
-        // Signatures, and text the bundled fonts cannot draw.
-        if (!mark.png) throw new Error("A mark is not ready yet. Edit it and try again.");
-        let image = images.get(mark.png);
+        // Pictures, signatures, and text the bundled fonts cannot draw.
+        const source = mark.kind === "image" ? mark.src : mark.png;
+        if (!source) throw new Error("A mark is not ready yet. Edit it and try again.");
+        let image = images.get(source);
         if (!image) {
-          image = await output.embedPng(mark.png);
-          images.set(mark.png, image);
+          image = source.startsWith("data:image/jpeg") ? await output.embedJpg(source) : await output.embedPng(source);
+          images.set(source, image);
         }
-        copy.drawImage(image, placement);
+        copy.drawImage(image, { ...placement, ...(mark.kind === "image" && mark.opacity < 1 ? { opacity: mark.opacity } : {}) });
       }
     }
     output.addPage(copy);

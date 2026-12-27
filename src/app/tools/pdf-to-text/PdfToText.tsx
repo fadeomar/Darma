@@ -28,7 +28,7 @@ export default function PdfToText() {
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label htmlFor="text-result" className={labelText}>{text.length > PREVIEW ? "Start of the text" : "Text"}</label>
-                <CopyButton value={text} />
+                <CopyButton text={text} />
               </div>
               <Textarea id="text-result" readOnly dir="auto" rows={12} value={text.slice(0, PREVIEW)} />
             </div>

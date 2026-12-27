@@ -3,7 +3,8 @@ import { baseName, padded } from "@/features/pdf/output";
 import { PdfError, untilAborted } from "@/features/pdf/pdfFile";
 import { canvasToBlob, releaseCanvas, renderPdfPage } from "@/features/pdf/renderPage";
 
-export type ImageFormat = "jpg" | "png";
+export type ImageFormat = "jpg" | "png" | "webp";
+const TYPES = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" } as const;
 export type ImageOptions = { format: ImageFormat; dpi: number; quality: number };
 export type PageImage = {
   page: number;
@@ -56,7 +57,7 @@ export async function convertPdfToImages(
     signal.throwIfAborted();
     const { canvas, width, height, dpi: actualDpi, reduced } = await renderPdfPage(pdf, page, dpi, signal);
     try {
-      const blob = await untilAborted(canvasToBlob(canvas, format === "jpg" ? "image/jpeg" : "image/png", quality), signal);
+      const blob = await untilAborted(canvasToBlob(canvas, TYPES[format], quality), signal);
       const thumbnail = await untilAborted(makeThumbnail(canvas), signal);
       bytes += blob.size;
       if (bytes > MAX_OUTPUT_BYTES) throw new PdfError("output-too-large");

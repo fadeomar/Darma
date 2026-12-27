@@ -1,6 +1,6 @@
 # PDF Center: master roadmap
 
-Updated: 26 December 2026. The research phase is approved. Rows marked "Batch 1" are built locally as one pull request. See the [current state](CURRENT-STATE-AND-NEXT-STEPS.md). Nothing here is merged or live unless this page says so.
+Updated: 27 December 2026. **History.** This was the plan. Batch 1 (PR 142) is merged, and the rest was built together as one change, not as a pull request for each row. The [current state](CURRENT-STATE-AND-NEXT-STEPS.md) says what exists. The acceptance rules in section 4 and the gates in section 5 still apply.
 
 ## 1. Goal
 

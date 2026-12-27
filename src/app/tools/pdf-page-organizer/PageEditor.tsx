@@ -1,23 +1,23 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { Check, ChevronLeft, ChevronRight, Highlighter, Layers, Minus, MousePointer2, PenLine, Plus, Redo2, Trash2, Type, Undo2, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Highlighter, ImageIcon, Layers, Minus, MousePointer2, PenLine, PenTool, Plus, Redo2, Trash2, Type, Undo2, X } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import { HighlightSettings, MarkActions, MarkList, TextSettings } from "./EditorPanels";
-import { editorButton, editorHint, editorPrimary, pressed } from "./editorStyles";
-import { drawText } from "./markImages";
+import { HighlightSettings, InkSettings, MarkActions, MarkList, OpacityField, TextSettings, type InkStyle } from "./EditorPanels";
+import { editorButton, editorHint, editorPrimary, pressed } from "@/features/pdf/page/editorStyles";
+import { drawText, readPageImage, turnImage } from "./markImages";
 import { loadTextFonts, textFonts } from "@/features/pdf/textFonts";
 import { shapeText, unsupportedCharacters } from "@/features/pdf/textLayout";
-import { DEFAULT_HIGHLIGHT, MarkLayer, type MarkAction } from "./MarkLayer";
-import { markName } from "./markNames";
+import { DEFAULT_HIGHLIGHT, MarkLayer, type MarkAction, type Pen } from "@/features/pdf/page/MarkLayer";
+import { markName } from "@/features/pdf/page/markNames";
 import {
-  applyDraft, findFreeRect, framePoints, HIGHLIGHT_COLORS, isEmptyText, moveOnScreen, rectInFrame, resizeByHandle, TEXT_COLORS,
-  type MarkDraft, type MarkOf, type MarkRect, type PageMark, type Point, type TextStyle,
-} from "./pageMarks";
-import { PageView, type ViewSurface, type ZoomSetting } from "./PageView";
+  applyDraft, findFreeRect, framePoints, frameStrokes, HIGHLIGHT_COLORS, INK_NAMES, isEmptyText, moveOnScreen, pageStrokes, rectInFrame, resizeByHandle, shapeStrokes, simplifyStroke, TEXT_COLORS,
+  type InkShape, type MarkDraft, type MarkOf, type MarkRect, type PageMark, type Point, type TextStyle,
+} from "@/features/pdf/page/pageMarks";
+import { PageView, type ViewSurface, type ZoomSetting } from "@/features/pdf/page/PageView";
 import { SignaturePanel, type Signature } from "./SignaturePanel";
 
-export type EditorTool = "select" | "highlight" | "text" | "signature";
+export type EditorTool = "select" | "highlight" | "text" | "signature" | "image" | "draw";
 /** Work in the editor that is not on the page yet. */
 export type Unapplied = { draft: MarkDraft | null; signature: Signature | null };
 
@@ -26,6 +26,8 @@ const TOOLS = [
   { id: "highlight", label: "Highlight", icon: Highlighter },
   { id: "text", label: "Text", icon: Type },
   { id: "signature", label: "Sign", icon: PenLine },
+  { id: "image", label: "Image", icon: ImageIcon },
+  { id: "draw", label: "Draw", icon: PenTool },
 ] as const;
 const MAX_MARKS = 20;
 const WIDE = "(min-width: 64rem) and (min-height: 34rem)";
@@ -102,11 +104,19 @@ export function PageEditor({
   const [pending, setPending] = useState<Signature | null>(null);
   // On a small screen, starting with a tool shows the same options as pressing it.
   const [sheet, setSheet] = useState<"panel" | "list" | null>(() =>
-    !window.matchMedia(WIDE).matches && (initialTool === "signature" || (initialTool === "text" && !textFonts())) ? "panel" : null);
+    !window.matchMedia(WIDE).matches && (initialTool === "signature" || initialTool === "image" || (initialTool === "text" && !textFonts())) ? "panel" : null);
   const [listOpen, setListOpen] = useState(true);
   const [keepRatio, setKeepRatio] = useState(true);
   const [highlight, setHighlight] = useState<{ color: string; opacity: number }>({ color: HIGHLIGHT_COLORS[0].value, opacity: 0.35 });
   const [textStyle, setTextStyle] = useState<Omit<TextStyle, "text">>({ fontSize: 14, color: TEXT_COLORS[0].value, align: "left" });
+  const [ink, setInk] = useState<InkStyle>({ color: TEXT_COLORS[0].value, width: 2, opacity: 1 });
+  const [shape, setShape] = useState<InkShape>("pen");
+  // The drawing that new pen lines join. Undo still takes back one line at a time.
+  const [inkId, setInkId] = useState("");
+  const [imageError, setImageError] = useState("");
+  const imageInput = useRef<HTMLInputElement>(null);
+  /** The picture to replace, or empty for a new one. */
+  const replacing = useRef("");
   const [announcement, setAnnouncement] = useState("");
   const [focusText, setFocusText] = useState(0);
   const root = useRef<HTMLElement>(null);
@@ -236,6 +246,73 @@ export function PageEditor({
     setSheet(null);
   }
 
+  function addStrokes(raw: Point[][]) {
+    if (!surface) return;
+    const strokes = shape === "pen" ? raw.map((stroke) => simplifyStroke(stroke)) : raw;
+    const edge = { x: ink.width / 2 / surface.width, y: ink.width / 2 / surface.height };
+    const open = shape === "pen" ? marks.find((mark): mark is MarkOf<"ink"> => mark.id === inkId && mark.kind === "ink" && mark.angle === surface.angle && mark.color === ink.color && mark.width === ink.width && mark.opacity === ink.opacity) : undefined;
+    if (open) {
+      const joined = { ...open, ...frameStrokes([...pageStrokes(open), ...strokes], edge) };
+      onMarks((list) => list.map((mark) => mark.id === open.id ? joined : mark));
+      announce("Added a line to the drawing.");
+      return;
+    }
+    if (full) return;
+    commit();
+    const mark: PageMark = { ...base(), kind: "ink", ...ink, label: INK_NAMES[shape], ...frameStrokes(strokes, edge) };
+    onMarks((list) => [...list, mark]);
+    setInkId(shape === "pen" ? mark.id : "");
+    announce(`Added ${markName(mark)}.`);
+  }
+
+  /** For anyone who cannot drag: a shape in a free place, ready to move and resize. */
+  function addShape(kind: Exclude<InkShape, "pen">) {
+    if (!surface || full) return;
+    const free = findFreeRect({ width: 0.3, height: 0.12 }, taken(), { x: 0.1, y: 0.2 });
+    const strokes = shapeStrokes(kind, { x: free.x, y: free.y + (kind === "line" || kind === "arrow" ? free.height : 0) }, { x: free.x + free.width, y: free.y + (kind === "line" || kind === "arrow" ? 0 : free.height) }, surface.aspect);
+    add({ ...base(), kind: "ink", ...ink, label: INK_NAMES[kind], ...frameStrokes(strokes, { x: ink.width / 2 / surface.width, y: ink.width / 2 / surface.height }) });
+    setTool("select");
+  }
+
+  async function chooseImage(file: File) {
+    setImageError("");
+    try {
+      const { src, aspect } = await readPageImage(file);
+      if (!surface) return;
+      const old = marks.find((mark): mark is MarkOf<"image"> => mark.id === replacing.current && mark.kind === "image");
+      const label = `Image: ${file.name.length > 40 ? `${file.name.slice(0, 40)}…` : file.name}`;
+      // Fractions of the page: a picture's height depends on the page's shape too.
+      const fit = (width: number, limit: number) => { const height = width * surface.aspect / aspect; const scale = Math.min(1, limit / height); return { width: width * scale, height: height * scale }; };
+      if (old) {
+        const seen = rectInFrame(old, surface.angle);
+        const size = fit(seen.width, seen.height);
+        const mark = { ...old, src, label, rect: rectInFrame({ angle: surface.angle, rect: { x: seen.x, y: seen.y, ...size } }, old.angle) };
+        onMarks((list) => list.map((entry) => entry.id === old.id ? mark : entry));
+        announce("Replaced the image.");
+        return;
+      }
+      if (full) return;
+      add({ ...base(), kind: "image", src, label, opacity: 1, rect: findFreeRect(fit(0.4, 0.4), taken(), { x: 0.3, y: 0.3 }) });
+      setTool("select");
+      if (!wide) setSheet(null);
+    } catch (problem) {
+      setImageError(problem instanceof Error ? problem.message : "Your browser could not open this image.");
+    }
+  }
+
+  async function turn(mark: MarkOf<"image">) {
+    if (!surface) return;
+    const src = await turnImage(mark.src).catch(() => null);
+    if (!src) return;
+    const seen = rectInFrame(mark, surface.angle);
+    // The same size in points, turned around its middle and kept on the page.
+    const size = { width: seen.height / surface.aspect, height: seen.width * surface.aspect };
+    const scale = Math.min(1, 1 / size.width, 1 / size.height);
+    const rect = around({ x: seen.x + seen.width / 2, y: seen.y + seen.height / 2 }, size.width * scale, size.height * scale);
+    onMarks((list) => list.map((entry) => entry.id === mark.id ? { ...mark, src, rect: rectInFrame({ angle: surface.angle, rect }, mark.angle) } : entry));
+    announce("Turned the image.");
+  }
+
   function chooseSignature(signature: Signature) {
     commit();
     setSelectedId("");
@@ -319,10 +396,13 @@ export function PageEditor({
   function chooseTool(next: EditorTool) {
     commit();
     setPending(null);
+    setInkId("");
+    setImageError("");
     if (next !== "select") setSelectedId("");
     // Pressing an active tool again on a small screen opens or closes its options.
     if (!wide) {
-      if (next === "signature") openSheet("panel");
+      if (next === "signature" || next === "image") openSheet("panel");
+      else if (next === "draw" && tool === "draw") openSheet("panel");
       else if (next === "highlight" && tool === "highlight") openSheet("panel");
       // Shows that the fonts are loading, or lets people try again.
       else if (next === "text" && fontState !== "ready") openSheet("panel");
@@ -389,6 +469,10 @@ export function PageEditor({
   const percent = surface ? Math.round(surface.scale * 100) : 100;
   const zoomBy = (factor: number) => setZoom({ mode: "custom", scale: Math.max(0.25, Math.min(4, (surface?.scale ?? 1) * factor)) });
 
+  const pen: Pen | null = tool === "draw" && surface && (!full || (shape === "pen" && inkId)) ? {
+    ...ink, shape: (from, points) => shape === "pen" ? [points.length > 1 ? points : [from, from]] : shapeStrokes(shape, from, points.at(-1)!, surface.aspect),
+  } : null;
+
   const undoRedo = (
     <div className="flex gap-1">
       <button type="button" aria-label="Undo" title="Undo (Ctrl+Z)" className={editorButton} aria-disabled={!canUndo && !dirty} onClick={undo}><Undo2 aria-hidden className="size-4" /></button>
@@ -414,7 +498,8 @@ export function PageEditor({
 
   const toolButtons = TOOLS.map(({ id, label, icon: Icon }) => (
     <button key={id} type="button" data-tool={id} aria-pressed={tool === id} className={`${editorButton} ${pressed} min-w-0 flex-col gap-0.5 px-1 py-1.5 text-xs`} onClick={() => chooseTool(id)}>
-      <Icon aria-hidden className="size-5" /> {label}
+      {/* An open panel needs the room, so small screens show only the pictures. */}
+      <Icon aria-hidden className="size-5" /> <span className={!wide && sheet ? "sr-only sm:not-sr-only" : ""}>{label}</span>
     </button>
   ));
 
@@ -469,14 +554,33 @@ export function PageEditor({
         {actions}
       </div>
     );
+  } else if (selected?.kind === "ink") {
+    panelTitle = selected.label;
+    panel = (
+      <div className="grid grid-cols-1 gap-3">
+        <InkSettings style={selected} onEnd={commit}
+          onChange={(patch) => { setInk({ ...ink, ...patch }); if ("opacity" in patch) setDraft({ mark: { ...selected, ...patch }, isNew: false }); else { setDraft(null); onMarks((list) => list.map((entry) => entry.id === selected.id ? { ...selected, ...patch } : entry)); } }} />
+        {actions}
+      </div>
+    );
   } else if (selected) {
-    panelTitle = selected.kind === "signature" ? selected.label : panelTitle;
+    panelTitle = selected.label;
     panel = (
       <div className="grid grid-cols-1 gap-3">
         <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
           <input type="checkbox" className="size-5 accent-[var(--color-primary)]" checked={keepRatio} onChange={(event) => setKeepRatio(event.currentTarget.checked)} />
           Keep proportions when resizing
         </label>
+        {selected.kind === "image" ? (
+          <>
+            <OpacityField value={selected.opacity} onChange={(opacity) => setDraft({ mark: { ...selected, opacity }, isNew: false })} onEnd={commit} />
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" className={editorButton} onClick={() => { commit(); void turn(selected); }}>Turn right</button>
+              <button type="button" className={editorButton} onClick={() => { replacing.current = selected.id; imageInput.current?.click(); }}>Replace</button>
+            </div>
+            {imageError ? <p role="alert" className="text-sm font-semibold">{imageError}</p> : null}
+          </>
+        ) : null}
         {actions}
       </div>
     );
@@ -495,6 +599,26 @@ export function PageEditor({
       <div className="grid grid-cols-1 gap-3">
         <p className={editorHint}>Click or tap the page where the text should start.</p>
         <button type="button" className={editorButton} aria-disabled={full} onClick={() => addText()}>Add text without clicking the page</button>
+      </div>
+    );
+  } else if (tool === "image") {
+    panelTitle = "Image";
+    panel = (
+      <div className="grid grid-cols-1 gap-3">
+        <p className={editorHint}>Add a logo, photo or stamp. See-through parts of a PNG stay see-through. Hidden details, such as where a photo was taken, are left out.</p>
+        <button type="button" className={editorPrimary} aria-disabled={full} onClick={() => { if (full) return; replacing.current = ""; imageInput.current?.click(); }}>Choose an image</button>
+        {imageError ? <p role="alert" className="text-sm font-semibold">{imageError}</p> : null}
+      </div>
+    );
+  } else if (tool === "draw") {
+    panelTitle = "Draw";
+    panel = (
+      <div className="grid grid-cols-1 gap-3">
+        <p className={editorHint}>{shape === "pen" ? "Draw on the page with a mouse, finger or pen. Lines join one drawing." : "Drag on the page to draw the shape."} To move or remove it, switch to Select.</p>
+        <InkSettings style={ink} shape={shape} onShape={(next) => { setShape(next); setInkId(""); }} onChange={(patch) => setInk({ ...ink, ...patch })} />
+        {shape === "pen"
+          ? inkId ? <button type="button" className={editorButton} onClick={() => setInkId("")}>Start a new drawing</button> : null
+          : <button type="button" className={editorButton} aria-disabled={full} onClick={() => addShape(shape)}>Add {INK_NAMES[shape].toLowerCase()} without drawing</button>}
       </div>
     );
   } else if (tool === "signature") {
@@ -549,6 +673,7 @@ export function PageEditor({
       }}
     >
       <p role="status" className="sr-only">{announcement}</p>
+      <input ref={imageInput} type="file" accept="image/*" hidden data-image-input onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (file) void chooseImage(file); }} />
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-1 gap-y-1 border-b border-[var(--color-border-default)] px-1.5 py-1.5 sm:gap-x-3 sm:px-2">
         <div className="hidden min-w-0 flex-1 lg:block">
           <h2 className="text-base font-bold leading-tight">Edit page</h2>
@@ -596,6 +721,9 @@ export function PageEditor({
                 const before = shown.find((entry) => entry.id === mark.id)!;
                 update(mark.kind === "text" && mark.rect.height !== before.rect.height ? scaleMark(before, mark.rect) : mark);
               }}
+              pen={pen}
+              points={{ width: view.width, height: view.height }}
+              onStroke={addStrokes}
               onCreateHighlight={addHighlight}
               onPlace={(point) => pending ? placeSignature(pending, point) : addText(point)}
               onAction={markAction}
@@ -628,10 +756,10 @@ export function PageEditor({
                 {sheet === "list" ? list : panel}
               </div>
             </section>
-          ) : (selected || pending || tool === "highlight" || tool === "text") && (
+          ) : (selected || pending || tool === "highlight" || tool === "text" || tool === "draw") && (
             <div className="flex items-center gap-2 border-t border-[var(--color-border-default)] px-2 py-1.5">
               <p className="min-w-0 flex-1 truncate text-sm font-semibold" dir="auto">
-                {selected ? markName(selected) : pending ? "Tap the page to sign" : tool === "text" ? "Tap the page to type" : "Drag to highlight"}
+                {selected ? markName(selected) : pending ? "Tap the page to sign" : tool === "text" ? "Tap the page to type" : tool === "draw" ? (shape === "pen" ? "Draw on the page" : `Drag to draw: ${INK_NAMES[shape].toLowerCase()}`) : "Drag to highlight"}
               </p>
               {selected ? (
                 <>
@@ -649,10 +777,10 @@ export function PageEditor({
             </div>
           )}
           <div className={`border-t border-[var(--color-border-default)] px-1 py-1 ${sheet && room < 720 ? "hidden" : ""}`}>{zoomControls}</div>
-          <div role="toolbar" aria-label="Editing tools" className={`${sheet && cramped ? "hidden" : "grid"} grid-cols-5 gap-1 border-t border-[var(--color-border-default)] p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]`}>
+          <div role="toolbar" aria-label="Editing tools" className={`${sheet && cramped ? "hidden" : "grid"} ${sheet ? "grid-cols-7" : "grid-cols-4 sm:grid-cols-7"} gap-1 border-t border-[var(--color-border-default)] p-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]`}>
             {toolButtons}
             <button type="button" aria-expanded={sheet === "list"} className={`${editorButton} min-w-0 flex-col gap-0.5 px-1 py-1.5 text-xs`} onClick={() => sheet === "list" ? closeSheet() : (commit(), openSheet("list"))}>
-              <Layers aria-hidden className="size-5" /> Marks {counted.length || ""}
+              <Layers aria-hidden className="size-5" /> <span className={sheet ? "sr-only sm:not-sr-only" : ""}>Marks {counted.length || ""}</span>
             </button>
           </div>
         </div>

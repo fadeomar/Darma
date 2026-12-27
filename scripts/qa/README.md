@@ -51,3 +51,7 @@ QA_BROWSER=webkit QA_CASE='IMG-output' npm run qa:pdf-center
 ```
 
 Covers PDF to Images: the images and ZIP themselves (type, size, page order, colours), Arabic names, scan formats, broken and locked files, cancelling, privacy, offline use, clean-up, keyboard, axe and layouts. Uses the same settings as the PDF Studio suite and needs a production build. `fixtures/pdf-samples.json` holds small synthetic PDFs. Two cases do not run in WebKit: dropping a file, and the hostile file. Timing runs last, on its own. Phones are emulated.
+
+`pdf-center-cases.mjs` holds the cases for the rest of the PDF tools: `NEW-` opens each finished file and checks what is in it, `EVERY-private-offline-` works without a connection and searches requests, storage and the console for the file's name and content, and `EVERY-accessible-` and `OTHER-accessible-` run axe in light at 1280 pixels and dark at 320.
+
+Redact PDF is closed in production. To run its cases, start `npm run dev -- --port 3111` and use `QA_ORIGIN=http://localhost:3111 QA_REDACT=1 QA_CASE='^NEW-redaction-(text|pic)'`. Use `localhost`: the development server does not load fully from `127.0.0.1`.

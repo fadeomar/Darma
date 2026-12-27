@@ -18,7 +18,7 @@ function add(name, from = modules) {
   for (const next of Object.keys(info.dependencies ?? {})) add(next, join(folder, "node_modules"));
 }
 
-for (const name of ["pdfjs-dist", "pdf-lib", "jszip", "fontkit", "harfbuzzjs", "bidi-js"]) add(name);
+for (const name of ["pdfjs-dist", "pdf-lib", "jszip", "fontkit", "harfbuzzjs", "bidi-js", "@neslinesli93/qpdf-wasm", "@embedpdf/pdfium", "tesseract.js", "@tesseract.js-data/eng", "@tesseract.js-data/ara", "dompurify"]) add(name);
 
 const line = "=".repeat(72);
 // For MIT packages published without the text itself.

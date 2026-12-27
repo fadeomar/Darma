@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PageMark } from "./pageMarks";
+import type { PageMark } from "@/features/pdf/page/pageMarks";
 import type { OrganizedPage } from "./pdfPages";
 import { hasUnsavedChanges } from "./unsavedChanges";
 

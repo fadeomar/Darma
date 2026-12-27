@@ -44,7 +44,10 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: "/svg-library/:path*", headers: [
+    return [{ source: "/pdf-engines/:path*", headers: [
+      // The folder name has a version, so a new engine gets a new address.
+      { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+    ] }, { source: "/svg-library/:path*", headers: [
       { key: "Content-Security-Policy", value: "default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'none'; object-src 'none'; base-uri 'none'; sandbox" },
       { key: "X-Content-Type-Options", value: "nosniff" },
     ] }, { source: "/minipaint/:path*", headers: [

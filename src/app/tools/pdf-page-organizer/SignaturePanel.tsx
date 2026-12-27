@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { X } from "lucide-react";
-import { editorButton, editorHint, editorInput, editorPrimary, pressed } from "./editorStyles";
-import { useNoTouchGestures } from "./useNoTouchGestures";
+import { editorButton, editorHint, editorInput, editorPrimary, pressed } from "@/features/pdf/page/editorStyles";
+import { useNoTouchGestures } from "@/features/pdf/page/useNoTouchGestures";
 import { drawTypedSignature, readDrawnSignature, readSignatureImage, type MarkImage } from "./markImages";
 
 export type Signature = MarkImage & { id: string; label: string };

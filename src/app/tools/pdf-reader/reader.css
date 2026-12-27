@@ -1,0 +1,9 @@
+/* Invisible text over the page, so it can be selected and read aloud. Sizes come from pdf.js. */
+.pdf-reader-text { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; transform-origin: 0 0; forced-color-adjust: none; text-size-adjust: none; z-index: 0; }
+.pdf-reader-text :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.pdf-reader-text > :not(.markedContent), .pdf-reader-text .markedContent span:not(.markedContent) { --font-height: 0; --scale-x: 1; --rotate: 0deg; font-size: calc(var(--text-scale-factor) * var(--font-height)); transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.pdf-reader-text { --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.pdf-reader-text .markedContent { display: contents; }
+.pdf-reader-text ::selection { background: rgb(11 87 208 / 30%); }
+.pdf-reader-text .found { background: rgb(255 209 0 / 45%); border-radius: 2px; }
+.pdf-reader-text .found-now { background: rgb(255 120 0 / 55%); outline: 2px solid #b9441a; }

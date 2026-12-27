@@ -25,6 +25,8 @@ export async function renderPdfPage(document: PDFDocumentProxy, pageNumber: numb
   const canvas = window.document.createElement("canvas");
   canvas.width = size.width;
   canvas.height = size.height;
+  // Taken first, so the canvas can be see-through. Otherwise Windows adds coloured edges to small text.
+  canvas.getContext("2d");
   const task = page.render({ canvas, viewport: page.getViewport({ scale: size.scale }) });
   try {
     await untilAborted(task.promise, signal);
@@ -45,9 +47,10 @@ export function releaseCanvas(canvas: HTMLCanvasElement) {
   canvas.height = 0;
 }
 
-export function canvasToBlob(canvas: HTMLCanvasElement, type: "image/jpeg" | "image/png", quality?: number) {
+export function canvasToBlob(canvas: HTMLCanvasElement, type: "image/jpeg" | "image/png" | "image/webp", quality?: number) {
   return new Promise<Blob>((resolve, reject) => {
     // Browsers return nothing when they run out of memory.
-    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new PdfError("out-of-memory")), type, quality);
+    // A browser that cannot write a format quietly gives a PNG instead.
+    canvas.toBlob((blob) => !blob ? reject(new PdfError("out-of-memory")) : blob.type !== type ? reject(new PdfError("format-unsupported")) : resolve(blob), type, quality);
   });
 }

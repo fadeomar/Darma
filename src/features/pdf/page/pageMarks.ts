@@ -8,13 +8,18 @@ export type { TextAlign, TextStyle } from "@/features/pdf/textLayout";
 type MarkPosition = { id: string; angle: number; box: PageBox; rect: MarkRect };
 
 export type PageMark = MarkPosition & (
-  | { kind: "highlight"; color: string; opacity: number }
+  /** `label` replaces the name "Highlight" in tools that mark areas for another reason. */
+  | { kind: "highlight"; color: string; opacity: number; label?: string }
   /**
    * `shaped` is written to the PDF as real text. `png` is used only when the
    * bundled fonts lack a character, listed in `unsupported`.
    */
   | ({ kind: "text"; png: string; label: string; shaped?: ShapedText; unsupported?: string[] } & TextStyle)
   | { kind: "signature"; png: string; label: string }
+  /** `src` is a PNG or JPG made in the browser, so details such as location are gone. */
+  | { kind: "image"; src: string; label: string; opacity: number }
+  /** Pen lines and shapes. Points are fractions of `rect`; `width` is in PDF points. */
+  | { kind: "ink"; strokes: Point[][]; color: string; width: number; opacity: number; label: string }
 );
 
 export type MarkOf<Kind extends PageMark["kind"]> = Extract<PageMark, { kind: Kind }>;
@@ -46,6 +51,58 @@ export const TEXT_COLORS = [
   { name: "Green", value: "#1e6b36" },
   { name: "White", value: "#ffffff" },
 ] as const;
+
+export type InkShape = "pen" | "line" | "arrow" | "rectangle" | "circle";
+export const INK_NAMES: Record<InkShape, string> = { pen: "Drawing", line: "Line", arrow: "Arrow", rectangle: "Rectangle", circle: "Circle" };
+
+/** The lines that make up a shape dragged from one point to another. `aspect` is page width divided by height. */
+export function shapeStrokes(shape: Exclude<InkShape, "pen">, a: Point, b: Point, aspect: number): Point[][] {
+  if (shape === "line") return [[a, b]];
+  if (shape === "arrow") {
+    // Measured in equal units, so the head keeps its shape on any page.
+    const [dx, dy] = [(b.x - a.x) * aspect, b.y - a.y];
+    const length = Math.hypot(dx, dy) || 1;
+    const size = Math.min(0.04, length * 0.4);
+    const side = (turn: number): Point => {
+      const angle = Math.atan2(dy, dx) + turn;
+      return { x: b.x - Math.cos(angle) * size / aspect, y: b.y - Math.sin(angle) * size };
+    };
+    return [[a, b], [side(0.5), b, side(-0.5)]];
+  }
+  if (shape === "rectangle") return [[a, { x: b.x, y: a.y }, b, { x: a.x, y: b.y }, a]];
+  const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  return [Array.from({ length: 65 }, (_, at) => ({ x: middle.x + (b.x - a.x) / 2 * Math.cos(at * Math.PI / 32), y: middle.y + (b.y - a.y) / 2 * Math.sin(at * Math.PI / 32) }))];
+}
+
+/** Drops points that make no visible difference, so long drawings stay small. */
+export function simplifyStroke(points: Point[], tolerance = 0.0006): Point[] {
+  if (points.length < 3) return points;
+  const [first, last] = [points[0], points.at(-1)!];
+  const [dx, dy] = [last.x - first.x, last.y - first.y];
+  const length = Math.hypot(dx, dy);
+  let [far, at] = [0, 0];
+  for (let index = 1; index < points.length - 1; index += 1) {
+    const point = points[index];
+    const distance = length ? Math.abs(dy * (point.x - first.x) - dx * (point.y - first.y)) / length : Math.hypot(point.x - first.x, point.y - first.y);
+    if (distance > far) [far, at] = [distance, index];
+  }
+  if (far <= tolerance) return [first, last];
+  return [...simplifyStroke(points.slice(0, at + 1), tolerance).slice(0, -1), ...simplifyStroke(points.slice(at), tolerance)];
+}
+
+/** Fits a box around strokes given in page fractions. `edge` leaves room for the thickness of the line. */
+export function frameStrokes(strokes: Point[][], edge: { x: number; y: number }): { rect: MarkRect; strokes: Point[][] } {
+  const all = strokes.flat();
+  const low = { x: Math.max(0, Math.min(...all.map(({ x }) => x)) - edge.x), y: Math.max(0, Math.min(...all.map(({ y }) => y)) - edge.y) };
+  const high = { x: Math.min(1, Math.max(...all.map(({ x }) => x)) + edge.x), y: Math.min(1, Math.max(...all.map(({ y }) => y)) + edge.y) };
+  const rect = { ...low, width: Math.max(0.001, high.x - low.x), height: Math.max(0.001, high.y - low.y) };
+  return { rect, strokes: strokes.map((stroke) => stroke.map(({ x, y }) => ({ x: (x - rect.x) / rect.width, y: (y - rect.y) / rect.height }))) };
+}
+
+/** Strokes of a mark as fractions of its page. */
+export function pageStrokes({ rect, strokes }: { rect: MarkRect; strokes: Point[][] }) {
+  return strokes.map((stroke) => stroke.map(({ x, y }) => ({ x: rect.x + x * rect.width, y: rect.y + y * rect.height })));
+}
 
 /** Page width and height in PDF points, as seen by a mark added at `angle`. */
 export function framePoints(box: PageBox, angle: number) {

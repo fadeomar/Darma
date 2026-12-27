@@ -7,7 +7,7 @@ import { PdfCenter } from "./PdfCenter";
 import { PDF_GROUPS } from "./services";
 
 const title = "PDF Center: Free PDF Tools That Run in Your Browser";
-const description = "Merge, split, sign, compress and convert PDFs without uploading them. Free, with no account and no watermark. English and Arabic text both work.";
+const description = "Merge, sign, fill in, convert, compress and protect PDFs without uploading them. Free, with no account and no watermark, in English and Arabic.";
 const url = "/tools/pdf-center";
 const heading = "text-xl font-bold text-[var(--color-text-primary)]";
 const link = "font-semibold text-[var(--color-text-primary)] underline underline-offset-4";
@@ -48,13 +48,21 @@ export default function PdfCenterPage() {
       <section className="mt-10 max-w-3xl space-y-3 text-base leading-7 text-[var(--color-text-secondary)]">
         <h2 className={heading}>One task, or several?</h2>
         <p>Most tools here do one job in a few steps. When you need to see and change pages, such as putting them in order, signing and then adding a note, use <Link className={link} href="/tools/pdf-page-organizer">PDF Studio</Link>. It keeps everything open in one place until you download.</p>
+        <h2 className={heading}>Common jobs</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><strong>Send back a form:</strong> <Link className={link} href="/tools/fill-pdf-form">fill it in</Link>, <Link className={link} href="/tools/pdf-page-organizer?task=sign">sign it</Link>, then <Link className={link} href="/tools/flatten-pdf">flatten it</Link>.</li>
+          <li><strong>Tidy up a scan:</strong> <Link className={link} href="/tools/remove-blank-pages">remove blank pages</Link>, <Link className={link} href="/tools/crop-pdf">crop the edges</Link>, then <Link className={link} href="/tools/pdf-ocr">make it searchable</Link>.</li>
+          <li><strong>Email something private:</strong> <Link className={link} href="/tools/pdf-metadata">remove hidden details</Link>, <Link className={link} href="/tools/compress-pdf">make it smaller</Link>, then <Link className={link} href="/tools/protect-pdf">add a password</Link>.</li>
+          <li><strong>Check a new version:</strong> <Link className={link} href="/tools/compare-pdf">compare it</Link> with the old one.</li>
+        </ul>
         <h2 className={heading}>How can I check that nothing is uploaded?</h2>
-        <p>Open a tool, choose your file, then turn off your internet connection. The tools still work, because the file never leaves your browser. Like other pages on this site, these pages may count visits, but they do not record your files, their names or what is in them.</p>
+        <p>Open a tool, choose your file, then turn off your internet connection. The tools still work, because the file never leaves your browser. (To read scans, the software for your language must be downloaded once first.) Like other pages on this site, these pages may count visits, but they do not record your files, their names or what is in them.</p>
         <h2 className={heading}>Limits</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Files can be up to 50 MB and 300 pages. Older phones may struggle with large files.</li>
-          <li>PDFs with a password cannot be opened yet.</li>
-          <li>Text that is already in a PDF cannot be changed.</li>
+          <li>PDFs with a password must be unlocked first. You need to know the password.</li>
+          <li>Text that is already in a PDF cannot be changed. You can add new text on top.</li>
+          <li>Converting to and from Word and Excel moves the content, not the exact design.</li>
           <li>Nothing is saved for you. Download your work before you close the page.</li>
         </ul>
         <p className="text-sm">These tools use open-source software. See the <a className={link} href="/licenses/pdf-tools.txt">licence notices</a>.</p>

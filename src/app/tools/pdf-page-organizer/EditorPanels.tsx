@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type ReactNode, type Ref } from "react";
-import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Highlighter, Minus, PenLine, Plus, Trash2, Type } from "lucide-react";
-import { editorButton, editorDanger, editorHint, editorInput, editorPrimary, pressed } from "./editorStyles";
-import { markName } from "./markNames";
-import { HIGHLIGHT_COLORS, isEmptyText, TEXT_COLORS, type PageMark, type Point, type TextStyle } from "./pageMarks";
+import { AlignCenter, AlignLeft, AlignRight, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Circle, Copy, Highlighter, ImageIcon, Minus, MoveUpRight, PenLine, PenTool, Plus, Square, Trash2, Type } from "lucide-react";
+import { editorButton, editorDanger, editorHint, editorInput, editorPrimary, pressed } from "@/features/pdf/page/editorStyles";
+import { markName } from "@/features/pdf/page/markNames";
+import { HIGHLIGHT_COLORS, INK_NAMES, isEmptyText, TEXT_COLORS, type InkShape, type PageMark, type Point, type TextStyle } from "@/features/pdf/page/pageMarks";
 
 const STEP = 0.01;
 
@@ -46,6 +46,37 @@ export function HighlightSettings({ color, opacity, onColor, onOpacity, onOpacit
           onChange={(event) => onOpacity(Number(event.currentTarget.value) / 100)}
           onPointerUp={onOpacityEnd} onKeyUp={onOpacityEnd} onBlur={onOpacityEnd} />
       </label>
+    </>
+  );
+}
+
+export function OpacityField({ value, min = 10, onChange, onEnd }: { value: number; min?: number; onChange: (value: number) => void; onEnd?: () => void }) {
+  return (
+    <label className="grid gap-1 text-sm font-bold">
+      Opacity {Math.round(value * 100)}%
+      <input type="range" min={min} max={100} step={5} value={Math.round(value * 100)} className="min-h-11 w-full accent-[var(--color-primary)]" onChange={(event) => onChange(Number(event.currentTarget.value) / 100)} onPointerUp={onEnd} onKeyUp={onEnd} onBlur={onEnd} />
+    </label>
+  );
+}
+
+export type InkStyle = { color: string; width: number; opacity: number };
+const SHAPES = [["pen", PenTool], ["line", Minus], ["arrow", MoveUpRight], ["rectangle", Square], ["circle", Circle]] as const;
+
+export function InkSettings({ style, shape, onShape, onChange, onEnd }: { style: InkStyle; shape?: InkShape; onShape?: (shape: InkShape) => void; onChange: (patch: Partial<InkStyle>) => void; onEnd?: () => void }) {
+  return (
+    <>
+      {onShape ? (
+        <div role="group" aria-label="What to draw" className="flex flex-wrap gap-1.5">
+          {SHAPES.map(([id, Icon]) => <button key={id} type="button" aria-pressed={shape === id} aria-label={id === "pen" ? "Pen" : INK_NAMES[id]} title={id === "pen" ? "Pen" : INK_NAMES[id]} className={`${editorButton} ${pressed}`} onClick={() => onShape(id)}><Icon aria-hidden className="size-4" /></button>)}
+        </div>
+      ) : null}
+      <Swatches label="Line colour" colors={TEXT_COLORS} value={style.color} onChange={(color) => onChange({ color })} />
+      <label className="grid gap-1 text-sm font-bold">Line thickness
+        <select className={editorInput} value={style.width} onChange={(event) => onChange({ width: Number(event.currentTarget.value) })}>
+          {[[1, "Thin"], [2, "Normal"], [4, "Thick"], [8, "Very thick"], [16, "Marker"]].map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+        </select>
+      </label>
+      <OpacityField value={style.opacity} onChange={(opacity) => onChange({ opacity })} onEnd={onEnd} />
     </>
   );
 }
@@ -139,7 +170,7 @@ export function MarkActions({ mark, onMove, onResize, onStretch, onDuplicate, on
   );
 }
 
-const ICONS = { highlight: Highlighter, text: Type, signature: PenLine };
+const ICONS = { highlight: Highlighter, text: Type, signature: PenLine, image: ImageIcon, ink: PenTool };
 
 export function MarkList({ marks, selectedId, onSelect, onDuplicate, onRemove }: {
   marks: PageMark[];

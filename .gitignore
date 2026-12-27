@@ -88,3 +88,4 @@ SHA256SUMS
 # locally served Monaco runtime (copied from the lockfile during dev/build)
 /public/monaco/
 /public/pdfjs/
+/public/pdf-engines/

@@ -1,5 +1,5 @@
 import { textDirection } from "@/features/pdf/textLayout";
-import type { TextStyle } from "./pageMarks";
+import type { TextStyle } from "@/features/pdf/page/pageMarks";
 
 export type MarkImage = { png: string; aspect: number };
 /** Rendered text with its natural size in PDF points. */
@@ -118,6 +118,41 @@ export async function readSignatureImage(file: File): Promise<MarkImage> {
   } finally {
     bitmap.close();
   }
+}
+
+/** A picture for the page. Drawn again, which turns photos upright and drops hidden details. */
+export async function readPageImage(file: File): Promise<{ src: string; aspect: number }> {
+  if (file.size > 25 * 1024 * 1024) throw new Error("Choose an image up to 25 MB.");
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode().catch(() => { throw new Error("Your browser could not open this image. Try a JPG or PNG."); });
+    if (!image.naturalWidth || !image.naturalHeight) throw new Error("Your browser could not open this image. Try a JPG or PNG.");
+    const scale = Math.min(1, 2200 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+    // Photos have no see-through parts, and are much smaller as JPG.
+    return { src: file.type === "image/jpeg" ? canvas.toDataURL("image/jpeg", 0.9) : canvas.toDataURL("image/png"), aspect: canvas.width / canvas.height };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** A quarter turn to the right. */
+export async function turnImage(src: string) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  [canvas.width, canvas.height] = [image.naturalHeight, image.naturalWidth];
+  const context = canvas.getContext("2d")!;
+  context.translate(canvas.width, 0);
+  context.rotate(Math.PI / 2);
+  context.drawImage(image, 0, 0);
+  return src.startsWith("data:image/jpeg") ? canvas.toDataURL("image/jpeg", 0.92) : canvas.toDataURL("image/png");
 }
 
 export function readDrawnSignature(canvas: HTMLCanvasElement): MarkImage | null {

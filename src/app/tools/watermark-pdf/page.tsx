@@ -7,7 +7,7 @@ export const generateMetadata = () => pdfToolMetadata(id);
 const sections = [
   {
     title: "How to add a watermark",
-    body: <><ol><li>Choose a PDF.</li><li>Type the words, in English, Arabic or both.</li><li>Pick the direction, colour and strength, then choose Add watermark.</li></ol></>,
+    body: <><ol><li>Choose a PDF.</li><li>Type the words, in English, Arabic or both. Or choose a picture, such as a logo.</li><li>Pick how it looks and which pages it goes on, then choose Add watermark.</li></ol></>,
   },
   {
     title: "What a watermark can and cannot do",
@@ -21,7 +21,8 @@ const sections = [
 
 const limits = [
   "One PDF at a time, up to 50 MB and 300 pages.",
-  "Text only, up to 60 characters. Pictures are not supported yet.",
+  "Text up to 60 characters, or one picture up to 20 MB.",
+  "The preview is for pictures. Text is placed when you add it.",
   "Latin and Arabic letters, numbers and common symbols. Emoji cannot be written.",
   "PDFs that need a password, or that limit changes, cannot be marked.",
   "A digital signature in the file will no longer be valid.",
@@ -29,7 +30,7 @@ const limits = [
 
 export default function Page() {
   return (
-    <PdfToolPage id={id} description="Put words such as Draft across the pages of a PDF, in English or Arabic." sections={sections} limits={limits}>
+    <PdfToolPage id={id} description="Put words such as Draft, or a picture such as a logo, on the pages of a PDF." sections={sections} limits={limits}>
       <WatermarkPdf />
     </PdfToolPage>
   );

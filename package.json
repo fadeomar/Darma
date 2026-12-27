@@ -61,6 +61,7 @@
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
+    "qa:timezone": "node scripts/qa/timezone-converter.mjs",
     "qa:svg-library": "node scripts/qa/svg-library.mjs",
     "svg-library:import": "node scripts/svg-library/import-source.mjs",
     "svg-library:discover": "node scripts/svg-library/discover-sources.mjs",

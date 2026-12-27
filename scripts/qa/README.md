@@ -55,3 +55,7 @@ Covers PDF to Images: the images and ZIP themselves (type, size, page order, col
 `pdf-center-cases.mjs` holds the cases for the rest of the PDF tools: `NEW-` opens each finished file and checks what is in it, `EVERY-private-offline-` works without a connection and searches requests, storage and the console for the file's name and content, and `EVERY-accessible-` and `OTHER-accessible-` run axe in light at 1280 pixels and dark at 320.
 
 Redact PDF is closed in production. To run its cases, start `npm run dev -- --port 3111` and use `QA_ORIGIN=http://localhost:3111 QA_REDACT=1 QA_CASE='^NEW-redaction-(text|pic)'`. Use `localhost`: the development server does not load fully from `127.0.0.1`.
+
+## Time Zone Planning Studio
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:timezone` against a production build. It covers city search, clock changes, meeting suggestions, per-city hours, batch schedules, every export (files are opened and compared with the page), clipboard failure, privacy, keyboard use, search metadata, layout from 320 to 1440 pixels, themes and automated accessibility checks. `QA_BROWSER=firefox` or `webkit` runs another engine, `QA_CHROMIUM=path` uses an installed Chromium, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.

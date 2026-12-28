@@ -10,6 +10,7 @@ export async function copyTextToClipboard(value: string): Promise<boolean> {
 
   if (typeof document === "undefined") return false;
 
+  const previousFocus = document.activeElement as HTMLElement | null;
   const textarea = document.createElement("textarea");
   textarea.value = value;
   textarea.setAttribute("readonly", "");
@@ -22,10 +23,13 @@ export async function copyTextToClipboard(value: string): Promise<boolean> {
   textarea.select();
 
   try {
+    // Behind a modal the textarea cannot take focus, and the command would copy something else.
+    if (document.activeElement && document.activeElement !== textarea) return false;
     return Boolean(document.execCommand?.("copy"));
   } catch {
     return false;
   } finally {
     textarea.remove();
+    previousFocus?.focus?.({ preventScroll: true });
   }
 }

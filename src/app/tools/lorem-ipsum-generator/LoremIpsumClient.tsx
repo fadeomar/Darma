@@ -124,7 +124,7 @@ function Toggle({
     >
       <input
         type="checkbox"
-        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-primary)] focus-visible:shadow-[var(--focus-ring)]"
+        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}

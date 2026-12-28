@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["selector", '[data-mode="dark"]'],
@@ -95,5 +96,19 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Tailwind reads shadow-[var(--focus-ring)] as a shadow colour, which draws
+    // nothing and cancels any other shadow. This makes the class draw the ring,
+    // with every variant. The clear outline replaces the browser's own, and
+    // shows in forced colours mode, where box-shadow is removed.
+    plugin(({ addUtilities }) => {
+      addUtilities({
+        ".shadow-\\[var\\(--focus-ring\\)\\]": {
+          boxShadow: "var(--focus-ring)",
+          outline: "2px solid transparent",
+          outlineOffset: "2px",
+        },
+      });
+    }),
+  ],
 } satisfies Config;

@@ -53,7 +53,7 @@ export function GameCard({ game, featured = false }: { game: GameDefinition; fea
       variant="interactive"
       padding="none"
       className={cn(
-        "game-card game-card-polished group relative flex h-full flex-col overflow-hidden focus-within:shadow-[var(--focus-ring)]",
+        "game-card game-card-polished group relative flex h-full flex-col overflow-hidden has-[h3_a:focus-visible]:shadow-[var(--focus-ring)]",
         featured && "sm:col-span-1",
       )}
     >
@@ -82,7 +82,7 @@ export function GameCard({ game, featured = false }: { game: GameDefinition; fea
             {/* Stretched link makes the whole card open the detail page */}
             <Link
               href={game.href}
-              className="rounded-[var(--radius-sm)] outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
+              className="rounded-[var(--radius-sm)] outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:shadow-none"
             >
               {game.title}
             </Link>

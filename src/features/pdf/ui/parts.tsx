@@ -22,10 +22,10 @@ export function Choice({ name, value, checked, onChange, title, children }: {
 }) {
   return (
     <label className={cn(
-      "flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border p-3 focus-within:shadow-[var(--focus-ring)]",
+      "flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border p-3 has-[:focus-visible]:shadow-[var(--focus-ring)]",
       checked ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)]" : "border-[var(--color-border-default)] hover:bg-[var(--color-control-hover)]",
     )}>
-      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="mt-1 size-4 shrink-0 accent-[var(--color-primary)] outline-none" />
+      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="mt-1 size-4 shrink-0 accent-[var(--color-primary)] focus-visible:outline-none" />
       <span className="min-w-0">
         <span className="block text-sm font-semibold text-[var(--color-text-primary)]">{title}</span>
         {children ? <span className="block text-sm leading-5 text-[var(--color-text-secondary)]">{children}</span> : null}

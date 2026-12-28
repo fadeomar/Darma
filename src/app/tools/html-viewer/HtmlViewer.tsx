@@ -423,7 +423,7 @@ function Permission({ checked, onChange, children }: { checked: boolean; onChang
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="size-5 accent-[var(--color-primary)] focus-visible:shadow-[var(--focus-ring)]"
+        className="size-5 accent-[var(--color-primary)]"
       />
       {children}
     </label>

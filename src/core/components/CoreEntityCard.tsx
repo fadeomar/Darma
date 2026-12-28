@@ -52,7 +52,7 @@ export function CoreEntityCard<TEntity extends CoreEntity = CoreEntity>({
       variant="interactive"
       padding="none"
       className={cn(
-        "group/core-card relative isolate flex h-full min-h-[220px] overflow-hidden focus-within:shadow-[var(--focus-ring)]",
+        "group/core-card relative isolate flex h-full min-h-[220px] overflow-hidden has-[h3_a:focus-visible]:shadow-[var(--focus-ring)]",
         compact && "min-h-[176px]",
         className,
       )}
@@ -73,7 +73,7 @@ export function CoreEntityCard<TEntity extends CoreEntity = CoreEntity>({
             <h3 className="mt-2 line-clamp-2 text-lg font-black leading-tight tracking-[-0.03em] text-[var(--color-text-primary)]">
               <Link
                 href={entity.href}
-                className="outline-none after:absolute after:inset-0 focus-visible:shadow-[var(--focus-ring)]"
+                className="outline-none after:absolute after:inset-0 focus-visible:shadow-none"
                 aria-label={`Open ${entity.title}`}
               >
                 {entity.title}

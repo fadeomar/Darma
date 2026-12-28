@@ -29,6 +29,10 @@ Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:bmi` for the BMI calculator. It 
 
 Run `QA_ORIGIN=http://localhost:3100 npm run qa:choice-focus` to check that native checkboxes and radio buttons show one keyboard focus ring, in light and dark themes, in Chromium, Firefox and WebKit. It works against the development server or a production build. `QA_CASE` filters by page and `QA_SHOTS=folder` saves screenshots.
 
+## Shared focus ring
+
+Run `QA_ORIGIN=http://localhost:3100 npm run qa:focus-ring` to check that every visible control using `shadow-[var(--focus-ring)]`, on itself or on a card around it, shows exactly one keyboard focus ring in Chromium, Firefox and WebKit. It checks a fixed list of pages in their starting state. `QA_CASE` filters by page, `QA_PAGES=/games,/tools` checks other pages and `QA_REPORT=file.json` saves what was found.
+
 ## HTML Viewer
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a production build. It covers pasting, files, samples, formatting, downloads, unsaved work, JavaScript permission, isolation, blocked network requests, full screen, layout from 320 to 1440 pixels, themes and automated accessibility checks. It starts its own local server to prove that no request leaves the preview. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.

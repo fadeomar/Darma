@@ -64,4 +64,16 @@ describe("copyTextToClipboard", () => {
 
     await expect(copyTextToClipboard("nope")).resolves.toBe(false);
   });
+
+  it("puts focus back and does not claim success when the fallback cannot take focus", async () => {
+    const focused = { focus: vi.fn() };
+    const textarea = { value: "", style: {}, setAttribute: vi.fn(), focus: vi.fn(), select: vi.fn(), remove: vi.fn() };
+    const execCommand = vi.fn().mockReturnValue(true);
+    setNavigator(undefined);
+    setDocument({ activeElement: focused, body: { appendChild: vi.fn() }, createElement: () => textarea, execCommand } as unknown as Document);
+
+    await expect(copyTextToClipboard("behind a modal")).resolves.toBe(false);
+    expect(execCommand).not.toHaveBeenCalled();
+    expect(focused.focus).toHaveBeenCalled();
+  });
 });

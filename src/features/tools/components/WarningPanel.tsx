@@ -40,12 +40,12 @@ export function WarningPanel({ messages, title, className }: WarningPanelProps) 
           return (
             <div key={item.id} className={cn("rounded-[var(--radius-md)] border px-3 py-2.5 shadow-[var(--shadow-xs)]", severityClass[severity])}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[var(--radius-full)] border border-current px-2 py-0.5 font-mono text-xs font-bold uppercase leading-none tracking-[0.08em] opacity-75">
+                <span className="rounded-[var(--radius-full)] border border-current px-2 py-0.5 font-mono text-xs font-bold uppercase leading-none tracking-[0.08em]">
                   {severityLabel[severity]}
                 </span>
                 {item.title ? <h3 className="text-xs font-bold leading-5">{item.title}</h3> : null}
               </div>
-              <div className="mt-1 text-xs leading-5 opacity-90">{item.message}</div>
+              <div className="mt-1 text-xs leading-5">{item.message}</div>
             </div>
           );
         })}

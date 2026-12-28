@@ -103,7 +103,7 @@ export function PickerField({
   );
 }
 
-/** Copies text and reports what really happened. The shared CopyButton stays silent when the browser refuses. */
+/** Copies text and reports what really happened. Results appear in the studio's own notice bar. */
 export function CopyAction({ text, what, onResult, children, ...props }: Omit<ButtonProps, "onClick" | "leftIcon"> & {
   text: string;
   what: string;

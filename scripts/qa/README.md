@@ -67,3 +67,7 @@ Redact PDF is closed in production. To run its cases, start `npm run dev -- --po
 ## Time Zone Planning Studio
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:timezone` against a production build. It covers city search, clock changes, meeting suggestions, per-city hours, batch schedules, every export (files are opened and compared with the page), clipboard failure, privacy, keyboard use, search metadata, layout from 320 to 1440 pixels, themes and automated accessibility checks. `QA_BROWSER=firefox` or `webkit` runs another engine, `QA_CHROMIUM=path` uses an installed Chromium, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
+
+## Shared copy button and warning panel
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:shared-feedback` against a production build after changing `CopyButton`, `WarningPanel` or their colours. It opens every tool that uses them at 320 and 1440 pixels, checks allowed and blocked copying, focus, page width and contrast in both themes, and lists the tools that show neither on first load. `QA_BROWSER` and `QA_CASE` work as above.

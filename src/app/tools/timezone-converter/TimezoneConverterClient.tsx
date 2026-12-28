@@ -174,7 +174,7 @@ const checkStyle: Record<TimezoneCheckLevel, { label: string; className: string 
   danger: { label: "Fix", className: "border-[var(--color-danger-border)] bg-[var(--color-danger-bg)] text-[var(--color-danger-text)]" },
 };
 
-/** Full-strength text colours. The shared WarningPanel fades its text below the 4.5:1 contrast minimum. */
+/** Two-column checks with plain labels. Keep the text at full strength so it stays above 4.5:1 contrast. */
 function ScheduleChecks({ checks }: { checks: TimezoneCheck[] }) {
   return (
     <section aria-label="Schedule checks" className="space-y-2">

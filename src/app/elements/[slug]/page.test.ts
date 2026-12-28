@@ -16,6 +16,23 @@ vi.mock("@/server/services/element.service", () => ({
 
 const bySlug = vi.mocked(getPublicElementBySlugDTO);
 const byId = vi.mocked(getPublicElementByIdDTO);
+const publicElement = (id: string, slug: string): ElementDTO => ({
+  id,
+  slug,
+  title: "Animated geometric grid",
+  description: null,
+  shortDescription: null,
+  html: "<div></div>",
+  css: "",
+  js: null,
+  tags: [],
+  mainCategory: [],
+  secondaryCategory: [],
+  deleted: false,
+  reviewed: true,
+  createdAt: "2025-03-14T00:00:00.000Z",
+  updatedAt: "2025-03-14T00:00:00.000Z",
+});
 const openSlug = (slug: string) => ElementBySlugPage({ params: Promise.resolve({ slug }) });
 
 beforeEach(() => {
@@ -29,7 +46,7 @@ describe("Explore slug routes", () => {
     ["animated-geometric-grid-background", "1741964588082", "animated-geometric-grid-with-color-transitions"],
     ["animated-svg-gradient-text-fill", "1741980955190", "seamless-animated-gradient-text-fill-with-svg"],
   ])("redirects %s to the current slug from the public source", async (oldSlug, id, currentSlug) => {
-    byId.mockResolvedValue({ id, slug: currentSlug } as ElementDTO);
+    byId.mockResolvedValue(publicElement(id, currentSlug));
 
     await expect(openSlug(oldSlug)).rejects.toThrow("Redirect");
     expect(byId).toHaveBeenCalledWith(id);
@@ -38,7 +55,7 @@ describe("Explore slug routes", () => {
 
   it("keeps an existing canonical match ahead of the historical alias", async () => {
     const slug = "animated-geometric-grid-background";
-    bySlug.mockResolvedValue({ id: "1741964588082", slug } as ElementDTO);
+    bySlug.mockResolvedValue(publicElement("1741964588082", slug));
 
     await expect(openSlug(slug)).resolves.toBeDefined();
     expect(byId).not.toHaveBeenCalled();

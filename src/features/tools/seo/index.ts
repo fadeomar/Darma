@@ -1,4 +1,4 @@
-export { absoluteUrl, DEFAULT_OG_IMAGE, getSiteUrl } from "./site";
+export { absoluteUrl, buildPageSharing, DEFAULT_OG_IMAGE, getSiteUrl } from "./site";
 export {
   buildToolJsonLd,
   buildToolMetadata,

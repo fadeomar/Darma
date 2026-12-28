@@ -14,7 +14,7 @@ import MockupProductionPanel from "./components/MockupProductionPanel";
 import { DEFAULT_MOCKUP_INPUT, DEVICE_OPTIONS, EXPORT_PACKS, MAX_UPLOAD_BYTES, QUICK_PRESETS } from "./presets";
 import { createCssSnippet, createCssVariablesSnippet, createDesignTokenSnippet, createHtmlFigureSnippet, createNextImageSnippet, createResponsivePictureSnippet } from "./snippets";
 import type { GeneratedMockupAsset, MockupAlignment, MockupBackgroundMode, MockupDevice, MockupFitMode, MockupInput, MockupOrientation, MockupShadowStyle, MockupWarning, PackageCheckResult } from "./types";
-import { createReadinessChecks, scoreReadiness, validateExistingPackage, validateGeneratedAssets, validateMockupInput } from "./validation";
+import { createReadinessChecks, getRenderErrorMessage, scoreReadiness, validateExistingPackage, validateGeneratedAssets, validateMockupInput } from "./validation";
 import { MAX_MOCKUP_PROJECT_BYTES, createMockupFingerprint, createMockupMarkdownReport, createMockupMetricsCsv, createMockupProjectJson, parseMockupProjectJson, summarizeMockupProduction } from "./studio";
 import { createZipArchive } from "./zip";
 
@@ -760,7 +760,7 @@ export default function AppScreenshotMockupClient() {
       .catch((error: unknown) => {
         if (cancelled) return;
         setStatus("error");
-        setStatusMessage(error instanceof Error ? error.message : "Could not render preview.");
+        setStatusMessage(getRenderErrorMessage(input, error, "Could not render preview."));
       });
     return () => {
       cancelled = true;
@@ -793,7 +793,7 @@ export default function AppScreenshotMockupClient() {
       setStatusMessage(`Generated ${nextAssets.length} PNG files.`);
     } catch (error) {
       setStatus("error");
-      setStatusMessage(error instanceof Error ? error.message : "Could not generate assets.");
+      setStatusMessage(getRenderErrorMessage(input, error, "Could not generate assets."));
     }
   }
 

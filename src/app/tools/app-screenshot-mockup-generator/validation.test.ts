@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_MOCKUP_INPUT } from "./presets";
-import { createReadinessChecks, scoreReadiness, validateExistingPackage, validateGeneratedAssets, validateMockupInput } from "./validation";
+import { createReadinessChecks, getRenderErrorMessage, scoreReadiness, validateExistingPackage, validateGeneratedAssets, validateMockupInput } from "./validation";
 
 function blobAsset(filename: string, width = 1200, height = 900, bytes = 4096) {
   return { filename, width, height, mimeType: "image/png" as const, blob: new Blob([new Uint8Array(bytes)]), previewUrl: `blob:${filename}` };
@@ -9,6 +9,12 @@ function blobAsset(filename: string, width = 1200, height = 900, bytes = 4096) {
 describe("mockup validation", () => {
   it("warns when the screenshot is missing", () => {
     expect(validateMockupInput(DEFAULT_MOCKUP_INPUT)).toContainEqual(expect.objectContaining({ id: "missing-screenshot" }));
+  });
+
+  it("explains an invalid color instead of showing the canvas error", () => {
+    const canvasError = new Error("Failed to execute 'addColorStop' on 'CanvasGradient'");
+    expect(getRenderErrorMessage({ ...DEFAULT_MOCKUP_INPUT, gradientFrom: "blue-ish" }, canvasError, "Could not render preview.")).toMatch(/valid hex values/);
+    expect(getRenderErrorMessage(DEFAULT_MOCKUP_INPUT, new Error("Could not load image."), "Could not render preview.")).toBe("Could not load image.");
   });
 
   it("reports invalid colors and long titles", () => {

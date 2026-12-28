@@ -1,7 +1,7 @@
 // src/app/elements/[slug]/page.tsx
 
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ElementPreviewShell from "@/components/element/ElementPreviewShell";
 import { HISTORICAL_SLUGS } from "@/features/elements/config/historicalSlugs";
 import { getDiscoveryRecommendations } from "@/features/discovery/server/getDiscoveryRecommendations";
@@ -42,7 +42,7 @@ export default async function ElementBySlugPage({
     const id = HISTORICAL_SLUGS.get(slug);
     const renamed = id ? await getPublicElementByIdDTO(id) : null;
     if (!renamed) notFound();
-    redirect(getElementCanonicalPath(renamed));
+    permanentRedirect(getElementCanonicalPath(renamed));
   }
 
   const recommendations = await getDiscoveryRecommendations(toElementCoreEntity(element), {

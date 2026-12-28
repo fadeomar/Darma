@@ -22,10 +22,10 @@ const pages = [
   { path: "/tools/word-counter", type: "checkbox" },
   { path: "/tools/html-viewer", type: "checkbox" },
   { path: "/tools/text-to-speech", type: "checkbox" },
-  { path: "/tools/blank-pdf", type: "radio" },
   // Not a tool page, so the tool workspace styles do not apply.
   { path: "/guides/fix-out-of-order-search-results", type: "checkbox" },
-  // Here the card around the checkbox draws the ring instead.
+  // Here the card around the control draws the ring instead.
+  { path: "/tools/blank-pdf", type: "radio", card: true },
   { path: "/tools/bmi-calculator", type: "checkbox", card: true },
 ];
 const cases = pages

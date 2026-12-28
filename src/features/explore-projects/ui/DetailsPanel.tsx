@@ -34,7 +34,7 @@ function CheckboxGroup({ legend, help, options, value, onChange, disabled }: { l
           <label key={option} className="flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border-default)] bg-[var(--color-control-bg)] px-3 text-sm text-[var(--color-text-secondary)] has-[:checked]:border-[var(--color-primary-border)] has-[:checked]:bg-[var(--color-primary-soft)] has-[:checked]:text-[var(--color-primary-text-strong)] has-[:focus-visible]:shadow-[var(--focus-ring)]">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[var(--color-primary)]"
+              className="h-4 w-4 accent-[var(--color-primary)] focus-visible:outline-none"
               checked={value.includes(option)}
               onChange={(event) => onChange(event.target.checked ? [...value, option] : value.filter((item) => item !== option))}
             />

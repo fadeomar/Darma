@@ -69,9 +69,9 @@ export default function RemoveBlankPages() {
               <ul className="grid max-h-[36rem] grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-3 overflow-y-auto p-1">
                 {shown.map((page) => (
                   <li key={page}>
-                    <label className={`block cursor-pointer rounded-lg border p-2 focus-within:shadow-[var(--focus-ring)] ${chosen.has(page) ? "border-[var(--color-danger)] bg-[var(--color-danger-bg)]" : "border-[var(--color-border-default)]"}`}>
+                    <label className={`block cursor-pointer rounded-lg border p-2 has-[:focus-visible]:shadow-[var(--focus-ring)] ${chosen.has(page) ? "border-[var(--color-danger)] bg-[var(--color-danger-bg)]" : "border-[var(--color-border-default)]"}`}>
                       <PageThumbnail document={document} pageNumber={page} rotation={0} />
-                      <span className="mt-1 flex min-h-8 items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]"><input type="checkbox" checked={chosen.has(page)} onChange={() => toggle(page)} className="size-5 accent-[var(--color-primary)] outline-none" /><span><span className="sr-only">Remove </span>Page {page}</span></span>
+                      <span className="mt-1 flex min-h-8 items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]"><input type="checkbox" checked={chosen.has(page)} onChange={() => toggle(page)} className="size-5 accent-[var(--color-primary)] focus-visible:outline-none" /><span><span className="sr-only">Remove </span>Page {page}</span></span>
                     </label>
                   </li>
                 ))}

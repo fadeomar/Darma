@@ -19,7 +19,8 @@ is the family's own contract.
 - Descriptions clamp to a fixed line count **and** reserve that height, so a
   short description does not pull the action row up past its neighbours.
 - Focus: the card's own focusable child shows `--focus-ring`; cards that use a
-  stretched link add `focus-within:shadow-[var(--focus-ring)]`.
+  stretched link add `has-[h3_a:focus-visible]:shadow-[var(--focus-ring)]`, and
+  the link itself gets `focus-visible:shadow-none` so only one ring shows.
 - No fact appears twice on the same card.
 - No interactive element nests inside another interactive element.
 

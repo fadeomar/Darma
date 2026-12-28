@@ -299,7 +299,7 @@ export default function RegexTesterClient() {
                   onChange={(event) => updatePattern(event.target.value)}
                   aria-invalid={!(built instanceof RegExp)}
                   spellCheck={false}
-                  className="min-h-[42px] min-w-0 flex-1 border-0 bg-transparent py-2 font-mono text-sm text-[var(--color-text-primary)] outline-none placeholder:text-[var(--color-text-tertiary)]"
+                  className="min-h-[42px] min-w-0 flex-1 border-0 bg-transparent py-2 font-mono text-sm text-[var(--color-text-primary)] outline-none focus-visible:shadow-none placeholder:text-[var(--color-text-tertiary)]"
                   placeholder="Enter a JavaScript regular expression"
                 />
                 <span className="shrink-0 px-3 font-mono text-sm font-bold text-[var(--color-text-tertiary)]">/{flags}</span>

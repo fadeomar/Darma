@@ -14,7 +14,7 @@ import { TechnologyLinks } from "@/features/technologies/components/TechnologyLi
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return getTechCareers().map((career) => ({ slug: career.slug })); }
-export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const career = getTechCareer(slug); if (!career) return {}; return { title: `${career.title}: Role, Skills and Levels | Darma`, description: career.summary, keywords: career.tags, alternates: { canonical: `/tech-careers/${career.slug}` }, openGraph: { title: career.title, description: career.summary, url: absoluteUrl(`/tech-careers/${career.slug}, twitter: { card: "summary_large_image", title: career.title, description: career.summary }`), type: "article" } }; }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const { slug } = await params; const career = getTechCareer(slug); if (!career) return {}; return { title: `${career.title}: Role, Skills and Levels | Darma`, description: career.summary, keywords: career.tags, alternates: { canonical: `/tech-careers/${career.slug}` }, openGraph: { title: career.title, description: career.summary, url: absoluteUrl(`/tech-careers/${career.slug}`), type: "article" }, twitter: { card: "summary_large_image", title: career.title, description: career.summary } }; }
 
 const CATEGORY: Record<string, string> = { engineering: "Engineering", "quality-security": "Quality & security", "design-research": "Design & research", "product-delivery": "Product & delivery", leadership: "Leadership", "operations-growth": "Operations & growth" };
 

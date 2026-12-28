@@ -18,7 +18,7 @@ import { getTechCareers } from "@/features/tech-careers";
 import { getWaysOfWorking } from "@/features/ways-of-working";
 import { getGlossaryTerms } from "@/features/tech-glossary";
 import { getTeamModels } from "@/features/tech-teams";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, buildPageSharing } from "@/features/tools/seo";
 import {
   AUDIENCE_LABELS,
   countByPrivacy,
@@ -40,6 +40,11 @@ export const metadata: Metadata = {
   description:
     "Learn how Darma combines free browser tools with cataloged resources, learning paths, technology careers, team workflows, organization maps, and practical terminology.",
   alternates: { canonical: "/about" },
+  ...buildPageSharing({
+    title: "About Darma — open tools and a practical technology atlas",
+    description: "Learn how Darma combines free browser tools with cataloged resources, learning paths, technology careers, team workflows, organization maps, and practical terminology.",
+    path: "/about",
+  }),
 };
 
 const primaryLinkClass =

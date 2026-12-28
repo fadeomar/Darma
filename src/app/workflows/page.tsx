@@ -4,11 +4,17 @@ import { ArrowRight, Clock3, Layers3 } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
 import { getToolRegistry } from "@/features/tools/registry";
 import { getWorkflowToolIds, toolWorkflows } from "@/features/tools/workflows";
+import { buildPageSharing } from "@/features/tools/seo";
 
 export const metadata: Metadata = {
   title: "Connected Tool Workflows | Darma",
   description: "Complete practical design, frontend, image, content, launch, and debugging tasks through connected Darma browser tools.",
   alternates: { canonical: "/workflows" },
+  ...buildPageSharing({
+    title: "Connected Tool Workflows | Darma",
+    description: "Complete practical design, frontend, image, content, launch, and debugging tasks through connected Darma browser tools.",
+    path: "/workflows",
+  }),
 };
 
 export default function WorkflowsPage() {

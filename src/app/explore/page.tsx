@@ -5,12 +5,18 @@ import { searchElementsDTO } from "@/server/services/search.service";
 import { HomeClientPage } from "@/features/elements/ui";
 import { Badge, Card } from "@/components/ui";
 import { ProjectIndex } from "@/features/elements/ui/components/ProjectIndex";
+import { buildPageSharing } from "@/features/tools/seo";
 
 
 const EXPLORE_METADATA: Metadata = {
   title: "Explore front-end projects and reusable code ideas | Darma",
   description: "Browse Darma HTML, CSS, and JavaScript projects, filter by category, and open practical previews with reusable implementation ideas.",
   alternates: { canonical: "/explore" },
+  ...buildPageSharing({
+    title: "Explore front-end projects and reusable code ideas | Darma",
+    description: "Browse Darma HTML, CSS, and JavaScript projects, filter by category, and open practical previews with reusable implementation ideas.",
+    path: "/explore",
+  }),
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }): Promise<Metadata> {

@@ -21,13 +21,18 @@ import { getGames } from "@/features/games/registry";
 import { getUnifiedSearchEntities } from "@/features/search/lib/unifiedSearchRegistry";
 import { selectPopularDiscoveryEntities, selectRecentlyImprovedEntities } from "@/core";
 import { GameThumbnail } from "@/features/games/components/GameThumbnail";
-import { absoluteUrl } from "@/features/tools/seo";
+import { absoluteUrl, buildPageSharing } from "@/features/tools/seo";
 import "@/features/games/styles/games-theme.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Darma | useful browser tools and a connected technology atlas" },
   description: "Use free browser tools, follow practical learning paths, compare technology choices, explore careers, and play focused browser games without creating an account.",
   alternates: { canonical: "/" },
+  ...buildPageSharing({
+    title: "Darma — open tools and a connected technology atlas",
+    description: "Use practical browser tools, follow structured learning paths, compare technology choices, and explore cataloged developer resources.",
+    path: "/",
+  }),
 };
 
 const trustItems: Array<{ symbol: DarmaSymbolName; title: string; description: string }> = [

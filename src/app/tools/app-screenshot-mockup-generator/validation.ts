@@ -2,6 +2,12 @@ import type { GeneratedMockupAsset, MockupInput, MockupReadinessCheck, MockupWar
 
 const HEX_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
+/** A message people can act on. The canvas only reports its own technical error for a bad colour. */
+export function getRenderErrorMessage(input: MockupInput, error: unknown, fallback: string) {
+  const invalidColor = validateMockupInput(input).find((warning) => warning.id === "invalid-color");
+  return invalidColor?.message ?? (error instanceof Error ? error.message : fallback);
+}
+
 export function validateMockupInput(input: MockupInput): MockupWarning[] {
   const warnings: MockupWarning[] = [];
   if (!input.screenshotDataUrl) {

@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
       { key: "Content-Security-Policy", value: "default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; connect-src 'self' https: http:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Robots-Tag", value: "noindex, nofollow" },
+    ] }, { source: "/darma-games/:path*", headers: [
+      // These files run inside the game pages. Only the game pages belong in search results.
+      { key: "X-Robots-Tag", value: "noindex" },
     ] }];
   },
   async redirects() {

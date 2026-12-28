@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Darma",
     title: "Darma — open tools and a connected technology atlas",
     description: "Use practical browser tools, follow structured learning paths, compare technology choices, and explore cataloged developer resources.",
-    url: absoluteUrl("/"),
+    // No url here: every page without its own openGraph would claim to be the home page.
     images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: "Darma open tools and technology atlas" }],
   },
   twitter: {

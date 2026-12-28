@@ -2,11 +2,14 @@ export default function SectionHeading({
   eyebrow,
   title,
   description,
+  headingLevel = 2,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <div className="max-w-3xl">
       {eyebrow ? (
@@ -14,9 +17,9 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-2 darma-balanced-heading text-3xl font-black tracking-[-0.035em] text-[var(--color-text-primary)]">
+      <Heading className="mt-2 darma-balanced-heading text-3xl font-black tracking-[-0.035em] text-[var(--color-text-primary)]">
         {title}
-      </h2>
+      </Heading>
       {description ? (
         <p className="mt-3 darma-pretty-copy text-base leading-7 text-[var(--color-text-secondary)]">
           {description}

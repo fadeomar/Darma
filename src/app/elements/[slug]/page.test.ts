@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getPublicElementByIdDTO, getPublicElementBySlugDTO } from "@/server/services/element.service";
 import type { ElementDTO } from "@/features/elements/dto/element.dto";
 import ElementBySlugPage from "./page";
 
 vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => { throw new Error("Not found"); }),
-  redirect: vi.fn(() => { throw new Error("Redirect"); }),
+  permanentRedirect: vi.fn(() => { throw new Error("Redirect"); }),
 }));
 vi.mock("@/components/element/ElementPreviewShell", () => ({ default: () => null }));
 vi.mock("@/server/services/element.service", () => ({
@@ -50,7 +50,7 @@ describe("Explore slug routes", () => {
 
     await expect(openSlug(oldSlug)).rejects.toThrow("Redirect");
     expect(byId).toHaveBeenCalledWith(id);
-    expect(redirect).toHaveBeenCalledWith(`/elements/${currentSlug}`);
+    expect(permanentRedirect).toHaveBeenCalledWith(`/elements/${currentSlug}`);
   });
 
   it("keeps an existing canonical match ahead of the historical alias", async () => {
@@ -59,13 +59,13 @@ describe("Explore slug routes", () => {
 
     await expect(openSlug(slug)).resolves.toBeDefined();
     expect(byId).not.toHaveBeenCalled();
-    expect(redirect).not.toHaveBeenCalled();
+    expect(permanentRedirect).not.toHaveBeenCalled();
   });
 
   it("returns not-found when the alias no longer resolves to a public record", async () => {
     await expect(openSlug("animated-geometric-grid-background")).rejects.toThrow("Not found");
     expect(byId).toHaveBeenCalledWith("1741964588082");
-    expect(redirect).not.toHaveBeenCalled();
+    expect(permanentRedirect).not.toHaveBeenCalled();
     expect(notFound).toHaveBeenCalledOnce();
   });
 });

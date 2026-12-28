@@ -5,6 +5,7 @@ import { CheckCircle2, ExternalLink, Link2 } from "lucide-react";
 import { Badge, Card } from "@/components/ui";
 import { DetailHero, DetailSectionNav, type DetailSectionNavItem } from "@/components/details";
 import { getToolRegistry } from "@/features/tools/registry";
+import { buildPageSharing } from "@/features/tools/seo";
 import { appendWorkflowContext, getToolWorkflow, toolWorkflows } from "@/features/tools/workflows";
 import { WorkflowProgressSummary } from "@/features/tools/workflows/components";
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${workflow.title} | Darma Workflows`,
     description: workflow.description,
     alternates: { canonical: `/workflows/${workflow.id}` },
+    ...buildPageSharing({ title: `${workflow.title} | Darma Workflows`, description: workflow.description, path: `/workflows/${workflow.id}` }),
   };
 }
 

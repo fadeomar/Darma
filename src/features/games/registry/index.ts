@@ -118,6 +118,14 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     seoTitle: "Play 2048 Classic Online Free | Darma Games",
     seoDescription:
       "Play 2048 in your browser for free. Slide and merge numbered tiles to reach 2048. No signup, no downloads — just a quick numbers puzzle.",
+    credits: {
+      author: "Gabriele Cirulli",
+      authorUrl: "https://github.com/gabrielecirulli/2048",
+      license: "MIT License",
+      licenseUrl: "/darma-games/2048/LICENSE.txt",
+      integrationNote:
+        "2048 was created by Gabriele Cirulli, not by Darma. Darma hosts a modified copy, with its own themes, sound, and compact layout.",
+    },
     pinned: 1,
     createdAt: "2026-05-10",
   },
@@ -430,6 +438,14 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     seoTitle: "Play Hextris Online Free | Darma Games",
     seoDescription:
       "Play Hextris free inside Darma Games. Rotate the hexagon, match colors, clear falling blocks, and chase high scores in your browser with no signup.",
+    credits: {
+      author: "Logan Engstrom, Garrett Finucane, Noah Moroze, and Michael Yang",
+      authorUrl: "https://github.com/hextris/hextris",
+      license: "GNU General Public License v3.0 or later",
+      licenseUrl: "/darma-games/hextris/LICENSE.md",
+      integrationNote:
+        "Hextris was created by its four authors, not by Darma. Darma hosts a modified copy, with its own themes and sound, and without the original analytics and ads.",
+    },
     createdAt: "2026-06-30",
   },
   {

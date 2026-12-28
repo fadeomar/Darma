@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import categoriesData from "@/data/category.json";
 import type { SearchParams } from "@/types";
 import {
   getPublicSecondaryCategories,
   searchElementsDTO,
 } from "@/server/services/search.service";
+import { buildPageSharing } from "@/features/tools/seo";
 import CategoryClient from "./CategoryClient";
 
 interface Props {
@@ -20,15 +22,23 @@ function normalizeFilter(param: string | string[] | undefined): string[] {
   return param.split(",").map((value) => value.trim()).filter(Boolean);
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const currentCategory = categoriesData.categories.find((c) => c.name === slug);
-  const categoryTitle = slug.replace(/-/g, " ");
+/** Only listed categories have a page. Any other address is a 404, not an empty page. */
+function getCategory(slug: string) {
+  return categoriesData.categories.find((category) => category.name === slug) ?? notFound();
+}
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { name, description } = getCategory((await params).slug);
+  const title = `${name.replace(/-/g, " ")} | Darma Categories`;
+  const path = `/categories/${name}`;
+  const hasFilters = Object.values(await searchParams).some((value) => (Array.isArray(value) ? value.some(Boolean) : Boolean(value)));
 
   return {
-    title: `${categoryTitle} | Darma Categories`,
-    description:
-      currentCategory?.description ?? `Browse Darma projects in the ${categoryTitle} category.`,
+    title,
+    description,
+    alternates: { canonical: path },
+    robots: { index: !hasFilters, follow: true },
+    ...buildPageSharing({ title, description, path }),
   };
 }
 
@@ -62,8 +72,8 @@ async function fetchCategoryData(slug: string, searchParams: SearchParams) {
 
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { description } = getCategory(slug);
   const resolvedParams = await searchParams;
-  const currentCategory = categoriesData.categories.find((c) => c.name === slug);
   const { elementsDTO, total, allSecondaryCategories, selectedSecondaryCategories, currentPage } =
     await fetchCategoryData(slug, resolvedParams);
 
@@ -75,7 +85,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       allSecondaryCategories={allSecondaryCategories}
       selectedSecondaryCategories={selectedSecondaryCategories}
       currentPage={currentPage}
-      description={currentCategory?.description}
+      description={description}
       searchQuery={resolvedParams.q || ""}
     />
   );

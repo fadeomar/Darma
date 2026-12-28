@@ -66,6 +66,7 @@ export default function CategoryClient({
         <div className="mt-5">
           <SectionHeading
             eyebrow="Category"
+            headingLevel={1}
             title={mainCategory.replace(/-/g, " ")}
             description={description || "Browse published items in this category."}
           />

@@ -376,6 +376,8 @@ for (const width of [320, 375, 390, 768, 1024, 1280, 1440]) {
         await page.getByLabel("Date", { exact: true }).fill(date);
         await page.getByLabel("Local time", { exact: true }).fill("01:30");
         await task(page, name).click();
+        // Narrow layouts move focus to the results on the next frame. Wait for it, or fast typing lands in the wrong place.
+        if (width < 1280) await page.waitForFunction(() => document.activeElement.id === "tz-results");
         if (/schedule/.test(String(name))) {
           await page.getByLabel("Batch schedule", { exact: true }).fill(BATCH);
           await page.getByText("5 events: 3 converted, 3 to review").waitFor();
@@ -404,7 +406,7 @@ test("works by keyboard, with visible focus that is never covered", async (page)
       const box = node.getBoundingClientRect(), style = getComputedStyle(node);
       const target = node.closest("[class*=control]") ?? node;
       const top = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(box.height / 2, 20));
-      return { name: node.getAttribute("aria-label") || node.id || node.textContent.trim().slice(0, 40), covered: Boolean(top && !node.contains(top) && !top.contains(node) && !target.contains(top) && !top.closest("label")?.contains(node)) && !/picker-indicator/.test(top?.className ?? ""), visible: style.outlineStyle !== "none" || style.boxShadow !== "none" || node.getAttribute("role") === "combobox" || node.type === "radio", by: top?.outerHTML.slice(0, 80) };
+      return { name: node.getAttribute("aria-label") || node.id || node.textContent.trim().slice(0, 40), covered: Boolean(top && !node.contains(top) && !top.contains(node) && !target.contains(top) && !top.closest("label")?.contains(node)) && !/picker-indicator/.test(top?.className ?? ""), visible: style.outlineStyle !== "none" || style.boxShadow !== "none" || node.getAttribute("role") === "combobox" || node.type === "radio", by: top?.outerHTML.slice(0, 80), focusVisible: node.matches(":focus-visible"), type: node.type, position: getComputedStyle(document.querySelector("#tz-inputs > .sticky")).position, y: [Math.round(box.top), innerHeight] };
     });
     if (!state) break;
     seen.add(state.name);

@@ -579,8 +579,8 @@ export default function TimezoneConverterClient() {
             </details>
           </Panel>
 
-          {/* Stops floating while a field has focus, so it never covers the field or crowds an on-screen keyboard. */}
-          <div className="sticky bottom-2 z-20 flex group-has-[:focus-visible]/inputs:static items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] px-3 py-1.5 shadow-[var(--shadow-md)] xl:hidden">
+          {/* Stops floating while a field has focus (inside date and time fields only :focus-within always matches), so it never covers the field or crowds an on-screen keyboard. */}
+          <div className="sticky bottom-2 z-20 flex group-has-[input:focus-within,:focus-visible]/inputs:static items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] px-3 py-1.5 shadow-[var(--shadow-md)] xl:hidden">
             <span className="text-xs font-semibold text-[var(--color-text-primary)]">{fitText}</span>
             <a href="#tz-results" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--color-primary-text-strong)]">See results <ArrowDown className="h-4 w-4" aria-hidden /></a>
           </div>

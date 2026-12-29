@@ -53,6 +53,17 @@ describe("QR project import and export", () => {
     expect(parseQRProject(JSON.stringify(project))).toEqual({ form: project.form, options: project.options });
   });
 
+  it("rejects missing project sections", () => {
+    expect(() => parseQRProject(JSON.stringify({ schema: "darma.qr-code", version: 1 }))).toThrow("missing its form fields");
+    expect(() => parseQRProject(JSON.stringify({ schema: "darma.qr-code", version: 1, form: {} }))).toThrow("missing its appearance settings");
+  });
+
+  it("preserves long draft values in inactive fields", () => {
+    const form = { ...DEFAULT_QR_FORM, wifiPassword: " x ".repeat(1300), text: "مرحبا\n" };
+    const options = { ...DEFAULT_QR_OPTIONS, size: 160, margin: 0, errorCorrectionLevel: "L" as const, transparentBackground: true };
+    expect(parseQRProject(JSON.stringify(createQRProject(form, options)))).toEqual({ form, options });
+  });
+
   it("rejects invalid JSON", () => {
     expect(() => parseQRProject("{")) .toThrow("not valid JSON");
   });
@@ -73,9 +84,20 @@ describe("QR audit and summaries", () => {
     expect(calculateContrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 2);
   });
 
-  it("flags low contrast as an error", () => {
+  it("warns about low contrast", () => {
     const checks = buildQRAudit(validForm, { ...DEFAULT_QR_OPTIONS, foreground: "#777777", background: "#888888" });
-    expect(checks.find((check) => check.id === "contrast")?.severity).toBe("error");
+    expect(checks.find((check) => check.id === "contrast")?.severity).toBe("warning");
+  });
+
+  it("warns about reversed contrast despite a high numeric ratio", () => {
+    const checks = buildQRAudit(validForm, { ...DEFAULT_QR_OPTIONS, foreground: "#ffffff", background: "#000000" });
+    expect(checks.find((check) => check.id === "contrast")?.message).toContain("Choose a darker foreground");
+  });
+
+  it("uses UTF-8 byte length and actual matrix density in size guidance", () => {
+    const checks = buildQRAudit({ ...DEFAULT_QR_FORM, type: "text", text: "ي".repeat(410) }, DEFAULT_QR_OPTIONS, 125);
+    expect(checks.find((check) => check.id === "payload")).toMatchObject({ message: expect.stringContaining("820 encoded bytes"), severity: "warning" });
+    expect(checks.find((check) => check.id === "size")).toMatchObject({ message: expect.stringContaining("2px per module"), severity: "warning" });
   });
 
   it("warns for transparent backgrounds", () => {
@@ -83,9 +105,9 @@ describe("QR audit and summaries", () => {
     expect(checks.find((check) => check.id === "contrast")?.severity).toBe("warning");
   });
 
-  it("flags missing quiet zones", () => {
+  it("warns about missing quiet zones", () => {
     const checks = buildQRAudit(validForm, { ...DEFAULT_QR_OPTIONS, margin: 0 });
-    expect(checks.find((check) => check.id === "quiet-zone")?.severity).toBe("error");
+    expect(checks.find((check) => check.id === "quiet-zone")?.severity).toBe("warning");
   });
 
   it("warns when a WiFi password is embedded", () => {

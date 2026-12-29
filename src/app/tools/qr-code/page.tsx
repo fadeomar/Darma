@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui";
 import { NextToolSuggestions } from "@/features/tools/components/NextToolSuggestions";
 import { getToolRegistry } from "@/features/tools";
 import { ToolPage } from "@/features/tools/layouts";
@@ -31,25 +30,10 @@ export default function QRCodePage() {
     <ToolPage
       tool={tool}
       maxWidth="full"
-      eyebrow="Scan-ready QR production studio"
-      headerSize="compact"
-      intro={
-        <div className="space-y-3">
-          <p className="max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)]">
-            Build QR codes for links, WiFi, messages, contacts, locations, and events.
-            Review contrast and payload density, import editable projects, and export
-            production artwork plus implementation files without uploading your data.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="soft">Client-side</Badge>
-            <Badge variant="soft">JSON project import</Badge>
-            <Badge variant="soft">Contrast audit</Badge>
-            <Badge variant="soft">PNG · SVG · React · ZIP</Badge>
-          </div>
-        </div>
-      }
+      headerSize="minimal"
+      description=""
       article={
-        <ToolContentCard title="QR code reliability, exports, and production workflow">
+        <ToolContentCard title="How to create and share a QR code">
           <Article />
         </ToolContentCard>
       }

@@ -1,34 +1,23 @@
 # QR Code Generator
 
-A browser-local QR production studio for URLs, text, WhatsApp, email, phone, SMS, WiFi, vCard contacts, map coordinates, and calendar events.
+The website flow is selected on entry. The builder keeps all ten formats, generates a static QR in the browser, and offers PNG and SVG next to the preview. Quick starts use examples. Appearance, payload inspection, and production files are expandable.
 
-## Phase 28 capabilities
+- `qr.ts` builds and validates payloads. Calendar times are local wall-clock times without a fixed time zone. SMS uses the `SMSTO` scanner format.
+- `render.ts` generates a square PNG and a standalone SVG from one module matrix. Low pixel resolution can prevent PNG export while leaving the SVG available.
+- `studio.ts` handles project JSON v1, production checks, and handoff documents. ZIP generation loads on demand.
 
-- Live PNG and SVG generation with configurable size, quiet zone, colors, transparency, and error correction.
-- Four summary cards for content, density, contrast, and production readiness.
-- Production checks with error, warning, info, and pass severity levels.
-- Contrast-ratio calculation, quiet-zone review, output-size review, payload-density guidance, and sensitive-data reminders.
-- JSON project import/export with normalization and schema validation.
-- PNG, SVG, HTML, CSS, React TSX, JSON, Markdown, and ZIP production exports.
-- Practical presets for menus, WiFi, WhatsApp orders, classroom links, business contacts, events, and websites.
-- Local processing with no QR payload upload.
-
-## Main files
-
-- `QRCodeClient.tsx` — responsive production UI and browser export workflow.
-- `qr.ts` — payload builders and content-specific validation.
-- `studio.ts` — project import, normalization, audits, summaries, and developer exports.
-- `qr.test.ts` — payload and validation coverage.
-- `studio.test.ts` — import, audit, contrast, summary, and export coverage.
+Generation and JSON import run locally. A QR code, project JSON, and audit report can disclose the encoded content once shared. Changing the destination requires replacing a static code. Export warnings help users review artwork, and the final placement should still be scan-tested.
 
 ## Verification
 
 ```bash
-npm exec vitest run \
-  src/app/tools/qr-code/qr.test.ts \
-  src/app/tools/qr-code/studio.test.ts
-
+npm test -- src/app/tools/qr-code
 npm run typecheck
 npm run lint
 npm run build
+npm run check:tools
+npm run seo:pages
+QA_ORIGIN=http://127.0.0.1:3100 node scripts/qa/qr-code.mjs
 ```
+
+The browser check uses Playwright and axe. Set `QA_CHROMIUM` to use an installed Chromium executable. For independent PNG and SVG decoding, install `zxing-cpp` and `Pillow` in your Python QA environment and set `QA_QR_DECODE=1`. These are QA dependencies only. `QA_BROWSERS` can select installed engines.

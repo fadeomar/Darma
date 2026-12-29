@@ -15,10 +15,3 @@ project dependency.
 
 If any artwork fails to load, the game draws plain shapes of the same size in
 the same places. If any sound fails to load, the game is silent.
-
-## Version 1 files, no longer used
-
-`images/` holds the first version's backgrounds (`layer1.jpg`, `layer2.jpg`,
-covered by `LICENSE`) and Kenney's CC0 character (`images/HERO-LICENSE.txt`).
-They are kept until version 2 has been approved, then can be deleted together
-with those two notices.

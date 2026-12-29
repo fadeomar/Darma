@@ -98,7 +98,7 @@ Third-party work bundled in this repository keeps its own licence, including:
 - **Hextris** ([GPL-3.0](public/darma-games/hextris/LICENSE.md))
 - **Gridland** ([MPL-2.0](public/darma-games/gridland/LICENSE))
 - **2048** ([MIT](public/darma-games/2048/LICENSE.txt))
-- **Pac-Man canvas** ([MIT](public/games/pacman/LICENSE.pacman-canvas.txt)) and **Endless Runner** ([MIT](public/games/endless-runner/LICENSE))
+- **Pac-Man canvas** ([MIT](public/games/pacman/LICENSE.pacman-canvas.txt))
 - **miniPaint** ([MIT](public/minipaint/MIT-LICENSE.txt))
 - **SVG path editor** ([Apache-2.0](LICENSE.yqnn-svg-path-editor))
 - **SVG Library items** ([licences by collection](public/svg-library/licenses/))

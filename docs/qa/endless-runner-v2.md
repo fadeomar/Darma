@@ -102,5 +102,5 @@ empty page were measured in turn, so it is recorded as a one-off.
 
 1. Play it, listen to it, and try it on a real phone.
 2. Agree the choices listed above.
-3. Decide whether to delete the unused V1 images (1.3 MB, see `ASSETS.md`).
+3. Done: the unused V1 images and their notices were removed after release.
 4. Then commit, open a pull request, and check the live page after merging.

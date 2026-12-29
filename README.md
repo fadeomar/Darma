@@ -86,3 +86,22 @@ The complete contribution process is documented in [CONTRIBUTING.md](CONTRIBUTIN
 - Structured, repository-managed catalogs for the Tech Atlas
 - Tools registry at `src/features/tools/registry/index.ts`
 - Public project discovery under `/explore`
+
+## Licence
+
+Copyright 2025-2026 Fadi Omar and Darma contributors.
+
+Darma's own code and content are available under the [Apache License 2.0](LICENSE). You can use, change and share them, including commercially, if you keep the licence and copyright notices and say what you changed. Unless you say otherwise, contributions you submit are covered by the same licence.
+
+Third-party work bundled in this repository keeps its own licence, including:
+
+- **Hextris** ([GPL-3.0](public/darma-games/hextris/LICENSE.md))
+- **Gridland** ([MPL-2.0](public/darma-games/gridland/LICENSE))
+- **2048** ([MIT](public/darma-games/2048/LICENSE.txt))
+- **Pac-Man canvas** ([MIT](public/games/pacman/LICENSE.pacman-canvas.txt)) and **Endless Runner** ([MIT](public/games/endless-runner/LICENSE))
+- **miniPaint** ([MIT](public/minipaint/MIT-LICENSE.txt))
+- **SVG path editor** ([Apache-2.0](LICENSE.yqnn-svg-path-editor))
+- **SVG Library items** ([licences by collection](public/svg-library/licenses/))
+- **PDF tool components** ([notices](public/licenses/pdf-tools.txt))
+
+This list is not complete. Check the notices beside any third-party file before you reuse it.

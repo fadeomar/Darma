@@ -68,6 +68,7 @@
     "qa:image-compressor": "node scripts/qa/image-compressor.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
+    "qa:pomodoro": "node scripts/qa/pomodoro-timer.mjs",
     "qa:timezone": "node scripts/qa/timezone-converter.mjs",
     "qa:shared-feedback": "node scripts/qa/shared-feedback.mjs",
     "qa:svg-library": "node scripts/qa/svg-library.mjs",

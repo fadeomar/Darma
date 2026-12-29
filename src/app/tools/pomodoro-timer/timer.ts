@@ -14,12 +14,6 @@ export const PHASE_LABEL: Record<TimerPhase, string> = {
   longBreak: "Long break",
 };
 
-export const PHASE_SHORT_LABEL: Record<TimerPhase, string> = {
-  focus: "Focus",
-  shortBreak: "Short",
-  longBreak: "Long",
-};
-
 export const DEFAULT_CONFIG: PomodoroConfig = {
   focusMinutes: 25,
   shortBreakMinutes: 5,
@@ -83,22 +77,20 @@ export function calculateProgress(totalSeconds: number, remainingSeconds: number
 
 export function nextPomodoroPhase({
   phase,
-  completedFocus,
+  cycleDone,
   sessionsBeforeLongBreak,
 }: {
   phase: TimerPhase;
-  completedFocus: number;
+  cycleDone: number;
   sessionsBeforeLongBreak: number;
-}): { phase: TimerPhase; completedFocus: number } {
+}): { phase: TimerPhase; cycleDone: number } {
   const interval = Math.max(1, Math.round(sessionsBeforeLongBreak));
   if (phase === "focus") {
-    const nextCount = Math.max(0, completedFocus) + 1;
-    return {
-      phase: nextCount % interval === 0 ? "longBreak" : "shortBreak",
-      completedFocus: nextCount,
-    };
+    const nextCount = Math.max(0, cycleDone) + 1;
+    // ">=" because the interval can be shortened part way through a cycle.
+    return { phase: nextCount >= interval ? "longBreak" : "shortBreak", cycleDone: nextCount };
   }
-  return { phase: "focus", completedFocus: Math.max(0, completedFocus) };
+  return { phase: "focus", cycleDone: phase === "longBreak" ? 0 : Math.max(0, cycleDone) };
 }
 
 export function shouldAutoStart(nextPhase: TimerPhase, config: PomodoroConfig): boolean {
@@ -194,7 +186,7 @@ export function buildPomodoroChecks({
 
 export function historyToCsv(entries: PomodoroSessionEntry[]): string {
   const rows = [
-    ["ended_at", "phase", "task", "status", "planned_seconds", "elapsed_seconds", "completion_percent"],
+    ["ended_at", "phase", "task", "status", "planned_seconds", "elapsed_seconds", "completion_percent", "started_at"],
     ...entries.map((entry) => [
       entry.endedAt,
       entry.phase,
@@ -203,13 +195,16 @@ export function historyToCsv(entries: PomodoroSessionEntry[]): string {
       String(entry.plannedSeconds),
       String(entry.elapsedSeconds),
       entry.plannedSeconds > 0 ? String(Math.round((entry.elapsedSeconds / entry.plannedSeconds) * 100)) : "0",
+      entry.startedAt,
     ]),
   ];
   return rows.map((row) => row.map(csvCell).join(",")).join("\n");
 }
 
-function csvCell(value: string): string {
-  return /[",\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+function csvCell(raw: string): string {
+  // Spreadsheets run cells that start with these characters as formulas.
+  const value = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
 }
 
 export function buildPomodoroMarkdown(report: PomodoroAuditReport): string {
@@ -237,9 +232,9 @@ export function buildPomodoroMarkdown(report: PomodoroAuditReport): string {
     `- Auto-start breaks: ${report.config.autoStartBreaks ? "Yes" : "No"}`,
     `- Auto-start focus: ${report.config.autoStartFocus ? "Yes" : "No"}`,
     "",
-    "## Production checks",
+    "## Setup checks",
     "",
-    ...report.checks.map((check) => `- **${check.level.toUpperCase()} — ${check.title}:** ${check.message}`),
+    ...report.checks.map((check) => `- **${check.level.toUpperCase()}: ${check.title}.** ${check.message}`),
     "",
     "> Timer statistics are stored locally in this browser and are not productivity or health guarantees.",
   ];

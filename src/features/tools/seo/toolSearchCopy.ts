@@ -56,7 +56,7 @@ export const toolSearchCopy: Record<string, { title: string; description: string
   "password-generator": { title: "Password & Passphrase Generator", description: "Generate random passwords or passphrases locally, adjust account policy requirements and inspect strength without uploading secrets." },
   "percentage-calculator": { title: "Percentage Calculator", description: "Calculate percentages, percentage change and difference, compare scenarios and inspect markup or margin calculations." },
   "photo-filter-editor": { title: "Online Photo Filter Editor", description: "Adjust photos with filters, curves, selective HSL, crop and spot healing. Use local background removal and batch processing in your browser." },
-  "pomodoro-timer": { title: "Online Pomodoro Timer", description: "Plan configurable focus and break sessions, pause or resume the timer, and review your browser-local focus history." },
+  "pomodoro-timer": { title: "Free Online Pomodoro Timer", description: "Start a 25/5 Pomodoro timer in one click, or set your own focus and break lengths. Add tasks, track your day and keep your history private. No account." },
   "qr-code": { title: "QR Code Generator", description: "Generate QR codes for links, WiFi, contacts and messages. Check contrast and quiet zones, edit projects and export shareable codes." },
   "readability-score": { title: "Readability Score Checker", description: "Analyze text readability with reading difficulty scores and practical text statistics. Compare drafts and inspect results in your browser." },
   "regex-tester": { title: "Online JavaScript Regex Tester", description: "Test regular expressions with JavaScript flags, inspect matches and capture groups, and experiment with replacement patterns." },

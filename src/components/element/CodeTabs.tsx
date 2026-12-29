@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import CodeEditor from "@/components/CodeEditor";
+import CodeEditor, { CodeText } from "@/components/CodeEditor";
 
 type Tab = "html" | "css" | "js";
 
@@ -30,6 +30,11 @@ export default function CodeTabs({
   className = "",
 }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>(initialTab);
+  const panels = [
+    { tab: "html", language: "html", code: htmlCode, setCode: setHtmlCode },
+    { tab: "css", language: "css", code: cssCode, setCode: setCssCode },
+    { tab: "js", language: "javascript", code: jsCode, setCode: setJsCode },
+  ] as const;
 
   return (
     <section className={["overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-code-border)] bg-[var(--color-code-bg)] shadow-[var(--shadow-card)]", className].join(" ")}>
@@ -40,6 +45,7 @@ export default function CodeTabs({
             <button
               key={tab}
               type="button"
+              aria-pressed={activeTab === tab}
               onClick={() => setActiveTab(tab)}
               className={`rounded-[var(--radius-full)] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.08em] transition ${
                 activeTab === tab
@@ -54,33 +60,22 @@ export default function CodeTabs({
       </div>
 
       <div className="bg-[var(--color-code-bg)] p-2">
-        {activeTab === "html" ? (
-          <CodeEditor
-            code={htmlCode}
-            setCode={setHtmlCode}
-            language="html"
-            showCopyButton
-            analyticsContext="html code form element"
-          />
-        ) : null}
-
-        {activeTab === "css" ? (
-          <CodeEditor
-            code={cssCode}
-            setCode={setCssCode}
-            language="css"
-            analyticsContext="css code form element"
-          />
-        ) : null}
-
-        {activeTab === "js" ? (
-          <CodeEditor
-            code={jsCode}
-            setCode={setJsCode}
-            language="javascript"
-            analyticsContext="js code form element"
-          />
-        ) : null}
+        {panels.map(({ tab, language, code, setCode }) => (
+          <div key={tab} hidden={activeTab !== tab}>
+            {activeTab === tab ? (
+              <CodeEditor
+                code={code}
+                setCode={setCode}
+                language={language}
+                showCodeWhileLoading
+                analyticsContext={`${tab} code form element`}
+              />
+            ) : (
+              // Every language is in the page from the start, not only the open tab.
+              <CodeText code={code} language={language} />
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

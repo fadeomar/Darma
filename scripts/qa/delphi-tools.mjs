@@ -1,4 +1,4 @@
-/** Checks the ten tools adapted from Delphi against a local production server:
+/** Checks the tools adapted from Delphi against a local production server:
  * QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools
  * QA_BROWSERS picks engines (default "chromium"; e.g. "chromium,firefox,webkit").
  * QA_CASE filters cases by name. QA_OUTPUT saves downloads and screenshots to an existing folder.
@@ -30,6 +30,37 @@ async function download(page, name) {
   const data = await readFile(await item.path());
   if (output) await writeFile(path.join(output, item.suggestedFilename()), data);
   return { name: item.suggestedFilename(), data };
+}
+
+/** Sets a long text at once, as a paste does. Playwright's fill types it line by line, which is far slower. */
+async function paste(page, label, text) {
+  await page.getByRole("textbox", { name: label }).evaluate((box, value) => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, value);
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  }, text);
+}
+
+/** Runs an action and waits for the next painted frame. Long texts must not freeze the page. */
+async function assertQuick(page, action, limit, what) {
+  const started = Date.now();
+  await action();
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve))));
+  assert.ok(Date.now() - started < limit, `${what} took ${Date.now() - started} ms`);
+}
+
+/** Text typed while the page is still loading its scripts must not be lost. */
+async function assertEarlyText(page, slug, label, text, shown) {
+  const early = await page.context().newPage();
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await early.route("**/_next/static/**/*.js*", async (route) => { await held; await route.continue(); });
+  await early.goto(`${origin}/tools/${slug}`, { waitUntil: "commit" });
+  const box = early.getByRole("textbox", { name: label, exact: true });
+  await box.fill(text);
+  release();
+  await shown(early);
+  assert.equal(await box.inputValue(), text);
+  await early.close();
 }
 
 async function unzip(data) {
@@ -178,6 +209,7 @@ const cases = {
   },
 
   "subtitle-converter": async (page) => {
+    await assertEarlyText(page, "subtitle-converter", "Paste or edit subtitles", "1\n00:00:01,000 --> 00:00:02,000\nEarly", (early) => early.getByText("1 cue ·").waitFor());
     const arabic = "1\r\n00:00:01,000 --> 00:00:03,000\r\nمرحبًا بكم\r\nالسطر الثاني <3\r\n\r\n2\r\n00:00:04,000 --> 00:00:05,000\r\nشكرًا\r\n";
     await picker(page).setInputFiles(file("arabic.srt", Buffer.from(`\uFEFF${arabic}`), "application/x-subrip"));
     await page.getByLabel("Timing offset (seconds)").fill("-0.5");
@@ -198,6 +230,13 @@ const cases = {
       return found;
     }, data.toString("utf8"));
     assert.deepEqual(cues, [[0.5, "مرحبًا بكم\nالسطر الثاني <3"], [3.5, "شكرًا"]]);
+    const stamp = (seconds) => `${new Date(seconds * 1000).toISOString().slice(11, 19)},000`;
+    const film = Array.from({ length: 2000 }, (_, i) => `${i + 1}\n${stamp(i * 2)} --> ${stamp(i * 2 + 1)}\nLine ${i}`).join("\n\n");
+    await assertQuick(page, () => paste(page, "Paste or edit subtitles", film), 4000, "converting 2,000 subtitles");
+    await page.getByText("2000 cues").waitFor();
+    await page.getByText("The preview shows the first 200 cues.").waitFor();
+    await assertQuick(page, () => page.getByRole("textbox", { name: "Paste or edit subtitles" }).press("Enter"), 2000, "typing in 2,000 subtitles");
+    assert.equal((await download(page, "Download VTT")).data.toString("utf8").match(/-->/g).length, 2000);
     await page.getByLabel("Paste or edit subtitles").fill("1\n00:00:02,000 --> 00:00:01,000\nBackwards");
     await alert(page).filter({ hasText: "does not follow its start" }).waitFor();
   },
@@ -214,17 +253,114 @@ const cases = {
     await button(page, "Try a drop-frame example").click();
     assert.equal(await result.innerText(), "00:01:00;02");
   },
+
+  "text-diff": async (page) => {
+    await assertEarlyText(page, "text-diff", "Original text", "Typed early", async (early) => {
+      await button(early, "Compare texts").click();
+      await early.locator("del, td", { hasText: "Typed early" }).first().waitFor();
+    });
+    await page.getByLabel("Original text").fill("Tea\nCoffee with milk\nمرحبا");
+    await page.getByLabel("Changed text").fill("Tea\nCoffee with oat milk\nمرحبا");
+    await button(page, "Compare texts").click();
+    await page.getByRole("status").filter({ hasText: "1 line removed and 1 line added." }).waitFor();
+    assert.equal((await page.locator("ins").allInnerTexts()).join("").trim(), "oat");
+    const { data } = await download(page, "Download differences");
+    assert.equal(data.toString("utf8"), "  Tea\n- Coffee with milk\n+ Coffee with oat milk\n  مرحبا");
+    // Editing must clear a result that no longer matches the text.
+    await page.getByLabel("Changed text").fill("Tea\nCoffee with milk\nمرحبا");
+    assert.equal(await page.locator("main table").count(), 0);
+    await button(page, "Compare texts").click();
+    await page.getByText("The two texts are the same.").waitFor();
+    const long = Array.from({ length: 3000 }, (_, i) => `Line ${i}`).join("\n");
+    await assertQuick(page, () => paste(page, "Original text", long), 3000, "adding 3,000 lines");
+    await assertQuick(page, () => paste(page, "Changed text", long.replace("Line 1500", "Changed")), 3000, "adding 3,000 changed lines");
+    await assertQuick(page, () => button(page, "Compare texts").click(), 3000, "comparing 3,000 lines");
+    await page.getByRole("status").filter({ hasText: "1 line removed and 1 line added." }).waitFor();
+    await assertQuick(page, () => page.getByRole("textbox", { name: "Changed text" }).press("a"), 2000, "typing after a comparison");
+    await paste(page, "Changed text", "a\n".repeat(5001));
+    await button(page, "Compare texts").click();
+    await alert(page).filter({ hasText: "Use up to 5,000 lines" }).waitFor();
+  },
+
+  "unicode-inspector": async (page) => {
+    await assertEarlyText(page, "unicode-inspector", "Text to inspect", "z\u200b", (early) => early.getByText("Hidden characters: 1").waitFor());
+    const requests = [];
+    page.on("request", (request) => requests.push(request.url()));
+    await page.getByLabel("Text to inspect").fill("p\u0430y\u200b é");
+    await page.getByText("LATIN SMALL LETTER E WITH ACUTE").waitFor();
+    await page.getByText("CYRILLIC SMALL LETTER A", { exact: true }).waitFor();
+    assert.equal(requests.filter((url) => url.endsWith("/data/unicode-names.txt")).length, 1);
+    assert.ok(!requests.some((url) => /y%E2%80%8B|%D0%B0|y\u200b/i.test(url)), "the text must not be sent");
+    await button(page, "Remove hidden characters").click();
+    await page.getByRole("status").filter({ hasText: "1 hidden or direction character removed." }).waitFor();
+    assert.equal(await page.getByLabel("Text to inspect").inputValue(), "p\u0430y é");
+    await page.getByLabel("Text to inspect").fill("a".repeat(150));
+    await button(page, "Show more").click();
+    assert.equal(await page.locator("section[aria-labelledby=unicode-list] li").count(), 150);
+  },
+
+  "number-base-converter": async (page) => {
+    const results = page.locator("section[aria-labelledby=base-results]");
+    await page.getByLabel("Number to convert").fill("18446744073709551617");
+    assert.match(await results.innerText(), /1 0000 0000 0000 0001/);
+    await page.getByLabel("Number to convert").fill("0b1010");
+    await page.getByText("Read as binary (base 2) because of its prefix.").waitFor();
+    await page.getByLabel("Number to convert").fill("12.5");
+    await alert(page).filter({ hasText: "Enter a whole number" }).waitFor();
+    assert.equal(await results.locator("li").count(), 0);
+  },
+
+  "http-status-codes": async (page) => {
+    await page.getByLabel("Search by code or words").fill("502");
+    await page.getByRole("status").filter({ hasText: "1 code found." }).waitFor();
+    await page.getByRole("heading", { name: "502 Bad Gateway" }).waitFor();
+    await page.getByLabel("Search by code or words").fill("zzz");
+    await button(page, "Show all codes").click();
+    await page.getByRole("status").filter({ hasText: "63 codes found." }).waitFor();
+  },
+
+  "morse-code-translator": async (page) => {
+    await assertEarlyText(page, "morse-code-translator", "Text", "SOS", (early) => early.waitForFunction(() => [...document.querySelectorAll("main textarea")].some((box) => box.value === "... --- ...")));
+    await page.getByLabel("Text", { exact: true }).fill("SOS 👋");
+    assert.equal(await page.getByLabel("Morse code result").inputValue(), "... --- ...");
+    await page.getByRole("status").filter({ hasText: "there is no Morse code for: 👋" }).waitFor();
+    // Playwright's WebKit for Windows has no Web Audio, so there the tool must explain that.
+    const audio = await page.evaluate(() => typeof AudioContext !== "undefined");
+    await button(page, "Play sound").click();
+    if (audio) await button(page, "Stop sound").click();
+    else await alert(page).filter({ hasText: "This browser cannot play the sound." }).waitFor();
+    await button(page, "Play sound").waitFor();
+    await page.getByLabel("Direction").selectOption("decode");
+    await page.getByRole("textbox", { name: "Morse code", exact: true }).fill(".... .. / ........");
+    assert.equal(await page.getByLabel("Text result").inputValue(), "HI \ufffd");
+    // A short message must stop by itself.
+    if (audio) {
+      await page.getByRole("textbox", { name: "Morse code", exact: true }).fill(". .");
+      await button(page, "Play sound").click();
+      await button(page, "Stop sound").waitFor();
+      await button(page, "Play sound").waitFor();
+    }
+  },
+
+  "nato-phonetic-alphabet": async (page) => {
+    await page.getByLabel("Text to spell out").fill("Jo-7 م");
+    await page.getByLabel("Say which letters are capitals").check();
+    const words = await page.locator("section[aria-labelledby=nato-result] strong").allInnerTexts();
+    assert.deepEqual(words, ["Capital Juliett", "Oscar", "Hyphen", "Seven", "Space", "No code word"]);
+    await page.getByRole("status").filter({ hasText: "No code word for: م" }).waitFor();
+  },
 };
 
 /** Fill each tool with a working example, so that layout and accessibility cover the results too. */
 async function fill(page, slug) {
   if (slug === "cron-expression-builder") await button(page, "Calculate next runs").click();
   else if (slug === "timecode-calculator") await button(page, "Try a drop-frame example").click();
-  else await button(page, "Try an example").click();
+  else if (slug !== "http-status-codes") await button(page, "Try an example").click();
   if (slug === "svg-optimizer") await button(page, "Optimize SVG").click();
   if (slug === "image-metadata-remover") await button(page, "Remove metadata").click();
-  const ready = { "svg-optimizer": "Download SVG", "image-metadata-remover": "Download cleaned image 1", "image-splitter": "Download all as ZIP", "transparent-image-trimmer": "Download PNG", "image-stitcher": "Download PNG", "image-diff": "Download difference PNG", "barcode-generator": "Download PNG", "subtitle-converter": "Download VTT", "timecode-calculator": "Copy timecode", "cron-expression-builder": "Copy expression" };
-  await page.waitForFunction((name) => [...document.querySelectorAll("main button")].some((el) => el.textContent.trim().startsWith(name) && !el.disabled), ready[slug]);
+  const ready = { "svg-optimizer": "Download SVG", "image-metadata-remover": "Download cleaned image 1", "image-splitter": "Download all as ZIP", "transparent-image-trimmer": "Download PNG", "image-stitcher": "Download PNG", "image-diff": "Download difference PNG", "barcode-generator": "Download PNG", "subtitle-converter": "Download VTT", "timecode-calculator": "Copy timecode", "cron-expression-builder": "Copy expression", "text-diff": "Download differences", "unicode-inspector": "Remove hidden characters", "number-base-converter": "Copy", "morse-code-translator": "Play sound", "nato-phonetic-alphabet": "Copy words" };
+  if (slug === "unicode-inspector") await page.getByText("ZERO WIDTH SPACE").first().waitFor();
+  if (ready[slug]) await page.waitForFunction((name) => [...document.querySelectorAll("main button")].some((el) => el.textContent.trim().startsWith(name) && !el.disabled), ready[slug]);
 }
 
 async function open(browser, slug, options = {}) {
@@ -237,7 +373,7 @@ async function open(browser, slug, options = {}) {
   // The tools promise that files stay on the device.
   page.on("request", (request) => { if (request.method() !== "GET" && !/vercel|analytics|\/api\/(?:usage|events)/.test(request.url())) problems.push(`sent ${request.method()} ${request.url()}`); });
   await page.goto(`${origin}/tools/${slug}`, { waitUntil: "load", timeout: 45_000 });
-  await page.waitForFunction(() => { const el = document.querySelector("main button, main input"); return el && Object.keys(el).some((key) => key.startsWith("__react")); });
+  await page.waitForFunction(() => { const el = document.querySelector("[data-tool-workspace] :is(button, input:not([type=file]), textarea, select)"); return el && Object.keys(el).some((key) => key.startsWith("__react")); });
   return { page, context, problems };
 }
 

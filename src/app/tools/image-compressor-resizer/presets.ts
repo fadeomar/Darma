@@ -1,155 +1,47 @@
-import type { CompressionPreset, OutputFormat } from "./types";
+import { DEFAULT_SETTINGS } from "./settings";
+import type { Settings } from "./types";
 
-// ─── Compression quality presets ───────────────────────────────────────────
+export type Preset = { id: string; label: string; use: string; settings: Settings };
 
-export type PresetConfig = {
-  id: CompressionPreset;
-  label: string;
-  quality: number;
-  description: string;
-};
+const make = (id: string, label: string, use: string, settings: Partial<Settings>): Preset => ({
+  id,
+  label,
+  use,
+  settings: { ...DEFAULT_SETTINGS, ...settings, goal: "platform", presetId: id },
+});
 
-export const COMPRESSION_PRESETS: PresetConfig[] = [
-  { id: "best", label: "Best quality", quality: 0.92, description: "Minimal compression, highest fidelity" },
-  { id: "balanced", label: "Balanced", quality: 0.78, description: "Good quality with solid savings" },
-  { id: "small", label: "Small file", quality: 0.62, description: "Smaller file, visible compression" },
-  { id: "tiny", label: "Tiny size", quality: 0.45, description: "Maximum compression, smallest output" },
+/** An exact shape. The edges are cut off instead of stretching the picture. */
+const exact = (width: number, height: number, quality = 82): Partial<Settings> => ({
+  resize: "box", width: String(width), height: String(height), fit: "crop", format: "image/jpeg", quality,
+});
+const wide = (width: number, settings: Partial<Settings> = {}): Partial<Settings> => ({
+  resize: "width", width: String(width), format: "image/webp", ...settings,
+});
+const limit = (limitKB: string): Partial<Settings> => ({ limitOn: true, limitKB });
+
+export const MAIN_PRESETS: Preset[] = [
+  make("youtube-thumbnail", "YouTube thumbnail", "The picture people see before a video plays", exact(1280, 720)),
+  make("instagram-square", "Instagram square", "A square post", exact(1080, 1080)),
+  make("profile-picture", "Profile picture", "For accounts, chat and staff pages", exact(512, 512, 85)),
+  make("web-image", "Website image", "For articles and landing pages", wide(1600)),
+  make("document-upload", "Document upload", "For application forms and portals", wide(1600, { format: "auto", ...limit("500") })),
+  make("general-web", "General web image", "For sharing and everyday use", wide(1200, { format: "auto" })),
 ];
 
-// ─── Quick use-case presets ─────────────────────────────────────────────────
-
-export type QuickPresetSettings = {
-  quality?: number;
-  outputFormat?: OutputFormat;
-  targetWidth?: string;
-  targetHeight?: string;
-  keepAspectRatio?: boolean;
-  doNotEnlarge?: boolean;
-  targetFileSizeEnabled?: boolean;
-  targetFileSizeKB?: string;
-};
-
-export type QuickPresetConfig = {
-  id: string;
-  label: string;
-  description: string;
-  note?: string;
-  settings: QuickPresetSettings;
-};
-
-export const QUICK_PRESETS: QuickPresetConfig[] = [
-  {
-    id: "document-upload",
-    label: "Document upload",
-    description: "Under 500 KB for forms, email, and portals",
-    settings: { targetFileSizeEnabled: true, targetFileSizeKB: "500", outputFormat: "image/webp", targetWidth: "1600", targetHeight: "", keepAspectRatio: true, quality: 0.78 },
-  },
-  {
-    id: "chat-sharing",
-    label: "Chat sharing",
-    description: "Fast 1200px WebP for WhatsApp/DM previews",
-    settings: { targetWidth: "1200", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.72, targetFileSizeEnabled: true, targetFileSizeKB: "300" },
-  },
-  {
-    id: "web-image",
-    label: "Web image",
-    description: "1600px wide WebP for fast landing pages",
-    settings: { targetWidth: "1600", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.78, targetFileSizeEnabled: false },
-  },
-  {
-    id: "blog-cover",
-    label: "Blog cover",
-    description: "1200 × 675 JPEG for articles and previews",
-    note: "Exact resize; use a prepared 16:9 source to avoid distortion.",
-    settings: { targetWidth: "1200", targetHeight: "675", keepAspectRatio: false, outputFormat: "image/jpeg", quality: 0.82, targetFileSizeEnabled: false },
-  },
-  {
-    id: "youtube-thumbnail",
-    label: "YouTube thumbnail",
-    description: "1280 × 720 optimized video thumbnail",
-    note: "Exact resize; use a prepared 16:9 source to avoid distortion.",
-    settings: { targetWidth: "1280", targetHeight: "720", keepAspectRatio: false, outputFormat: "image/jpeg", quality: 0.82, targetFileSizeEnabled: false },
-  },
-  {
-    id: "instagram-square",
-    label: "Instagram square",
-    description: "1080 × 1080 social post export",
-    note: "Exact resize; start from a square crop for best results.",
-    settings: { targetWidth: "1080", targetHeight: "1080", keepAspectRatio: false, outputFormat: "image/jpeg", quality: 0.82, targetFileSizeEnabled: false },
-  },
-  {
-    id: "profile-picture",
-    label: "Profile picture",
-    description: "512 × 512 avatar export",
-    note: "Exact resize; crop the subject first when needed.",
-    settings: { targetWidth: "512", targetHeight: "512", keepAspectRatio: false, outputFormat: "image/webp", quality: 0.85, targetFileSizeEnabled: false },
-  },
-  {
-    id: "product-card",
-    label: "Product card",
-    description: "900px WebP for ecommerce cards and catalogs",
-    settings: { targetWidth: "900", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.8, targetFileSizeEnabled: true, targetFileSizeKB: "250" },
-  },
-  {
-    id: "support-ticket",
-    label: "Support ticket",
-    description: "Readable screenshot under 1 MB for help desks",
-    settings: { targetWidth: "1600", targetHeight: "", keepAspectRatio: true, outputFormat: "image/jpeg", quality: 0.8, targetFileSizeEnabled: true, targetFileSizeKB: "1024" },
-  },
-  {
-    id: "email-attachment",
-    label: "Email attachment",
-    description: "1200px JPEG under 750 KB for reliable sending",
-    settings: { targetWidth: "1200", targetHeight: "", keepAspectRatio: true, outputFormat: "image/jpeg", quality: 0.76, targetFileSizeEnabled: true, targetFileSizeKB: "750" },
-  },
-  {
-    id: "portfolio-full",
-    label: "Portfolio image",
-    description: "1920px WebP with higher visual quality",
-    settings: { targetWidth: "1920", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.86, targetFileSizeEnabled: false },
-  },
-  {
-    id: "mobile-web",
-    label: "Mobile web",
-    description: "960px WebP tuned for smaller screens",
-    settings: { targetWidth: "960", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.72, targetFileSizeEnabled: true, targetFileSizeKB: "220" },
-  },
-  {
-    id: "og-card",
-    label: "Open Graph card",
-    description: "1200 × 630 JPEG for shared links",
-    note: "Exact resize; prepare the composition at 1.91:1 when possible.",
-    settings: { targetWidth: "1200", targetHeight: "630", keepAspectRatio: false, outputFormat: "image/jpeg", quality: 0.84, targetFileSizeEnabled: false },
-  },
-  {
-    id: "story-cover",
-    label: "Story cover",
-    description: "1080 × 1920 portrait social export",
-    note: "Exact resize; start from a portrait crop.",
-    settings: { targetWidth: "1080", targetHeight: "1920", keepAspectRatio: false, outputFormat: "image/jpeg", quality: 0.82, targetFileSizeEnabled: false },
-  },
-  {
-    id: "cms-thumbnail",
-    label: "CMS thumbnail",
-    description: "640px WebP for admin lists and media libraries",
-    settings: { targetWidth: "640", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.74, targetFileSizeEnabled: true, targetFileSizeKB: "150" },
-  },
-  {
-    id: "archive-quality",
-    label: "Archive quality",
-    description: "Keep dimensions with minimal JPEG compression",
-    settings: { targetWidth: "", targetHeight: "", keepAspectRatio: true, outputFormat: "image/jpeg", quality: 0.92, targetFileSizeEnabled: false },
-  },
-  {
-    id: "tiny-preview",
-    label: "Tiny preview",
-    description: "480px WebP for placeholders and compact previews",
-    settings: { targetWidth: "480", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.62, targetFileSizeEnabled: true, targetFileSizeKB: "100" },
-  },
-  {
-    id: "form-200kb",
-    label: "Strict 200 KB form",
-    description: "Aggressive WebP target for constrained portals",
-    settings: { targetWidth: "1200", targetHeight: "", keepAspectRatio: true, outputFormat: "image/webp", quality: 0.7, targetFileSizeEnabled: true, targetFileSizeKB: "200" },
-  },
+export const MORE_PRESETS: Preset[] = [
+  make("blog-cover", "Blog cover", "The wide picture above an article", exact(1200, 675)),
+  make("og-card", "Link preview", "The picture shown when a link is shared", exact(1200, 630, 84)),
+  make("story-cover", "Story", "A tall phone-sized post", exact(1080, 1920)),
+  make("chat-sharing", "Chat sharing", "Quick to send in messages", wide(1200, { format: "auto", ...limit("300") })),
+  make("email-attachment", "Email attachment", "Small enough to send reliably", wide(1200, { format: "image/jpeg", ...limit("750") })),
+  make("support-ticket", "Support ticket", "A screenshot that stays readable", wide(1600, { format: "image/jpeg", ...limit("1000") })),
+  make("form-200kb", "Strict 200 KB form", "For forms with a very low limit", wide(1200, { format: "auto", ...limit("200") })),
+  make("product-card", "Product card", "For shops and catalogues", wide(900, limit("250"))),
+  make("portfolio-full", "Portfolio image", "Large, with higher quality", wide(1920, { quality: 86 })),
+  make("mobile-web", "Mobile web", "For small screens", wide(960, limit("220"))),
+  make("cms-thumbnail", "Small thumbnail", "For lists and media libraries", wide(640, limit("150"))),
+  make("tiny-preview", "Tiny preview", "For placeholders", wide(480, limit("100"))),
+  make("archive-quality", "Archive quality", "Full size, with very light compression", { format: "image/jpeg", quality: 92 }),
 ];
+
+export const ALL_PRESETS = [...MAIN_PRESETS, ...MORE_PRESETS];

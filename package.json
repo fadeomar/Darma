@@ -65,6 +65,7 @@
     "qa:date-difference": "node scripts/qa/date-difference.mjs",
     "qa:delphi-tools": "node scripts/qa/delphi-tools.mjs",
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",
+    "qa:image-compressor": "node scripts/qa/image-compressor.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
     "qa:timezone": "node scripts/qa/timezone-converter.mjs",

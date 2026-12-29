@@ -115,5 +115,5 @@ export const toolSearchCopy: Record<string, { title: string; description: string
   "text-to-pdf": { title: "Text to PDF, in English and Arabic", description: "Turn plain text or a TXT file into a PDF with text people can select. Works with English and Arabic, and your text is not uploaded." },
   "pdf-n-up": { title: "Print Several PDF Pages per Sheet, or a Booklet", description: "Put 2, 4 or 9 PDF pages on each side of paper, or put pages in order for a folded booklet. Works left to right and right to left." },
   "pdf-to-images": { title: "PDF to JPG or PNG, One Page or All", description: "Turn PDF pages into JPG or PNG images in your browser. Choose pages and quality, then download them separately or as a ZIP. Nothing is uploaded." },
-  "image-compressor-resizer": { title: "Online Image Compressor & Resizer", description: "Compress, resize and convert JPG, PNG or WebP images locally. Process individual images or batches of up to 20 and download ZIP files." },
+  "image-compressor-resizer": { title: "Online Image Compressor & Resizer", description: "Compress JPG, PNG and WebP images, reach an upload size limit, resize without stretching or convert format. Up to 20 at once, with nothing uploaded." },
 };

@@ -26,7 +26,7 @@ export function NextToolSuggestions({
       <Badge variant="soft">Next step</Badge>
       <h2 className="mt-3 text-xl font-black tracking-[-0.02em] text-[var(--color-text-primary)]">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-[var(--color-text-secondary)]">{description}</p>
-      <div className="mt-4 grid gap-3">
+      <div className="mt-4 grid grid-cols-1 gap-3">
         {tools.map((tool) => (
           <Link key={tool.id} href={tool.href} className="rounded-[var(--radius-md)] focus:outline-none focus:shadow-[var(--focus-ring)]">
             <Card as="article" variant="interactive" padding="sm" className="flex items-center justify-between gap-3">

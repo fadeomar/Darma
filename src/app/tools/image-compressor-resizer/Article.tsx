@@ -1,186 +1,147 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+
+const h2 = "text-2xl font-black tracking-[-0.02em] text-[var(--color-text-primary)]";
+const h3 = "text-base font-bold text-[var(--color-text-primary)]";
+const link = "font-semibold text-[var(--color-primary-text-strong)] underline underline-offset-4";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-4">
+      <h2 className={h2}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Question({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group border-b border-[var(--color-border-default)]">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[var(--radius-sm)] py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] [&::-webkit-details-marker]:hidden">
+        <h3 className={h3}>{title}</h3>
+        <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+      </summary>
+      <div className="space-y-3 pb-4">{children}</div>
+    </details>
+  );
+}
+
+const STORIES = [
+  ["A form rejects your photo", "Choose “Fit an upload size limit”, pick the limit the form gives you, and download a file that fits."],
+  ["Your web page loads slowly", "Choose the “Website image” size. It makes photos 1,600 px wide at most and saves them as WebP."],
+  ["You need a video thumbnail", "Choose “YouTube thumbnail”. The edges are cut off to fit the shape, so nobody looks stretched."],
+  ["You have a folder of event photos", "Add up to 20 at once, use the same settings for all of them, and download one ZIP file."],
+];
+
 export default function ImageCompressorArticle() {
   return (
-    <article className="prose prose-slate max-w-none dark:prose-invert">
-      <h2>Compress one image or many images at once</h2>
-      <p>
-        Upload a single image for a detailed before/after comparison, or add up to 20 images at
-        once for batch processing. All compression, resizing, and conversion happens in your
-        browser — nothing is sent to a server. Your files stay private and the results download
-        instantly.
-      </p>
+    <article className="mx-auto max-w-4xl space-y-10 text-base leading-7 text-[var(--color-text-secondary)]">
+      <Section title="Compressing and resizing are different">
+        <p>
+          <strong className="text-[var(--color-text-primary)]">Compressing</strong> makes the file lighter by storing the picture with less
+          detail. The width and height stay the same. <strong className="text-[var(--color-text-primary)]">Resizing</strong> changes the
+          width and height, so there are fewer pixels to store.
+        </p>
+        <p>
+          If a photo is much larger than the place it will be shown, resize it first. It usually looks better than compressing
+          it very hard.
+        </p>
+      </Section>
 
-      <h3>Resize multiple images at once</h3>
-      <p>
-        Set a target width, height, or both, then click "Optimize all images" to apply the same
-        resize settings to every image in the queue. Each image is processed independently, so
-        aspect ratio and "do not enlarge" rules apply per image. This makes it easy to resize a
-        whole batch of photos to the same maximum width — for example, 1200 px wide — without
-        stretching or upscaling any of them.
-      </p>
+      <Section title="When to use it">
+        <dl className="grid gap-5 sm:grid-cols-2">
+          {STORIES.map(([title, text]) => (
+            <div key={title}>
+              <dt className={h3}>{title}</dt>
+              <dd className="mt-1">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-      <h3>Download optimized images as ZIP</h3>
-      <p>
-        After processing, click "Download all as ZIP" to get every successfully optimized image
-        in a single file. The ZIP is assembled in your browser — no server upload is required.
-        If one image fails to process, the others are still included. You can also download
-        images individually using the download button next to each file in the batch queue.
-      </p>
+      <Section title="JPG, PNG or WebP?">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Image formats compared">
+          <table className="w-full min-w-[34rem] border-collapse text-left text-sm leading-6">
+            <thead>
+              <tr className="border-b border-[var(--color-border-strong)] text-[var(--color-text-primary)]">
+                <th scope="col" className="py-2 pr-4">Format</th>
+                <th scope="col" className="py-2 pr-4">Good for</th>
+                <th scope="col" className="py-2">Keep in mind</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["JPG", "Photos, email and upload forms", "No see-through areas. Loses a little detail each time you save."],
+                ["PNG", "Logos, icons and screenshots", "Keeps every pixel and see-through areas. Photos become very large."],
+                ["WebP", "Pictures on websites", "Small, and can be see-through. Some older apps and forms do not accept it."],
+              ].map(([format, use, note]) => (
+                <tr key={format} className="border-b border-[var(--color-border-subtle)]">
+                  <th scope="row" className="py-2 pr-4 align-top text-[var(--color-text-primary)]">{format}</th>
+                  <td className="py-2 pr-4 align-top">{use}</td>
+                  <td className="py-2 align-top">{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
 
-      <h3>Rename output files</h3>
-      <p>
-        Use the "Output filename" section to control how downloaded files are named. The default
-        adds an "-optimized" suffix so the original file is never overwritten. You can keep the
-        original name, use the "-optimized" suffix, or enter a custom suffix. Invalid filename
-        characters are removed automatically.
-      </p>
+      <Section title="Your privacy">
+        <p>
+          Your browser does all the work on your device. The images are not sent to Darma or to anyone else, and they are not
+          kept after you close the page. Like the rest of the site, this page counts visits, but it does not record your
+          pictures or their file names.
+        </p>
+        <p>
+          Photos often carry hidden details, such as the camera, the date and sometimes the place. New files made here do not
+          include them. Your original file does not change, so it still has them. To remove them without compressing, use
+          the <Link className={link} href="/tools/image-metadata-remover">Image Metadata Remover</Link>.
+        </p>
+      </Section>
 
-      <h3>Compress images to a target file size</h3>
-      <p>
-        Enable "Compress to target size" and enter a limit in KB — for example, 500 KB. The tool
-        automatically reduces quality in steps until the output is under your target. This works
-        for both single images and batch processing. If the target cannot be reached (most likely
-        with PNG, which is lossless), you will see a note suggesting smaller dimensions or WebP.
-      </p>
-
-      <h3>Resize images for YouTube, documents, and profile pictures</h3>
-      <p>
-        The quick preset buttons apply common settings in one click. "YouTube thumbnail" sets
-        1280 × 720 in JPEG. "Instagram square" sets 1080 × 1080. "Document upload" enables
-        target size mode at 500 KB. "Profile picture" outputs a 512 × 512 WebP. Click the preset,
-        then click compress or "Optimize all images" to apply. Cropping is not included — these
-        presets resize to the target dimensions.
-      </p>
-
-      <h3>Paste images from clipboard</h3>
-      <p>
-        Press Ctrl+V on Windows or ⌘V on Mac to paste an image from your clipboard. This works
-        with screenshots, images copied from a browser, and content from design tools. In single
-        mode, the pasted image replaces the current one. In batch mode, it is added to the queue.
-      </p>
-
-      <h3>Best settings for JPG, PNG, and WebP</h3>
-      <p>
-        WebP gives the smallest file for most photos and web images. Use it as the default output
-        for websites and social media. JPEG is close in size and has wider support in older
-        software — good for email attachments and form uploads. PNG is lossless and suits icons,
-        UI screenshots, and graphics with flat colors or transparency. Note that JPEG does not
-        support transparency: if your source has a transparent background and you export as JPEG,
-        those areas become solid white.
-      </p>
-
-      <h3>How to reduce images for upload forms</h3>
-      <p>
-        Many forms have a strict file size limit of 500 KB, 1 MB, or 2 MB. Use the "Document
-        upload" quick preset to automatically compress to 500 KB in WebP. For a different limit,
-        enable "Compress to target size" in the settings, enter your limit in KB, and choose JPEG
-        or WebP. If the target cannot be reached, reduce the image dimensions first.
-      </p>
-
-      <h3>Privacy — images stay in your browser</h3>
-      <p>
-        Every step happens on your device. The tool reads your files using the browser File API,
-        draws them on an HTML Canvas, exports the result, and lets you download it — all without
-        any network request. Canvas export also strips most EXIF metadata (GPS location, camera
-        model, etc.) from JPEG and WebP outputs, which reduces file sizes as a side effect.
-      </p>
-
-      <h2>Frequently asked questions</h2>
-
-      <h3>Can I compress multiple images at once?</h3>
-      <p>
-        Yes. You can upload up to 20 JPG, PNG, or WebP images at once by clicking "Choose
-        images" or dragging a selection into the upload area. The batch queue shows every image
-        with its status, original size, and compression result. Click "Optimize all images" to
-        process them all with your current settings.
-      </p>
-
-      <h3>Can I download all optimized images as a ZIP?</h3>
-      <p>
-        Yes. Once at least one image is processed, the "Download all as ZIP" button becomes
-        active. The ZIP is created in your browser and contains all successfully compressed
-        images with the correct file extension. Failed images are not included. The default ZIP
-        filename is "darma-optimized-images.zip."
-      </p>
-
-      <h3>Are my images uploaded to a server?</h3>
-      <p>
-        No. All processing happens in your browser using the Canvas API. Nothing is sent to any
-        server, and no account is required. The tool works entirely offline once the page is
-        loaded.
-      </p>
-
-      <h3>What is the best format for smaller images?</h3>
-      <p>
-        WebP is the best choice for most images — it produces smaller files than JPEG at the
-        same visual quality and is supported in all modern browsers. For photos that need to open
-        in older software, use JPEG. For images with transparency or flat graphic colors (logos,
-        icons), use PNG.
-      </p>
-
-      <h3>Why are PNG files sometimes larger than JPEG or WebP?</h3>
-      <p>
-        PNG is lossless — it stores every pixel exactly without discarding any information. This
-        produces large files for photos with many colors. JPEG and WebP are lossy and discard
-        details the eye cannot easily see, which is why they are much smaller for photographs.
-        Use PNG only when you need exact pixel output, such as for transparent icons or
-        screenshots.
-      </p>
-
-      <h3>Can I make images smaller for online forms?</h3>
-      <p>
-        Yes. Enable "Compress to target size" and enter the form's file size limit in KB. The
-        tool automatically reduces quality until the file fits. For forms that require JPEG
-        specifically, set the output format to JPEG. If the limit is very low (under 100 KB),
-        also reduce the image dimensions using the resize fields.
-      </p>
-
-      <h3>How do I make an image under 500 KB?</h3>
-      <p>
-        Enable "Compress to target size", enter 500 in the KB field, and choose JPEG or WebP as
-        the output format. Click "Compress image" (or "Optimize all images" for a batch) and the
-        tool reduces quality automatically until the file is under 500 KB.
-      </p>
-
-      <h3>Can I paste an image from my clipboard?</h3>
-      <p>
-        Yes. Press Ctrl+V (Windows) or ⌘V (Mac) while on this page to load a clipboard image.
-        Works with screenshots, images copied from a browser, and content from Figma or Canva.
-      </p>
-
-      <h3>Why did some images not reach the target size?</h3>
-      <p>
-        Every image has a quality floor — compressing below roughly 25% quality produces
-        artifacts without meaningful size savings. If the target size cannot be reached, try
-        switching to WebP, reducing the image dimensions, or raising the target KB limit.
-      </p>
-
-      <h3>Does this tool add a watermark?</h3>
-      <p>
-        No. Output images have no watermarks, branding, or metadata added by this tool.
-      </p>
-
-      <h3>Does this tool crop images?</h3>
-      <p>
-        Not in this version. The tool compresses, resizes, and converts images. When a preset
-        like "Instagram square" sets 1080 × 1080 with "Keep aspect ratio" off, it resizes to
-        those dimensions without cropping. Cropping will be added in a later update.
-      </p>
-      <h3>Choose a preset by delivery constraint</h3>
-      <p>
-        The expanded quick presets cover different constraints instead of only different dimensions:
-        strict upload limits, support-ticket screenshots, email attachments, mobile web images,
-        Open Graph cards, CMS thumbnails, archive-quality copies, and tiny previews. Start from the
-        real destination, then adjust one setting at a time so it is clear which change affects the
-        final file size or visual quality.
-      </p>
-
-      <h3>File-size targets and pixel dimensions solve different problems</h3>
-      <p>
-        A target such as 200 KB or 500 KB is useful when a form rejects larger files, while a width
-        such as 960 px or 1600 px controls how many pixels the browser or recipient must process.
-        When an image is far larger than its final display size, reducing dimensions first usually
-        preserves more visible quality than repeatedly lowering compression quality.
-      </p>
+      <Section title="Questions">
+        <div className="border-t border-[var(--color-border-default)]">
+          <Question title="How do I get an image under 500 KB?">
+            <p>
+              Choose “Fit an upload size limit”, then 500 KB. The tool keeps the quality as high as the limit allows. If that is
+              not enough, it reduces the width and height, and tells you. You can turn that off.
+            </p>
+            <p>Some forms count 1 KB as 1,000 bytes and others as 1,024. We use 1,000, so the file passes both.</p>
+          </Question>
+          <Question title="Why did my image not get smaller?">
+            <p>
+              It was probably well compressed already. Saving it again can even make it bigger. When that happens we tell you, and
+              you can keep your original. PNG files also hardly shrink unless they are changed to another format.
+            </p>
+          </Question>
+          <Question title="How does working on many images go?">
+            <p>
+              Images are processed one after another with the same settings, and each keeps its own shape. If one does not work,
+              the rest carry on and the list shows the reason. You can cancel and keep what is finished, then download one
+              image, the ones you ticked, or all of them as a ZIP.
+            </p>
+          </Question>
+          <Question title="Will my picture be stretched or cut?">
+            <p>
+              It is only stretched if you choose “Stretch it” yourself. Sizes with a fixed shape, such as an Instagram
+              square, cut the edges off instead. You can choose which part to keep, and you see it before you start.
+            </p>
+          </Question>
+          <Question title="What happens to see-through areas?">
+            <p>PNG and WebP keep them. JPG cannot, so they are filled with white or a colour you choose. You are warned first.</p>
+          </Question>
+          <Question title="What are the limits?">
+            <ul className="list-disc space-y-1 pl-6">
+              <li>Up to 20 images at a time, 50 MB and 64 megapixels each. Phones with little memory may manage less.</li>
+              <li>JPG, PNG and WebP only. HEIC photos from iPhones, GIF, AVIF and SVG are not supported.</li>
+              <li>Animations become a still picture of the first frame.</li>
+              <li>Some browsers cannot save WebP. The tool checks yours and offers JPG and PNG if so.</li>
+              <li>Colours outside the normal screen range may look slightly different.</li>
+            </ul>
+          </Question>
+        </div>
+      </Section>
     </article>
   );
 }

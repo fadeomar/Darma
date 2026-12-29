@@ -10,6 +10,8 @@ export type QRContentType =
   | "location"
   | "event";
 
+export const QR_FIELD_LIMIT = 8000;
+
 export type QRErrorCorrectionLevel = "L" | "M" | "Q" | "H";
 export type QRWifiEncryption = "WPA" | "WEP" | "nopass";
 
@@ -97,15 +99,15 @@ export const QR_PRESETS: QRPreset[] = [
   },
   {
     id: "wifi",
-    title: "WiFi QR",
+    title: "Guest WiFi QR",
     description: "Share guest WiFi without reading out the password.",
-    values: { type: "wifi", wifiSsid: "Guest WiFi", wifiPassword: "guest-password", wifiEncryption: "WPA" },
+    values: { type: "wifi", wifiSsid: "Example Guest Network", wifiPassword: "guest-password", wifiEncryption: "WPA" },
   },
   {
     id: "whatsapp-order",
     title: "WhatsApp order QR",
     description: "Start an order message in WhatsApp.",
-    values: { type: "whatsapp", whatsappPhone: "+15551234567", whatsappMessage: "Hi, I would like to place an order." },
+    values: { type: "whatsapp", whatsappPhone: "+12025550147", whatsappMessage: "Hi, I would like to place an order." },
   },
   {
     id: "lesson-link",
@@ -119,11 +121,11 @@ export const QR_PRESETS: QRPreset[] = [
     description: "A quick vCard for a business owner or team member.",
     values: {
       type: "vcard",
-      contactFirstName: "Darma",
-      contactLastName: "Tools",
-      contactOrg: "Darma",
+      contactFirstName: "Sam",
+      contactLastName: "Example",
+      contactOrg: "Example Studio",
       contactTitle: "Creator",
-      contactPhone: "+15551234567",
+      contactPhone: "+12025550147",
       contactEmail: "hello@example.com",
       contactWebsite: "https://example.com",
     },
@@ -135,8 +137,8 @@ export const QR_PRESETS: QRPreset[] = [
     values: {
       type: "event",
       eventTitle: "Open Studio",
-      eventStart: "2026-07-01T18:00",
-      eventEnd: "2026-07-01T20:00",
+      eventStart: "2030-07-01T18:00",
+      eventEnd: "2030-07-01T20:00",
       eventLocation: "Main Hall",
       eventDescription: "Bring your ticket and a friend.",
     },
@@ -149,7 +151,7 @@ export const QR_PRESETS: QRPreset[] = [
   },
   {
     id: "feedback-form",
-    title: "Customer feedback QR",
+    title: "Feedback form QR",
     description: "Send customers directly to a feedback or survey form.",
     values: { type: "url", url: "https://example.com/feedback" },
   },
@@ -169,31 +171,31 @@ export const QR_PRESETS: QRPreset[] = [
     id: "phone-reception",
     title: "Reception phone QR",
     description: "Start a call from signage, a brochure, or a contact sheet.",
-    values: { type: "phone", phone: "+15551234567" },
+    values: { type: "phone", phone: "+12025550147" },
   },
   {
     id: "sms-checkin",
     title: "SMS check-in QR",
     description: "Prepare a short check-in message for an event or service desk.",
-    values: { type: "sms", smsPhone: "+15551234567", smsMessage: "Hi, I have arrived for my appointment." },
+    values: { type: "sms", smsPhone: "+12025550147", smsMessage: "Hi, I have arrived for my appointment." },
   },
   {
     id: "whatsapp-support",
     title: "WhatsApp support QR",
     description: "Open a support conversation with a prepared first message.",
-    values: { type: "whatsapp", whatsappPhone: "+15551234567", whatsappMessage: "Hi, I need support with my account." },
+    values: { type: "whatsapp", whatsappPhone: "+12025550147", whatsappMessage: "Hi, I need support with my account." },
   },
   {
     id: "guest-wifi-open",
     title: "Open guest WiFi QR",
     description: "Share a network that does not require a password.",
-    values: { type: "wifi", wifiSsid: "Community Guest", wifiEncryption: "nopass" },
+    values: { type: "wifi", wifiSsid: "Example Open Network", wifiEncryption: "nopass" },
   },
   {
     id: "hidden-wifi",
     title: "Hidden WiFi QR",
     description: "Share credentials for a hidden WPA network.",
-    values: { type: "wifi", wifiSsid: "Studio Private", wifiPassword: "replace-this-password", wifiEncryption: "WPA", wifiHidden: true },
+    values: { type: "wifi", wifiSsid: "Example Hidden Network", wifiPassword: "replace-this-password", wifiEncryption: "WPA", wifiHidden: true },
   },
   {
     id: "conference-contact",
@@ -205,7 +207,7 @@ export const QR_PRESETS: QRPreset[] = [
       contactLastName: "Morgan",
       contactOrg: "Example Studio",
       contactTitle: "Product Designer",
-      contactPhone: "+15551234567",
+      contactPhone: "+12025550147",
       contactEmail: "alex@example.com",
       contactWebsite: "https://example.com",
       contactAddress: "123 Main Street",
@@ -215,7 +217,7 @@ export const QR_PRESETS: QRPreset[] = [
     id: "store-location",
     title: "Store location QR",
     description: "Open coordinates for a shop, venue, pickup point, or meeting place.",
-    values: { type: "location", latitude: "40.7128", longitude: "-74.0060", locationLabel: "Pickup point" },
+    values: { type: "location", latitude: "0", longitude: "0", locationLabel: "Example coordinates" },
   },
   {
     id: "workshop-event",
@@ -224,8 +226,8 @@ export const QR_PRESETS: QRPreset[] = [
     values: {
       type: "event",
       eventTitle: "Design Systems Workshop",
-      eventStart: "2026-09-15T10:00",
-      eventEnd: "2026-09-15T12:00",
+      eventStart: "2030-09-15T10:00",
+      eventEnd: "2030-09-15T12:00",
       eventLocation: "Workshop Room A",
       eventDescription: "Bring a laptop and charger.",
     },
@@ -261,11 +263,30 @@ function escapeWifi(value: string) {
 }
 
 function escapeVCard(value: string) {
-  return value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  return value.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
 
 function formatCalendarDate(value: string) {
-  return value.replace(/[-:]/g, "").replace(/\.\d+$/, "");
+  const seconds = value.length === 16 ? `${value}:00` : value.slice(0, 19);
+  return seconds.replace(/[-:]/g, "");
+}
+
+function isLocalCalendarDate(value: string) {
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d{1,3})?)?$/.test(value) || value.startsWith("0000")) return false;
+  // Validate wall-clock dates without applying this browser's time zone or DST.
+  const date = new Date(`${value}Z`);
+  const seconds = value.length === 16 ? `${value}:00` : value.slice(0, 19);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 19) === seconds;
+}
+
+function isPhoneNumber(value: string, international = false) {
+  if (!/^\+?[0-9 ().-]+$/.test(clean(value))) return false;
+  const digits = stripPhoneDigits(value);
+  return international ? /^[1-9][0-9]{6,14}$/.test(digits) : /^\d{3,15}$/.test(digits);
+}
+
+function encodeUriPart(value: string) {
+  return encodeURIComponent(value.replace(/[\uD800-\uDFFF]/gu, "\ufffd"));
 }
 
 function appendQuery(base: string, params: Record<string, string>) {
@@ -278,6 +299,7 @@ function appendQuery(base: string, params: Record<string, string>) {
 }
 
 export function isValidUrl(value: string) {
+  if (!/^https?:\/\/[^\s\\/]/i.test(value) || /[\s\u0000-\u001f]/u.test(value)) return false;
   try {
     const parsed = new URL(value);
     return parsed.protocol === "http:" || parsed.protocol === "https:";
@@ -287,7 +309,7 @@ export function isValidUrl(value: string) {
 }
 
 export function isValidEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  return /^[^\s@<>,;:"]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value) && !/[\u0000-\u001f\u007f]/u.test(value);
 }
 
 export function buildQRPayload(form: QRFormState): string {
@@ -298,10 +320,12 @@ export function buildQRPayload(form: QRFormState): string {
     return appendQuery(`https://wa.me/${phone}`, { text: form.whatsappMessage });
   }
   if (form.type === "email") {
-    return appendQuery(`mailto:${clean(form.emailTo)}`, {
-      subject: form.emailSubject,
-      body: form.emailBody,
-    });
+    const recipient = encodeUriPart(clean(form.emailTo)).replace("%40", "@");
+    const query = [
+      form.emailSubject && `subject=${encodeUriPart(form.emailSubject.replace(/[\r\n]+/g, " "))}`,
+      form.emailBody && `body=${encodeUriPart(form.emailBody.replace(/\r\n?|\n/g, "\r\n"))}`,
+    ].filter(Boolean).join("&");
+    return `mailto:${recipient}${query ? `?${query}` : ""}`;
   }
   if (form.type === "phone") return `tel:${stripPhone(form.phone)}`;
   if (form.type === "sms") {
@@ -330,13 +354,13 @@ export function buildQRPayload(form: QRFormState): string {
       form.contactWebsite ? `URL:${escapeVCard(form.contactWebsite)}` : "",
       form.contactAddress ? `ADR:;;${escapeVCard(form.contactAddress)};;;;` : "",
       "END:VCARD",
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean).join("\r\n");
   }
   if (form.type === "location") {
     const lat = clean(form.latitude);
     const lng = clean(form.longitude);
     const label = clean(form.locationLabel);
-    return label ? `geo:${lat},${lng}?q=${encodeURIComponent(`${lat},${lng} (${label})`)}` : `geo:${lat},${lng}`;
+    return label ? `geo:${lat},${lng}?q=${encodeUriPart(`${lat},${lng} (${label})`)}` : `geo:${lat},${lng}`;
   }
 
   return [
@@ -350,52 +374,70 @@ export function buildQRPayload(form: QRFormState): string {
     form.eventDescription ? `DESCRIPTION:${escapeVCard(form.eventDescription)}` : "",
     "END:VEVENT",
     "END:VCALENDAR",
-  ].filter(Boolean).join("\n");
+  ].filter(Boolean).join("\r\n");
 }
 
-export function validateQRForm(form: QRFormState): string[] {
-  const messages: string[] = [];
+type QRFieldName = Exclude<keyof QRFormState, "type">;
+export type QRFormIssue = { field: QRFieldName; message: string; missing?: boolean };
 
-  if (form.type === "url") {
-    if (!clean(form.url)) messages.push("Enter a website URL.");
-    else if (!isValidUrl(clean(form.url))) messages.push("Use a full URL starting with http:// or https://.");
-  }
-  if (form.type === "text" && !form.text.trim()) messages.push("Enter text to encode.");
-  if (form.type === "whatsapp" && !stripPhoneDigits(form.whatsappPhone)) messages.push("Enter a WhatsApp phone number with country code.");
-  if (form.type === "email") {
-    if (!clean(form.emailTo)) messages.push("Enter an email address.");
-    else if (!isValidEmail(clean(form.emailTo))) messages.push("Enter a valid email address.");
-  }
-  if (form.type === "phone" && !stripPhone(form.phone)) messages.push("Enter a phone number.");
-  if (form.type === "sms" && !stripPhone(form.smsPhone)) messages.push("Enter an SMS phone number.");
-  if (form.type === "wifi") {
-    if (!clean(form.wifiSsid)) messages.push("Enter the WiFi network name.");
-    if (form.wifiEncryption !== "nopass" && !form.wifiPassword) messages.push("Enter the WiFi password, or choose No password.");
-  }
-  if (form.type === "vcard") {
-    if (!clean(`${form.contactFirstName}${form.contactLastName}${form.contactOrg}`)) messages.push("Enter a contact name or organization.");
-    if (form.contactEmail && !isValidEmail(clean(form.contactEmail))) messages.push("Enter a valid contact email address.");
-    if (form.contactWebsite && !isValidUrl(clean(form.contactWebsite))) messages.push("Enter a valid contact website URL.");
-  }
-  if (form.type === "location") {
-    const lat = Number(form.latitude);
-    const lng = Number(form.longitude);
-    if (!form.latitude || !form.longitude) messages.push("Enter latitude and longitude.");
-    else if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) messages.push("Enter valid coordinates.");
-  }
-  if (form.type === "event") {
-    if (!clean(form.eventTitle)) messages.push("Enter an event title.");
-    if (!form.eventStart) messages.push("Enter an event start date and time.");
-    if (form.eventStart && form.eventEnd) {
-      const start = new Date(form.eventStart).getTime();
-      const end = new Date(form.eventEnd).getTime();
-      if (!Number.isFinite(start) || !Number.isFinite(end)) messages.push("Enter valid event dates.");
-      else if (end <= start) messages.push("Event end must be after the start time.");
+export function getQRFormIssues(form: QRFormState): QRFormIssue[] {
+  const issues: QRFormIssue[] = [];
+  const add = (field: QRFieldName, message: string, missing = false) => issues.push({ field, message, missing });
+
+  switch (form.type) {
+    case "url":
+      if (!clean(form.url)) add("url", "Enter a website URL.", true);
+      else if (!isValidUrl(clean(form.url))) add("url", "Use a full URL starting with http:// or https://.");
+      break;
+    case "text":
+      if (!clean(form.text)) add("text", "Enter text to encode.", true);
+      break;
+    case "whatsapp":
+      if (!isPhoneNumber(form.whatsappPhone, true)) add("whatsappPhone", "Enter a WhatsApp phone number with country code.", !clean(form.whatsappPhone));
+      break;
+    case "email":
+      if (!isValidEmail(clean(form.emailTo))) add("emailTo", "Enter a valid email address.", !clean(form.emailTo));
+      break;
+    case "phone":
+      if (!isPhoneNumber(form.phone)) add("phone", "Enter a valid phone number with digits and an optional leading +.", !clean(form.phone));
+      break;
+    case "sms":
+      if (!isPhoneNumber(form.smsPhone)) add("smsPhone", "Enter a valid SMS phone number.", !clean(form.smsPhone));
+      break;
+    case "wifi":
+      if (!clean(form.wifiSsid)) add("wifiSsid", "Enter the WiFi network name.", true);
+      if (form.wifiEncryption !== "nopass" && !form.wifiPassword) add("wifiPassword", "Enter the WiFi password, or choose No password.", true);
+      break;
+    case "vcard":
+      if (!clean(`${form.contactFirstName}${form.contactLastName}${form.contactOrg}`)) add("contactFirstName", "Enter a contact name or organization.", true);
+      if (form.contactEmail && !isValidEmail(clean(form.contactEmail))) add("contactEmail", "Enter a valid contact email address.");
+      if (form.contactWebsite && !isValidUrl(clean(form.contactWebsite))) add("contactWebsite", "Enter a valid contact website URL.");
+      break;
+    case "location":
+      for (const [field, limit] of [["latitude", 90], ["longitude", 180]] as const) {
+        const value = clean(form[field]);
+        if (!value) add(field, `Enter ${field}.`, true);
+        else if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) || Math.abs(Number(value)) > limit) {
+          add(field, `Enter valid coordinates. Use a decimal ${field} between −${limit} and ${limit}.`);
+        }
+      }
+      break;
+    case "event": {
+      if (!clean(form.eventTitle)) add("eventTitle", "Enter an event title.", true);
+      const validStart = isLocalCalendarDate(form.eventStart);
+      if (!form.eventStart) add("eventStart", "Enter an event start date and time.", true);
+      else if (!validStart) add("eventStart", "Enter a valid local start date and time without a time zone.");
+      if (form.eventEnd) {
+        if (!isLocalCalendarDate(form.eventEnd)) add("eventEnd", "Enter a valid local end date and time without a time zone.");
+        else if (validStart && formatCalendarDate(form.eventEnd) <= formatCalendarDate(form.eventStart)) add("eventEnd", "Event end must be after the start time.");
+      }
+      break;
     }
   }
 
-  const payload = buildQRPayload(form);
-  if (payload.length > 1800) messages.push("This QR content is long. Shorten it for more reliable scanning.");
+  return issues;
+}
 
-  return messages;
+export function validateQRForm(form: QRFormState): string[] {
+  return getQRFormIssues(form).map((issue) => issue.message);
 }

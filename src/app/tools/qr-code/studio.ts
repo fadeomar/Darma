@@ -1,5 +1,6 @@
 import {
   DEFAULT_QR_FORM,
+  QR_FIELD_LIMIT,
   buildQRPayload,
   validateQRForm,
   type QRContentType,
@@ -88,9 +89,9 @@ function choice<T extends string>(value: unknown, fallback: T, allowed: readonly
   return typeof value === "string" && allowed.includes(value as T) ? (value as T) : fallback;
 }
 
-function cleanString(value: unknown, fallback: string, maxLength = 4000): string {
+function cleanString(value: unknown, fallback: string): string {
   if (typeof value !== "string") return fallback;
-  return value.replace(/\u0000/g, "").slice(0, maxLength);
+  return value.replace(/\u0000/g, "").slice(0, QR_FIELD_LIMIT);
 }
 
 function cleanBoolean(value: unknown, fallback: boolean): boolean {
@@ -98,8 +99,8 @@ function cleanBoolean(value: unknown, fallback: boolean): boolean {
 }
 
 function clampNumber(value: unknown, fallback: number, min: number, max: number, step = 1): number {
-  const parsed = typeof value === "number" ? value : Number(value);
-  if (!Number.isFinite(parsed)) return fallback;
+  const parsed = typeof value === "string" && value.trim() ? Number(value) : value;
+  if (typeof parsed !== "number" || !Number.isFinite(parsed)) return fallback;
   const clamped = Math.min(max, Math.max(min, parsed));
   return Math.round(clamped / step) * step;
 }
@@ -120,35 +121,35 @@ export function normalizeQRForm(input: unknown, fallback: QRFormState = DEFAULT_
   return {
     type: choice(source.type, fallback.type, CONTENT_TYPES),
     url: cleanString(source.url, fallback.url),
-    text: cleanString(source.text, fallback.text, 8000),
-    whatsappPhone: cleanString(source.whatsappPhone, fallback.whatsappPhone, 80),
-    whatsappMessage: cleanString(source.whatsappMessage, fallback.whatsappMessage, 2000),
-    emailTo: cleanString(source.emailTo, fallback.emailTo, 320),
-    emailSubject: cleanString(source.emailSubject, fallback.emailSubject, 500),
-    emailBody: cleanString(source.emailBody, fallback.emailBody, 4000),
-    phone: cleanString(source.phone, fallback.phone, 80),
-    smsPhone: cleanString(source.smsPhone, fallback.smsPhone, 80),
-    smsMessage: cleanString(source.smsMessage, fallback.smsMessage, 2000),
-    wifiSsid: cleanString(source.wifiSsid, fallback.wifiSsid, 320),
-    wifiPassword: cleanString(source.wifiPassword, fallback.wifiPassword, 1000),
+    text: cleanString(source.text, fallback.text),
+    whatsappPhone: cleanString(source.whatsappPhone, fallback.whatsappPhone),
+    whatsappMessage: cleanString(source.whatsappMessage, fallback.whatsappMessage),
+    emailTo: cleanString(source.emailTo, fallback.emailTo),
+    emailSubject: cleanString(source.emailSubject, fallback.emailSubject),
+    emailBody: cleanString(source.emailBody, fallback.emailBody),
+    phone: cleanString(source.phone, fallback.phone),
+    smsPhone: cleanString(source.smsPhone, fallback.smsPhone),
+    smsMessage: cleanString(source.smsMessage, fallback.smsMessage),
+    wifiSsid: cleanString(source.wifiSsid, fallback.wifiSsid),
+    wifiPassword: cleanString(source.wifiPassword, fallback.wifiPassword),
     wifiEncryption: choice(source.wifiEncryption, fallback.wifiEncryption, WIFI_ENCRYPTION),
     wifiHidden: cleanBoolean(source.wifiHidden, fallback.wifiHidden),
-    contactFirstName: cleanString(source.contactFirstName, fallback.contactFirstName, 240),
-    contactLastName: cleanString(source.contactLastName, fallback.contactLastName, 240),
-    contactOrg: cleanString(source.contactOrg, fallback.contactOrg, 320),
-    contactTitle: cleanString(source.contactTitle, fallback.contactTitle, 320),
-    contactPhone: cleanString(source.contactPhone, fallback.contactPhone, 80),
-    contactEmail: cleanString(source.contactEmail, fallback.contactEmail, 320),
-    contactWebsite: cleanString(source.contactWebsite, fallback.contactWebsite, 2000),
-    contactAddress: cleanString(source.contactAddress, fallback.contactAddress, 2000),
-    latitude: cleanString(source.latitude, fallback.latitude, 40),
-    longitude: cleanString(source.longitude, fallback.longitude, 40),
-    locationLabel: cleanString(source.locationLabel, fallback.locationLabel, 500),
-    eventTitle: cleanString(source.eventTitle, fallback.eventTitle, 500),
-    eventStart: cleanString(source.eventStart, fallback.eventStart, 80),
-    eventEnd: cleanString(source.eventEnd, fallback.eventEnd, 80),
-    eventLocation: cleanString(source.eventLocation, fallback.eventLocation, 1000),
-    eventDescription: cleanString(source.eventDescription, fallback.eventDescription, 4000),
+    contactFirstName: cleanString(source.contactFirstName, fallback.contactFirstName),
+    contactLastName: cleanString(source.contactLastName, fallback.contactLastName),
+    contactOrg: cleanString(source.contactOrg, fallback.contactOrg),
+    contactTitle: cleanString(source.contactTitle, fallback.contactTitle),
+    contactPhone: cleanString(source.contactPhone, fallback.contactPhone),
+    contactEmail: cleanString(source.contactEmail, fallback.contactEmail),
+    contactWebsite: cleanString(source.contactWebsite, fallback.contactWebsite),
+    contactAddress: cleanString(source.contactAddress, fallback.contactAddress),
+    latitude: cleanString(source.latitude, fallback.latitude),
+    longitude: cleanString(source.longitude, fallback.longitude),
+    locationLabel: cleanString(source.locationLabel, fallback.locationLabel),
+    eventTitle: cleanString(source.eventTitle, fallback.eventTitle),
+    eventStart: cleanString(source.eventStart, fallback.eventStart),
+    eventEnd: cleanString(source.eventEnd, fallback.eventEnd),
+    eventLocation: cleanString(source.eventLocation, fallback.eventLocation),
+    eventDescription: cleanString(source.eventDescription, fallback.eventDescription),
   };
 }
 
@@ -175,6 +176,14 @@ export function parseQRProject(input: string): { form: QRFormState; options: QRO
   if (!isRecord(parsed)) throw new Error("The project file must contain a JSON object.");
   if (parsed.schema !== "darma.qr-code") throw new Error("This is not a Darma QR Code project file.");
   if (parsed.version !== 1) throw new Error("This QR project version is not supported.");
+  if (!isRecord(parsed.form)) throw new Error("The project is missing its form fields.");
+  if (!isRecord(parsed.options)) throw new Error("The project is missing its appearance settings.");
+  for (const key of Object.keys(DEFAULT_QR_FORM)) {
+    const value = parsed.form[key];
+    if (typeof value === "string" && value.length > QR_FIELD_LIMIT) {
+      throw new Error(`The ${key} field exceeds the ${QR_FIELD_LIMIT}-character project limit.`);
+    }
+  }
 
   return {
     form: normalizeQRForm(parsed.form),
@@ -236,7 +245,7 @@ export function summarizeQRAudit(checks: QRAuditCheck[]) {
   );
 }
 
-export function buildQRAudit(form: QRFormState, options: QROptions): QRAuditCheck[] {
+export function buildQRAudit(form: QRFormState, options: QROptions, modules?: number): QRAuditCheck[] {
   const normalizedOptions = normalizeQROptions(options);
   const payload = buildQRPayload(form);
   const formMessages = validateQRForm(form);
@@ -267,11 +276,16 @@ export function buildQRAudit(form: QRFormState, options: QROptions): QRAuditChec
     });
   } else {
     const ratio = calculateContrastRatio(normalizedOptions.foreground, normalizedOptions.background);
+    const darkOnLight = luminance(normalizedOptions.foreground) < luminance(normalizedOptions.background);
     checks.push({
       id: "contrast",
-      title: "Foreground contrast",
-      message: `The foreground/background contrast ratio is ${ratio.toFixed(2)}:1.${ratio < 3 ? " Increase contrast before publishing." : " This is suitable for normal QR artwork."}`,
-      severity: ratio < 3 ? "error" : ratio < 4.5 ? "warning" : "pass",
+      title: "Contrast",
+      message: !darkOnLight
+        ? `${ratio.toFixed(2)}:1. Choose a darker foreground. Some scanners struggle with light modules on dark backgrounds.`
+        : ratio < 4.5
+          ? `${ratio.toFixed(2)}:1. Increase the contrast between the foreground and background.`
+          : `${ratio.toFixed(2)}:1. No contrast issues detected.`,
+      severity: !darkOnLight || ratio < 4.5 ? "warning" : "pass",
     });
   }
 
@@ -279,26 +293,27 @@ export function buildQRAudit(form: QRFormState, options: QROptions): QRAuditChec
     id: "quiet-zone",
     title: "Quiet zone",
     message: normalizedOptions.margin >= 4
-      ? `${normalizedOptions.margin} modules of margin preserve a reliable quiet zone.`
-      : `${normalizedOptions.margin} modules is below the recommended four-module quiet zone.`,
-    severity: normalizedOptions.margin >= 4 ? "pass" : normalizedOptions.margin >= 2 ? "warning" : "error",
+      ? `${normalizedOptions.margin} modules. Quiet zone is valid.`
+      : `${normalizedOptions.margin} modules. Increase the quiet zone to at least four modules.`,
+    severity: normalizedOptions.margin >= 4 ? "pass" : "warning",
   });
 
+  const pixelsPerModule = modules ? Math.floor(normalizedOptions.size / (modules + 2 * normalizedOptions.margin)) : null;
+  const smallExport = normalizedOptions.size < 256 || (pixelsPerModule !== null && pixelsPerModule < 3);
   checks.push({
     id: "size",
     title: "Export resolution",
-    message: normalizedOptions.size >= 256
-      ? `${normalizedOptions.size}px provides a practical digital export size.`
-      : `${normalizedOptions.size}px may be too small for print, presentation screens, or distant scanning.`,
-    severity: normalizedOptions.size >= 256 ? "pass" : normalizedOptions.size >= 192 ? "warning" : "error",
+    message: `${normalizedOptions.size}px square.${pixelsPerModule !== null ? ` At least ${pixelsPerModule}px per module in the PNG.` : ""}${smallExport ? " Increase the PNG size or use SVG for print." : ""}`,
+    severity: smallExport ? "warning" : "pass",
   });
 
-  const length = payload.length;
+  const length = new TextEncoder().encode(payload).length;
+  const dense = length > 800 || (modules !== undefined && modules >= 97);
   checks.push({
     id: "payload",
     title: "Payload density",
-    message: `${length} characters produce a ${payloadDensityLabel(length).toLowerCase()} payload.${length > 800 ? " Shorten links or text when possible to simplify the pattern." : ""}`,
-    severity: length > 1400 ? "error" : length > 800 ? "warning" : length > 400 ? "info" : "pass",
+    message: `${length} encoded bytes${modules ? ` · ${modules} × ${modules} modules` : ""}.${dense ? " The pattern may be difficult to scan at small sizes. Shorten the content or enlarge the export." : ""}`,
+    severity: dense ? "warning" : length > 400 ? "info" : "pass",
   });
 
   if (form.type === "wifi" && form.wifiPassword) {
@@ -308,11 +323,11 @@ export function buildQRAudit(form: QRFormState, options: QROptions): QRAuditChec
       message: "Anyone who scans or decodes this QR can read the embedded network password. Share it only in the intended environment.",
       severity: "warning",
     });
-  } else if (form.type === "vcard") {
+  } else if (["vcard", "phone", "sms", "whatsapp", "event", "location", "email"].includes(form.type)) {
     checks.push({
       id: "sensitive-data",
-      title: "Contact data review",
-      message: "Confirm every phone number, address, and email is intended for public sharing before publishing the code.",
+      title: "Personal details",
+      message: "Review any contact details, addresses, and event information before sharing the code.",
       severity: "info",
     });
   }
@@ -331,12 +346,12 @@ export function buildQRSummary(form: QRFormState, options: QROptions, checks: QR
   const payload = buildQRPayload(form);
   const counts = summarizeQRAudit(checks);
   const ratio = options.transparentBackground ? null : calculateContrastRatio(options.foreground, options.background);
-  const readiness = counts.error ? "Blocked" : counts.warning ? "Review" : "Ready";
+  const readiness = counts.error ? "Needs input" : counts.warning ? "Review" : "Checks passed";
 
   return [
     { label: "Content", value: QR_TYPE_LABELS[form.type], detail: payload ? `${payload.length} encoded characters` : "Waiting for valid input" },
-    { label: "Density", value: payloadDensityLabel(payload.length), detail: `${options.errorCorrectionLevel} error correction` },
-    { label: "Contrast", value: ratio ? `${ratio.toFixed(2)}:1` : "Transparent", detail: ratio && ratio >= 4.5 ? "Strong foreground separation" : "Verify the final background" },
+    { label: "Density", value: payloadDensityLabel(new TextEncoder().encode(payload).length), detail: `${options.errorCorrectionLevel} error correction` },
+    { label: "Contrast", value: ratio ? `${ratio.toFixed(2)}:1` : "Transparent", detail: checks.find((check) => check.id === "contrast")?.message ?? "Review background contrast" },
     { label: "Readiness", value: readiness, detail: counts.error ? `${counts.error} error${counts.error === 1 ? "" : "s"}` : counts.warning ? `${counts.warning} warning${counts.warning === 1 ? "" : "s"}` : `${counts.pass} checks passed` },
   ];
 }
@@ -356,7 +371,7 @@ export function buildQRHtmlSnippet({ filename = "qr-code.svg", alt = "Scan QR co
 }
 
 export function buildQRCssSnippet(): string {
-  return `.qr-code {\n  display: grid;\n  justify-items: center;\n  gap: 0.75rem;\n  margin: 0;\n}\n\n.qr-code img {\n  display: block;\n  width: min(100%, 20rem);\n  height: auto;\n  background: #ffffff;\n  padding: 0.75rem;\n  border-radius: 0.75rem;\n}\n\n.qr-code figcaption {\n  font: 500 0.875rem/1.5 system-ui, sans-serif;\n  color: #475569;\n}`;
+  return `.qr-code {\n  display: grid;\n  justify-items: center;\n  gap: 0.75rem;\n  margin: 0;\n}\n\n.qr-code img {\n  display: block;\n  width: min(100%, 20rem);\n  height: auto;\n}\n\n.qr-code figcaption {\n  font: 500 0.875rem/1.5 system-ui, sans-serif;\n  color: #475569;\n}`;
 }
 
 export function buildQRReactComponent({ filename = "/qr-code.svg", componentName = "QrCodeCard", size = 320 } = {}): string {
@@ -370,5 +385,8 @@ export function buildQRMarkdownReport(form: QRFormState, options: QROptions, che
   const counts = summarizeQRAudit(checks);
   const checkRows = checks.map((check) => `- **${check.severity.toUpperCase()} — ${check.title}:** ${check.message}`).join("\n");
 
-  return `# Darma QR Code production report\n\n## Summary\n\n- Content type: ${QR_TYPE_LABELS[form.type]}\n- Payload length: ${payload.length} characters\n- Export size: ${options.size}px\n- Quiet zone: ${options.margin} modules\n- Error correction: ${options.errorCorrectionLevel}\n- Foreground: ${options.foreground}\n- Background: ${options.transparentBackground ? "transparent" : options.background}\n- Audit: ${counts.error} errors, ${counts.warning} warnings, ${counts.pass} passes\n\n## Production checks\n\n${checkRows}\n\n## Payload\n\n\`\`\`text\n${payload}\n\`\`\`\n\nGenerated locally with Darma Tools.\n`;
+  const backtickRuns: string[] = payload.match(/`+/g) ?? [];
+  const fence = "`".repeat(backtickRuns.reduce((length, run) => Math.max(length, run.length + 1), 3));
+
+  return `# Darma QR Code production report\n\n## Summary\n\n- Content type: ${QR_TYPE_LABELS[form.type]}\n- Payload length: ${payload.length} characters\n- Export size: ${options.size}px\n- Quiet zone: ${options.margin} modules\n- Error correction: ${options.errorCorrectionLevel}\n- Foreground: ${options.foreground}\n- Background: ${options.transparentBackground ? "transparent" : options.background}\n- Audit: ${counts.error} errors, ${counts.warning} warnings, ${counts.pass} passes\n\n## Production checks\n\n${checkRows}\n\n## Payload\n\n${fence}text\n${payload}\n${fence}\n\nGenerated locally with Darma Tools.\n`;
 }

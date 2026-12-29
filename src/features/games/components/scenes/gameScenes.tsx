@@ -1102,34 +1102,12 @@ export function ScenePacman() {
 /* --------------------------------------------------------- endless runner */
 
 export function SceneEndlessRunner() {
-  const tone = palette(["#4a1503", "#9a3412"], "rgba(255,255,255,0.06)", "#fdba74", "#fbbf24", "#fff7ed");
+  const tone = palette(["#6fc0e0", "#7fbf4d"], "rgba(255,255,255,0.06)", "#ffc83d", "#f0762e", "#f4fbf6");
 
+  // A real moment of play, captured by scripts/games/endless-runner-art/capture.mjs.
   return (
     <SceneStage palette={tone} id="srun" texture="none">
-      <circle cx="252" cy="52" r="30" fill="#fbbf24" opacity="0.85" />
-      <g fill="#7c2d12" opacity="0.55">
-        <path d="M0 120 L46 84 L86 120 Z" />
-        <path d="M64 120 L118 76 L172 120 Z" />
-        <path d="M150 120 L206 88 L262 120 Z" />
-      </g>
-      <Ground y={128} fill="#3f1206" detail="#b45309" />
-      <g>
-        <rect x={232} y={92} width={16} height={38} rx={4} fill="#166534" />
-        <rect x={220} y={102} width={12} height={8} rx={4} fill="#166534" />
-        <rect x={248} y={98} width={12} height={8} rx={4} fill="#166534" />
-      </g>
-      <rect x={148} y={104} width={26} height={10} rx={5} fill="#78350f" />
-      <g>
-        <Trail x={78} y={104} count={4} spacing={14} fill="#fed7aa" />
-        <circle cx="104" cy="82" r="8.5" fill="#fff7ed" />
-        <rect x={98} y={91} width={13} height={20} rx={5} fill="#fff7ed" />
-        <path d="M104 111 l-9 15" stroke="#fff7ed" strokeWidth="6" strokeLinecap="round" />
-        <path d="M108 111 l11 11" stroke="#fff7ed" strokeWidth="6" strokeLinecap="round" />
-        <path d="M99 95 l-13 8" stroke="#fff7ed" strokeWidth="5.5" strokeLinecap="round" />
-        <path d="M110 94 l12 -6" stroke="#fff7ed" strokeWidth="5.5" strokeLinecap="round" />
-      </g>
-      <ScorePanel x={12} y={12} label="DISTANCE" value="1 240 m" palette={tone} width={106} />
-      <ScorePanel x={214} y={144} label="SPEED" value="x2.4" palette={tone} width={94} align="right" />
+      <image href="/games/endless-runner/cover.webp" width={320} height={180} preserveAspectRatio="xMidYMid slice" />
     </SceneStage>
   );
 }

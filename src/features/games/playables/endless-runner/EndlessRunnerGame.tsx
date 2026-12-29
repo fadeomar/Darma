@@ -1,539 +1,553 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { ArrowDown, ArrowUp, Coins, Heart, Pause, Play, RotateCcw, Settings2, Share2, Volume2, VolumeX } from "lucide-react";
 import { ownsGameKey } from "@/lib/keyboard-ownership";
-
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-  type RefObject,
-} from "react";
-import { ArrowDown, Heart, Maximize2, Minimize2, Pause, Play, RotateCcw, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
-import { Button } from "@/components/ui";
-import { cn } from "@/lib/cn";
-import { createSimpleGameAudio, type SimpleGameSound } from "../shared/simpleGameAudio";
 import type { GameDefinition } from "../../domain/game";
-import type { RunnerControls, RunnerEvent, RunnerHud, RunnerStats } from "./runnerScene";
+import { useGameExperience, useGameExperienceControls } from "../../engine/GameExperienceProvider";
+import { createRunnerAudio, type Cue, type RunnerAudio } from "./runnerAudio";
+import type { RunnerControls, RunnerPhase, RunnerStats } from "./runnerScene";
+import { MAX_LIVES, type Action, type RunnerSimEvent } from "./runnerSim";
+import { DEFAULT_SAVE, readSave, recordRun, resetRecords, writeSave, type RunnerSave } from "./runnerStorage";
+import "./endlessRunner.css";
 
-const STORAGE_KEY = "darma:endless-runner:best-score";
-const MUTE_KEY = "darma:endless-runner:muted";
-const MAX_LIVES = 3;
-const BASE_SPEED = 300;
+type Phase = "loading" | "failed" | RunnerPhase;
+type Result = RunnerStats & { newBest: boolean; previousBest: number };
 
-function readNumber(key: string, fallback: number) {
-  if (typeof window === "undefined") return fallback;
-  const value = window.localStorage.getItem(key);
-  const parsed = value ? Number.parseInt(value, 10) : Number.NaN;
-  return Number.isFinite(parsed) ? parsed : fallback;
-}
+const NUMBER = new Intl.NumberFormat("en-GB");
+const HINTS: Record<Action, string> = { jump: "Jump over it", slide: "Slide under it" };
+const EVENT_CUES: Partial<Record<RunnerSimEvent["type"], Cue>> = {
+  jump: "jump", slide: "slide", "fast-fall": "drop", land: "land", coin: "coin", hit: "hit", "shield-end": "shield", milestone: "milestone",
+};
 
-function writeBest(score: number) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, String(score));
-}
-
-function readMuted() {
-  if (typeof window === "undefined") return false;
-  return window.localStorage.getItem(MUTE_KEY) === "true";
-}
-
-function writeMuted(muted: boolean) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(MUTE_KEY, muted ? "true" : "false");
-}
-
-const INITIAL_HUD: RunnerHud = { phase: "idle", score: 0, distance: 0, speed: 300, lives: MAX_LIVES };
-
-// Score/distance/speed change every frame during play. Rendering them through
-// React state would mean a re-render several times a second for the whole
-// game shell. Instead this pill owns a plain DOM node and is only ever
-// written to imperatively (via the ref) from the Phaser scene's throttled
-// onStats callback — React never re-renders it once mounted.
-function LiveStatPill({ label, valueRef, initial }: { label: string; valueRef: RefObject<HTMLParagraphElement | null>; initial: string }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-white/10 bg-black/35 px-2 py-1.5 text-white shadow-inner shadow-black/20 backdrop-blur-sm sm:px-3 sm:py-2">
-      <p className="font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
-      <p ref={valueRef} className="mt-1 [overflow-wrap:anywhere] text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">
-        {initial}
-      </p>
-    </div>
-  );
-}
-
-function StatPill({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-white/10 bg-black/35 px-2 py-1.5 text-white shadow-inner shadow-black/20 backdrop-blur-sm sm:px-3 sm:py-2">
-      <p className="font-mono text-xs font-black uppercase tracking-[0.12em] text-amber-100/70">{label}</p>
-      <p className="mt-1 [overflow-wrap:anywhere] text-sm font-black leading-none tracking-[-0.03em] sm:text-lg">{value}</p>
-    </div>
-  );
-}
-
-function Hearts({ lives }: { lives: number }) {
-  return (
-    <span className="flex flex-wrap items-center gap-1">
-      <span className="sr-only">{lives} of {MAX_LIVES} lives</span>
-      {Array.from({ length: MAX_LIVES }).map((_, index) => (
-        <Heart
-          key={index}
-          className={cn("h-4 w-4", index < lives ? "fill-rose-400 text-rose-400" : "text-white/25")}
-          aria-hidden
-        />
-      ))}
-    </span>
-  );
+function formatTime(ms: number) {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
 export function EndlessRunnerGame({ game }: { game: GameDefinition }) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { hydrated, preferences, updatePreference, startSession, pauseSession, resumeSession, completeSession, abandonSession, announce, isFullscreen } =
+    useGameExperience();
+
   const shellRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const scoreRef = useRef<HTMLSpanElement | null>(null);
+  const coinsRef = useRef<HTMLSpanElement | null>(null);
   const controlsRef = useRef<RunnerControls | null>(null);
-  const audioRef = useRef<ReturnType<typeof createSimpleGameAudio> | null>(null);
-  const mutedRef = useRef(false);
-  const bestRef = useRef(0);
-  const hudRef = useRef<RunnerHud>(INITIAL_HUD);
+  const audioRef = useRef<RunnerAudio | null>(null);
+  const slidePointerRef = useRef<number | null>(null);
+  const phaseRef = useRef<Phase>("loading");
+  const saveRef = useRef<RunnerSave>(DEFAULT_SAVE);
+  const recordShownRef = useRef(false);
+  const learnedRef = useRef<Set<Action>>(new Set());
 
-  // Written directly by onStats, never through setState — see LiveStatPill.
-  const scoreElRef = useRef<HTMLParagraphElement | null>(null);
-  const distanceElRef = useRef<HTMLParagraphElement | null>(null);
-  const speedElRef = useRef<HTMLParagraphElement | null>(null);
+  const [phase, setPhase] = useState<Phase>("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [simplified, setSimplified] = useState(false);
+  const [save, setSave] = useState<RunnerSave>(DEFAULT_SAVE);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [lives, setLives] = useState(MAX_LIVES);
+  const [result, setResult] = useState<Result | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [hint, setHint] = useState<Action | null>(null);
+  const [shareNote, setShareNote] = useState<string | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
-  const [ready, setReady] = useState(false);
-  // hud only changes on phase transitions, life loss, or a new best — never
-  // on every-frame score/distance/speed ticks (those go through onStats).
-  const [hud, setHud] = useState<RunnerHud>(INITIAL_HUD);
-  const [best, setBest] = useState(0);
-  const [muted, setMuted] = useState(false);
-  const [focusMode, setFocusMode] = useState(false);
-  const [newBest, setNewBest] = useState(false);
+  const muted = save.muted || preferences.muted;
+  const options = useRef({ reducedMotion: false, highContrast: false });
 
-  const isPlaying = hud.phase === "playing";
-  const statusLabel = useMemo(() => {
-    if (!ready) return "Loading";
-    if (hud.phase === "playing") return "Running";
-    if (hud.phase === "paused") return "Paused";
-    if (hud.phase === "over") return "Game over";
-    return "Ready";
-  }, [ready, hud.phase]);
-
-  const playSound = useCallback((sound: SimpleGameSound) => {
-    if (mutedRef.current) return;
-    if (!audioRef.current) audioRef.current = createSimpleGameAudio();
-    audioRef.current.play(sound);
+  const persist = useCallback((next: RunnerSave) => {
+    saveRef.current = next;
+    setSave(next);
+    setSaveFailed(!writeSave(next));
   }, []);
 
-  const onHud = useCallback((next: RunnerHud) => {
-    hudRef.current = next;
-    // Phase updates are rare, so synchronizing the DOM here is cheap and keeps
-    // restart/game-over values accurate before the next throttled stats tick.
-    if (scoreElRef.current) scoreElRef.current.textContent = String(next.score);
-    if (distanceElRef.current) distanceElRef.current.textContent = String(next.distance);
-    if (speedElRef.current) speedElRef.current.textContent = `${(next.speed / BASE_SPEED).toFixed(1)}×`;
-    setHud(next);
+  const showStats = useCallback((stats: RunnerStats) => {
+    // Written straight to the page: these change ten times a second.
+    if (scoreRef.current) scoreRef.current.textContent = NUMBER.format(stats.score);
+    if (coinsRef.current) coinsRef.current.textContent = String(stats.coins);
+    setHint(saveRef.current.learned ? null : stats.next);
+    if (!recordShownRef.current && saveRef.current.best > 0 && stats.score > saveRef.current.best) {
+      recordShownRef.current = true;
+      setToast("New personal best");
+      audioRef.current?.play("milestone");
+    }
   }, []);
 
-  const onStats = useCallback((stats: RunnerStats) => {
-    if (scoreElRef.current) scoreElRef.current.textContent = String(stats.score);
-    if (distanceElRef.current) distanceElRef.current.textContent = String(stats.distance);
-    if (speedElRef.current) speedElRef.current.textContent = `${(stats.speed / BASE_SPEED).toFixed(1)}×`;
-  }, []);
+  const onEvent = useCallback((event: RunnerSimEvent) => {
+    const cue = EVENT_CUES[event.type];
+    if (cue) audioRef.current?.play(cue);
+    if (event.type === "hit") {
+      setLives(event.lives);
+      if (event.lives > 0) announce(event.lives === 1 ? "Hit. 1 life left." : `Hit. ${event.lives} lives left.`);
+    } else if (event.type === "milestone") {
+      setToast(`${NUMBER.format(event.metres)} m`);
+    } else if (event.type === "over") {
+      audioRef.current?.play("over");
+    } else if (event.type === "cleared" && !saveRef.current.learned) {
+      learnedRef.current.add(event.action);
+      if (learnedRef.current.size === 2) persist({ ...saveRef.current, learned: true });
+    }
+  }, [announce, persist]);
 
-  const onEvent = useCallback(
-    (event: RunnerEvent) => {
-      if (event === "start") {
-        setNewBest(false);
-        playSound("start");
-      } else if (event === "jump") playSound("jump");
-      else if (event === "slide") playSound("slide");
-      else if (event === "fast-fall") playSound("drop");
-      else if (event === "land") playSound("land");
-      else if (event === "coin") playSound("bonus");
-      else if (event === "hit") playSound("crash");
-      else if (event === "over") {
-        playSound("lose");
-        const finalScore = hudRef.current.score;
-        const beatBest = finalScore > bestRef.current;
-        setNewBest(beatBest);
-        if (beatBest) {
-          bestRef.current = finalScore;
-          writeBest(finalScore);
-          setBest(finalScore);
-        }
-      }
-    },
-    [playSound],
-  );
+  const onPhase = useCallback((next: RunnerPhase, stats: RunnerStats) => {
+    phaseRef.current = next;
+    setPhase(next);
+    showStats(stats);
+    if (next !== "over") return;
+    slidePointerRef.current = null;
+    const previousBest = saveRef.current.best;
+    const recorded = recordRun(saveRef.current, {
+      score: stats.score, distance: stats.metres, coins: stats.coins, milestonePoints: stats.milestonePoints, activeMs: Math.round(stats.activeMs),
+    });
+    persist(recorded.save);
+    setResult({ ...stats, newBest: recorded.newBest, previousBest });
+    setToast(null);
+    setHint(null);
+    completeSession({
+      score: stats.score,
+      scoreLabel: `Score ${stats.score}`,
+      summary: `Run over. ${NUMBER.format(stats.score)} points${recorded.newBest ? ", a new personal best" : ""}.`,
+    });
+  }, [completeSession, persist, showStats]);
 
-  // Load persisted state before mounting Phaser.
+  // The scene outlives React renders, so it always calls the latest handlers.
+  const handlersRef = useRef({ onEvent, onPhase, showStats });
   useEffect(() => {
-    const savedBest = readNumber(STORAGE_KEY, 0);
-    const savedMuted = readMuted();
-    bestRef.current = savedBest;
-    mutedRef.current = savedMuted;
-    setBest(savedBest);
-    setMuted(savedMuted);
+    handlersRef.current = { onEvent, onPhase, showStats };
+  }, [onEvent, onPhase, showStats]);
+
+  useEffect(() => {
+    const loaded = readSave();
+    saveRef.current = loaded;
+    setSave(loaded);
+    const audio = createRunnerAudio();
+    audioRef.current = audio;
+    return () => {
+      audio.dispose();
+      audioRef.current = null;
+    };
   }, []);
 
-  // Mount Phaser client-side only, and always destroy it on unmount so we never
-  // leak a running game loop or a duplicated canvas.
+  useEffect(() => {
+    audioRef.current?.setLevels(save.effectsVolume, save.ambienceVolume, muted);
+  }, [muted, save.ambienceVolume, save.effectsVolume]);
+
+  // The system setting and Darma's own preference both reduce motion.
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      options.current = { reducedMotion: query.matches || preferences.reducedMotion, highContrast: preferences.highContrast };
+      controlsRef.current?.setOptions(options.current);
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, [preferences.highContrast, preferences.reducedMotion]);
+
+  // Load the engine. Play appears only when the scene reports that it is ready.
   useEffect(() => {
     let cancelled = false;
     let controls: RunnerControls | null = null;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handleMotionChange = (event: MediaQueryListEvent) => controls?.setReducedMotion(event.matches);
-    motionQuery.addEventListener("change", handleMotionChange);
-
-    void import("./runnerScene").then(({ launchRunner }) => {
-      const parent = containerRef.current;
-      if (cancelled || !parent) return;
-      controls = launchRunner(parent, { onHud, onStats, onEvent }, bestRef.current, {
-        reducedMotion: motionQuery.matches,
-      });
-      controlsRef.current = controls;
-      setReady(true);
-    });
-
+    phaseRef.current = "loading";
+    setPhase("loading");
+    const fail = () => {
+      if (cancelled || phaseRef.current !== "loading") return;
+      phaseRef.current = "failed";
+      setPhase("failed");
+      controls?.destroy();
+      controls = null;
+      controlsRef.current = null;
+    };
+    const timer = window.setTimeout(fail, 90_000);
+    import("./runnerScene")
+      .then(({ launchRunner }) => {
+        if (cancelled || !stageRef.current || phaseRef.current === "failed") return;
+        controls = launchRunner(
+          stageRef.current,
+          {
+            onReady: ({ simplified: plain }) => {
+              window.clearTimeout(timer);
+              setSimplified(plain);
+              audioRef.current?.preload();
+            },
+            onPhase: (next, stats) => handlersRef.current.onPhase(next, stats),
+            onStats: (stats) => handlersRef.current.showStats(stats),
+            onEvent: (event) => handlersRef.current.onEvent(event),
+          },
+          options.current,
+        );
+        controlsRef.current = controls;
+      })
+      .catch(fail);
     return () => {
       cancelled = true;
-      motionQuery.removeEventListener("change", handleMotionChange);
+      window.clearTimeout(timer);
       controls?.destroy();
       controlsRef.current = null;
-      audioRef.current?.destroy();
-      audioRef.current = null;
-      setReady(false);
     };
-  }, [onHud, onStats, onEvent]);
+  }, [attempt]);
 
-  const start = useCallback(() => controlsRef.current?.start(), []);
-  const pause = useCallback(() => controlsRef.current?.pause(), []);
-  const resume = useCallback(() => controlsRef.current?.resume(), []);
-  const restart = useCallback(() => controlsRef.current?.restart(), []);
-  const jump = useCallback(() => controlsRef.current?.jump(), []);
-  const downStart = useCallback(() => controlsRef.current?.downStart(), []);
-  const downEnd = useCallback(() => controlsRef.current?.downEnd(), []);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
-  const togglePause = useCallback(() => {
-    if (hudRef.current.phase === "playing") pause();
-    else if (hudRef.current.phase === "paused") resume();
-  }, [pause, resume]);
+  // ---- Actions ------------------------------------------------------------------
+
+  const begin = useCallback(() => {
+    const controls = controlsRef.current;
+    if (!controls || !["ready", "paused", "over"].includes(phaseRef.current)) return;
+    if (phaseRef.current === "paused") abandonSession();
+    audioRef.current?.unlock();
+    audioRef.current?.setActive(true);
+    recordShownRef.current = false;
+    learnedRef.current.clear();
+    setLives(MAX_LIVES);
+    setResult(null);
+    setToast(null);
+    setShareNote(null);
+    setSettingsOpen(false);
+    setHint(null);
+    startSession();
+    controls.start();
+    audioRef.current?.play("start");
+    // Hearts, stage and controls must all be on screen before the first obstacle.
+    const shell = shellRef.current;
+    if (!shell) return;
+    const box = shell.getBoundingClientRect();
+    const covered = Number.parseFloat(getComputedStyle(shell).scrollMarginTop) || 0; // the sticky site header
+    if (box.top < covered || box.bottom > window.innerHeight) shell.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [abandonSession, startSession]);
+
+  const pause = useCallback(() => {
+    if (phaseRef.current !== "playing") return;
+    slidePointerRef.current = null;
+    controlsRef.current?.pause();
+    audioRef.current?.setActive(false);
+    pauseSession();
+  }, [pauseSession]);
+
+  const resume = useCallback(() => {
+    if (phaseRef.current !== "paused") return;
+    setSettingsOpen(false);
+    audioRef.current?.unlock();
+    audioRef.current?.setActive(true);
+    controlsRef.current?.resume();
+    resumeSession();
+  }, [resumeSession]);
+
+  useGameExperienceControls({ pause, resume, restart: begin });
 
   const toggleMute = useCallback(() => {
-    setMuted((current) => {
-      const next = !current;
-      mutedRef.current = next;
-      writeMuted(next);
-      return next;
-    });
-  }, []);
-
-  const toggleFocus = useCallback(() => setFocusMode((current) => !current), []);
+    const next = !muted;
+    persist({ ...saveRef.current, muted: next });
+    if (!next && preferences.muted) updatePreference("muted", false);
+  }, [muted, persist, preferences.muted, updatePreference]);
 
   useEffect(() => {
-    if (!focusMode) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [focusMode]);
-
-  // Keyboard controls use explicit press/release state. This prevents browser
-  // key-repeat from continually extending a slide and gives airborne Down a
-  // responsive fast-fall that stops as soon as the key is released.
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (!ownsGameKey(event)) return;
-
+      const playing = phaseRef.current === "playing";
       if (["Space", "ArrowUp", "KeyW"].includes(event.code)) {
         event.preventDefault();
-        if (!event.repeat) jump();
+        if (event.repeat) return;
+        if (playing) controlsRef.current?.jump();
+        else if (event.code === "Space" && phaseRef.current === "ready") begin();
       } else if (["ArrowDown", "KeyS"].includes(event.code)) {
         event.preventDefault();
-        if (!event.repeat) downStart();
+        if (!event.repeat) controlsRef.current?.downStart();
       } else if (["KeyP", "Escape"].includes(event.code)) {
-        event.preventDefault();
-        if (!event.repeat) togglePause();
-      } else if (event.code === "KeyR") {
-        event.preventDefault();
-        if (!event.repeat) restart();
-      } else if (event.code === "Enter") {
+        if (!playing && phaseRef.current !== "paused") return;
         event.preventDefault();
         if (event.repeat) return;
-        const phase = hudRef.current.phase;
-        if (phase === "paused") resume();
-        else if (phase === "playing") jump();
-        else start();
+        if (playing) pause();
+        else resume();
+      } else if (event.code === "KeyR" && !event.repeat && !playing) {
+        // Only from pause or results, so a stray key cannot throw away a run.
+        begin();
+      } else if (event.code === "Enter" && !event.repeat && !playing) {
+        event.preventDefault();
+        if (phaseRef.current === "paused") resume();
+        else begin();
       }
     };
-
-    const handleKeyUp = (event: KeyboardEvent) => {
-      if (["ArrowDown", "KeyS"].includes(event.code)) {
-        downEnd();
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (["ArrowDown", "KeyS"].includes(event.code)) controlsRef.current?.downEnd();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        pause();
+        audioRef.current?.setActive(false);
       }
     };
-
-    const pauseForInterruption = () => {
-      downEnd();
-      if (hudRef.current.phase === "playing") pause();
-    };
-    const handleVisibility = () => {
-      if (document.visibilityState === "hidden") pauseForInterruption();
-    };
-
-    window.addEventListener("keydown", handleKeyDown, { passive: false });
-    window.addEventListener("keyup", handleKeyUp, { passive: false });
-    window.addEventListener("blur", pauseForInterruption);
-    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", pause);
+    window.addEventListener("pagehide", pause);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("keyup", handleKeyUp);
-      window.removeEventListener("blur", pauseForInterruption);
-      document.removeEventListener("visibilitychange", handleVisibility);
-      downEnd();
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", pause);
+      window.removeEventListener("pagehide", pause);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [downEnd, downStart, jump, pause, restart, resume, start, togglePause]);
+  }, [begin, pause, resume]);
 
-  const startDownPointer = useCallback(
-    (event: ReactPointerEvent<HTMLButtonElement>) => {
-      event.preventDefault();
+  // Leaving fullscreen (often with Esc) moves everything, so stop for it.
+  const wasFullscreenRef = useRef(false);
+  useEffect(() => {
+    if (wasFullscreenRef.current && !isFullscreen) pause();
+    wasFullscreenRef.current = isFullscreen;
+  }, [isFullscreen, pause]);
+
+  // ---- Touch and mouse -------------------------------------------------------------
+
+  const jumpPointer = (event: ReactPointerEvent) => {
+    if (event.button !== 0 || phaseRef.current !== "playing") return;
+    controlsRef.current?.jump();
+  };
+  /** Keyboard and assistive technology send a click with no pointer. Real taps were handled on press. */
+  const isVirtualClick = (event: ReactMouseEvent) => event.detail === 0;
+
+  const slideDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0 || slidePointerRef.current !== null) return;
+    slidePointerRef.current = event.pointerId;
+    try {
       event.currentTarget.setPointerCapture(event.pointerId);
-      downStart();
-    },
-    [downStart],
-  );
+    } catch {
+      // The pointer had already gone. The end events below still release the slide.
+    }
+    controlsRef.current?.downStart();
+  };
+  const slideUp = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (slidePointerRef.current !== event.pointerId) return;
+    slidePointerRef.current = null;
+    controlsRef.current?.downEnd();
+  };
 
-  const endDownPointer = useCallback(
-    (event: ReactPointerEvent<HTMLButtonElement>) => {
-      event.preventDefault();
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-        event.currentTarget.releasePointerCapture(event.pointerId);
+  const share = async () => {
+    if (!result) return;
+    const url = `${window.location.origin}/games/endless-runner`;
+    const text = `I scored ${NUMBER.format(result.score)} in Endless Runner on Darma.`;
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        setShareNote("Copied to your clipboard.");
       }
-      downEnd();
-    },
-    [downEnd],
-  );
+    } catch (error) {
+      if ((error as Error)?.name !== "AbortError") setShareNote("Sharing is not available in this browser.");
+    }
+  };
 
-  const handleDownKeyDown = useCallback(
-    (event: ReactKeyboardEvent<HTMLButtonElement>) => {
-      if (!["Space", "Enter"].includes(event.code)) return;
-      event.preventDefault();
-      if (!event.repeat) downStart();
-    },
-    [downStart],
-  );
-
-  const handleDownKeyUp = useCallback(
-    (event: ReactKeyboardEvent<HTMLButtonElement>) => {
-      if (!["Space", "Enter"].includes(event.code)) return;
-      event.preventDefault();
-      downEnd();
-    },
-    [downEnd],
-  );
-
-  // hud.score only changes on phase-change events (0 on idle/restart, final
-  // score on game over), so this stays accurate without live score in React.
-  const displayBest = Math.max(best, hud.score);
-  const overlayVisible = hud.phase !== "playing";
+  const playing = phase === "playing";
+  const canPlay = hydrated && phase !== "loading" && phase !== "failed";
 
   return (
-    <div
-      ref={shellRef}
-      className={cn(
-        "overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[#070716] shadow-[var(--shadow-card)]",
-        focusMode && "fixed inset-2 z-50 overflow-y-auto rounded-[1.75rem] border-amber-300/40 bg-[#070716] p-2 sm:inset-4",
-      )}
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-black/35 px-3 py-2.5 text-white sm:px-4">
-        <div className="min-w-0">
-          <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-amber-100/60">Darma Arcade</p>
-          <div className="mt-0.5 flex min-w-0 items-center gap-2">
-            <h2 className="truncate text-sm font-black tracking-[-0.02em] text-white sm:text-base">{game.title}</h2>
-            <span
-              className={cn(
-                "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-xs font-black uppercase tracking-[0.1em]",
-                hud.phase === "playing"
-                  ? "border-emerald-300/30 bg-emerald-300/15 text-emerald-100"
-                  : "border-white/15 bg-white/10 text-white/70",
-              )}
-              aria-live="polite"
-            >
-              {statusLabel}
-            </span>
+    <div ref={shellRef} className="er" data-phase={phase}>
+      <div className="er-bar">
+        <dl className="er-stats" aria-label="Run stats">
+          <div>
+            <dt>Score</dt>
+            <dd><span ref={scoreRef}>0</span></dd>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleMute}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-            aria-label={muted ? "Turn sound on" : "Mute game sound"}
-            aria-pressed={muted}
-          >
-            {muted ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+          <div className="er-best">
+            <dt>Best</dt>
+            <dd>{NUMBER.format(save.best)}</dd>
+          </div>
+          <div>
+            <dt><Coins aria-hidden /><span className="sr-only">Coins</span></dt>
+            <dd><span ref={coinsRef}>0</span></dd>
+          </div>
+          <div>
+            <dt className="sr-only">Lives</dt>
+            <dd className="er-lives">
+              <span className="sr-only">{lives} of {MAX_LIVES}</span>
+              {Array.from({ length: MAX_LIVES }, (_, index) => <Heart key={index} aria-hidden data-lost={index >= lives || undefined} />)}
+            </dd>
+          </div>
+        </dl>
+        <div className="er-tools">
+          <button type="button" className="er-icon" onClick={toggleMute} aria-label="Sound" aria-pressed={!muted}>
+            {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
           </button>
           <button
             type="button"
-            onClick={toggleFocus}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-            aria-label={focusMode ? "Exit focus mode" : "Open focus mode"}
-            aria-pressed={focusMode}
+            className="er-icon"
+            onClick={() => {
+              pause();
+              setConfirmReset(false);
+              setSettingsOpen((open) => !open);
+            }}
+            aria-label="Sound levels and records"
+            aria-expanded={settingsOpen}
+            aria-controls="er-settings"
           >
-            {focusMode ? <Minimize2 className="h-4 w-4" aria-hidden /> : <Maximize2 className="h-4 w-4" aria-hidden />}
+            <Settings2 aria-hidden />
+          </button>
+          <button type="button" className="er-icon" onClick={pause} disabled={!playing} aria-label="Pause">
+            <Pause aria-hidden />
           </button>
         </div>
       </div>
 
-      <div className="p-2 sm:p-3">
-        <div className="mx-auto mb-2 grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2" aria-label="Runner stats" role="group">
-          <LiveStatPill label="Score" valueRef={scoreElRef} initial="0" />
-          <StatPill label="Best" value={displayBest} />
-          <LiveStatPill label="Meters" valueRef={distanceElRef} initial="0" />
-          <LiveStatPill label="Speed" valueRef={speedElRef} initial="1.0×" />
-          <StatPill label="Lives" value={<Hearts lives={hud.lives} />} />
-        </div>
-
+      <div className="er-stage">
         <div
-          className={cn(
-            "relative isolate mx-auto aspect-[2/1] w-full overflow-hidden rounded-[1.25rem] border border-amber-300/20 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.42)]",
-            focusMode ? "max-w-[1400px]" : "max-w-[1200px]",
-          )}
-        >
-          <div
-            ref={containerRef}
-            className="block h-full w-full touch-none select-none overflow-hidden rounded-[1.2rem] bg-slate-950 [&>canvas]:rounded-[1.2rem]"
-            aria-label="Endless Runner game"
-            role="img"
-            onContextMenu={(event) => event.preventDefault()}
-          />
+          ref={stageRef}
+          className="er-canvas"
+          role="img"
+          aria-label="A fox explorer running along a forest trail"
+          onPointerDown={jumpPointer}
+          onContextMenu={(event) => event.preventDefault()}
+        />
 
-          {overlayVisible ? (
-            <div className="pointer-events-none absolute inset-0 z-30 flex items-end justify-center bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent p-3 sm:p-5">
-              <div className="pointer-events-auto w-full max-w-[560px] rounded-[1.1rem] border border-amber-100/25 bg-slate-950/80 p-2.5 text-white shadow-2xl backdrop-blur-md sm:rounded-[1.25rem] sm:p-4">
-                <div className="flex items-center justify-between gap-2 sm:gap-3">
-                  <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 font-mono text-xs font-black uppercase tracking-[0.14em] text-amber-100/70">
-                      {newBest && hud.phase === "over" ? <Sparkles className="h-3 w-3" aria-hidden /> : null}
-                      {!ready
-                        ? "Loading stage"
-                        : hud.phase === "over"
-                          ? newBest
-                            ? "New personal best"
-                            : "Run complete"
-                          : hud.phase === "paused"
-                            ? "Run paused"
-                            : "First move"}
-                    </p>
-                    <h3 className="mt-0.5 text-base font-black tracking-[-0.035em] sm:mt-1 sm:text-2xl">
-                      {!ready
-                        ? "Preparing…"
-                        : hud.phase === "over"
-                          ? newBest
-                            ? `${hud.score} — new best!`
-                            : `${hud.score} points`
-                          : hud.phase === "paused"
-                            ? "Ready when you are"
-                            : "Read ahead, then react"}
-                    </h3>
-                    <p className="mt-1 hidden max-w-md text-xs leading-5 text-white/70 sm:block sm:text-sm">
-                      {hud.phase === "over"
-                        ? newBest
-                          ? "That run set a new local record. Replay immediately and try to extend it."
-                          : `Best score: ${displayBest}. Replay immediately without reloading the page.`
-                        : hud.phase === "paused"
-                          ? "Your position is frozen. Resume when you are ready to continue."
-                          : "Jump over ground obstacles. Hold Down or S to slide, or use it in the air to fast-fall."}
-                    </p>
+        {playing && hint ? <p className="er-hint">{HINTS[hint]}</p> : null}
+        {playing && toast ? <p className="er-toast" role="status">{toast}</p> : null}
+
+        {!playing ? (
+          <div className="er-overlay">
+            <div className="er-card">
+              {phase === "loading" ? <p className="er-title" role="status">Loading the trail…</p> : null}
+
+              {phase === "failed" ? (
+                <>
+                  <p className="er-title" role="alert">The game could not load</p>
+                  <p className="er-text">Check your connection, then try again.</p>
+                  <button type="button" className="er-primary" onClick={() => setAttempt((count) => count + 1)}>
+                    <RotateCcw aria-hidden /> Try again
+                  </button>
+                </>
+              ) : null}
+
+              {phase === "ready" ? (
+                <>
+                  <p className="er-title">Run the forest trail</p>
+                  <p className="er-text er-intro">Jump what is on the ground. Slide under what hangs or flies. You have three lives.</p>
+                  <button type="button" className="er-primary" onClick={begin} disabled={!canPlay}><Play aria-hidden /> Play</button>
+                </>
+              ) : null}
+
+              {phase === "paused" ? (
+                <>
+                  <p className="er-title">Paused</p>
+                  <div className="er-actions">
+                    <button type="button" className="er-primary" onClick={resume}><Play aria-hidden /> Resume</button>
+                    <button type="button" className="er-secondary" onClick={begin}><RotateCcw aria-hidden /> Restart</button>
                   </div>
-                  <Button
-                    type="button"
-                    onClick={hud.phase === "paused" ? resume : hud.phase === "over" ? restart : start}
-                    size="sm"
-                    variant="primary"
-                    className="min-h-9 shrink-0 gap-2 px-3 sm:min-h-[38px] sm:px-5"
-                    disabled={!ready}
-                  >
-                    <Play className="h-4 w-4" aria-hidden />
-                    {hud.phase === "paused" ? "Resume" : hud.phase === "over" ? "Run again" : "Start run"}
-                  </Button>
-                </div>
-                {hud.phase === "over" ? (
-                  <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
-                    <div className="rounded-lg bg-white/[0.05] px-2 py-2">
-                      <p className="font-mono text-xs font-black uppercase tracking-[0.1em] text-white/45">Distance</p>
-                      <p className="mt-1 text-sm font-black">{hud.distance} m</p>
-                    </div>
-                    <div className="rounded-lg bg-white/[0.05] px-2 py-2">
-                      <p className="font-mono text-xs font-black uppercase tracking-[0.1em] text-white/45">Top speed</p>
-                      <p className="mt-1 text-sm font-black">{(hud.speed / BASE_SPEED).toFixed(1)}×</p>
-                    </div>
-                    <div className="rounded-lg bg-white/[0.05] px-2 py-2">
-                      <p className="font-mono text-xs font-black uppercase tracking-[0.1em] text-white/45">Best</p>
-                      <p className="mt-1 text-sm font-black">{displayBest}</p>
-                    </div>
+                </>
+              ) : null}
+
+              {phase === "over" && result ? (
+                <>
+                  <p className="er-title">{NUMBER.format(result.score)} points</p>
+                  <p className="er-text">
+                    {result.newBest
+                      ? result.previousBest > 0
+                        ? `New personal best. ${NUMBER.format(result.score - result.previousBest)} more than before.`
+                        : "Your first score on this device."
+                      : `Your best is ${NUMBER.format(save.best)}.`}
+                  </p>
+                  <div className="er-actions">
+                    <button type="button" className="er-primary" onClick={begin}><RotateCcw aria-hidden /> Run again</button>
+                    <button type="button" className="er-secondary" onClick={() => void share()}><Share2 aria-hidden /> Share</button>
                   </div>
-                ) : hud.phase === "idle" ? (
-                  <div className="mt-3 hidden flex-wrap gap-1.5 border-t border-white/10 pt-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-white/60 sm:flex">
-                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-1">Space / ↑ / W · jump</span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-1">Hold ↓ / S · slide</span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-1">P / Esc · pause</span>
-                  </div>
-                ) : null}
-              </div>
+                </>
+              ) : null}
             </div>
+          </div>
+        ) : null}
+      </div>
+
+      {phase === "over" && result ? (
+        <dl className="er-result" aria-label="How your score adds up">
+          <div><dt>Distance</dt><dd>{NUMBER.format(result.metres)} m</dd><dd className="er-points">+{NUMBER.format(result.metres)}</dd></div>
+          <div><dt>Coins</dt><dd>{result.coins}</dd><dd className="er-points">+{NUMBER.format(result.score - result.metres - result.milestonePoints)}</dd></div>
+          <div><dt>Milestones</dt><dd>{result.milestonePoints / 50}</dd><dd className="er-points">+{result.milestonePoints}</dd></div>
+          <div><dt>Time</dt><dd>{formatTime(result.activeMs)}</dd></div>
+        </dl>
+      ) : (
+        <div className="er-pads">
+          <button
+            type="button"
+            className="er-pad er-pad--jump"
+            aria-keyshortcuts="Space"
+            onPointerDown={jumpPointer}
+            onClick={(event) => isVirtualClick(event) && controlsRef.current?.jump()}
+            onContextMenu={(event) => event.preventDefault()}
+            disabled={!playing}
+          >
+            <ArrowUp aria-hidden /> Jump <kbd aria-hidden>Space</kbd>
+          </button>
+          <button
+            type="button"
+            className="er-pad er-pad--slide"
+            aria-keyshortcuts="ArrowDown"
+            onPointerDown={slideDown}
+            onPointerUp={slideUp}
+            onPointerCancel={slideUp}
+            onLostPointerCapture={slideUp}
+            onClick={(event) => {
+              if (!isVirtualClick(event)) return;
+              controlsRef.current?.downStart();
+              controlsRef.current?.downEnd();
+            }}
+            onContextMenu={(event) => event.preventDefault()}
+            disabled={!playing}
+          >
+            <ArrowDown aria-hidden /> Slide <kbd aria-hidden>↓</kbd>
+          </button>
+        </div>
+      )}
+
+      {shareNote ? <p className="er-note" role="status">{shareNote}</p> : null}
+      {simplified ? (
+        <p className="er-note" role="status">
+          Some artwork did not load, so the game is using plain shapes.{" "}
+          {!playing && phase !== "paused" ? <button type="button" className="er-link" onClick={() => setAttempt((count) => count + 1)}>Load it again</button> : null}
+        </p>
+      ) : null}
+      {saveFailed ? <p className="er-note" role="status">This browser is not saving scores, so they will be lost when you leave.</p> : null}
+
+      <section id="er-settings" className="er-settings" hidden={!settingsOpen} aria-label="Sound levels and records">
+        <label>
+          <span>Effects volume</span>
+          <input
+            type="range" min={0} max={100} step={5} value={Math.round(save.effectsVolume * 100)}
+            aria-valuetext={`${Math.round(save.effectsVolume * 100)}%`}
+            onChange={(event) => persist({ ...saveRef.current, effectsVolume: Number(event.target.value) / 100 })}
+          />
+        </label>
+        <label>
+          <span>Forest wind (off by default)</span>
+          <input
+            type="range" min={0} max={100} step={5} value={Math.round(save.ambienceVolume * 100)}
+            aria-valuetext={save.ambienceVolume > 0 ? `${Math.round(save.ambienceVolume * 100)}%` : "Off"}
+            onChange={(event) => persist({ ...saveRef.current, ambienceVolume: Number(event.target.value) / 100 })}
+          />
+        </label>
+        <div className="er-records">
+          <p>
+            Best: <strong>{NUMBER.format(save.best)}</strong>
+            {save.legacyBest ? <> · Old scoring: <strong>{NUMBER.format(save.legacyBest)}</strong> (scored differently, so not compared)</> : null}
+          </p>
+          {save.recent.length > 0 ? <p>Last runs: {save.recent.map((run) => NUMBER.format(run.score)).join(", ")}</p> : null}
+          {save.best > 0 || save.recent.length > 0 ? (
+            confirmReset ? (
+              <p className="er-actions">
+                <button type="button" className="er-secondary" onClick={() => { persist(resetRecords(saveRef.current)); setConfirmReset(false); }}>Yes, clear them</button>
+                <button type="button" className="er-secondary" onClick={() => setConfirmReset(false)}>Keep them</button>
+              </p>
+            ) : (
+              <button type="button" className="er-secondary" onClick={() => setConfirmReset(true)}>Clear best and last runs</button>
+            )
           ) : null}
         </div>
-      </div>
-
-      <div className="grid gap-3 border-t border-white/10 bg-black/20 p-3 sm:p-4 lg:grid-cols-[auto_minmax(300px,440px)_minmax(0,1fr)] lg:items-center">
-        <div className="order-2 flex flex-wrap gap-2 lg:order-1">
-          <Button type="button" onClick={hud.phase === "paused" ? resume : start} size="sm" variant="secondary" className="gap-2 border-white/10 bg-white/[0.06] text-white hover:bg-white/10" disabled={!ready}>
-            <Play className="h-4 w-4" aria-hidden />
-            {hud.phase === "paused" ? "Resume" : hud.phase === "over" ? "Play again" : "Start"}
-          </Button>
-          <Button type="button" onClick={pause} size="sm" variant="secondary" className="gap-2 border-white/10 bg-white/[0.06] text-white hover:bg-white/10" disabled={!isPlaying}>
-            <Pause className="h-4 w-4" aria-hidden />
-            Pause
-          </Button>
-          <Button type="button" onClick={restart} size="sm" variant="secondary" className="gap-2 border-white/10 bg-white/[0.06] text-white hover:bg-white/10" disabled={!ready}>
-            <RotateCcw className="h-4 w-4" aria-hidden />
-            Restart
-          </Button>
-        </div>
-
-        <div className="order-1 grid grid-cols-2 gap-2 lg:order-2">
-          <Button type="button" onClick={jump} size="lg" variant="soft" className="min-h-12 gap-2 border-amber-200/20 bg-amber-200/10 text-amber-50 hover:bg-amber-200/15" disabled={!ready}>
-            <Zap className="h-4 w-4" aria-hidden />
-            Jump
-          </Button>
-          <Button
-            type="button"
-            size="lg"
-            variant="soft"
-            className="min-h-12 touch-none gap-2 border-sky-200/20 bg-sky-200/10 text-sky-50 hover:bg-sky-200/15"
-            disabled={!ready}
-            onPointerDown={startDownPointer}
-            onPointerUp={endDownPointer}
-            onPointerCancel={endDownPointer}
-            onKeyDown={handleDownKeyDown}
-            onKeyUp={handleDownKeyUp}
-            aria-label="Hold to slide on the ground or fast-fall in the air"
-          >
-            <ArrowDown className="h-4 w-4" aria-hidden />
-            Slide / Drop
-          </Button>
-        </div>
-
-        <p className="order-3 text-xs leading-5 text-white/60 lg:text-right">
-          Keyboard: <strong className="text-white/80">Space / ↑ / W</strong> jumps · <strong className="text-white/80">hold ↓ / S</strong> slides or fast-falls · <strong className="text-white/80">P / Esc</strong> pauses · <strong className="text-white/80">R</strong> restarts
-        </p>
-      </div>
+      </section>
+      <span className="sr-only">{game.title} is a visual reaction game. The menus work with a keyboard and screen reader, but playing relies on seeing the obstacles.</span>
     </div>
   );
 }

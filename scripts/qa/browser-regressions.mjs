@@ -248,28 +248,22 @@ try {
 
   for (const width of [320, 375, 1440]) {
     await check(`QA-021-${width}`, "/games/endless-runner", async (page, screenshot) => {
-      const start = page.getByRole("button", { name: "Start run", exact: true });
-      await page.locator('button:enabled').and(start).waitFor();
-      const enter = page.getByRole("button", { name: "Enter game" });
-      if (await enter.isVisible()) await enter.click();
-      const stats = page.getByRole("group", { name: "Runner stats" });
-      const arena = page.getByRole("img", { name: "Endless Runner game" });
+      const play = page.locator(".er").getByRole("button", { name: "Play", exact: true });
+      await play.waitFor();
+      const stats = page.locator(".er-bar");
+      const arena = page.locator(".er-stage");
       const checkPlacement = async () => {
         const statsBox = await stats.boundingBox();
         const arenaBox = await arena.boundingBox();
-        assert.ok(statsBox && arenaBox && statsBox.y + statsBox.height <= arenaBox.y);
-        assert.ok(await stats.locator(":scope > div").evaluateAll((nodes) => nodes.length === 5 && nodes.every(
-          (node) => node.scrollWidth <= node.clientWidth + 1,
-        )));
+        assert.ok(statsBox && arenaBox && statsBox.y + statsBox.height <= arenaBox.y + 1);
+        assert.ok(await stats.evaluate((node) => node.scrollWidth <= node.clientWidth + 1));
       };
       await stats.evaluate((element) => element.scrollIntoView({ block: "center" }));
       await screenshot("runner-hud");
       await checkPlacement();
-      await page.getByRole("button", { name: "Open focus mode" }).click();
+      await play.click();
+      await page.locator('.er[data-phase="playing"]').waitFor();
       await checkPlacement();
-      await page.getByRole("button", { name: "Exit focus mode" }).click();
-      await start.click();
-      await page.getByText("Running", { exact: true }).waitFor();
     }, { width, height: 812 }, { verifyHydration: true });
   }
 

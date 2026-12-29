@@ -1,13 +1,17 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Button, Card, Input, Select, Textarea } from "@/components/ui";
+import { Button, Card, Input, Select } from "@/components/ui";
+import { LongTextarea } from "../_shared/LongTextarea";
 import { downloadTextFile } from "@/features/tools/export/downloadText";
 import { copyTextToClipboard } from "@/lib/copy-to-clipboard";
 import { MAX_SUBTITLE_LENGTH, parseSubtitles, retime, writeSubtitles, type Format } from "./subtitles";
 
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]";
 const example = "1\n00:00:00,500 --> 00:00:02,000\nHello from Darma.\nمرحبًا من دارما.\n\n2\n00:00:02,250 --> 00:00:04,000\nNow try an offset.\n";
+
+/** Redrawing every cue after each timing change is slow for a whole film. */
+const PREVIEW_CUES = 200;
 
 export default function SubtitleConverter() {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -29,6 +33,7 @@ export default function SubtitleConverter() {
         type: "success" as const,
         source: parsed.format,
         text: writeSubtitles(shifted.cues, output, parsed.format),
+        preview: writeSubtitles(shifted.cues.slice(0, PREVIEW_CUES), output, parsed.format),
         shown: shifted.cues.length,
         clipped: shifted.clipped,
         dropped: shifted.dropped,
@@ -73,7 +78,8 @@ export default function SubtitleConverter() {
 
   const converted = conversion?.type === "success" ? conversion : null;
 
-  return (
+  // Results sit in their own card. Adding elements to a card that holds a long text makes Chromium restyle every line of it.
+  return <>
     <Card className="grid min-w-0 gap-5">
       <fieldset disabled={loading} className="grid min-w-0 gap-3">
         <legend className="mb-2 text-base font-bold">Subtitle input</legend>
@@ -91,15 +97,17 @@ export default function SubtitleConverter() {
             setSource(""); setFilename(""); setOutput("vtt"); setOffset("0"); setScale("1");
           }}>Reset</Button>
         </div>
-        {fileError && <p role="alert" className="text-sm text-[var(--color-danger-text)]">{fileError}</p>}
-        {filename && <p className="break-all text-sm text-[var(--color-text-secondary)]">{filename}</p>}
+        <p role="alert" className={fileError ? "text-sm text-[var(--color-danger-text)]" : "sr-only"}>{fileError}</p>
+        <p className={filename ? "break-all text-sm text-[var(--color-text-secondary)]" : "sr-only"}>{filename}</p>
         <label className="grid gap-1.5 text-sm font-semibold">
           Paste or edit subtitles
-          <Textarea rows={7} variant="editor" dir="auto" className={`[unicode-bidi:plaintext] ${focus}`}
+          <LongTextarea rows={7} variant="editor" dir="auto" className={`[unicode-bidi:plaintext] ${focus}`}
             value={text} maxLength={MAX_SUBTITLE_LENGTH} placeholder="Paste SRT or WebVTT here."
-            onChange={(event) => setSource(event.currentTarget.value)} />
+            onText={setSource} />
         </label>
       </fieldset>
+    </Card>
+    <Card className="mt-5 grid min-w-0 gap-5">
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1.5 text-sm font-semibold">
           Convert to
@@ -119,20 +127,19 @@ export default function SubtitleConverter() {
         </label>
       </div>
       <p className="text-sm text-[var(--color-text-secondary)]">Scaling comes first. Use an offset of −2 to make subtitles appear two seconds earlier.</p>
-      {conversion?.type === "error" && <p role="alert" className="text-sm text-[var(--color-danger-text)]">{conversion.message}</p>}
+      <p role="alert" className={conversion?.type === "error" ? "text-sm text-[var(--color-danger-text)]" : "sr-only"}>{conversion?.type === "error" ? conversion.message : ""}</p>
       {converted ? (
         <section aria-label="Converted subtitles" className="grid gap-3">
           <p className="text-sm text-[var(--color-text-secondary)]">
             {converted.shown} {converted.shown === 1 ? "cue" : "cues"} · {converted.source.toUpperCase()} to {output.toUpperCase()}
           </p>
-          {Boolean(converted.clipped || converted.dropped) &&
-            <p className="text-sm text-[var(--color-text-secondary)]">{converted.clipped} cues clamped to zero and {converted.dropped} cues with no remaining duration skipped.</p>}
-          {Boolean(converted.omittedBlocks || converted.lostSettings) &&
-            <p className="text-sm text-[var(--color-text-secondary)]">The export omits WebVTT header metadata, styles, regions and notes. SRT also omits WebVTT cue identifiers and settings.</p>}
+          <p className={converted.clipped || converted.dropped ? "text-sm text-[var(--color-text-secondary)]" : "sr-only"}>{converted.clipped || converted.dropped ? `${converted.clipped} cues clamped to zero and ${converted.dropped} cues with no remaining duration skipped.` : ""}</p>
+          <p className={converted.omittedBlocks || converted.lostSettings ? "text-sm text-[var(--color-text-secondary)]" : "sr-only"}>{converted.omittedBlocks || converted.lostSettings ? "The export omits WebVTT header metadata, styles, regions and notes. SRT also omits WebVTT cue identifiers and settings." : ""}</p>
           <label className="grid gap-1.5 text-sm font-semibold">
             Output preview
-            <Textarea rows={7} variant="output" readOnly dir="auto" className={`[unicode-bidi:plaintext] ${focus}`} value={converted.text} />
+            <LongTextarea rows={7} variant="output" readOnly dir="auto" className={`[unicode-bidi:plaintext] ${focus}`} value={converted.preview} />
           </label>
+          <p className={converted.shown > PREVIEW_CUES ? "text-sm text-[var(--color-text-secondary)]" : "sr-only"}>{converted.shown > PREVIEW_CUES ? `The preview shows the first ${PREVIEW_CUES} cues. Download and copy include all ${converted.shown.toLocaleString("en-US")}.` : ""}</p>
           <div className="flex flex-wrap gap-2">
             <Button className={focus} disabled={loading} onClick={() => {
               const stem = filename.replace(/\.[^.]+$/, "").slice(0, 80) || "subtitles";
@@ -141,12 +148,12 @@ export default function SubtitleConverter() {
             }}>Download {output.toUpperCase()}</Button>
             <Button className={focus} variant="secondary" disabled={loading} onClick={async () => {
               const copied = await copyTextToClipboard(converted.text);
-              setStatus(copied ? "Subtitles copied." : "Copy was blocked. Select and copy the output.");
+              setStatus(copied ? "Subtitles copied." : "Copy was blocked. Download the file instead.");
             }}>Copy subtitles</Button>
           </div>
         </section>
       ) : <p className="text-sm text-[var(--color-text-secondary)]">Valid subtitles will appear here before you export.</p>}
       <p role="status" className={loading || status ? "text-sm text-[var(--color-text-secondary)]" : "sr-only"}>{loading ? "Opening file…" : status}</p>
     </Card>
-  );
+  </>;
 }

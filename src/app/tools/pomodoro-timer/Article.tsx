@@ -1,71 +1,58 @@
+import type { ReactNode } from "react";
+
+const USES: [string, string][] = [
+  ["Studying", "Try Study 45 / 15 or Exam revision 30 / 5. Name the topic as your task, so your history shows what you covered."],
+  ["Coding", "Deep work 50 / 10 leaves room to load a problem into your head. Code review 20 / 5 suits reading a pull request."],
+  ["Writing", "Writing sprint 40 / 8 keeps drafting and editing apart. Write in one session and edit in the next."],
+  ["Design", "Creative flow 90 / 20 gives long, quiet blocks for sketching, layout or editing."],
+  ["Office work", "Admin batch 25 / 5 puts email, invoices and approvals into one block instead of all day."],
+  ["Starting something small", "Low-friction 12 / 6 is for days when beginning is the hard part. One short session is enough."],
+];
+
+const QUESTIONS: [string, ReactNode][] = [
+  ["What is the Pomodoro technique?", "You work on one thing for a set time, usually 25 minutes, then take a short break of about 5 minutes. After four focus sessions you take a longer break. The lengths are a starting point, not a rule."],
+  ["Can I change the session lengths?", "Yes. Open Settings to set focus, short break and long break minutes, and how many sessions come before a long break. You can save your own presets. A session you have already started keeps its length."],
+  ["What happens if I close or reload the page?", "Your timer, tasks, settings and history come back when you open the page again in the same browser. If a session finished while you were away, it is recorded once, at the time it ended. If you were not working, you can take it out."],
+  ["Will I hear an alert if I am in another tab?", "Usually, yes, as long as the page stays open and you pressed Start in it. You can also turn on notifications. A closed page, a locked phone, battery saving or a do not disturb mode can stop or delay alerts, so do not rely on them for anything critical."],
+  ["Can I use it in two tabs?", "Yes. Tabs in the same browser share one timer, so you can pause it from either, and each session is counted once. It does not sync between devices or browsers."],
+  ["Where is my information kept?", "In this browser only. Nothing you type here is uploaded. Clearing your browser data removes it, so download a backup from Settings if you want to keep it. A shared cycle link holds only the session lengths."],
+  ["How much history does it keep?", "Your latest 2,000 sessions. A session counts on the day it ended, using your device's current time zone. Skipped sessions are listed, but they do not add to your focus time or goal."],
+];
+
+const h2 = "mb-3 text-xl font-bold text-[var(--color-text-primary)]";
+const h3 = "font-bold text-[var(--color-text-primary)]";
+
 export default function PomodoroTimerArticle() {
   return (
-    <div className="space-y-7 text-sm leading-7 text-[var(--color-text-secondary)]">
+    <div className="max-w-3xl space-y-8 text-base leading-7 text-[var(--color-text-secondary)]">
       <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Plan focus cycles, not just countdowns</h2>
-        <p>
-          Pomodoro Focus Studio combines a drift-resistant browser timer with a task, a daily session
-          target, configurable focus and break lengths, and a local session log. Use a practical
-          preset or build a cycle that fits study, coding, writing, design, or administrative work.
-        </p>
+        <h2 className={h2}>How to use it</h2>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Press <strong>Start focus</strong>. The timer is ready with 25 minutes of focus and 5 minute breaks.</li>
+          <li>Work on one thing until it ends. Add a task first if you want your history to show what you did.</li>
+          <li>Take your break. Stand up, look away from the screen or get a drink.</li>
+          <li>Repeat. A longer break comes after every four focus sessions, unless you change it.</li>
+        </ol>
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Why the timer uses an absolute deadline</h2>
-        <p>
-          Browsers may slow normal intervals when a tab is hidden or a device enters a power-saving
-          state. Instead of assuming every interval fires exactly one second later, this timer stores
-          an absolute end time and recalculates the remaining seconds from the current clock. That
-          approach corrects ordinary interval drift when the tab becomes active again.
-        </p>
+        <h2 className={h2}>Ways people can use it</h2>
+        <dl className="grid gap-4 sm:grid-cols-2">
+          {USES.map(([title, text]) => <div key={title}><dt className={h3}>{title}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p className="mt-4">Longer is not better by default. Choose the shortest session that fits the work, and go up from there if it feels comfortable. If a goal becomes a source of pressure, lower it or ignore it.</p>
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Build a sustainable cycle</h2>
-        <ul className="list-inside list-disc space-y-2">
-          <li>Use 25/5 for general focus, or a longer preset when interruption costs are high.</li>
-          <li>Name one clear task before starting so the session log remains useful.</li>
-          <li>Keep short breaks restorative: stand, move, hydrate, or rest your eyes.</li>
-          <li>Use auto-start selectively; continuous cycles are convenient but easier to ignore.</li>
-          <li>Set a realistic daily target rather than treating every available hour as focus time.</li>
-        </ul>
+        <h2 className={h2}>Questions</h2>
+        <div className="space-y-5">
+          {QUESTIONS.map(([question, answer]) => <div key={question}><h3 className={h3}>{question}</h3><p>{answer}</p></div>)}
+        </div>
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Choose a cycle that matches the work</h2>
-        <p>
-          The preset library covers the classic 25/5 cycle plus deep work, study, quick
-          sprints, creative flow, meeting recovery, exam revision, writing sprints, code
-          review, language practice, a low-friction 12/6 cycle for days when starting is the
-          hard part, deep reading, admin batching, instrument practice, evening wind-down,
-          and pair programming. Each one loads a complete configuration: focus and break
-          lengths, sessions before a long break, auto-start behaviour, a suggested task, and
-          a daily session target.
-        </p>
-        <p>
-          Longer is not better by default. A cycle only works if you can finish it without
-          breaking concentration, so pick the shortest block that still fits the task and
-          adjust upward once it feels comfortable.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Sound, notifications, and browser limits</h2>
-        <p>
-          Completion sounds use the Web Audio API, while desktop notifications require explicit
-          browser permission. Operating systems and browsers can still suppress alerts under focus,
-          battery-saving, or background-tab policies. Keep the tab title visible when a completion
-          alert is important.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-xl font-bold text-[var(--color-text-primary)]">Privacy and exports</h2>
-        <p>
-          Tasks, settings, and up to 200 session entries are stored in local browser storage. Nothing
-          is uploaded. You can export a readable Markdown summary, JSON audit, CSV session history,
-          a drift-resistant JavaScript starter, or a ZIP pack for documentation and analysis.
-        </p>
+        <h2 className={h2}>How it keeps time</h2>
+        <p>The timer stores the moment a session should end and works out the time left from your device&apos;s clock. That keeps it accurate when a browser slows down background tabs. If your device sleeps, that time still counts, because the session has a fixed end. If your device&apos;s clock is moved forward by hand, the timer treats that as time passing.</p>
       </section>
     </div>
   );

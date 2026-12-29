@@ -47,9 +47,11 @@ describe("pomodoro timer logic", () => {
   });
 
   it("advances to short and long breaks", () => {
-    expect(nextPomodoroPhase({ phase: "focus", completedFocus: 0, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "shortBreak", completedFocus: 1 });
-    expect(nextPomodoroPhase({ phase: "focus", completedFocus: 3, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "longBreak", completedFocus: 4 });
-    expect(nextPomodoroPhase({ phase: "shortBreak", completedFocus: 2, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "focus", completedFocus: 2 });
+    expect(nextPomodoroPhase({ phase: "focus", cycleDone: 0, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "shortBreak", cycleDone: 1 });
+    expect(nextPomodoroPhase({ phase: "focus", cycleDone: 3, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "longBreak", cycleDone: 4 });
+    expect(nextPomodoroPhase({ phase: "shortBreak", cycleDone: 2, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "focus", cycleDone: 2 });
+    expect(nextPomodoroPhase({ phase: "longBreak", cycleDone: 4, sessionsBeforeLongBreak: 4 })).toEqual({ phase: "focus", cycleDone: 0 });
+    expect(nextPomodoroPhase({ phase: "focus", cycleDone: 3, sessionsBeforeLongBreak: 2 }).phase).toBe("longBreak");
   });
 
   it("clamps unsafe configuration values", () => {
@@ -128,6 +130,12 @@ describe("pomodoro timer logic", () => {
   it("exports quoted CSV values", () => {
     const csv = historyToCsv([{ id: "1", phase: "focus", task: "Write, test", startedAt: "2026-07-13T09:00:00.000Z", endedAt: "2026-07-13T09:25:00.000Z", plannedSeconds: 1500, elapsedSeconds: 1500, status: "completed" }]);
     expect(csv).toContain('"Write, test"');
+    expect(csv.split("\n")[0]).toBe("ended_at,phase,task,status,planned_seconds,elapsed_seconds,completion_percent,started_at");
+  });
+
+  it("stops spreadsheet programs running a task name as a formula", () => {
+    const csv = historyToCsv([{ id: "1", phase: "focus", task: "=1+1", startedAt: "2026-07-13T09:00:00.000Z", endedAt: "2026-07-13T09:25:00.000Z", plannedSeconds: 1500, elapsedSeconds: 1500, status: "completed" }]);
+    expect(csv).toContain(",'=1+1,");
   });
 
   it("builds an audit report and drift-resistant JavaScript starter", () => {

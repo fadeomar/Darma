@@ -1,0 +1,116 @@
+/* Timer card and Focus view. themes.test.ts reads these colours and checks their contrast. */
+.pomo {
+  --pomo-top: #fffdf9;
+  --pomo-bottom: #fbf4ea;
+  --pomo-ink: #1c1a17;
+  --pomo-muted: #57514a;
+  --pomo-line: #8a8177;
+  --pomo-control: #ffffff;
+  --pomo-focus: #ad3a12;
+  --pomo-short: #0f665b;
+  --pomo-long: #3d4ca8;
+  --pomo-on-accent: #ffffff;
+}
+.pomo[data-pomo-theme="forest"] { --pomo-top: #f1f7ee; --pomo-bottom: #d9e9d5; --pomo-ink: #16261a; --pomo-muted: #3f5143; --pomo-line: #6b7f6e; }
+.pomo[data-pomo-theme="ocean"] { --pomo-top: #eff7fa; --pomo-bottom: #d5e7ef; --pomo-ink: #10242e; --pomo-muted: #3b515c; --pomo-line: #67808c; }
+.pomo[data-pomo-theme="sunrise"] { --pomo-top: #fff5ea; --pomo-bottom: #fbdfd0; --pomo-ink: #2c1a14; --pomo-muted: #5f4840; --pomo-line: #927468; --pomo-focus: #a13410; }
+
+:root[data-mode="dark"] .pomo,
+.pomo[data-pomo-theme="night"] {
+  --pomo-top: #211f1c;
+  --pomo-bottom: #171614;
+  --pomo-ink: #f6f2ea;
+  --pomo-muted: #c9c2b5;
+  --pomo-line: #8d8577;
+  --pomo-control: #2b2925;
+  --pomo-focus: #ff9a78;
+  --pomo-short: #5eead4;
+  --pomo-long: #aebcff;
+  --pomo-on-accent: #111110;
+}
+:root[data-mode="dark"] .pomo[data-pomo-theme="forest"] { --pomo-top: #17271d; --pomo-bottom: #0e1912; --pomo-muted: #bccabd; --pomo-line: #7d9183; --pomo-control: #22362a; }
+:root[data-mode="dark"] .pomo[data-pomo-theme="ocean"] { --pomo-top: #122734; --pomo-bottom: #0b1820; --pomo-muted: #b9cad3; --pomo-line: #7891a0; --pomo-control: #1c3645; }
+:root[data-mode="dark"] .pomo[data-pomo-theme="sunrise"] { --pomo-top: #33211b; --pomo-bottom: #1d1311; --pomo-muted: #d8c4ba; --pomo-line: #a0877c; --pomo-control: #442d25; }
+.pomo[data-pomo-theme="night"],
+:root[data-mode="dark"] .pomo[data-pomo-theme="night"] { --pomo-top: #1a1c30; --pomo-bottom: #0e0f1b; --pomo-ink: #f1f2fb; --pomo-muted: #c0c3d8; --pomo-line: #8286a5; --pomo-control: #272a43; }
+
+.pomo {
+  --pomo-accent: var(--pomo-focus);
+  color: var(--pomo-ink);
+  background: linear-gradient(170deg, var(--pomo-top), var(--pomo-bottom));
+}
+.pomo[data-pomo-phase="shortBreak"] { --pomo-accent: var(--pomo-short); }
+.pomo[data-pomo-phase="longBreak"] { --pomo-accent: var(--pomo-long); }
+
+.pomo-button {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  color: var(--pomo-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pomo-button > svg { flex: none; }
+.pomo-button:hover { background: var(--pomo-control); border-color: var(--pomo-line); }
+.pomo-button[aria-pressed="true"] { background: var(--pomo-control); border-color: var(--pomo-accent); box-shadow: inset 0 0 0 1px var(--pomo-accent); }
+.pomo-button.pomo-primary {
+  min-height: 56px;
+  min-width: 11.5rem;
+  background: var(--pomo-accent);
+  color: var(--pomo-on-accent);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.pomo-button.pomo-primary:hover { border-color: var(--pomo-ink); }
+.pomo-select {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--pomo-line);
+  border-radius: 0.75rem;
+  background: var(--pomo-control);
+  color: var(--pomo-ink);
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.pomo :is(button, a, select, input):focus-visible { outline: 3px solid var(--pomo-ink); outline-offset: 2px; box-shadow: none; }
+
+.pomo-face { position: relative; display: grid; width: min(100%, var(--pomo-size, 15.5rem)); aspect-ratio: 1; margin-inline: auto; place-items: center; }
+.pomo-face > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.pomo-track { fill: none; stroke: var(--pomo-line); stroke-opacity: 0.35; stroke-width: 4; }
+.pomo-progress { fill: none; stroke: var(--pomo-accent); stroke-width: 6; stroke-linecap: round; }
+.pomo-digits { font-variant-numeric: tabular-nums; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.pomo-dot { width: 0.8rem; height: 0.8rem; border: 2px solid var(--pomo-accent); border-radius: 999px; }
+.pomo-dot[data-done="true"] { background: var(--pomo-accent); }
+
+.pomo-focus-view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0 !important; border: 0; padding: 0; overflow: hidden; }
+.pomo-focus-panel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+.pomo-theme-swatch { background: linear-gradient(170deg, var(--pomo-top), var(--pomo-bottom)); }
+.pomo-bar { background: var(--pomo-bar-color, #ad3a12); }
+:root[data-mode="dark"] .pomo-bar { --pomo-bar-color: #ff9a78; }
+
+@media (forced-colors: active) {
+  .pomo-button, .pomo-dot { border-color: ButtonText; }
+  .pomo-button[aria-pressed="true"], .pomo-dot[data-done="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .pomo-track { stroke: GrayText; }
+  .pomo-progress { stroke: Highlight; }
+  .pomo-bar { background: Highlight; forced-color-adjust: none; }
+  .pomo-scope :focus-visible, .pomo :is(button, a, select, input):focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

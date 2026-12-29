@@ -2,6 +2,9 @@ import type { PomodoroPreset } from "./types";
 
 export const DEFAULT_POMODORO_PRESET_ID = "classic";
 
+/** Shown first. The rest are behind "Show all". */
+export const QUICK_PRESET_IDS = ["classic", "deep-work", "study-cycle", "quick-sprint", "creative-flow"];
+
 export const POMODORO_PRESETS: PomodoroPreset[] = [
   {
     id: "classic",

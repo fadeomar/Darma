@@ -45,6 +45,10 @@ Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools` against a producti
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:svg-library` against a production build. It covers what the first load requests, search and aliases, filters, pages, favorites, details, copy, download, licence and source links, a failed catalog load, layout at 320, 360, 390, 412, 768 and 1440 pixels, dark mode and automated accessibility checks. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
 
+## Pomodoro Timer
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:pomodoro` against a production build. Time is simulated. It covers the first screen, layout from 320 to 1440 pixels, automated accessibility checks, questions before a session ends, coming back after a reload or a long gap, two tabs, data from the previous version, damaged and blocked storage, shortcuts, Focus view, tasks, presets, history, files and alerts. `QA_BROWSERS=chromium,firefox,webkit` picks engines, `QA_CASE` filters by name and `QA_SCREENSHOTS=folder` saves screenshots. Sound is counted, not heard, so listen to it by hand.
+
 ## PDF Studio
 
 ```bash

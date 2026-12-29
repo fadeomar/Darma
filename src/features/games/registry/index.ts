@@ -708,12 +708,12 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     id: "endless-runner",
     slug: "endless-runner",
     title: "Endless Runner",
-    description: "A polished canvas runner with the original parallax backgrounds, an animated sprite character, fair speed-aware obstacles, and mobile controls.",
+    description: "Guide a fox explorer along a forest trail. Jump what is on the ground, slide under what hangs or flies, and collect coins with three lives.",
     longDescription:
-      "Endless Runner keeps the original project’s two parallax background images, then upgrades the demo into a Darma-ready canvas arcade game. The player is a real animated sprite (idle, run, jump, fall, slide, hurt), obstacles are pooled and fairly spaced based on current speed and reaction time, and the game stays responsive for long sessions. Rocks, spikes, crates, and logs require a jump; a flying bird and a hanging branch require a slide. Includes lives with a brief shield after each hit, score, local best score, start/pause/restart, responsive sizing, keyboard controls, and tap-to-jump mobile play.",
+      "Endless Runner is a side-scrolling reaction game set on a forest trail. Rocks, crates, stakes and logs need a jump. Birds and hanging branches need a slide. The first obstacles teach one move at a time, then the run speeds up in steps to a fixed limit. Score one point per metre, 25 per coin and 50 for every 250 metres. A hit costs one of three lives and gives a short shield. Your best score and last five runs are saved only in your browser.",
     href: "/games/endless-runner",
     categories: ["arcade", "quick-break", "mobile-friendly", "casual"],
-    tags: ["runner", "endless", "canvas", "jump", "parallax", "obstacles", "mobile", "score"],
+    tags: ["runner", "endless", "forest", "jump", "parallax", "obstacles", "mobile", "score"],
     thumbnail: "🏃",
     thumbnailType: "gradient",
     accent: "orange",
@@ -725,16 +725,16 @@ const GAME_DEFINITIONS: GameDefinition[] = [
     input: ["keyboard", "touch", "mouse"],
     devices: ["desktop", "tablet", "mobile"],
     controls:
-      "Press Space, Arrow Up, W, or tap the canvas to jump. Press Arrow Down or S, or the Slide button, to slide under head-height obstacles. Use P or Esc to pause. On mobile, tap the canvas or the Jump/Slide buttons to play.",
+      "Jump with Space, Up or W. Slide with Down or S: tap for a short slide or hold for a longer one, and press it in the air to drop faster. P or Esc pauses. On a touch screen, use the Jump and Slide buttons or tap the trail to jump.",
     tips: [
-      "Read the obstacle silhouette early to decide between jump and slide.",
-      "Avoid repeated taps; one deliberate input gives the character a cleaner arc.",
-      "After taking damage, use the brief shield to recover rhythm rather than rushing.",
+      "Look at the right-hand side of the screen, not at the fox.",
+      "Coins mark the safe route: follow their curve over or under an obstacle.",
+      "Press Down in the air to land sooner when two obstacles are close together.",
     ],
     privacyNote: LOCAL_SCORE_NOTE,
     seoTitle: "Play Endless Runner Online Free | Darma Games",
     seoDescription:
-      "Play Endless Runner free in your browser. Jump over obstacles, slide under birds and branches, collect coins, enjoy parallax canvas backgrounds, mobile controls, and local best score. No signup required.",
+      "Play Endless Runner free in your browser. Jump obstacles, slide under birds and branches, collect coins and beat your own best score. Works with keyboard or touch, with no signup.",
     createdAt: "2026-07-01",
   },
 

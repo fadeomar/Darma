@@ -21,6 +21,17 @@ export type GameSeoContent = {
 };
 
 const GAME_SEO_CONTENT: Record<string, GameSeoContent> = {
+  "endless-runner": {
+    socialImage: {
+      src: "/games/endless-runner/social.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Endless Runner: a fox explorer jumps a rock on a forest trail, following a curve of coins.",
+    },
+    updatedAt: "2026-12-29",
+    // EndlessRunnerDetail has its own controls and rules sections.
+    guide: [],
+  },
   "bridge-master": {
     socialImage: {
       src: "/games/bridge-master/social.jpg",

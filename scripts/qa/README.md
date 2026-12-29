@@ -41,6 +41,17 @@ Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a productio
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools` against a production build. It uses each of the ten tools adapted from Delphi with a valid and an invalid input, opens the files they produce, and checks layout and automated accessibility at 320 and 1440 pixels in light and dark. `QA_BROWSERS=chromium,firefox,webkit` picks engines, `QA_CASE` filters by name and `QA_OUTPUT=folder` saves downloads and screenshots.
 
+## Endless Runner
+
+Build and start with the test hook, then run the checks. The hook is switched off in normal builds.
+
+```bash
+NEXT_PUBLIC_RUNNER_QA=1 npm run build && npm run start -- --port 3100
+QA_ORIGIN=http://127.0.0.1:3100 npm run qa:endless-runner
+```
+
+Covers starting, scoring, pausing in mid-jump, lost focus, keyboard, touch, blocked storage, missing artwork and sound, 50 retries, leaving the page, layout from 320 to 1440 pixels and sideways phones, and automated accessibility checks. It uses installed Chrome for a real graphics card (`QA_CHANNEL`). `QA_BROWSERS=firefox,webkit` works but is slow, because those draw in software. `QA_CASE` filters by name, `QA_WORKERS` sets how many run at once and `QA_SHOTS=folder` saves screenshots. Rules and fairness are covered by `endlessRunner.test.ts`.
+
 ## SVG Library
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:svg-library` against a production build. It covers what the first load requests, search and aliases, filters, pages, favorites, details, copy, download, licence and source links, a failed catalog load, layout at 320, 360, 390, 412, 768 and 1440 pixels, dark mode and automated accessibility checks. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.

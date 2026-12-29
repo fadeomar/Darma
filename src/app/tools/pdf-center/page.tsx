@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { getPublicTools } from "@/features/tools";
+import { buildToolBreadcrumbJsonLd } from "@/features/tools/seo";
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "@/features/tools/seo/site";
 import { PdfCenter } from "./PdfCenter";
 import { PDF_GROUPS } from "./services";
@@ -33,6 +34,7 @@ export default function PdfCenterPage() {
   return (
     <div className="mx-auto max-w-[var(--container-page)] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolBreadcrumbJsonLd({ title: "PDF Center", href: url })).replace(/</g, "\\u003c") }} />
       <header>
         <Link href="/tools" className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus-visible:shadow-[var(--focus-ring)]">
           <ArrowLeft className="size-4" aria-hidden /> Tools

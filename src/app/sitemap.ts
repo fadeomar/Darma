@@ -19,11 +19,14 @@ const latest = (dates: string[]) => new Date(Math.max(...dates.map((date) => new
 const TECHNOLOGY_DATE = latest(getTechnologies().map((item) => item.updatedAt));
 const editorialDate = (kind: "guide" | "comparison") => latest(getEditorialPages().filter((page) => page.kind === kind).map((page) => page.updatedAt));
 
+/** The tools list changes when a tool is added or its page is updated. */
+const TOOLS_DATE = latest(getPublicTools().flatMap((tool) => (toolLastModified as Record<string, string>)[tool.id] ?? []));
+
 const GLOSSARY_DATE = new Date("2026-12-24T00:00:00.000Z");
 
 const STATIC_ROUTES: Array<{ route: string; modified: Date; priority: number; frequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
   { route: "/", modified: ATLAS_DATE, priority: 1, frequency: "weekly" },
-  { route: "/tools", modified: ORIGINAL_CONTENT_DATE, priority: 0.9, frequency: "weekly" },
+  { route: "/tools", modified: TOOLS_DATE, priority: 0.9, frequency: "weekly" },
   { route: "/tools/pdf-center", modified: new Date("2026-12-26T00:00:00.000Z"), priority: 0.85, frequency: "monthly" },
   { route: "/games", modified: ORIGINAL_CONTENT_DATE, priority: 0.8, frequency: "monthly" },
   { route: "/workflows", modified: ORIGINAL_CONTENT_DATE, priority: 0.8, frequency: "monthly" },

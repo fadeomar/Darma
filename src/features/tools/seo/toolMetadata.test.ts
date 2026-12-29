@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getPublicTools, getToolRegistry } from "../registry";
-import { buildToolJsonLd, buildToolMetadata, getToolSocialImage } from "./toolMetadata";
+import { buildToolBreadcrumbJsonLd, buildToolJsonLd, buildToolMetadata, getToolSocialImage } from "./toolMetadata";
+import { buildCollectionMetadata } from "../collections";
+import { resolveRelatedTools } from "../related/resolveRelatedTools";
 import { toolSearchCopy } from "./toolSearchCopy";
 import toolLastModified from "./toolLastModified.json";
 
@@ -39,6 +41,25 @@ describe("tool SEO metadata", () => {
     for (const copy of Object.values(toolSearchCopy)) {
       expect(copy.title.length).toBeGreaterThan(10);
       expect(copy.description.length).toBeGreaterThan(60);
+    }
+  });
+
+  it("places every tool under the tools list", () => {
+    for (const tool of getPublicTools()) {
+      const { itemListElement } = buildToolBreadcrumbJsonLd(tool);
+      expect(itemListElement.map((item) => item.position)).toEqual([1, 2]);
+      expect(itemListElement[1]).toMatchObject({ name: tool.title, item: String(buildToolMetadata(tool).alternates?.canonical) });
+    }
+  });
+
+  it("links to every tool from at least one other tool page", () => {
+    const linked = new Set(getPublicTools().flatMap((tool) => resolveRelatedTools(tool.id).map((item) => item.tool.id)));
+    expect(getPublicTools().map((tool) => tool.id).filter((id) => !linked.has(id))).toEqual([]);
+  });
+
+  it("gives privacy lists that share the same tools one main address", () => {
+    for (const slug of ["local", "local-storage"]) {
+      expect(buildCollectionMetadata("privacy", slug, 1).alternates?.canonical).toBe("/tools/privacy/local-storage");
     }
   });
 });

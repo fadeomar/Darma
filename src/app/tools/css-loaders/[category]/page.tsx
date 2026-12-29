@@ -62,6 +62,7 @@ export default async function LoaderHubPage({ params }: PageProps) {
       maxWidth="full"
       eyebrow="Loader category"
       headerSize="compact"
+      breadcrumb={false}
       intro={
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />

@@ -65,6 +65,20 @@ export function buildToolMetadata(tool: ToolDefinition, overrides: Metadata = {}
   };
 }
 
+/** Shows search engines where a tool sits on the site. It matches the "Tools" link at the top of the page. */
+export function buildToolBreadcrumbJsonLd(tool: Pick<ToolDefinition, "title" | "href">) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Tools", path: "/tools" }, { name: tool.title, path: tool.href }].map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  };
+}
+
 function applicationCategory(tool: ToolDefinition) {
   const categories = tool.secondaryCategory;
   if (categories.includes("media") || categories.includes("design") || categories.includes("visual")) return "MultimediaApplication";

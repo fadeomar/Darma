@@ -23,6 +23,11 @@ export function normalizePrivacySlug(slug: string): ToolPrivacy | null {
   return map[slug] ?? null;
 }
 
+/** Several addresses open the same privacy list, such as "local" and "local-storage". One of them is the main address. */
+function mainCollectionSlug(kind: ToolCollectionKind, slug: string) {
+  return kind === "privacy" ? normalizePrivacySlug(slug) ?? slug : slug;
+}
+
 export function getCollectionTools(tools: ToolDefinition[], kind: ToolCollectionKind, slug: string) {
   return tools.filter((tool) => {
     if (!isPublicReadyTool(tool)) return false;
@@ -54,11 +59,12 @@ export function collectionDescription(kind: ToolCollectionKind, slug: string, co
 export function buildCollectionMetadata(kind: ToolCollectionKind, slug: string, count: number): Metadata {
   const title = `${collectionTitle(kind, slug)} | Darma Tools`;
   const description = collectionDescription(kind, slug, count);
+  const canonical = `/tools/${kind}/${mainCollectionSlug(kind, slug)}`;
   return {
     title,
     description,
-    alternates: { canonical: `/tools/${kind}/${slug}` },
-    openGraph: { title, description, type: "website", url: `/tools/${kind}/${slug}` },
+    alternates: { canonical },
+    openGraph: { title, description, type: "website", url: canonical },
     twitter: { card: "summary", title, description },
   };
 }

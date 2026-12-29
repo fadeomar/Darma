@@ -133,7 +133,8 @@ export default function SiteFooter() {
         </div>
 
         <div className="darma-footer-bottom">
-          <p>© {year} Darma. Open-source work shaped through visible review and contribution.</p>
+          {/* A cached page can hold last year until it refreshes; that must not make React rebuild the page. */}
+          <p suppressHydrationWarning>© {year} Darma. Open-source work shaped through visible review and contribution.</p>
           <div>
             {LEGAL_LINKS.map((link) =>
               link.href.startsWith("#") ? (

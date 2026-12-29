@@ -8,9 +8,10 @@ export default function ThemeToggle() {
   const [mode, setMode] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const initialMode =
-      (document.documentElement.getAttribute("data-mode") as "light" | "dark") || "light";
-    setMode(initialMode);
+    // The layout applies the saved theme before painting. If React has to rebuild the page, that is undone, so apply it again.
+    const savedMode = Cookies.get("theme") === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-mode", savedMode);
+    setMode(savedMode);
   }, []);
 
   const toggleTheme = () => {

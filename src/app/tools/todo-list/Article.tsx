@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const sectionTitle =
   "mb-3 text-xl font-bold text-[var(--color-text-primary)] dark:text-[var(--color-code-text)]";
 
@@ -57,7 +59,7 @@ export default function TodoListArticle() {
           <li><strong>Private by default</strong> — your tasks never leave your browser.</li>
           <li><strong>Six views, one set of tasks</strong> — switch between List, Table, Board, Week, Checklist, and Print without copying anything.</li>
           <li><strong>Fast capture</strong> — add a task with one keystroke and organize it later.</li>
-          <li><strong>Real templates</strong> — 30+ ready-made workflows for students, teams, designers, developers, creators, and home life.</li>
+          <li><strong>Real templates</strong> — 30+ ready-made workflows for students, teams, designers, developers, creators, and home life. <Link href="/tools/todo-list/templates" className="font-semibold underline underline-offset-4">Browse all templates</Link>.</li>
           <li><strong>Yours to keep</strong> — export and import JSON, copy as Markdown or text, and print clean A4 sheets.</li>
           <li><strong>No lock-in</strong> — works offline, with a storage layer designed so cloud sync can be added later.</li>
         </ul>

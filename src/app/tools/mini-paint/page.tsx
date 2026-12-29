@@ -1,5 +1,5 @@
 import { getToolRegistry } from "@/features/tools";
-import { absoluteUrl, buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
+import { absoluteUrl, buildToolBreadcrumbJsonLd, buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import { RecentToolTracker } from "@/features/tools/components/RecentToolTracker";
 import MiniPaintFrame from "./MiniPaintFrame";
 import MiniPaintAboutDialog from "./MiniPaintAboutDialog";
@@ -36,6 +36,7 @@ export default function MiniPaintPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolBreadcrumbJsonLd(tool)).replace(/</g, "\\u003c") }} />
       <h1 className="sr-only">{tool.title}</h1>
       <RecentToolTracker id={tool.id} title={tool.title} href={tool.href} />
       <MiniPaintAboutDialog><MiniPaintAboutContent /></MiniPaintAboutDialog>

@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SEED_TEMPLATES, getTemplateCategories, getTemplatesByCategory } from "@/features/todo/data/seedTemplates";
+import { buildPageSharing } from "@/features/tools/seo";
+import { getTemplateCategories, getTemplatesByCategory } from "@/features/todo/data/seedTemplates";
+
+const title = "Free To-Do List Templates | Darma Tasks";
+const description = "Browse ready-made to-do list templates for students, work, design, developers, teachers, NGOs, travel, and home planning.";
+const path = "/tools/todo-list/templates";
 
 export const metadata: Metadata = {
-  title: "Free To-Do List Templates | Darma Tasks",
-  description: "Browse ready-made to-do list templates for students, work, design, developers, teachers, NGOs, travel, and home planning.",
+  title,
+  description,
+  alternates: { canonical: path },
+  ...buildPageSharing({ title, description, path }),
 };
 
 export default function TodoTemplatesPage() {
@@ -57,14 +64,6 @@ export default function TodoTemplatesPage() {
             </div>
           );
         })}
-      </section>
-
-      <section className="mt-12 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-6">
-        <h2 className="text-2xl font-black text-[var(--color-text-primary)]">Why template pages matter</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--color-text-secondary)]">
-          These pages make Darma Tasks useful before a user even opens the app. They also give search engines crawlable pages for specific intents like student planner, developer release checklist, proposal submission checklist, and printable travel packing list.
-        </p>
-        <p className="mt-3 text-sm text-[var(--color-text-secondary)]">Total templates: {SEED_TEMPLATES.length}</p>
       </section>
     </div>
   );

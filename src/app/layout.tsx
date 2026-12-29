@@ -3,7 +3,6 @@ import "./globals.css";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import AnalyticsRouteTracker from "@/components/analytics/AnalyticsRouteTracker";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import SiteHeader, { SiteHeaderFallback } from "@/components/navigation/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteFooterGate from "@/components/layout/SiteFooterGate";
@@ -13,6 +12,9 @@ import { absoluteUrl, getSiteUrl } from "@/features/tools/seo";
 const googleVerification =
   process.env.GOOGLE_SITE_VERIFICATION?.trim() || "rEiVLI5Ko5lbIeRn63YUMdilwf543vpO02W96psPbfs";
 const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+
+/** Runs before anything is painted, so a saved dark theme does not flash light. ThemeToggle writes the cookie. */
+const APPLY_SAVED_THEME = `if(/(?:^|; )theme=dark(?:;|$)/.test(document.cookie))document.documentElement.setAttribute("data-mode","dark")`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -56,9 +58,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const cookieStore = await cookies();
-  const theme = cookieStore.get("theme")?.value || "light";
+/**
+ * Pages are built once and served from the cache, so crawlers and AI agents get them at once.
+ * Reading cookies or headers in this file would make every page on the site render on every visit.
+ * The interval covers changes that nothing else announces; publishing a project refreshes sooner.
+ */
+export const revalidate = 3600;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -89,8 +96,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
 
   return (
-    <html lang="en" data-mode={theme}>
+    // The script below may change data-mode before React starts, so React must accept the difference.
+    <html lang="en" data-mode="light" suppressHydrationWarning>
       <body className="antialiased">
+        <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <SiteFrame
           header={<Suspense fallback={<SiteHeaderFallback />}><SiteHeader /></Suspense>}

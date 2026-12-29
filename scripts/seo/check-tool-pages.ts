@@ -70,6 +70,9 @@ async function main() {
       try { applications.push(...webApplications(JSON.parse($(script).text()))); }
       catch (error) { jsonErrors.push(String(error)); }
     });
+    const breadcrumbs = $('script[type="application/ld+json"]').toArray().filter((script) => $(script).text().includes('"BreadcrumbList"')).length;
+    // A page marked private or no-store is rendered again for every crawler and every visitor.
+    const cacheControl = response.headers.get("cache-control") ?? "";
     const og = await checkImage($('meta[property="og:image"]').attr("content"));
     const twitter = await checkImage(meta("twitter:image"));
     const heading = $("h1").map((_, h) => $(h).text().trim()).get();
@@ -77,7 +80,7 @@ async function main() {
       tool: tool.id, route: tool.href, ready, catalog: initialDiscovery, initialDiscovery, status: response.status,
       canonical, canonicalOk: canonical.length === 1 && canonical[0] === expectedCanonical,
       robots, indexable, sitemapCount, lastmod, title: $("title").first().text(), description: meta("description"),
-      schemaCount: applications.length, jsonErrors,
+      schemaCount: applications.length, jsonErrors, breadcrumbs, cacheControl, cacheable: !/private|no-store/i.test(cacheControl),
       freeOffer: applications.some((app) => {
         const offer = app.offers as { price?: unknown } | undefined;
         return app.isAccessibleForFree === true && Number(offer?.price) === 0;
@@ -105,6 +108,7 @@ async function main() {
     indexable: publicResults.filter((r) => r.indexable).length,
     sitemap: publicResults.filter((r) => r.sitemapCount === 1).length,
     schema: publicResults.filter((r) => r.schemaCount === 1 && !r.jsonErrors.length).length,
+    breadcrumb: publicResults.filter((r) => r.breadcrumbs === 1).length, cacheable: publicResults.filter((r) => r.cacheable).length,
     og: publicResults.filter((r) => r.og.ok).length, twitter: publicResults.filter((r) => r.twitter.ok).length,
     freeOffer: publicResults.filter((r) => r.freeOffer).length, oneH1: publicResults.filter((r) => r.heading.length === 1).length,
     uniqueTitles: uniqueTitles.size, uniqueDescriptions: uniqueDescriptions.size,
@@ -116,7 +120,7 @@ async function main() {
   await writeFile(output, JSON.stringify({ origin, canonicalOrigin, summary, results }, null, 2));
   console.log(JSON.stringify(summary, null, 2));
   const publicationFailures = results.filter((r) => r.ready
-    ? r.status !== 200 || !r.initialDiscovery || !r.indexable || r.sitemapCount !== 1 || !r.canonicalOk || r.schemaCount !== 1 || r.jsonErrors.length > 0 || !r.og.ok || !r.twitter.ok || !r.freeOffer || r.heading.length !== 1 || !r.title || !r.description
+    ? r.status !== 200 || !r.initialDiscovery || !r.indexable || r.sitemapCount !== 1 || !r.canonicalOk || r.schemaCount !== 1 || r.jsonErrors.length > 0 || r.breadcrumbs !== 1 || !r.cacheable || !r.og.ok || !r.twitter.ok || !r.freeOffer || r.heading.length !== 1 || !r.title || !r.description
     : r.indexable || r.sitemapCount !== 0 || r.initialDiscovery);
   if (catalog.status !== 200 || sitemap.status !== 200 || publicationFailures.length || uniqueTitles.size !== publicResults.length || uniqueDescriptions.size !== publicResults.length) process.exitCode = 1;
   // Editorial relevance, title length, description length and browser usability remain review signals.

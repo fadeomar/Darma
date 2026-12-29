@@ -11,6 +11,7 @@ import { RecentToolTracker } from "@/features/tools/components/RecentToolTracker
 import { ToolWorkflowNavigator } from "@/features/tools/workflows/components";
 import type { ToolDefinition } from "@/features/tools/domain/tool";
 import { audienceLabel, formatCategory, resolveToolProfile } from "./toolProfile";
+import { buildToolBreadcrumbJsonLd } from "@/features/tools/seo";
 import { cn } from "@/lib/cn";
 
 const maxWidthClass = {
@@ -40,6 +41,7 @@ export async function ToolPage({
   intro,
   headerSize = "compact",
   showToolProfile = false,
+  breadcrumb = true,
 }: {
   tool?: ToolDefinition;
   title?: string;
@@ -54,6 +56,8 @@ export async function ToolPage({
   /** "minimal" drops the card and labels, for tools that start with their own entry screen. */
   headerSize?: "default" | "compact" | "minimal";
   showToolProfile?: boolean;
+  /** Set to false on pages that describe their own, longer breadcrumb. */
+  breadcrumb?: boolean;
 }) {
   const pageTitle = title ?? tool?.title;
   const pageDescription = description ?? tool?.description;
@@ -73,6 +77,7 @@ export async function ToolPage({
 
   return (
     <div className={cn("mx-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8", maxWidthClass[maxWidth])}>
+      {tool && breadcrumb ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolBreadcrumbJsonLd(tool)).replace(/</g, "\\u003c") }} /> : null}
       {tool ? <RecentToolTracker id={tool.id} title={tool.title} href={tool.href} /> : null}
 
       {headerSize === "minimal" ? (

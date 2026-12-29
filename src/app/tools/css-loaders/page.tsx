@@ -37,6 +37,7 @@ export default async function CssLoadersPage() {
       maxWidth="full"
       eyebrow="CSS gallery"
       headerSize="compact"
+      breadcrumb={false}
       article={<Article />}
       intro={
         <>

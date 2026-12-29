@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { buildPageSharing } from "@/features/tools/seo";
 import { SEED_TEMPLATES, getTemplateById } from "@/features/todo/data/seedTemplates";
 
 type Props = {
@@ -15,10 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { templateId } = await params;
   const template = getTemplateById(templateId);
   if (!template) return {};
-  return {
-    title: `${template.name} Template | Darma Tasks`,
-    description: `${template.description} Use this free ${template.category.toLowerCase()} to-do list template in Darma Tasks.`,
-  };
+  const title = `${template.name} Template | Darma Tasks`;
+  const description = `${template.description} Use this free ${template.category.toLowerCase()} to-do list template in Darma Tasks.`;
+  const path = `/tools/todo-list/templates/${template.id}`;
+  return { title, description, alternates: { canonical: path }, ...buildPageSharing({ title, description, path }) };
 }
 
 export default async function TodoTemplateDetailPage({ params }: Props) {

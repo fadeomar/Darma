@@ -1,6 +1,6 @@
 import { getToolRegistry } from "@/features/tools/registry";
 import type { Metadata } from "next";
-import { buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
+import { buildToolBreadcrumbJsonLd, buildToolJsonLd, buildToolMetadata } from "@/features/tools/seo";
 import dynamic from "next/dynamic";
 
 const metadataTool = getToolRegistry().getById("css-gradient-generator")!;
@@ -34,6 +34,7 @@ export default function CssGradientGeneratorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolJsonLd(metadataTool)).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolBreadcrumbJsonLd(metadataTool)).replace(/</g, "\\u003c") }} />
       <CssGradientGeneratorClient />
       <Article />
     </>

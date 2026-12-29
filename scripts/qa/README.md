@@ -39,7 +39,7 @@ Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a productio
 
 ## Delphi tools
 
-Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools` against a production build. It uses each of the ten tools adapted from Delphi with a valid and an invalid input, opens the files they produce, and checks layout and automated accessibility at 320 and 1440 pixels in light and dark. `QA_BROWSERS=chromium,firefox,webkit` picks engines, `QA_CASE` filters by name and `QA_OUTPUT=folder` saves downloads and screenshots.
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools` against a production build. It uses each tool adapted from Delphi with a valid and an invalid input, opens the files they produce, and checks layout and automated accessibility at 320 and 1440 pixels in light and dark. `QA_BROWSERS=chromium,firefox,webkit` picks engines, `QA_CASE` filters by name and `QA_OUTPUT=folder` saves downloads and screenshots.
 
 ## SVG Library
 

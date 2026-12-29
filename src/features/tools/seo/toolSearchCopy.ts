@@ -1,5 +1,11 @@
 /** Task-first search copy, deliberately independent of the longer catalog descriptions. */
 export const toolSearchCopy: Record<string, { title: string; description: string }> = {
+  "text-diff": { title: "Text Diff: Compare Two Texts and See Changes", description: "Compare two versions of a text. See which lines and words were added or removed, then copy or download the differences." },
+  "unicode-inspector": { title: "Unicode Inspector: Find Hidden Characters in Text", description: "Find hidden characters and lookalike letters in text. See the Unicode name, code point and block of every character." },
+  "number-base-converter": { title: "Number Base Converter: Binary, Decimal, Hex and Octal", description: "Convert whole numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, without losing digits." },
+  "http-status-codes": { title: "HTTP Status Codes: Meanings and What to Do Next", description: "Search every standard HTTP status code. Each one has a plain explanation, what to do next and a link to the standard." },
+  "morse-code-translator": { title: "Morse Code Translator: Text to Morse with Sound", description: "Turn text into Morse code or read Morse code as text. Listen to the result at the speed you choose." },
+  "nato-phonetic-alphabet": { title: "NATO Phonetic Alphabet: Spell Words Over the Phone", description: "Spell names, postcodes and references clearly over the phone with the Alfa, Bravo, Charlie alphabet." },
   "image-metadata-remover": { title: "Image Metadata Remover – Remove EXIF and GPS Data", description: "Inspect and remove supported metadata from JPEG, PNG, WebP and GIF files on your device. Review detected GPS, EXIF and text before downloading." },
   "svg-optimizer": { title: "SVG Optimizer – Compress and Preview SVG Files", description: "Optimize static SVG artwork in your browser. Compare previews and byte sizes, set precision, then copy or download the optimized SVG." },
   "barcode-generator": { title: "Barcode Generator – Code 128, EAN-13, UPC-A & Code 39", description: "Create Code 128, Code 39, EAN-13 and UPC-A barcodes. Preview the result and download PNG or SVG files individually or in a batch ZIP." },

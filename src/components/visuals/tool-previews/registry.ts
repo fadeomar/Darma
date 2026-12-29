@@ -9,6 +9,12 @@ import type { ToolPreviewConfig } from "./types";
  * keeps the mapping complete for the shipped catalog.
  */
 export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
+  "text-diff": {family: "text", op: "compare", inputLabel: "Original", outputLabel: "Changed", input: [{text: "Coffee with milk"}, {text: "Orange juice", tone: "strike"}], output: [{text: "Coffee with «oat» milk"}, {text: "Lemonade", tone: "accent"}]},
+  "unicode-inspector": {family: "text", op: "inspect", inputLabel: "Text", outputLabel: "Code points", input: [{text: "p«а»ypal"}], output: [{text: "U+0430", tone: "code"}, {text: "Cyrillic small letter a"}]},
+  "number-base-converter": {family: "calc", inputs: [{label: "Decimal", value: "255"}, {label: "Hexadecimal", value: "FF"}], result: {label: "Binary", value: "1111 1111"}},
+  "http-status-codes": {family: "data", title: "HTTP response", lines: [{key: "status", value: "404", kind: "number"}, {key: "name", value: "\"Not Found\"", kind: "string"}], status: {tone: "warn", text: "Check the address"}},
+  "morse-code-translator": {family: "text", op: "encode", inputLabel: "Text", outputLabel: "Morse code", input: [{text: "Darma"}], output: [{text: "-.. .- .-. -- .-", tone: "code"}]},
+  "nato-phonetic-alphabet": {family: "text", op: "spell", inputLabel: "Reference", outputLabel: "Say", input: [{text: "D7K"}], output: [{text: "Delta"}, {text: "Seven"}, {text: "Kilo"}]},
   "image-metadata-remover": {
     family: "image", mode: "before-after",
     before: { label: "Photo with EXIF", tone: "linear-gradient(135deg,#1e3a8a,#38bdf8)" },

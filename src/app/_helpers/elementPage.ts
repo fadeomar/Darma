@@ -14,6 +14,9 @@ type ElementLike = {
   createdAt?: string;
   updatedAt?: string;
   tags?: string[];
+  html?: string | null;
+  css?: string | null;
+  js?: string | null;
   managed?: ManagedElementInfo;
 };
 
@@ -71,10 +74,17 @@ export function buildElementMetadata(el: ElementLike): Metadata {
   };
 }
 
-/** Structured data for a managed project. Bundled records do not hold enough detail for it. */
-export function buildElementJsonLd(el: ElementLike): string | null {
-  if (!el.managed) return null;
-  const { attribution, technologies } = el.managed;
+const LANGUAGES = [["html", "HTML"], ["css", "CSS"], ["js", "JavaScript"]] as const;
+
+/**
+ * Structured data for a project. Every value is stored with it and shown on the page.
+ * Bundled records name no author or licence, so neither is claimed for them.
+ */
+export function buildElementJsonLd(el: ElementLike): string {
+  const attribution = el.managed?.attribution;
+  const technologies = el.managed?.technologies.length
+    ? el.managed.technologies
+    : LANGUAGES.filter(([field]) => el[field]?.trim()).map(([, language]) => language);
   const image = getThumbnailUrl(el);
   const data = {
     "@context": "https://schema.org",

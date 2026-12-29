@@ -14,6 +14,22 @@ interface CodeEditorProps {
   buttonPosition?: "top-right" | "bottom-right";
   height?: string;
   analyticsContext?: string;
+  /** Shows the code as plain text until the editor is ready, so it can be read without scripts. */
+  showCodeWhileLoading?: boolean;
+}
+
+/** Plain, readable code. Used before the editor loads and for tabs that are not open. */
+export function CodeText({ code, language, height = "400px" }: { code: string; language: string; height?: string }) {
+  return (
+    <pre
+      tabIndex={0}
+      aria-label={`${language === "javascript" ? "JavaScript" : language.toUpperCase()} source code`}
+      style={{ height }}
+      className="w-full self-start overflow-auto whitespace-pre-wrap p-5 text-left font-mono text-sm leading-5 text-[var(--color-code-text)] [overflow-wrap:anywhere]"
+    >
+      <code>{code}</code>
+    </pre>
+  );
 }
 
 const CodeEditor = ({
@@ -24,6 +40,7 @@ const CodeEditor = ({
   buttonPosition = "bottom-right",
   height = "400px",
   analyticsContext = "unknown",
+  showCodeWhileLoading = false,
 }: CodeEditorProps) => {
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
   const [isCopied, setIsCopied] = useState(false);
@@ -134,6 +151,7 @@ const CodeEditor = ({
         height={height} // Initial height set via prop
         language={language}
         theme="vs-dark"
+        loading={showCodeWhileLoading ? <CodeText code={code} language={language} height={height} /> : undefined}
         value={code}
         onChange={(value) => setCode(value ?? "")}
         onMount={handleEditorDidMount}
@@ -168,7 +186,7 @@ const CodeEditor = ({
           onClick={() => handleCopy()}
           className={`absolute ${
             buttonPosition === "top-right" ? "top-4" : "bottom-4"
-          } right-4 z-10 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-primary-border)] bg-[var(--color-primary-soft)] px-3 py-2 text-[var(--color-primary-text-strong)] shadow-[var(--shadow-xs)] transition duration-[var(--duration-fast)] hover:border-[var(--color-primary)] hover:bg-[var(--color-control-active)]`}
+          } right-4 z-10 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-code-muted)] bg-[var(--color-code-surface)] px-3 py-2 text-[var(--color-code-text)] shadow-[var(--shadow-xs)] transition duration-[var(--duration-fast)] hover:border-[var(--color-primary)]`}
         >
           {isCopied ? (
             <>

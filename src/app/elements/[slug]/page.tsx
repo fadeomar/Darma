@@ -6,6 +6,7 @@ import ElementPreviewShell from "@/components/element/ElementPreviewShell";
 import { HISTORICAL_SLUGS } from "@/features/elements/config/historicalSlugs";
 import { getDiscoveryRecommendations } from "@/features/discovery/server/getDiscoveryRecommendations";
 import { toElementCoreEntity } from "@/features/elements/lib/elementCoreAdapter";
+import { renderProjectDescription } from "@/features/elements/lib/projectDescription";
 import {
   getPublicElementByIdDTO,
   getPublicElementBySlugDTO,
@@ -54,8 +55,8 @@ export default async function ElementBySlugPage({
 
   return (
     <>
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
-      <ElementPreviewShell element={element} recommendations={recommendations} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <ElementPreviewShell element={element} descriptionHtml={renderProjectDescription(element.description)} recommendations={recommendations} />
     </>
   );
 }

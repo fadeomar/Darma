@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ElementPreviewShell from "@/components/element/ElementPreviewShell";
 import { getDiscoveryRecommendations } from "@/features/discovery/server/getDiscoveryRecommendations";
 import { toElementCoreEntity } from "@/features/elements/lib/elementCoreAdapter";
+import { renderProjectDescription } from "@/features/elements/lib/projectDescription";
 import { getPublicElementByIdDTO } from "@/server/services/element.service";
 import {
   buildElementJsonLd,
@@ -45,8 +46,8 @@ export default async function ElementByIdPage({
 
   return (
     <>
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
-      <ElementPreviewShell element={element} recommendations={recommendations} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <ElementPreviewShell element={element} descriptionHtml={renderProjectDescription(element.description)} recommendations={recommendations} />
     </>
   );
 }

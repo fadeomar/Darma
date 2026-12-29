@@ -11,18 +11,20 @@ import type { ElementDTO } from "@/features/elements/dto/element.dto";
 import CodeTabs from "@/components/element/CodeTabs";
 import ElementSidebar from "@/components/element/ElementSidebar";
 import IframePreview from "@/components/element/IframePreview";
-import Editor from "../Editor";
+import "../editorStyles.css";
 import { trackEvent } from "@/lib/analytics/gtag";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import { markWorkflowStepComplete, writeCodePreviewHandoff } from "@/features/tools/workflows/browserState";
 
 type Props = {
   element: ElementDTO;
+  /** The description as clean HTML, prepared on the server by renderProjectDescription. */
+  descriptionHtml: string;
   /** Metadata-only cross-product suggestions resolved on the server. */
   recommendations?: readonly ResolvedCoreRelation[];
 };
 
-export default function ElementPreviewShell({ element, recommendations = [] }: Props) {
+export default function ElementPreviewShell({ element, descriptionHtml, recommendations = [] }: Props) {
   const router = useRouter();
   const [htmlCode, setHtmlCode] = useState(element?.html || "");
   const [cssCode, setCssCode] = useState(element?.css || "");
@@ -122,9 +124,11 @@ export default function ElementPreviewShell({ element, recommendations = [] }: P
           />
           <section className="rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-overlay)] p-5 shadow-[var(--shadow-card)]">
             <h2 className="text-lg font-bold text-[var(--color-text-primary)]">Description</h2>
-            <div className="prose mt-4 max-w-none overflow-visible whitespace-normal dark:prose-invert">
-              <Editor content={element.description || "No description"} onUpdate={() => {}} previewMode={true} className="max-w-none" />
-            </div>
+            {descriptionHtml ? (
+              <div className="tiptap-editor mt-4 leading-7 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+            ) : (
+              <p className="mt-4 text-[var(--color-text-secondary)]">No description</p>
+            )}
           </section>
 
           {recommendations.length ? <DiscoveryRecommendations items={recommendations} /> : null}

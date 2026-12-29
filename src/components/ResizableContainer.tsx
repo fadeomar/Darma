@@ -95,7 +95,8 @@ const ResizableContainer: React.FC<ResizableContainerProps> = ({
       <div
         ref={innerRef}
         className="relative inline-block rounded-[var(--radius-lg)] border border-[var(--color-preview-border)] bg-[var(--color-preview-bg-strong)] shadow-[var(--shadow-card)]"
-        style={size ? { width: `${size.width}px`, height: `${size.height}px` } : undefined}
+        // The same space is held before the size is measured, so the page below does not jump.
+        style={size ? { width: `${size.width}px`, height: `${size.height}px` } : { width: "100%", height: `${Math.max(minHeight, initialHeight)}px` }}
       >
         <div className="h-full w-full">{children}</div>
 

@@ -41,7 +41,7 @@
     "learning-paths:audit:verbose": "node scripts/learning-paths/audit-learning-paths.mjs --verbose",
     "atlas:audit": "npm run resources:audit && npm run learning-paths:audit && npm run tech-atlas:audit && npm run technologies:audit",
     "atlas:inventory": "tsx scripts/atlas/build-inventory.ts",
-    "technologies:audit": "vitest run src/features/technologies src/features/learning-labs",
+    "technologies:audit": "prisma generate && vitest run src/features/technologies src/features/learning-labs",
     "tech-atlas:audit": "node scripts/tech-atlas/audit-tech-atlas.mjs",
     "tech-atlas:audit:verbose": "node scripts/tech-atlas/audit-tech-atlas.mjs --verbose",
     "atlas:governance": "node scripts/atlas/audit-governance.mjs",
@@ -61,6 +61,7 @@
     "qa:focus-ring": "node scripts/qa/focus-ring.mjs",
     "qa:bmi": "node scripts/qa/bmi-calculator.mjs",
     "qa:date-difference": "node scripts/qa/date-difference.mjs",
+    "qa:delphi-tools": "node scripts/qa/delphi-tools.mjs",
     "qa:html-viewer": "node scripts/qa/html-viewer.mjs",
     "qa:pdf-studio": "node scripts/qa/pdf-studio.mjs",
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
@@ -77,6 +78,7 @@
     "perf:assets": "node scripts/performance/audit-assets.mjs"
   },
   "dependencies": {
+    "@bwip-js/browser": "4.11.4",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
@@ -129,6 +131,7 @@
     "react-select": "^5.10.1",
     "react-syntax-highlighter": "^15.6.1",
     "styled-components": "^6.1.16",
+    "svgo": "4.1.0",
     "tailwind-merge": "^3.1.0",
     "tesseract.js": "7.0.0",
     "tinycolor2": "^1.6.0",

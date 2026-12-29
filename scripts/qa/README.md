@@ -37,6 +37,10 @@ Run `QA_ORIGIN=http://localhost:3100 npm run qa:focus-ring` to check that every 
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:html-viewer` against a production build. It covers pasting, files, samples, formatting, downloads, unsaved work, JavaScript permission, isolation, blocked network requests, full screen, layout from 320 to 1440 pixels, themes and automated accessibility checks. It starts its own local server to prove that no request leaves the preview. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.
 
+## Delphi tools
+
+Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:delphi-tools` against a production build. It uses each of the ten tools adapted from Delphi with a valid and an invalid input, opens the files they produce, and checks layout and automated accessibility at 320 and 1440 pixels in light and dark. `QA_BROWSERS=chromium,firefox,webkit` picks engines, `QA_CASE` filters by name and `QA_OUTPUT=folder` saves downloads and screenshots.
+
 ## SVG Library
 
 Run `QA_ORIGIN=http://127.0.0.1:3100 npm run qa:svg-library` against a production build. It covers what the first load requests, search and aliases, filters, pages, favorites, details, copy, download, licence and source links, a failed catalog load, layout at 320, 360, 390, 412, 768 and 1440 pixels, dark mode and automated accessibility checks. `QA_CHANNEL=chrome` uses an installed Chrome, `QA_CASE` filters by name and `QA_SHOTS=folder` saves screenshots.

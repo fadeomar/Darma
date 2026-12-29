@@ -9,6 +9,44 @@ import type { ToolPreviewConfig } from "./types";
  * keeps the mapping complete for the shipped catalog.
  */
 export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
+  "image-metadata-remover": {
+    family: "image", mode: "before-after",
+    before: { label: "Photo with EXIF", tone: "linear-gradient(135deg,#1e3a8a,#38bdf8)" },
+    after: { label: "Cleaned image", tone: "linear-gradient(135deg,#065f46,#34d399)" },
+  },
+  "svg-optimizer": {
+    family: "image", mode: "before-after",
+    before: { label: "Original SVG", tone: "linear-gradient(135deg,#1e3a8a,#38bdf8)" },
+    after: { label: "Optimized SVG", tone: "linear-gradient(135deg,#065f46,#34d399)" },
+  },
+  "barcode-generator": { family: "text", op: "encode", inputLabel: "Product ID", outputLabel: "Code 128", input: [{ text: "INV-1042" }], output: [{ text: "▏▎▏▏▍▎▏▍▏▎" }] },
+  "cron-expression-builder": { family: "time", mode: "convert", from: { label: "Cron", value: "0 9 * * 1-5" }, to: { label: "Next run", value: "Mon 09:00" } },
+  "image-diff": {
+    family: "image",
+    mode: "before-after",
+    before: { label: "Two images", tone: "linear-gradient(135deg,#1e3a8a,#38bdf8)" },
+    after: { label: "Pixel heatmap", tone: "linear-gradient(90deg,#0e7490 35%,#f59e0b 36% 65%,#7c3aed 66%)" },
+  },
+  "image-stitcher": {
+    family: "image",
+    mode: "before-after",
+    before: { label: "3 images", tone: "linear-gradient(135deg,#1e3a8a,#38bdf8)" },
+    after: { label: "Joined strip", tone: "linear-gradient(90deg,#0e7490 35%,#f59e0b 36% 65%,#7c3aed 66%)" },
+  },
+  "timecode-calculator": {
+    family: "time",
+    mode: "convert",
+    from: { label: "29.97 DF", value: "00:10:00;00" },
+    to: { label: "Frames", value: "17,982" },
+  },
+  "subtitle-converter": {
+    family: "text",
+    op: "convert",
+    inputLabel: "SRT",
+    outputLabel: "WebVTT",
+    input: [{ text: "00:00:01,500" }, { text: "Let's begin." }],
+    output: [{ text: "00:00:01.500" }, { text: "Let's begin." }],
+  },
   /* ---------------------------------------------------------------- text */
   "text-cleaner": {
     family: "text",
@@ -754,6 +792,20 @@ export const TOOL_PREVIEWS: Record<string, ToolPreviewConfig> = {
     before: { label: "4.8 MB · 4000px", tone: "linear-gradient(150deg,#273145,#5a667b)" },
     after: { label: "620 KB · 1600px", tone: "linear-gradient(150deg,#134e4a,#2dd4bf)" },
     badge: "−87%",
+  },
+  "image-splitter": {
+    family: "image",
+    mode: "before-after",
+    before: { label: "Original · 2 × 2 grid", tone: "linear-gradient(150deg,#164e63,#38bdf8)" },
+    after: { label: "4 PNG tiles", tone: "conic-gradient(from 90deg,#0369a1 25%,#0e7490 0 50%,#155e75 0 75%,#38bdf8 0)" },
+    badge: "ZIP",
+  },
+  "transparent-image-trimmer": {
+    family: "image",
+    mode: "before-after",
+    before: { label: "Padded PNG", tone: "radial-gradient(circle,#f59e0b 22%,#334155 23%)" },
+    after: { label: "Trimmed PNG", tone: "radial-gradient(circle,#f59e0b 52%,#334155 53%)" },
+    badge: "Transparency",
   },
   "image-converter": {
     family: "image",

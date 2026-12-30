@@ -41,7 +41,7 @@ async function download(page, name, filename) {
 async function decoded(file, expected, isVector = false) {
   if (!decodeQR) return;
   const raster = isVector ? await sharp(file, { density: 288 }).flatten({ background: "#fff" }).png().toBuffer() : file;
-  const value = execFileSync("python3", ["-c", `
+  const value = execFileSync(process.env.QA_PYTHON ?? "python3", ["-c", `
 import io, sys, zxingcpp
 from PIL import Image
 source = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGBA')
@@ -90,14 +90,14 @@ async function axe(page, label) {
 const cases = [
   ["Website", null, { "Website URL": "https://example.com/qr?ref=qa%20test" }, "https://example.com/qr?ref=qa%20test"],
   ["WiFi", /WiFi access/, { "Network name": "مثال;Guest", Password: 'p:ass"word\\' }, 'WIFI:T:WPA;S:مثال\\;Guest;P:p\\:ass\\"word\\\\;;'],
-  ["WhatsApp", /^WhatsApp Start/, { "WhatsApp phone": "+1 (202) 555-0147", "Message (optional)": "Hello & أهلاً" }, "https://wa.me/12025550147?text=Hello+%26+%D8%A3%D9%87%D9%84%D8%A7%D9%8B"],
+  ["WhatsApp", /^WhatsApp Start/, { "WhatsApp phone": "+1 (202) 555-0147", "Message (optional)": "Hello & أهلاً" }, "https://wa.me/12025550147?text=Hello%20%26%20%D8%A3%D9%87%D9%84%D8%A7%D9%8B"],
   ["Contact", /^Contact card Save/, { "First name": "سارة", "Last name": "Example", Address: "Place, Unit 1\nExample; Street" }, "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Example;سارة;;;\r\nFN:سارة Example\r\nADR:;;Place\\, Unit 1\\nExample\\; Street;;;;\r\nEND:VCARD"],
   ["Email", "email", { "Email address": "a+b@example.com", "Subject (optional)": "Order & advice", "Body (optional)": "First\nSecond?" }, "mailto:a%2Bb@example.com?subject=Order%20%26%20advice&body=First%0D%0ASecond%3F"],
   ["Phone", "phone", { "Phone number": "+1 (202) 555-0147" }, "tel:+12025550147"],
   ["SMS", "sms", { "SMS phone number": "+1 (202) 555-0147", "Message (optional)": "meet: 50% & مرحبا" }, "SMSTO:+12025550147:meet: 50% & مرحبا"],
   ["Location", "location", { Latitude: "0", Longitude: "0", "Location label (optional)": "Example & test" }, "geo:0,0?q=0%2C0%20(Example%20%26%20test)"],
   ["Text", "text", { Text: "Private-QR-sentinel · أهلاً بالعالم\nSecond line ✨" }, "Private-QR-sentinel · أهلاً بالعالم\nSecond line ✨"],
-  ["Calendar", "event", { "Event title": "Example; event", Start: "2030-09-15T10:00", "End (optional)": "2030-09-15T12:00", Description: "First\nSecond" }, "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Example\\; event\r\nDTSTART:20300915T100000\r\nDTEND:20300915T120000\r\nDESCRIPTION:First\\nSecond\r\nEND:VEVENT\r\nEND:VCALENDAR"],
+  ["Calendar", "event", { "Event title": "Example; event", Start: "2030-09-15T10:00", "End (optional)": "2030-09-15T12:00", "Description (optional)": "First\nSecond" }, "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Example\\; event\r\nDTSTART:20300915T100000\r\nDTEND:20300915T120000\r\nDESCRIPTION:First\\nSecond\r\nEND:VEVENT\r\nEND:VCALENDAR"],
 ];
 
 async function exerciseFormats(context) {
@@ -123,6 +123,112 @@ async function exerciseFormats(context) {
   }
 }
 
+async function exerciseGuidance(context) {
+  // Text typed before React takes over must survive on slow connections.
+  const early = await context.newPage();
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  await early.route(/\.js(?:\?|$)/, async (route) => { await gate; await route.continue(); });
+  await early.goto(address.href, { waitUntil: "commit", timeout: 120000 });
+  await query(early, "Website URL").fill("https://example.com/early");
+  release();
+  await image(early).waitFor({ timeout: 60000 });
+  assert.equal(await query(early, "Website URL").inputValue(), "https://example.com/early");
+  await early.close();
+
+  const { page, errors } = await open(context);
+  const field = query(page, "Website URL");
+  await field.fill("example.com/menu");
+  await field.press("Tab");
+  const offer = button(page, "Use https://example.com/menu");
+  assert.equal(await offer.evaluate((element) => element === document.activeElement), true, "Tab reaches the https suggestion");
+  await page.keyboard.press("Enter");
+  await image(page).waitFor();
+  assert.equal(await field.inputValue(), "https://example.com/menu");
+  await page.waitForFunction(() => document.activeElement?.name === "url");
+  assert.equal(await offer.count(), 0);
+
+  await button(page, /WiFi access/).click();
+  await query(page, "Network name").fill("Example");
+  await query(page, "Password").fill("short");
+  await page.getByText(/WPA passwords have 8 to 63 characters/).first().waitFor();
+  assert.equal(await query(page, "Password").getAttribute("type"), "password");
+  await query(page, "Show password").check();
+  assert.equal(await query(page, "Password").getAttribute("type"), "text");
+  await axe(page, "WiFi form");
+
+  await summary(page, /^Developer handoff/).click();
+  const load = (form, options) => page.locator('input[type="file"]').setInputFiles({
+    name: "project.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ schema: "darma.qr-code", version: 1, form, options })),
+  });
+  await load({ type: "other" }, {});
+  await page.getByText(/Import failed.*QR type/).waitFor();
+  assert.equal(await query(page, "Network name").inputValue(), "Example", "A failed import must keep the current work");
+  await load({ type: "url", url: "https://example.com" }, { foreground: "red" });
+  await page.getByText(/values were not valid and were replaced: foreground color/).waitFor();
+  assert.deepEqual(errors, []);
+  console.log("✓ Early typing, https suggestion, WiFi password help and damaged project messages");
+  await page.close();
+}
+
+/** A press that lasts, as a finger or mouse does. It must not lose its target when an error appears. */
+async function press(page, name) {
+  const target = button(page, name);
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(90);
+  await page.mouse.up();
+}
+
+async function exerciseMobile(context) {
+  const { page, errors } = await open(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const field = query(page, "Website URL");
+  const focused = () => page.waitForFunction(() => document.activeElement?.name === "url");
+  const clearOfHeader = async (label) => {
+    await page.waitForTimeout(700);
+    const [top, header] = await field.evaluate((element) => [element.getBoundingClientRect().top, document.querySelector("header").getBoundingClientRect().bottom]);
+    assert.ok(top >= header && top < 800, `${label}: field at ${top}px, header ends at ${header}px`);
+  };
+
+  await field.fill("bad");
+  await press(page, "Review preview");
+  await focused();
+  await clearOfHeader("After an error");
+  await field.fill("bad again");
+  await press(page, "Reset");
+  await focused();
+  assert.equal(await field.inputValue(), "");
+  assert.equal(await field.getAttribute("aria-invalid"), null, "Reset must not leave an error behind");
+  await clearOfHeader("After Reset");
+  await field.fill("bad");
+  await page.locator("h1").click();
+  await page.locator('[id$="-error"]').waitFor();
+
+  for (const select of [/^Website or form/, /WiFi access/, /^WhatsApp Start/]) {
+    await button(page, select).click();
+    const sizes = await page.locator("[data-qr-form]").evaluate((form) => [...form.querySelectorAll("input:not([type=checkbox]), select, textarea")].map((element) => Number.parseFloat(getComputedStyle(element).fontSize)));
+    assert.ok(sizes.every((size) => size >= 16), `Fields below 16px make iPhones zoom: ${sizes}`);
+  }
+
+  // An edit must block the previous artwork from being downloaded.
+  await button(page, /^Website or form/).click();
+  await field.fill("https://example.com/first");
+  await image(page).waitFor();
+  assert.equal(await field.evaluate((element) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(element, "https://example.com/second");
+    element.dispatchEvent(new Event("input", { bubbles: true }));
+    return [...document.querySelectorAll("button")].find((item) => item.textContent.includes("Download PNG")).disabled;
+  }), true);
+  await verifyPair(page, "https://example.com/second");
+  assert.deepEqual(errors, []);
+  console.log("✓ Phone width · first press after an error, focus, sticky header, field size and immediate download");
+  await page.close();
+}
+
 async function exerciseProject(context) {
   const { page, errors } = await open(context);
   const field = query(page, "Website URL");
@@ -141,6 +247,7 @@ async function exerciseProject(context) {
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), example);
     if (await button(page, "Copy QR image").count()) {
       await button(page, "Copy QR image").click();
+      await page.getByText("QR image copied.").waitFor();
       assert.ok(await page.evaluate(async () => (await navigator.clipboard.read()).some((item) => item.types.includes("image/png"))));
     }
   }
@@ -180,7 +287,7 @@ async function exerciseProject(context) {
   assert.deepEqual(JSON.parse(project).options, { size: 176, margin: 12, foreground: "#123456", background: "#fedcba", errorCorrectionLevel: "H", transparentBackground: true });
   assert.match((await download(page, "HTML", "qr-code.html")).toString(), /src="darma-qr-code.svg"/);
   assert.match((await download(page, "CSS", "qr-code.css")).toString(), /width: min\(100%, 20rem\)/);
-  assert.match((await download(page, "React", "qrcodecard.tsx")).toString(), /src="\/darma-qr-code.svg"/);
+  assert.match((await download(page, "React", "qr-code-card.tsx")).toString(), /src="\/darma-qr-code.svg"/);
   assert.match((await download(page, "Audit report", "qr-production-report.md")).toString(), /https:\/\/example.com/);
   const zip = await JSZip.loadAsync(await download(page, "ZIP production pack", "darma-qr-code-production-pack.zip"));
   assert.deepEqual(Object.keys(zip.files).sort(), ["QrCodeCard.tsx", "embed.html", "production-report.md", "qr-code.css", "qr-code.png", "qr-code.svg", "qr-project.json"].sort());
@@ -353,8 +460,8 @@ for (const engine of (process.env.QA_BROWSERS ?? "chromium").split(",")) {
       viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", acceptDownloads: true,
       permissions: engine === "chromium" ? ["clipboard-read", "clipboard-write"] : [],
     });
-    const selected = (process.env.QA_CASE ?? "formats,project,layouts,seo").split(",");
-    const checks = { formats: exerciseFormats, project: exerciseProject, layouts: exerciseLayouts, seo: exerciseSeo };
+    const selected = (process.env.QA_CASE ?? "formats,guidance,mobile,project,layouts,seo").split(",");
+    const checks = { formats: exerciseFormats, guidance: exerciseGuidance, mobile: exerciseMobile, project: exerciseProject, layouts: exerciseLayouts, seo: exerciseSeo };
     for (const name of selected) {
       assert.ok(checks[name], `Unknown QR QA case: ${name}`);
       try {

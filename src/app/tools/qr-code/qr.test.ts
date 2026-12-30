@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_QR_FORM, QR_PRESETS, buildQRPayload, getQRFormIssues, validateQRForm } from "./qr";
+import { DEFAULT_QR_FORM, QR_PRESETS, buildQRPayload, getQRFormIssues, suggestHttpsUrl, validateQRForm } from "./qr";
 
 describe("buildQRPayload", () => {
   it("builds URL payloads", () => {
@@ -7,7 +7,7 @@ describe("buildQRPayload", () => {
   });
 
   it("builds WhatsApp payloads", () => {
-    expect(buildQRPayload({ ...DEFAULT_QR_FORM, type: "whatsapp", whatsappPhone: "+1 (555) 123-4567", whatsappMessage: "Hello there" })).toBe("https://wa.me/15551234567?text=Hello+there");
+    expect(buildQRPayload({ ...DEFAULT_QR_FORM, type: "whatsapp", whatsappPhone: "+1 (555) 123-4567", whatsappMessage: "Hello there" })).toBe("https://wa.me/15551234567?text=Hello%20there");
   });
 
   it("builds email payloads", () => {
@@ -60,9 +60,36 @@ describe("QR encoding edge cases", () => {
     expect(value).toContain("ADR:;;A\\; B\\, C\\nD;;;;\r\nEND:VCARD");
   });
 
+  it("encodes WhatsApp spaces, plus signs and Arabic so the chat shows them as typed", () => {
+    const value = buildQRPayload({ ...DEFAULT_QR_FORM, type: "whatsapp", whatsappPhone: "+12025550147", whatsappMessage: "1 + 1 & أهلا\nok" });
+    expect(value).not.toContain("+");
+    expect(new URL(value).searchParams.get("text")).toBe("1 + 1 & أهلا\nok");
+  });
+
+  it("keeps vCard web addresses unescaped and trims contact details", () => {
+    const value = buildQRPayload({ ...DEFAULT_QR_FORM, type: "vcard", contactFirstName: "Sam", contactEmail: " sam@example.com ", contactWebsite: " https://example.com/a,b;c " });
+    expect(value).toContain("EMAIL:sam@example.com\r\n");
+    expect(value).toContain("URL:https://example.com/a,b;c\r\n");
+  });
+
   it("outputs calendar seconds and escapes CRLF without using the browser timezone", () => {
     const value = buildQRPayload({ ...DEFAULT_QR_FORM, type: "event", eventTitle: "Meet", eventStart: "2030-03-31T02:30", eventDescription: "A\r\nB" });
     expect(value).toContain("DTSTART:20300331T023000\r\nDESCRIPTION:A\\nB");
+  });
+});
+
+describe("suggestHttpsUrl", () => {
+  it.each([
+    ["example.com", "https://example.com"],
+    [" www.example.com/menu?a=1 ", "https://www.example.com/menu?a=1"],
+    ["example.com:8080/a", "https://example.com:8080/a"],
+    ["مثال.com", "https://مثال.com"],
+  ])("offers https for %s", (value, expected) => {
+    expect(suggestHttpsUrl(value)).toBe(expected);
+  });
+
+  it.each(["", "broken", "3.14", "hello world.com", "me@example.com", "mailto:me@example.com", "javascript:alert(1)", "https://example.com", "ftp://example.com"])("makes no offer for %s", (value) => {
+    expect(suggestHttpsUrl(value)).toBe("");
   });
 });
 

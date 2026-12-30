@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
+import { cloneElement, createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import Image from "next/image";
 import {
   Archive, Check, ChevronDown, ContactRound, Download, ImageDown,
@@ -11,7 +11,7 @@ import { ColorField, ControlGrid, ResultPanel, WarningPanel } from "@/features/t
 import { downloadBlobFile } from "@/features/tools/export/downloadBlob";
 import { downloadTextFile } from "@/features/tools/export/downloadText";
 import {
-  DEFAULT_QR_FORM, QR_FIELD_LIMIT, QR_PRESETS, buildQRPayload, getQRFormIssues,
+  DEFAULT_QR_FORM, QR_FIELD_LIMIT, QR_PRESETS, buildQRPayload, getQRFormIssues, suggestHttpsUrl,
   type QRContentType, type QRErrorCorrectionLevel, type QRFormIssue, type QRFormState, type QRWifiEncryption,
 } from "./qr";
 import { renderQR, type QRArtwork } from "./render";
@@ -35,6 +35,9 @@ const primaryFieldClass = "border-[var(--color-border-strong)] bg-[var(--color-s
 const focusClass = "focus-visible:!outline focus-visible:!outline-2 focus-visible:!outline-offset-2 focus-visible:!outline-[var(--color-primary)] forced-colors:focus-visible:!outline-[Highlight]";
 const panelClass = "min-w-0 rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-surface-base)]";
 const secondaryText = "text-sm leading-6 text-[var(--color-text-secondary)]";
+
+// Safari on iPhone zooms the page into any field with text below 16px.
+const fieldRules = "max-md:[&_:is(input,select,textarea)]:text-base [&_:is(input,textarea)]:scroll-mt-28";
 
 const FieldIssues = createContext<QRFormIssue[]>([]);
 
@@ -92,6 +95,12 @@ function pngBlob(dataUrl: string) {
   return new Blob([bytes], { type: "image/png" });
 }
 
+/** Reads an address typed into the server-rendered page before React takes over. */
+function readEarlyUrl() {
+  if (typeof document === "undefined") return "";
+  return document.querySelector<HTMLInputElement>('[data-qr-form] input[name="url"]')?.value ?? "";
+}
+
 type Generation = { payload: string; options: QROptions; artwork?: QRArtwork; error?: string };
 
 export default function QRCodeClient() {
@@ -100,6 +109,7 @@ export default function QRCodeClient() {
   const advancedRef = useRef<HTMLDetailsElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const draftRevision = useRef(0);
+  const pressing = useRef(false);
   const [form, setForm] = useState<QRFormState>(DEFAULT_QR_FORM);
   const [options, setOptions] = useState<QROptions>(DEFAULT_QR_OPTIONS);
   const [result, setResult] = useState<Generation>();
@@ -110,6 +120,13 @@ export default function QRCodeClient() {
   const [actionMessage, setActionMessage] = useState("");
   const [packMessage, setPackMessage] = useState("");
   const [canCopyImage, setCanCopyImage] = useState(false);
+
+  // React clears the field when it takes over, so read it first and put it back.
+  const [earlyUrl] = useState(readEarlyUrl);
+  useLayoutEffect(() => {
+    const url = readEarlyUrl() || earlyUrl;
+    if (url) setForm((previous) => previous.url ? previous : { ...previous, url });
+  }, [earlyUrl]);
 
   const issues = useMemo(() => getQRFormIssues(form), [form]);
   const payload = useMemo(() => issues.length ? "" : buildQRPayload(form), [form, issues]);
@@ -130,6 +147,13 @@ export default function QRCodeClient() {
 
   useEffect(() => {
     setCanCopyImage(Boolean(navigator.clipboard?.write && window.ClipboardItem && (window.ClipboardItem.supports?.("image/png") ?? true)));
+  }, []);
+
+  useEffect(() => {
+    const track = (event: PointerEvent) => { pressing.current = event.type === "pointerdown"; };
+    const types = ["pointerdown", "pointerup", "pointercancel"] as const;
+    types.forEach((type) => window.addEventListener(type, track, true));
+    return () => types.forEach((type) => window.removeEventListener(type, track, true));
   }, []);
 
   useEffect(() => {
@@ -177,8 +201,28 @@ export default function QRCodeClient() {
 
   function focusInput(name?: QRFormIssue["field"]) {
     requestAnimationFrame(() => {
-      fieldsRef.current?.querySelector<HTMLElement>(name ? `[name="${name}"]` : "input:not([type=hidden]), textarea")?.focus();
+      const field = fieldsRef.current?.querySelector<HTMLElement>(name ? `[name="${name}"]` : "input:not([type=hidden]), textarea");
+      field?.focus({ preventScroll: true });
+      // Safari's own scrolling can leave the field under the sticky header.
+      field?.scrollIntoView({ block: "nearest" });
     });
+  }
+
+  /** An error pushes the buttons below it down, so wait for the current press to finish or its click is lost. */
+  function markTouched(name: string) {
+    const revision = draftRevision.current;
+    const mark = () => window.setTimeout(() => {
+      if (draftRevision.current !== revision) return;
+      setTouched((previous) => previous.includes(name) ? previous : [...previous, name]);
+    });
+    if (!pressing.current) {
+      mark();
+      return;
+    }
+    const ended = new AbortController();
+    const finish = () => { ended.abort(); mark(); };
+    window.addEventListener("pointerup", finish, { signal: ended.signal });
+    window.addEventListener("pointercancel", finish, { signal: ended.signal });
   }
 
   function clearIssues() {
@@ -230,7 +274,9 @@ export default function QRCodeClient() {
       clearIssues();
       setForm(project.form);
       setOptions(project.options);
-      setImportMessage("Project imported. Review the destination and preview before exporting.");
+      setImportMessage(project.replaced
+        ? `Project imported, but these values were not valid and were replaced: ${project.replaced.join(", ")}. Check them before exporting.`
+        : "Project imported. Review the destination and preview before exporting.");
     } catch (error) {
       if (draftRevision.current === revision) {
         setImportMessage(`Import failed. ${error instanceof Error ? error.message : "Choose a Darma QR project file."}`);
@@ -286,7 +332,7 @@ export default function QRCodeClient() {
   const secondaryType = primaryTypes.some(({ type }) => type === form.type) ? "" : form.type;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 sm:space-y-5">
+    <div className={`mx-auto max-w-6xl space-y-4 sm:space-y-5 ${fieldRules}`}>
       <section aria-labelledby="qr-purpose" className={`${panelClass} space-y-3 p-3.5 sm:p-5`}>
         <div>
           <h2 id="qr-purpose" className="text-xl font-bold text-[var(--color-text-primary)]">What should your QR code do?</h2>
@@ -331,13 +377,13 @@ export default function QRCodeClient() {
       <div className="grid min-w-0 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.16fr)] sm:gap-5">
         <section aria-labelledby="qr-destination" className={`${panelClass} p-3.5 sm:p-5`}>
           <h2 id="qr-destination" className="text-lg font-bold text-[var(--color-text-primary)]">{QR_TYPE_LABELS[form.type]} details</h2>
-          <form ref={fieldsRef} noValidate autoComplete="off" className="mt-3 space-y-3"
+          <form ref={fieldsRef} data-qr-form noValidate autoComplete="off" className="mt-3 space-y-3"
             onSubmit={(event) => { event.preventDefault(); reviewPreview(); }}
             onBlur={(event) => {
               const name = event.target.getAttribute("name");
-              if (name) setTouched((previous) => previous.includes(name) ? previous : [...previous, name]);
+              if (name) markTouched(name);
             }}>
-            <FieldIssues.Provider value={visibleIssues}><QRFields form={form} patchForm={patchForm} /></FieldIssues.Provider>
+            <FieldIssues.Provider value={visibleIssues}><QRFields form={form} patchForm={patchForm} focusInput={focusInput} /></FieldIssues.Provider>
             <div className="flex flex-wrap items-center gap-2">
               <Button type="submit" size="sm" variant="secondary" className="min-h-11">Review preview</Button>
               {presetForType ? <Button type="button" size="sm" variant="ghost" className="min-h-11" onClick={() => applyPreset(presetForType.id)}>Try an example</Button> : null}
@@ -464,10 +510,10 @@ export default function QRCodeClient() {
             </Field>
             <Field label="Error correction" hint="Higher levels recover from more damage and can make the pattern denser.">
               <Select value={options.errorCorrectionLevel} onChange={(event) => patchOptions({ errorCorrectionLevel: event.target.value as QRErrorCorrectionLevel })}>
-                <option value="L">L — smallest pattern</option>
-                <option value="M">M — balanced default</option>
-                <option value="Q">Q — more resilient</option>
-                <option value="H">H — maximum recovery</option>
+                <option value="L">L: smallest pattern</option>
+                <option value="M">M: balanced default</option>
+                <option value="Q">Q: more resilient</option>
+                <option value="H">H: maximum recovery</option>
               </Select>
             </Field>
           </ControlGrid>
@@ -494,7 +540,7 @@ export default function QRCodeClient() {
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" disabled={!artwork} onClick={() => downloadTextFile({ content: buildQRHtmlSnippet({ filename: "darma-qr-code.svg", size: options.size }), filename: "qr-code.html", mimeType: "text/html;charset=utf-8" })}>HTML</Button>
           <Button variant="secondary" onClick={() => downloadTextFile({ content: buildQRCssSnippet(), filename: "qr-code.css", mimeType: "text/css;charset=utf-8" })}>CSS</Button>
-          <Button variant="secondary" disabled={!artwork} onClick={() => downloadTextFile({ content: buildQRReactComponent({ filename: "/darma-qr-code.svg", size: options.size }), filename: "QrCodeCard.tsx", mimeType: "text/plain;charset=utf-8" })}>React</Button>
+          <Button variant="secondary" disabled={!artwork} onClick={() => downloadTextFile({ content: buildQRReactComponent({ filename: "/darma-qr-code.svg", size: options.size }), filename: "qr-code-card.tsx", mimeType: "text/plain;charset=utf-8" })}>React</Button>
           <Button variant="secondary" onClick={() => downloadTextFile({ content: markdownReport(), filename: "qr-production-report.md", mimeType: "text/markdown;charset=utf-8" })}>Audit report</Button>
           <Button disabled={!artwork?.png || isPacking} onClick={() => void downloadPack()} leftIcon={<Archive className="size-4" aria-hidden />}>{isPacking ? "Packing…" : "ZIP production pack"}</Button>
         </div>
@@ -504,27 +550,44 @@ export default function QRCodeClient() {
   );
 }
 
+function HttpsSuggestion({ value, onUse }: { value: string; onUse: (url: string) => void }) {
+  const url = suggestHttpsUrl(value);
+  if (!url) return null;
+  return (
+    <Button type="button" size="sm" variant="secondary" className="min-h-11 max-w-full justify-self-start whitespace-normal text-start [overflow-wrap:anywhere]" onClick={() => onUse(url)}>
+      Use {url}
+    </Button>
+  );
+}
+
 function QRFields({
   form,
   patchForm,
+  focusInput,
 }: {
   form: QRFormState;
   patchForm: (patch: Partial<QRFormState>) => void;
+  focusInput: (name: QRFormIssue["field"]) => void;
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+
   if (form.type === "url") {
     return (
-      <Field name="url" label="Website URL" hint="Include https:// for the destination you want people to open.">
-        <Input
-          value={form.url}
-          onChange={(event) => patchForm({ url: event.target.value })}
-          placeholder="https://example.com"
-          className={primaryFieldClass}
-          type="url"
-          inputMode="url"
-          autoComplete="off"
-          spellCheck={false}
-        />
-      </Field>
+      <div className="grid gap-2">
+        <Field name="url" label="Website URL" hint="Include https:// for the destination you want people to open.">
+          <Input
+            value={form.url}
+            onChange={(event) => patchForm({ url: event.target.value })}
+            placeholder="https://example.com"
+            className={primaryFieldClass}
+            type="url"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+          />
+        </Field>
+        <HttpsSuggestion value={form.url} onUse={(url) => { patchForm({ url }); focusInput("url"); }} />
+      </div>
     );
   }
 
@@ -601,10 +664,16 @@ function QRFields({
             </Select>
           </Field>
           <Field name="wifiPassword" label="Password">
-            <Input type="password" autoComplete="off" value={form.wifiPassword} onChange={(event) => patchForm({ wifiPassword: event.target.value })} disabled={form.wifiEncryption === "nopass"} placeholder="Network password" />
+            <Input type={showPassword ? "text" : "password"} spellCheck={false} autoCapitalize="none" autoComplete="off" value={form.wifiPassword} onChange={(event) => patchForm({ wifiPassword: event.target.value })} disabled={form.wifiEncryption === "nopass"} placeholder="Network password" />
           </Field>
         </ControlGrid>
-        <label className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+        {form.wifiEncryption !== "nopass" ? (
+          <label className="flex min-h-11 items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+            <input type="checkbox" checked={showPassword} onChange={(event) => setShowPassword(event.target.checked)} className="h-4 w-4 accent-[var(--color-primary)]" />
+            Show password
+          </label>
+        ) : null}
+        <label className="flex min-h-11 items-center gap-2 text-sm text-[var(--color-text-secondary)]">
           <input type="checkbox" checked={form.wifiHidden} onChange={(event) => patchForm({ wifiHidden: event.target.checked })} className="h-4 w-4 accent-[var(--color-primary)]" />
           Hidden network
         </label>
@@ -615,6 +684,7 @@ function QRFields({
   if (form.type === "vcard") {
     return (
       <div className="grid gap-3">
+        <p className={secondaryText}>Only a name is needed, for a person or a company. Everything else is optional.</p>
         <ControlGrid columns={2}>
           <Field name="contactFirstName" label="First name">
             <Input value={form.contactFirstName} onChange={(event) => patchForm({ contactFirstName: event.target.value })} className={primaryFieldClass} />
@@ -642,6 +712,7 @@ function QRFields({
         <Field name="contactWebsite" label="Website">
           <Input value={form.contactWebsite} onChange={(event) => patchForm({ contactWebsite: event.target.value })} placeholder="https://example.com" />
         </Field>
+        <HttpsSuggestion value={form.contactWebsite} onUse={(contactWebsite) => { patchForm({ contactWebsite }); focusInput("contactWebsite"); }} />
         <Field name="contactAddress" label="Address">
           <Textarea value={form.contactAddress} onChange={(event) => patchForm({ contactAddress: event.target.value })} minRows={3} />
         </Field>
@@ -680,10 +751,10 @@ function QRFields({
           <Input type="datetime-local" value={form.eventEnd} onChange={(event) => patchForm({ eventEnd: event.target.value })} />
         </Field>
       </ControlGrid>
-      <Field name="eventLocation" label="Location">
+      <Field name="eventLocation" label="Location (optional)">
         <Input value={form.eventLocation} onChange={(event) => patchForm({ eventLocation: event.target.value })} />
       </Field>
-      <Field name="eventDescription" label="Description">
+      <Field name="eventDescription" label="Description (optional)">
         <Textarea value={form.eventDescription} onChange={(event) => patchForm({ eventDescription: event.target.value })} minRows={4} />
       </Field>
     </div>

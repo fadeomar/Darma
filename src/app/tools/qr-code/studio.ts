@@ -165,7 +165,35 @@ export function normalizeQROptions(input: unknown, fallback: QROptions = DEFAULT
   };
 }
 
-export function parseQRProject(input: string): { form: QRFormState; options: QROptions } {
+const OPTION_LABELS: Record<keyof QROptions, string> = {
+  size: "PNG size",
+  margin: "quiet zone",
+  foreground: "foreground color",
+  background: "background color",
+  errorCorrectionLevel: "error correction",
+  transparentBackground: "transparent background",
+};
+
+/** Names every value that was present but unusable, so an import never swaps in a default silently. */
+function findReplacedValues(source: { form: JsonRecord; options: JsonRecord }, form: QRFormState, options: QROptions): string[] {
+  const replaced: string[] = [];
+  for (const key of Object.keys(form) as (keyof QRFormState)[]) {
+    const value = source.form[key];
+    if (value === undefined) continue;
+    if (typeof value !== typeof form[key] || (key === "wifiEncryption" && value !== form[key])) replaced.push(key);
+  }
+  for (const key of Object.keys(options) as (keyof QROptions)[]) {
+    const value = source.options[key];
+    if (value === undefined) continue;
+    const kept = key === "foreground" || key === "background"
+      ? Boolean(normalizeHexColor(value, ""))
+      : value === options[key];
+    if (!kept) replaced.push(OPTION_LABELS[key]);
+  }
+  return replaced;
+}
+
+export function parseQRProject(input: string): { form: QRFormState; options: QROptions; replaced?: string[] } {
   let parsed: unknown;
   try {
     parsed = JSON.parse(input);
@@ -178,6 +206,9 @@ export function parseQRProject(input: string): { form: QRFormState; options: QRO
   if (parsed.version !== 1) throw new Error("This QR project version is not supported.");
   if (!isRecord(parsed.form)) throw new Error("The project is missing its form fields.");
   if (!isRecord(parsed.options)) throw new Error("The project is missing its appearance settings.");
+  if (parsed.form.type !== undefined && !CONTENT_TYPES.includes(parsed.form.type as QRContentType)) {
+    throw new Error("The project uses a QR type this tool does not support.");
+  }
   for (const key of Object.keys(DEFAULT_QR_FORM)) {
     const value = parsed.form[key];
     if (typeof value === "string" && value.length > QR_FIELD_LIMIT) {
@@ -185,10 +216,10 @@ export function parseQRProject(input: string): { form: QRFormState; options: QRO
     }
   }
 
-  return {
-    form: normalizeQRForm(parsed.form),
-    options: normalizeQROptions(parsed.options),
-  };
+  const form = normalizeQRForm(parsed.form);
+  const options = normalizeQROptions(parsed.options);
+  const replaced = findReplacedValues({ form: parsed.form, options: parsed.options }, form, options);
+  return { form, options, ...(replaced.length ? { replaced } : {}) };
 }
 
 export function createQRProject(form: QRFormState, options: QROptions, exportedAt = new Date().toISOString()): QRProjectFile {
@@ -316,6 +347,17 @@ export function buildQRAudit(form: QRFormState, options: QROptions, modules?: nu
     severity: dense ? "warning" : length > 400 ? "info" : "pass",
   });
 
+  // WPA passwords have 8 to 63 characters, or 64 when entered as a hexadecimal key.
+  if (form.type === "wifi" && form.wifiEncryption === "WPA" && form.wifiPassword
+    && (form.wifiPassword.length < 8 || form.wifiPassword.length > 63) && !/^[0-9a-f]{64}$/i.test(form.wifiPassword)) {
+    checks.push({
+      id: "wifi-password",
+      title: "WiFi password length",
+      message: "WPA passwords have 8 to 63 characters. Check the password, or phones may not be able to join.",
+      severity: "warning",
+    });
+  }
+
   if (form.type === "wifi" && form.wifiPassword) {
     checks.push({
       id: "sensitive-data",
@@ -383,7 +425,7 @@ export function buildQRReactComponent({ filename = "/qr-code.svg", componentName
 export function buildQRMarkdownReport(form: QRFormState, options: QROptions, checks: QRAuditCheck[]): string {
   const payload = buildQRPayload(form);
   const counts = summarizeQRAudit(checks);
-  const checkRows = checks.map((check) => `- **${check.severity.toUpperCase()} — ${check.title}:** ${check.message}`).join("\n");
+  const checkRows = checks.map((check) => `- **${check.severity.toUpperCase()}: ${check.title}.** ${check.message}`).join("\n");
 
   const backtickRuns: string[] = payload.match(/`+/g) ?? [];
   const fence = "`".repeat(backtickRuns.reduce((length, run) => Math.max(length, run.length + 1), 3));

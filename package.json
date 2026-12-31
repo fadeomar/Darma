@@ -70,6 +70,7 @@
     "qa:pdf-center": "node scripts/qa/pdf-center.mjs",
     "qa:pomodoro": "node scripts/qa/pomodoro-timer.mjs",
     "qa:timezone": "node scripts/qa/timezone-converter.mjs",
+    "qa:qr-code": "node scripts/qa/qr-code.mjs",
     "qa:shared-feedback": "node scripts/qa/shared-feedback.mjs",
     "qa:svg-library": "node scripts/qa/svg-library.mjs",
     "svg-library:import": "node scripts/svg-library/import-source.mjs",

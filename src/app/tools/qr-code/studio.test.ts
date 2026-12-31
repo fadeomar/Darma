@@ -64,6 +64,21 @@ describe("QR project import and export", () => {
     expect(parseQRProject(JSON.stringify(createQRProject(form, options)))).toEqual({ form, options });
   });
 
+  it("names damaged values instead of replacing them silently", () => {
+    const { form, options, replaced } = parseQRProject(JSON.stringify({
+      schema: "darma.qr-code", version: 1,
+      form: { type: "text", text: "kept", url: 42 },
+      options: { foreground: "red", background: "#FFF", size: 5000, margin: 4 },
+    }));
+    expect(form).toMatchObject({ type: "text", text: "kept", url: "" });
+    expect(options).toMatchObject({ foreground: DEFAULT_QR_OPTIONS.foreground, background: "#ffffff", size: 1024 });
+    expect(replaced).toEqual(["url", "PNG size", "foreground color"]);
+  });
+
+  it("rejects an unknown QR type", () => {
+    expect(() => parseQRProject(JSON.stringify({ schema: "darma.qr-code", version: 1, form: { type: "other" }, options: {} }))).toThrow("QR type");
+  });
+
   it("rejects invalid JSON", () => {
     expect(() => parseQRProject("{")) .toThrow("not valid JSON");
   });
@@ -116,6 +131,11 @@ describe("QR audit and summaries", () => {
       DEFAULT_QR_OPTIONS,
     );
     expect(checks.find((check) => check.id === "sensitive-data")?.severity).toBe("warning");
+  });
+
+  it.each([["short", true], ["long-enough", false], ["a".repeat(64), false], ["z".repeat(64), true]])("checks the WPA password length of %s", (wifiPassword, warns) => {
+    const checks = buildQRAudit({ ...DEFAULT_QR_FORM, type: "wifi", wifiSsid: "Guest", wifiPassword }, DEFAULT_QR_OPTIONS);
+    expect(checks.some((check) => check.id === "wifi-password")).toBe(warns);
   });
 
   it("summarizes severity counts", () => {

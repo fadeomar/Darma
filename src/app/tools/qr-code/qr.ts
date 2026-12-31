@@ -289,15 +289,6 @@ function encodeUriPart(value: string) {
   return encodeURIComponent(value.replace(/[\uD800-\uDFFF]/gu, "\ufffd"));
 }
 
-function appendQuery(base: string, params: Record<string, string>) {
-  const query = new URLSearchParams();
-  Object.entries(params).forEach(([key, value]) => {
-    if (value) query.set(key, value);
-  });
-  const suffix = query.toString();
-  return suffix ? `${base}?${suffix}` : base;
-}
-
 export function isValidUrl(value: string) {
   if (!/^https?:\/\/[^\s\\/]/i.test(value) || /[\s\u0000-\u001f]/u.test(value)) return false;
   try {
@@ -306,6 +297,16 @@ export function isValidUrl(value: string) {
   } catch {
     return false;
   }
+}
+
+/** Offers https:// for an address typed without it, such as example.com/menu. */
+export function suggestHttpsUrl(value: string): string {
+  const address = clean(value);
+  if (!address || address.includes("@") || /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(address)) return "";
+  const url = `https://${address}`;
+  if (!isValidUrl(url)) return "";
+  // A real host ends in a name, so numbers such as 3.14 are left alone.
+  return /\.[^\d.][^.]*$/.test(new URL(url).hostname) ? url : "";
 }
 
 export function isValidEmail(value: string) {
@@ -317,7 +318,8 @@ export function buildQRPayload(form: QRFormState): string {
   if (form.type === "text") return form.text;
   if (form.type === "whatsapp") {
     const phone = stripPhoneDigits(form.whatsappPhone);
-    return appendQuery(`https://wa.me/${phone}`, { text: form.whatsappMessage });
+    // Spaces must be %20. A "+" can appear as a plus sign in the chat.
+    return `https://wa.me/${phone}${form.whatsappMessage ? `?text=${encodeUriPart(form.whatsappMessage)}` : ""}`;
   }
   if (form.type === "email") {
     const recipient = encodeUriPart(clean(form.emailTo)).replace("%40", "@");
@@ -349,9 +351,10 @@ export function buildQRPayload(form: QRFormState): string {
       fullName ? `FN:${escapeVCard(fullName)}` : "",
       form.contactOrg ? `ORG:${escapeVCard(form.contactOrg)}` : "",
       form.contactTitle ? `TITLE:${escapeVCard(form.contactTitle)}` : "",
-      form.contactPhone ? `TEL:${escapeVCard(form.contactPhone)}` : "",
-      form.contactEmail ? `EMAIL:${escapeVCard(form.contactEmail)}` : "",
-      form.contactWebsite ? `URL:${escapeVCard(form.contactWebsite)}` : "",
+      form.contactPhone ? `TEL:${escapeVCard(clean(form.contactPhone))}` : "",
+      form.contactEmail ? `EMAIL:${escapeVCard(clean(form.contactEmail))}` : "",
+      // A vCard URL is not text, so commas and semicolons stay as they are.
+      form.contactWebsite ? `URL:${clean(form.contactWebsite)}` : "",
       form.contactAddress ? `ADR:;;${escapeVCard(form.contactAddress)};;;;` : "",
       "END:VCARD",
     ].filter(Boolean).join("\r\n");
@@ -387,6 +390,7 @@ export function getQRFormIssues(form: QRFormState): QRFormIssue[] {
   switch (form.type) {
     case "url":
       if (!clean(form.url)) add("url", "Enter a website URL.", true);
+      else if (/\s/.test(clean(form.url))) add("url", "Remove the spaces from the URL.");
       else if (!isValidUrl(clean(form.url))) add("url", "Use a full URL starting with http:// or https://.");
       break;
     case "text":

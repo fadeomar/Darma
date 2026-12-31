@@ -325,7 +325,7 @@ export function buildQRAudit(form: QRFormState, options: QROptions, modules?: nu
     title: "Quiet zone",
     message: normalizedOptions.margin >= 4
       ? `${normalizedOptions.margin} modules. Quiet zone is valid.`
-      : `${normalizedOptions.margin} modules. Increase the quiet zone to at least four modules.`,
+      : `${normalizedOptions.margin} ${normalizedOptions.margin === 1 ? "module" : "modules"}. Increase the quiet zone to at least four modules.`,
     severity: normalizedOptions.margin >= 4 ? "pass" : "warning",
   });
 

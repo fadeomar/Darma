@@ -223,7 +223,27 @@ async function exerciseMobile(context) {
     element.dispatchEvent(new Event("input", { bubbles: true }));
     return [...document.querySelectorAll("button")].find((item) => item.textContent.includes("Download PNG")).disabled;
   }), true);
+  await image(page).waitFor();
+  await field.press("Enter");
+  await page.waitForTimeout(900);
+  for (const name of ["Download PNG", "Download SVG"]) {
+    const box = await button(page, name).boundingBox();
+    assert.ok(box.y > 0 && box.y + box.height <= 844, `${name} must be on screen after Enter, not at ${box.y}px`);
+  }
   await verifyPair(page, "https://example.com/second");
+
+  // The chosen type must be readable in the closed list.
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const clipped = await query(page, "More QR types").evaluate((select) => {
+      const style = getComputedStyle(select);
+      const context = document.createElement("canvas").getContext("2d");
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const room = select.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+      return [...select.options].map((option) => option.text).filter((text) => context.measureText(text).width > room);
+    });
+    assert.deepEqual(clipped, [], `Type names cut off at ${width}px`);
+  }
   assert.deepEqual(errors, []);
   console.log("✓ Phone width · first press after an error, focus, sticky header, field size and immediate download");
   await page.close();

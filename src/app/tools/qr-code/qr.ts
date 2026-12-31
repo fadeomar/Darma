@@ -390,6 +390,7 @@ export function getQRFormIssues(form: QRFormState): QRFormIssue[] {
   switch (form.type) {
     case "url":
       if (!clean(form.url)) add("url", "Enter a website URL.", true);
+      else if (/\s/.test(clean(form.url))) add("url", "Remove the spaces from the URL.");
       else if (!isValidUrl(clean(form.url))) add("url", "Use a full URL starting with http:// or https://.");
       break;
     case "text":

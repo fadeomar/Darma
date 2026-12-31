@@ -258,7 +258,9 @@ export default function QRCodeClient() {
       setShowAllIssues(true);
       focusInput(issues[0].field);
     } else {
-      previewRef.current?.focus();
+      // Start at the heading, so the code and its download buttons fit on a phone screen.
+      previewRef.current?.focus({ preventScroll: true });
+      previewRef.current?.scrollIntoView({ block: "start" });
     }
   }
 
@@ -319,7 +321,9 @@ export default function QRCodeClient() {
       downloadBlobFile({ blob: await zip.generateAsync({ type: "blob" }), filename: "darma-qr-code-production-pack.zip" });
       setPackMessage("Production pack downloaded.");
     } catch {
-      setPackMessage("The ZIP could not be created. Try again or download the files individually.");
+      setPackMessage(navigator.onLine
+        ? "The ZIP could not be created. Try again or download the files individually."
+        : "The first ZIP download needs an internet connection. Reconnect and try again, or download the files individually.");
     } finally {
       setIsPacking(false);
     }
@@ -356,21 +360,21 @@ export default function QRCodeClient() {
             <Select aria-label="More QR types" value={secondaryType} onChange={(event) => selectType(event.target.value as QRContentType)}>
               <option value="" disabled>More QR types</option>
               <optgroup label="Share a destination">
-                <option value="email">Email · draft a message</option>
-                <option value="phone">Phone · start a call</option>
-                <option value="sms">SMS · draft a text</option>
-                <option value="location">Location · open coordinates</option>
+                <option value="email">Email · message</option>
+                <option value="phone">Phone · call</option>
+                <option value="sms">SMS · message</option>
+                <option value="location">Location · map</option>
               </optgroup>
               <optgroup label="Share information">
-                <option value="event">Calendar · share an event</option>
-                <option value="text">Plain text · show a note</option>
+                <option value="event">Calendar · event</option>
+                <option value="text">Plain text · note</option>
               </optgroup>
             </Select>
           </div>
           <Button variant="ghost" size="sm" aria-label="Advanced setup" className="min-h-11 px-2.5" leftIcon={<Settings2 className="size-4" aria-hidden />} onClick={() => {
             if (advancedRef.current) advancedRef.current.open = true;
             advancedRef.current?.querySelector("summary")?.focus();
-          }}>Advanced</Button>
+          }}><span className="max-[359px]:sr-only">Advanced</span></Button>
         </div>
       </section>
 

@@ -100,6 +100,10 @@ describe("validateQRForm", () => {
     );
   });
 
+  it("explains spaces in an otherwise complete URL", () => {
+    expect(validateQRForm({ ...DEFAULT_QR_FORM, type: "url", url: "https://exa mple.com" })).toEqual(["Remove the spaces from the URL."]);
+  });
+
   it("validates coordinate ranges", () => {
     expect(getQRFormIssues({ ...DEFAULT_QR_FORM, type: "location", latitude: "95", longitude: "20" })[0]).toMatchObject({ field: "latitude", message: expect.stringContaining("Enter valid coordinates.") });
   });
